@@ -17,8 +17,9 @@ fcn='/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc';fs='/usr/share/fonts/
 fe='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf';fu='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 font=lambda p,s,idx=0:ImageFont.truetype(p,s,index=idx)
 cn=lambda s:font(fcn,s,2)
-d.rounded_rectangle((60,55,118,113),radius=3,fill=red)
-d.text((73,66),'梦溪',font=cn(20),fill=paper)
+brand=Image.open(ROOT/'docs/assets/illustrations/brand.webp').convert('RGBA')
+brand.thumbnail((86,86),Image.Resampling.LANCZOS)
+im.alpha_composite(brand,(46,38))
 d.text((135,62),'DREAMPOOL OS  ·  1088',font=font(fu,25),fill=ink)
 d.text((57,145),'梦溪万象',font=cn(104),fill=ink,stroke_width=1,stroke_fill=ink)
 d.text((62,269),'Song China, alive.',font=font(fe,52),fill=ink)

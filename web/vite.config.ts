@@ -36,8 +36,8 @@ export default defineConfig({
               tag: "link",
               attrs: {
                 rel: "icon",
-                href: "./assets/journey-seal.svg",
-                type: "image/svg+xml",
+                href: "./assets/illustrations/brand-favicon.png",
+                type: "image/png",
               },
               injectTo: "head",
             },

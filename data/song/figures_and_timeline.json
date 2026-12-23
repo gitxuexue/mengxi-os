@@ -15,8 +15,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "《梦溪笔谈》作者，兼涉历法、地质、声律及制度。",
-          "en": "Author of the Dream Pool Essays, spanning calendars, geology, music and institutions."
+          "zh": "梦溪园中写成《梦溪笔谈》的沈括，既留心日月山川，也把乐律、百工和朝廷旧事写进一卷卷笔记。",
+          "en": "At Dream Pool Garden, Shen recorded everything from the heavens and landscapes to music, crafts and the affairs of the court."
         },
         "source": "mengxi",
         "locator": {
@@ -39,8 +39,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "沈括笔下泥活字发明者；生卒未能从原典确定。",
-          "en": "Inventor of clay movable type recorded by Shen; exact life dates are not established by the essay."
+          "zh": "沈括亲笔记下毕昇所创泥活字的故事。毕昇的生卒年月如今已难从这篇笔记查清。",
+          "en": "Shen personally recorded Bi Sheng's invention of clay movable type, although the essay does not establish his exact life dates."
         },
         "source": "mengxi",
         "locator": {
@@ -65,8 +65,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "主持水运仪象台工程，编撰《新仪象法要》。",
-          "en": "Directed the astronomical clock tower project and wrote its illustrated account."
+          "zh": "水运仪象台由苏颂主持兴建，他还以图样与文字写成《新仪象法要》。",
+          "en": "Su Song directed the construction of the water-powered astronomical tower and documented it in an illustrated treatise."
         },
         "source": "su",
         "locator": {
@@ -89,8 +89,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "参与苏颂仪象台设计的技术人员。",
-          "en": "Technical specialist who worked on Su Song's astronomical instrument project."
+          "zh": "韩公廉曾参与苏颂的仪象台设计，是这项大型天文工程中的技术人员。",
+          "en": "Han Gonglian helped design Su Song's tower, working as a technical specialist on the large astronomical project."
         },
         "source": "su",
         "locator": {
@@ -113,8 +113,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋初建筑工匠，《梦溪笔谈》记述其建塔故事。",
-          "en": "Early Northern Song builder; Shen recounts his pagoda construction expertise."
+          "zh": "北宋初年的木作匠人喻皓因建塔技艺闻名，沈括特地记下与他有关的故事。",
+          "en": "Yu Hao was an early Song builder whose skill with timber pagodas earned him a place in Shen's essays."
         },
         "source": "mengxi",
         "locator": {
@@ -140,8 +140,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "主管建筑工程，编定《营造法式》。",
-          "en": "Architectural administrator who compiled the Building Standards."
+          "zh": "李诫主管官府营造事务，将各项建筑工料和规矩编入《营造法式》。",
+          "en": "Li Jie oversaw state construction and compiled its materials, labour and dimensional rules into Building Standards."
         },
         "source": "yings",
         "locator": {
@@ -164,8 +164,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋水运行政官，史传载有通航水闸事迹。",
-          "en": "Northern Song water-transport administrator recorded for canal-lock work."
+          "zh": "乔维岳主管过北宋水运，史传留下他修建通航水闸的记载。",
+          "en": "Qiao Weiyue administered water transport in the Northern Song and appears in the historical record for his canal-lock work."
         },
         "source": "songshi",
         "locator": {
@@ -188,8 +188,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "官员、画家与计时器研究者，擅制器。",
-          "en": "Official, painter and timekeeping-device investigator."
+          "zh": "燕肃既做官也作画，还擅长器物制作，在古代计时技术史中留下自己的名字。",
+          "en": "Yan Su was an official and painter with a talent for making instruments, including devices that measured time."
         },
         "source": "songshi",
         "locator": {
@@ -212,8 +212,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "精于历算，受沈括推举参加历法工作。",
-          "en": "Calendar mathematician recommended by Shen for calendar work."
+          "zh": "卫朴长于历算，沈括赏识他的才华，曾举荐他参与历法工作。",
+          "en": "Wei Pu was a gifted calendrical calculator whom Shen recommended for work on the calendar."
         },
         "source": "mengxi",
         "locator": {
@@ -240,8 +240,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋数学家，代数方法见于后人记录。",
-          "en": "Northern Song mathematician whose algebraic methods are recorded by later writers."
+          "zh": "刘益的数学方法由后代著作保存下来，今天仍可由这些记录窥见北宋的代数知识。",
+          "en": "Later mathematical texts preserve Liu Yi's algebraic methods, offering a glimpse into Northern Song mathematics."
         },
         "source": "math",
         "locator": {
@@ -264,8 +264,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "南宋《数书九章》作者，讨论余数与数值求解。",
-          "en": "Southern Song mathematician, author of Mathematical Treatise in Nine Chapters."
+          "zh": "秦九韶把历法、田地、贸易中的算术问题整理进《数书九章》，同余和数值求解尤其著名。",
+          "en": "Qin Jiushao assembled mathematical problems involving calendars, land and trade in the Mathematical Treatise in Nine Chapters, becoming known for congruence and numerical methods."
         },
         "source": "qinlife",
         "locator": {
@@ -288,8 +288,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "南宋数学著作家，整理算术和三角数表传统。",
-          "en": "Southern Song mathematical author who organised arithmetic and triangular-number traditions."
+          "zh": "杨辉留下多部南宋数学著作，其中整理的算术方法与三角形数表流传后世。",
+          "en": "Several Southern Song mathematical works by Yang Hui survive, including accounts of arithmetic and the triangular array of numbers."
         },
         "source": "yishu",
         "locator": {
@@ -312,8 +312,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "南宋司法官，编成《洗冤集录》。",
-          "en": "Southern Song judicial official who compiled Collected Cases of Injustice Rectified."
+          "zh": "南宋司法官宋慈把审案时重视的检验和复核编成《洗冤集录》，供同僚参照。",
+          "en": "The judicial official Song Ci gathered lessons in careful examination and verification into his Collected Cases of Injustice Rectified."
         },
         "source": "forensics",
         "locator": {
@@ -336,8 +336,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋本草学家，编撰证类本草。",
-          "en": "Northern Song materia medica scholar who compiled an evidence-classified herbal."
+          "zh": "唐慎微是北宋本草学家，汇辑前人的医药记载，编成《证类本草》。",
+          "en": "Tang Shenwei compiled earlier writings on materia medica into a major Northern Song herbal work."
         },
         "source": "herbal",
         "locator": {
@@ -360,8 +360,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋医家，撰《类证活人书》。",
-          "en": "Northern Song medical author known for Classified Patterns for Saving Lives."
+          "zh": "朱肱以《类证活人书》闻名，宋代医学文献中留下了他的分类论述。",
+          "en": "Zhu Gong is known for Classified Patterns for Saving Lives, a medical text organised through patterns of illness."
         },
         "source": "yishu",
         "locator": {
@@ -384,8 +384,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "宋代医学著作家，重视伤寒辨证。",
-          "en": "Song medical writer who examined patterns of febrile illness."
+          "zh": "许叔微撰有宋代医学著作，尤其关注古代伤寒辨证的认识与归类。",
+          "en": "The medical writer Xu Shuwei paid particular attention to the historical study and classification of patterns of febrile illness."
         },
         "source": "yishu",
         "locator": {
@@ -408,8 +408,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋医官，主持针灸铜人及图经编订。",
-          "en": "Northern Song medical official associated with bronze acupuncture figures and a medical atlas."
+          "zh": "北宋医官王惟一曾主持针灸铜人及其图经的编订，留下医学器物与文献史上的一笔。",
+          "en": "Wang Weiyi was a Northern Song medical official associated with bronze acupuncture figures and an illustrated medical text."
         },
         "source": "songshi",
         "locator": {
@@ -432,8 +432,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "北宋历算与史学学者。",
-          "en": "Northern Song calendar and historical scholar."
+          "zh": "刘羲叟在北宋学者之中以历算和史学见长。",
+          "en": "Liu Xisou distinguished himself in calendrical calculation and historical scholarship."
         },
         "source": "songshi",
         "locator": {
@@ -456,8 +456,8 @@
           "en": "Science and crafts"
         },
         "description": {
-          "zh": "《乐书》作者，整理音乐制度与器乐传统。",
-          "en": "Author of the Book of Music, documenting instruments and musical traditions."
+          "zh": "陈旸编成《乐书》，把乐制和历来的器乐传统记录在册。",
+          "en": "Chen Yang's Book of Music preserves descriptions of musical institutions and instruments."
         },
         "source": "songshi",
         "locator": {
@@ -480,8 +480,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "熙宁变法核心人物，也是文学家与学者。",
-          "en": "Principal figure of the Xining reforms as well as a writer and scholar."
+          "zh": "王安石不只写诗为文，也主持熙宁变法，一生的文学与政治经历互为映照。",
+          "en": "Wang Anshi was both a writer and the principal figure of the Xining reforms, his literary and political lives intertwined."
         },
         "source": "songshi",
         "locator": {
@@ -512,8 +512,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "熙宁新政的重要执行者，后与王安石有政治分歧。",
-          "en": "Important implementer of Xining reforms; later diverged politically from Wang Anshi."
+          "zh": "吕惠卿在熙宁新政中担任重要事务，后来与王安石的政治主张渐有分歧。",
+          "en": "Lü Huiqing played an important role in the Xining reforms before his political views diverged from Wang Anshi's."
         },
         "source": "songshi",
         "locator": {
@@ -536,8 +536,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋大臣，绍圣时期新法恢复的重要政治人物。",
-          "en": "Northern Song minister important in restoring New Policies during Shaosheng."
+          "zh": "到了绍圣年间，章惇成为恢复新法的重要大臣。",
+          "en": "During the Shaosheng era Zhang Dun became a prominent minister in the restoration of the New Policies."
         },
         "source": "songshi",
         "locator": {
@@ -563,8 +563,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "参与熙宁新政，曾任宰辅。",
-          "en": "Participant in Xining reforms and later senior minister."
+          "zh": "曾布参与过熙宁新政，后来跻身宰辅行列。",
+          "en": "Zeng Bu took part in the Xining reforms and later rose to senior ministerial office."
         },
         "source": "songshi",
         "locator": {
@@ -587,8 +587,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋大臣，曾任宰辅，政治经历与新旧党争相关。",
-          "en": "Northern Song senior minister involved in reform-era political disputes."
+          "zh": "蔡确曾任北宋宰辅，他的仕途与新旧两派的政治争论密切相连。",
+          "en": "Cai Que held senior office, and his career was closely bound up with the political disputes over reform."
         },
         "source": "songshi",
         "locator": {
@@ -611,8 +611,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋御史，参与审理苏轼乌台诗案。",
-          "en": "Northern Song censor involved in the Wutai Poetry Case against Su Shi."
+          "zh": "李定任御史时参与乌台诗案审理，因而与苏轼的仕途经历相联。",
+          "en": "The censor Li Ding participated in the Wutai Poetry Case, connecting his career with Su Shi's trials in office."
         },
         "source": "songshi",
         "locator": {
@@ -637,8 +637,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "支持熙宁新政，曾任御史等职。",
-          "en": "Supporter of the Xining reforms who held censorial office."
+          "zh": "邓绾支持熙宁新政，也曾在御史台等处任职。",
+          "en": "Deng Wan supported the Xining reforms and held office in the censorial administration."
         },
         "source": "songshi",
         "locator": {
@@ -661,8 +661,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "徽宗时期长期掌握政务，亦留有书法。",
-          "en": "Long-serving senior minister under Huizong, also known for calligraphy."
+          "zh": "在宋徽宗朝，蔡京长期执掌朝政；他的书法墨迹也为后人所见。",
+          "en": "Cai Jing held power for much of Huizong's reign and is also remembered through his calligraphy."
         },
         "source": "songshi",
         "locator": {
@@ -685,8 +685,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "王安石之子，参与新学经典阐释。",
-          "en": "Son of Wang Anshi, involved in interpretation of classical texts for the New Learning."
+          "zh": "王安石之子王雱参与新学经典阐释，年轻时的机智逸闻也见于沈括笔下。",
+          "en": "Wang Pang, son of Wang Anshi, contributed to the New Learning's interpretation of classics; Shen also tells an anecdote about his youthful wit."
         },
         "source": "songshi",
         "locator": {
@@ -709,8 +709,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋大臣，曾任宰相。",
-          "en": "Northern Song minister who served as chancellor."
+          "zh": "张商英官至北宋宰相，是当时朝廷中的一位重要大臣。",
+          "en": "Zhang Shangying rose to become chancellor, a prominent figure of the Northern Song court."
         },
         "source": "songshi",
         "locator": {
@@ -733,8 +733,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋在西北任事的官员，参与熙河地区政务。",
-          "en": "Northern Song official involved in administration in the Xihe region."
+          "zh": "王韶曾任事北宋西北地区，官职经历与熙河一带的政治变动相关。",
+          "en": "Wang Shao served in the northwest, where his career was tied to political developments in the Xihe region."
         },
         "source": "songshi",
         "locator": {
@@ -760,8 +760,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "庆历时期参与朝廷政务，曾任宰辅。",
-          "en": "Senior minister active in the Qingli era and later chancellor."
+          "zh": "富弼活跃于庆历时期的朝廷政务，后来位至宰辅。",
+          "en": "Fu Bi played a prominent role at court during the Qingli era and later held the highest ministerial offices."
         },
         "source": "songshi",
         "locator": {
@@ -786,8 +786,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "庆历新政核心大臣，《岳阳楼记》作者。",
-          "en": "Key minister of the Qingli reforms and author of the Yueyang Tower essay."
+          "zh": "范仲淹既是庆历新政的重要人物，又写下流传千古的《岳阳楼记》。",
+          "en": "Fan Zhongyan was a leading figure in the Qingli reforms and wrote the celebrated Essay on Yueyang Tower."
         },
         "source": "songshi",
         "locator": {
@@ -816,8 +816,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "仁宗至神宗间重要宰辅，曾参与庆历政务。",
-          "en": "Major minister from the Renzong to Shenzong reigns, active during Qingli."
+          "zh": "从仁宗到神宗，韩琦历经多朝政务，也是庆历时期的重要宰辅。",
+          "en": "Han Qi served at the highest levels from Renzong's reign to Shenzong's, including the Qingli period."
         },
         "source": "songshi",
         "locator": {
@@ -844,8 +844,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "庆历时期的宰相，以吏治著称。",
-          "en": "Qingli-era chancellor known for administrative integrity."
+          "zh": "杜衍任宰相于庆历年间，后世尤其留意他的吏治和清廉声誉。",
+          "en": "Du Yan served as chancellor during Qingli and was remembered for his administrative integrity."
         },
         "source": "songshi",
         "locator": {
@@ -868,8 +868,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋宰相与词人，曾有文士门生。",
-          "en": "Northern Song chancellor and lyric poet with scholarly protégés."
+          "zh": "晏殊位至宰相，亦是一代词人，曾奖掖有才华的后进文士。",
+          "en": "Yan Shu was both a chancellor and a distinguished lyric poet with a circle of younger literary protégés."
         },
         "source": "songshi",
         "locator": {
@@ -894,8 +894,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋官员，因司法与监察声誉成为后世著名人物。",
-          "en": "Northern Song official remembered for judicial and censorial administration."
+          "zh": "包拯活跃于司法、监察等事务，清正的官声后来演化成诸多民间故事。",
+          "en": "Bao Zheng worked in judicial and censorial administration, and his reputation for integrity gave rise to many later stories."
         },
         "source": "songshi",
         "locator": {
@@ -920,8 +920,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "北宋早期地方行政官，在蜀地任事。",
-          "en": "Early Northern Song administrator associated with Sichuan."
+          "zh": "张咏是北宋早期地方官，曾在蜀地任事；沈括记过与他有关的士人轶闻。",
+          "en": "Zhang Yong served in the early Northern Song, including Sichuan; Shen preserves a literary anecdote about him."
         },
         "source": "songshi",
         "locator": {
@@ -947,8 +947,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "历任北宋重要宰辅，经历多朝政务。",
-          "en": "Senior Northern Song minister serving several reigns."
+          "zh": "文彦博在北宋多朝担任重要宰辅，仕途很长，也在沈括的老友同甲会故事中留下身影。",
+          "en": "Wen Yanbo served several Northern Song reigns in high office and appears in Shen's story of a gathering of elderly friends."
         },
         "source": "songshi",
         "locator": {
@@ -976,8 +976,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "真宗、仁宗时期大臣，仁宗朝宰相。",
-          "en": "Minister under Zhenzong and Renzong, serving as chancellor."
+          "zh": "吕夷简在真宗、仁宗两朝任事，至仁宗时成为宰相。",
+          "en": "Lü Yijian served under Zhenzong and Renzong, rising to chancellor in the latter's reign."
         },
         "source": "songshi",
         "locator": {
@@ -1000,8 +1000,8 @@
           "en": "Reform and government"
         },
         "description": {
-          "zh": "真宗朝宰辅，与澶渊之盟时期政务相关。",
-          "en": "Senior minister under Zhenzong, associated with the Chanyuan settlement."
+          "zh": "真宗朝宰辅寇准与澶渊之盟时期的政务相联，笔谈中也保存他的性情逸事。",
+          "en": "Kou Zhun held high office under Zhenzong around the Chanyuan settlement and appears in Shen's anecdotes about personal character."
         },
         "source": "songshi",
         "locator": {
@@ -1026,8 +1026,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "主编《资治通鉴》，反对熙宁新法若干措施。",
-          "en": "Chief compiler of the Comprehensive Mirror; opposed aspects of the Xining policies."
+          "zh": "《资治通鉴》由司马光主编。他也参与当时政治议论，对熙宁新法中的若干措施持反对意见。",
+          "en": "Sima Guang led the compilation of the Comprehensive Mirror and opposed several Xining reforms in contemporary debate."
         },
         "source": "zizhi",
         "locator": {
@@ -1052,8 +1052,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "元祐时期重要宰辅。",
-          "en": "Senior minister in the Yuanyou era."
+          "zh": "吕公著是元祐年间的高级宰辅，历仕北宋朝廷。",
+          "en": "Lü Gongzhu was a senior minister in the Yuanyou period."
         },
         "source": "songshi",
         "locator": {
@@ -1076,8 +1076,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋大臣，元祐时任宰相。",
-          "en": "Northern Song minister serving as chancellor in Yuanyou."
+          "zh": "元祐年间，吕大防担任北宋宰相。",
+          "en": "Lü Dafang served as a Northern Song chancellor during Yuanyou."
         },
         "source": "songshi",
         "locator": {
@@ -1100,8 +1100,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "范仲淹之子，元祐时期宰相。",
-          "en": "Son of Fan Zhongyan and a Yuanyou chancellor."
+          "zh": "范纯仁是范仲淹之子，到了元祐时也担任宰相。",
+          "en": "Fan Chunren, the son of Fan Zhongyan, rose to chancellor in the Yuanyou era."
         },
         "source": "songshi",
         "locator": {
@@ -1124,8 +1124,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋御史与宰辅，元祐政局相关人物。",
-          "en": "Northern Song censor and senior minister involved in Yuanyou politics."
+          "zh": "刘挚曾任御史与宰辅，是元祐政局中的重要人物。",
+          "en": "Liu Zhi served both as censor and senior minister during the Yuanyou political period."
         },
         "source": "songshi",
         "locator": {
@@ -1148,8 +1148,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋谏官，交游与司马光学术政治传统相关。",
-          "en": "Northern Song remonstrance official associated with Sima Guang's circle."
+          "zh": "刘安世在北宋任谏官，与司马光一系的学术和政治交往联系密切。",
+          "en": "Liu Anshi was a remonstrance official associated with Sima Guang's intellectual and political circle."
         },
         "source": "songshi",
         "locator": {
@@ -1172,8 +1172,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋思想家，二程之一。",
-          "en": "Northern Song philosopher, one of the two Cheng brothers."
+          "zh": "思想家程颢与弟程颐世称二程，是北宋儒学发展的重要人物。",
+          "en": "Cheng Hao and his brother Cheng Yi, known as the two Chengs, shaped Northern Song Confucian thought."
         },
         "source": "songshi",
         "locator": {
@@ -1196,8 +1196,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "理学家，与兄程颢形成洛学传统。",
-          "en": "Neo-Confucian thinker associated with the Luo school and his brother Cheng Hao."
+          "zh": "程颐与兄程颢共同形成洛学传统，在后来的儒学发展中影响甚深。",
+          "en": "Cheng Yi and his brother Cheng Hao established the Luo school, influential in later Confucian scholarship."
         },
         "source": "songshi",
         "locator": {
@@ -1220,8 +1220,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋思想家，《太极图说》作者。",
-          "en": "Northern Song philosopher, author of the Explanation of the Diagram of the Supreme Ultimate."
+          "zh": "周敦颐写有《太极图说》，是理解北宋儒学思想的一位重要学者。",
+          "en": "Zhou Dunyi wrote the Explanation of the Diagram of the Supreme Ultimate, a key work in Northern Song Confucian thought."
         },
         "source": "songshi",
         "locator": {
@@ -1244,8 +1244,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋思想家，关学代表。",
-          "en": "Northern Song thinker associated with the Guan school."
+          "zh": "张载的思想与关中学术传统相连，人们以关学称其学派。",
+          "en": "Zhang Zai's teaching was associated with the Guanzhong region and became known as the Guan school."
         },
         "source": "songshi",
         "locator": {
@@ -1268,8 +1268,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋思想家，研究象数与易学。",
-          "en": "Northern Song philosopher interested in numerical cosmology and the Changes."
+          "zh": "邵雍对《易》与象数之学多有研究，也是沈括时代的著名思想家。",
+          "en": "Shao Yong studied the Changes and numerical cosmology, a well-known thinker of Shen's time."
         },
         "source": "songshi",
         "locator": {
@@ -1294,8 +1294,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋教育家，重视分科教学。",
-          "en": "Northern Song educator associated with practical, differentiated instruction."
+          "zh": "胡瑗在北宋以教育著称，留意按不同门类组织教学。",
+          "en": "Hu Yuan was a noted Northern Song educator who favoured differentiated instruction."
         },
         "source": "songshi",
         "locator": {
@@ -1318,8 +1318,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋经学家，研治《春秋》。",
-          "en": "Northern Song classical scholar specialising in the Spring and Autumn Annals."
+          "zh": "孙复是北宋经学家，尤以研治《春秋》为人所知。",
+          "en": "Sun Fu was a classical scholar particularly known for his work on the Spring and Autumn Annals."
         },
         "source": "songshi",
         "locator": {
@@ -1342,8 +1342,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "北宋经学家，参与教育与政论。",
-          "en": "Northern Song classical scholar active in education and political writing."
+          "zh": "石介研习经学，也从事教育和政论写作。",
+          "en": "Shi Jie studied the classics and also wrote about education and government."
         },
         "source": "songshi",
         "locator": {
@@ -1366,8 +1366,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "二程学派的传承者，南渡前后思想家。",
-          "en": "Transmitter of the Cheng school around the Northern–Southern Song transition."
+          "zh": "杨时继承二程之学，一生跨越北宋、南宋交替之际。",
+          "en": "Yang Shi transmitted the Cheng school's thought across the transition from Northern to Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -1390,8 +1390,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "南宋思想家和教育家，以四书注释影响后世。",
-          "en": "Southern Song thinker and educator whose Four Books commentaries were influential."
+          "zh": "朱熹以教育和阐释儒家经典著称，他的四书注释深刻影响后世读书人的学习。",
+          "en": "Zhu Xi was renowned for teaching and interpreting the Confucian classics; his Four Books commentaries shaped later education."
         },
         "source": "songshi",
         "locator": {
@@ -1414,8 +1414,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "南宋儒学思想家，强调心的道德认识。",
-          "en": "Southern Song Confucian thinker emphasising moral understanding through the mind."
+          "zh": "陆九渊在南宋论学，尤其重视人由内心认识道德的途径。",
+          "en": "Lu Jiuyuan's Southern Song teaching emphasised the mind's role in moral understanding."
         },
         "source": "songshi",
         "locator": {
@@ -1438,8 +1438,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "南宋学者，参与书院教育并与朱熹交游。",
-          "en": "Southern Song scholar associated with academy education and Zhu Xi."
+          "zh": "张栻致力于书院教育，与朱熹常有学术交往。",
+          "en": "Zhang Shi was devoted to academy education and maintained scholarly exchanges with Zhu Xi."
         },
         "source": "songshi",
         "locator": {
@@ -1462,8 +1462,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "南宋学者，与朱熹等研讨经典。",
-          "en": "Southern Song scholar who discussed the classics with Zhu Xi and others."
+          "zh": "吕祖谦与朱熹等南宋学者相交，一同研讨儒家经典。",
+          "en": "Lü Zuqian discussed the Confucian classics with Zhu Xi and other Southern Song scholars."
         },
         "source": "songshi",
         "locator": {
@@ -1486,8 +1486,8 @@
           "en": "Historical and political debate"
         },
         "description": {
-          "zh": "南宋思想家，重视制度及经济实际。",
-          "en": "Southern Song thinker concerned with institutions and practical economics."
+          "zh": "叶适重视制度与经济中的实际问题，为南宋学术带来独特的关注方向。",
+          "en": "Ye Shi brought a distinctive concern for practical institutional and economic questions to Southern Song thought."
         },
         "source": "songshi",
         "locator": {
@@ -1510,8 +1510,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋文坛领袖，参与史书编撰和科举选才。",
-          "en": "Leading Northern Song writer involved in historical compilation and examinations."
+          "zh": "欧阳修既领导一代文坛，又主持科举选才，参与史籍编撰，许多宋代文士与他有交游。",
+          "en": "Ouyang Xiu led the Northern Song literary world, oversaw examinations and contributed to historical compilation, inspiring many fellow writers."
         },
         "source": "songshi",
         "locator": {
@@ -1542,8 +1542,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗文、书法名家，曾在杭州等地任官。",
-          "en": "Northern Song poet, essayist and calligrapher who held local office including Hangzhou."
+          "zh": "苏轼的诗词散文与书法脍炙人口；为官岁月又使他在杭州等地留下丰富的生活经历。",
+          "en": "Su Shi's poetry, prose and calligraphy were widely celebrated, and his official life brought him to places including Hangzhou."
         },
         "source": "songshi",
         "locator": {
@@ -1568,8 +1568,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋散文家，苏轼、苏辙之父。",
-          "en": "Northern Song essayist and father of Su Shi and Su Zhe."
+          "zh": "苏洵以散文知名，与两个儿子苏轼、苏辙一同成为北宋文坛名家。",
+          "en": "Su Xun was celebrated for his prose, as were his sons Su Shi and Su Zhe."
         },
         "source": "songshi",
         "locator": {
@@ -1594,8 +1594,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋散文家与官员，苏轼之弟。",
-          "en": "Northern Song essayist and official, younger brother of Su Shi."
+          "zh": "苏辙是苏轼的弟弟，同样以散文见长，又有自己的从政生涯。",
+          "en": "Su Zhe, younger brother of Su Shi, was also an accomplished essayist with his own career in office."
         },
         "source": "songshi",
         "locator": {
@@ -1618,8 +1618,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋散文家，在欧阳修主持的科举中获进士。",
-          "en": "Northern Song essayist who succeeded in the examination overseen by Ouyang Xiu."
+          "zh": "曾巩曾在欧阳修主持的科举中中进士，后来以文章成为一代文士。",
+          "en": "Zeng Gong passed the examinations overseen by Ouyang Xiu and became a distinguished essayist."
         },
         "source": "songshi",
         "locator": {
@@ -1644,8 +1644,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗人，与欧阳修交游。",
-          "en": "Northern Song poet and literary associate of Ouyang Xiu."
+          "zh": "梅尧臣以诗著名，与欧阳修交游深厚。",
+          "en": "Mei Yaochen was an accomplished poet and literary friend of Ouyang Xiu."
         },
         "source": "songshi",
         "locator": {
@@ -1668,8 +1668,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗人，经营苏州沧浪亭。",
-          "en": "Northern Song poet associated with Suzhou's Canglang Pavilion."
+          "zh": "苏舜钦是北宋诗人，苏州沧浪亭也留下他的一段生活记忆。",
+          "en": "The Northern Song poet Su Shunqin is closely associated with Suzhou's Canglang Pavilion."
         },
         "source": "songshi",
         "locator": {
@@ -1692,8 +1692,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗人书法家，与苏轼文人圈关系密切。",
-          "en": "Northern Song poet and calligrapher associated with Su Shi's literary circle."
+          "zh": "黄庭坚诗文与书法皆有名，与苏轼周围文士的交往甚密。",
+          "en": "Huang Tingjian was a distinguished poet and calligrapher within Su Shi's wider circle."
         },
         "source": "songshi",
         "locator": {
@@ -1716,8 +1716,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋词人，苏门学士之一。",
-          "en": "Northern Song lyric poet associated with Su Shi's disciples."
+          "zh": "秦观长于词作，是世称苏门学士的文士之一。",
+          "en": "Qin Guan was a master lyric poet associated with Su Shi's disciples."
         },
         "source": "songshi",
         "locator": {
@@ -1740,8 +1740,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋文学家，苏门学士之一。",
-          "en": "Northern Song writer associated with Su Shi's disciples."
+          "zh": "晁补之是北宋诗文名家，同为苏门学士之一。",
+          "en": "Chao Buzhi was a prominent Northern Song writer and a member of Su Shi's literary circle."
         },
         "source": "songshi",
         "locator": {
@@ -1764,8 +1764,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗文家，苏门学士之一。",
-          "en": "Northern Song poet and essayist associated with Su Shi's disciples."
+          "zh": "张耒因诗文知名，是苏门一系的学士之一。",
+          "en": "Zhang Lei was known for poetry and prose among Su Shi's literary followers."
         },
         "source": "songshi",
         "locator": {
@@ -1788,8 +1788,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋诗人，与黄庭坚文学传统相关。",
-          "en": "Northern Song poet associated with Huang Tingjian's literary tradition."
+          "zh": "陈师道的诗作与黄庭坚的文学传统有着密切联系。",
+          "en": "Chen Shidao's poetry is associated with Huang Tingjian's literary tradition."
         },
         "source": "songshi",
         "locator": {
@@ -1812,8 +1812,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "以墨竹知名，与苏轼有亲友往来。",
-          "en": "Painter of ink bamboo, connected to Su Shi as kin and friend."
+          "zh": "文同以画墨竹闻名，笔下竹枝与他和苏轼的亲友情谊一起流传后世。",
+          "en": "Wen Tong was renowned for ink bamboo and was connected to Su Shi through both kinship and friendship."
         },
         "source": "songshi",
         "locator": {
@@ -1836,8 +1836,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋书画家、鉴赏家。",
-          "en": "Northern Song calligrapher, painter and connoisseur."
+          "zh": "米芾既是书画家，也是懂得鉴赏书画的行家。",
+          "en": "Mi Fu was accomplished in calligraphy, painting and the appreciation of both arts."
         },
         "source": "songshi",
         "locator": {
@@ -1860,8 +1860,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋画家，以白描人物等著名。",
-          "en": "Northern Song painter known particularly for figure drawing in ink outlines."
+          "zh": "李公麟尤擅白描人物，细劲墨线便能写出丰富的神情与姿态。",
+          "en": "Li Gonglin was famed for figure painting in fine ink outlines, a technique notable for its expressive lines."
         },
         "source": "songshi",
         "locator": {
@@ -1884,8 +1884,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋山水画家，神宗朝画院相关人物。",
-          "en": "Northern Song landscape painter associated with Shenzong's court."
+          "zh": "神宗朝画院中有郭熙这样的山水名家，他的平远山水尤其值得细看。",
+          "en": "Guo Xi was a noted landscape painter associated with Shenzong's court, admired for his level-distance compositions."
         },
         "source": "painting",
         "locator": {
@@ -1908,8 +1908,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "五代至北宋山水画家，沈括评其画法。",
-          "en": "Five Dynasties to early Northern Song landscape painter whose technique Shen discussed."
+          "zh": "跨越五代至北宋初的山水画家李成，画法与画意也被沈括专门拿来讨论。",
+          "en": "Li Cheng painted landscapes at the transition from Five Dynasties to Northern Song, and his technique drew Shen's attention."
         },
         "source": "mengxi",
         "locator": {
@@ -1934,8 +1934,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "北宋山水画家，以雄伟山势著名。",
-          "en": "Northern Song landscape painter renowned for monumental mountains."
+          "zh": "北宋范宽以雄伟的山峦著名，在传世山水中让人领略大山的气势。",
+          "en": "Fan Kuan was renowned for monumental landscapes that convey the grandeur of mountains."
         },
         "source": "painting",
         "locator": {
@@ -1958,8 +1958,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "《清明上河图》作者，擅绘都市交通和建筑。",
-          "en": "Artist of Along the River During the Qingming Festival, depicting urban buildings and traffic."
+          "zh": "张择端画出的《清明上河图》，把都城建筑、道路和汴河交通细细收入一幅长卷。",
+          "en": "In Along the River During the Qingming Festival, Zhang Zeduan brought together the capital's buildings, thoroughfares and river traffic."
         },
         "source": "river",
         "locator": {
@@ -1982,8 +1982,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "宋代词人，与赵明诚研究收藏金石资料。",
-          "en": "Song lyric poet who worked with Zhao Mingcheng on collecting and studying inscriptions."
+          "zh": "李清照以词著名，也与丈夫赵明诚收集、研究古代金石资料。",
+          "en": "Li Qingzhao was celebrated for her lyrics and studied inscriptions alongside her husband Zhao Mingcheng."
         },
         "source": "epigraph",
         "locator": {
@@ -2006,8 +2006,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "金石学家，《金石录》作者，李清照丈夫。",
-          "en": "Epigrapher, author of Record of Metal and Stone, and husband of Li Qingzhao."
+          "zh": "赵明诚致力于金石研究，编有《金石录》，与李清照有共同的收藏雅好。",
+          "en": "Zhao Mingcheng studied inscriptions and produced Record of Metal and Stone, sharing a passion for collecting with Li Qingzhao."
         },
         "source": "epigraph",
         "locator": {
@@ -2030,8 +2030,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋诗人，留有大量诗文和行旅记录。",
-          "en": "Southern Song poet known for numerous poems and travel writings."
+          "zh": "陆游吟咏山川、生活与行旅，留下数量众多的诗文和旅行记录。",
+          "en": "Lu You left an enormous body of poetry, prose and travel writing reflecting landscape and lived experience."
         },
         "source": "songshi",
         "locator": {
@@ -2054,8 +2054,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋诗人，诗作常细察自然生活。",
-          "en": "Southern Song poet with keen observations of nature and daily life."
+          "zh": "杨万里的诗句常从日常小事落笔，尤其善于留意自然景物的细微变化。",
+          "en": "Yang Wanli's poetry frequently begins with ordinary moments and detailed observations of the natural world."
         },
         "source": "songshi",
         "locator": {
@@ -2078,8 +2078,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋诗人和官员，以田园诗和行纪见长。",
-          "en": "Southern Song poet and official known for rural poetry and travel accounts."
+          "zh": "范成大曾为官，也写田园诗和行纪，让后世看到南宋城乡景象的不同侧面。",
+          "en": "Fan Chengda was an official and poet whose rural verse and travel records portray different aspects of Southern Song life."
         },
         "source": "songshi",
         "locator": {
@@ -2102,8 +2102,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋词人和官员，词作关乎山河与时代感慨。",
-          "en": "Southern Song lyric poet and official whose verse reflects landscape and historical change."
+          "zh": "辛弃疾为南宋词人和官员，多有借山河景物抒写时代感慨之作。",
+          "en": "Xin Qiji was a Southern Song lyric poet and official whose verses often express reflections on his times through the landscape."
         },
         "source": "songshi",
         "locator": {
@@ -2126,8 +2126,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋宫廷画家，因精炼山水构图著名。",
-          "en": "Southern Song court painter known for concentrated landscape compositions."
+          "zh": "南宋画院马远以精练构图闻名，寥寥几处景物便能留给观者开阔的想象。",
+          "en": "The Southern Song court painter Ma Yuan was known for concentrated compositions that convey much through a few features."
         },
         "source": "metma",
         "locator": {
@@ -2150,8 +2150,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋山水画家，以水墨景象见长。",
-          "en": "Southern Song landscape painter known for atmospheric ink scenes."
+          "zh": "夏圭善画水墨山水，以浓淡相间的画面表现山川的气息。",
+          "en": "Xia Gui excelled in ink landscapes, rendering the atmosphere of natural scenes through varying tones."
         },
         "source": "metxia",
         "locator": {
@@ -2174,8 +2174,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "南宋画院画家，以花鸟与动物题材著名。",
-          "en": "Southern Song court painter known for birds, flowers and animals."
+          "zh": "南宋画院李迪特别善于描绘花鸟和动物。",
+          "en": "Li Di of the Southern Song court was especially accomplished at painting flowers, birds and animals."
         },
         "source": "met",
         "locator": {
@@ -2198,8 +2198,8 @@
           "en": "Literature and arts"
         },
         "description": {
-          "zh": "米芾之子，以云山墨戏闻名。",
-          "en": "Son of Mi Fu, renowned for misty mountain paintings."
+          "zh": "米芾之子米友仁留下以云烟山峦为题的墨戏，淡墨间自有景致。",
+          "en": "Mi Youren, son of Mi Fu, was known for atmospheric, misty mountain paintings."
         },
         "source": "metmi",
         "locator": {
@@ -2222,8 +2222,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋将领，曾任枢密使。",
-          "en": "Northern Song general who served as military commissioner."
+          "zh": "狄青是北宋将领，后来官至枢密使。",
+          "en": "Di Qing was a Northern Song general who rose to be military commissioner."
         },
         "source": "songshi",
         "locator": {
@@ -2251,8 +2251,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋初年将领，事迹后衍化为杨家将故事。",
-          "en": "Early Northern Song general whose life inspired later Yang family legends."
+          "zh": "北宋初年的杨业成为后代杨家将故事的重要历史人物。",
+          "en": "Yang Ye of the early Northern Song became a central historical figure behind later Yang family legends."
         },
         "source": "songshi",
         "locator": {
@@ -2275,8 +2275,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "杨业之子，北宋边地任职。",
-          "en": "Son of Yang Ye, serving in Northern Song frontier administration."
+          "zh": "杨延昭是杨业的儿子，也曾在北宋边地任职。",
+          "en": "Yang Yanzhao, son of Yang Ye, also served in the Northern Song frontier regions."
         },
         "source": "songshi",
         "locator": {
@@ -2299,8 +2299,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋西北地方及边地官员。",
-          "en": "Northern Song official serving in the northwest."
+          "zh": "种世衡曾任事于北宋西北，沈括留下若干有关他的史事。",
+          "en": "Zhong Shiheng served in the Northern Song northwest and features in several of Shen's historical accounts."
         },
         "source": "songshi",
         "locator": {
@@ -2326,8 +2326,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋末年将领，种世衡之孙。",
-          "en": "Late Northern Song general, grandson of Zhong Shiheng."
+          "zh": "北宋末年的将领种师道，是种世衡的孙辈。",
+          "en": "Zhong Shidao, a late Northern Song general, was a grandson of Zhong Shiheng."
         },
         "source": "songshi",
         "locator": {
@@ -2350,8 +2350,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋开国时期将领。",
-          "en": "General of the Northern Song foundation era."
+          "zh": "曹彬是北宋开国时期的重要将领。",
+          "en": "Cao Bin was a prominent general at the founding of the Northern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2374,8 +2374,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "北宋开国时期将领，史实与后世小说形象有别。",
-          "en": "Early Northern Song general; his historical record differs from later literary portrayals."
+          "zh": "潘美同属北宋开国时期将领；后来的小说演义也写到他，却另有文学加工。",
+          "en": "Pan Mei was an early Northern Song general whose life differs in important ways from later literary portrayals."
         },
         "source": "songshi",
         "locator": {
@@ -2398,8 +2398,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "后周至北宋时期将领。",
-          "en": "General during the Later Zhou and early Northern Song."
+          "zh": "李继勋历经后周与北宋初年，曾担任将领。",
+          "en": "Li Jixun served as a general in the Later Zhou and early Northern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2422,8 +2422,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "两宋之际重要朝廷官员，曾任宰辅。",
-          "en": "Senior official at the Northern–Southern Song transition and a chancellor."
+          "zh": "李纲经历两宋之际的政治变动，并曾担任朝廷宰辅。",
+          "en": "Li Gang held senior office during the transition from Northern to Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2446,8 +2446,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "两宋之际重要官员，曾主管东京事务。",
-          "en": "Official at the Northern–Southern Song transition who held responsibility in the Eastern Capital."
+          "zh": "宗泽是两宋之际的重要官员，曾主管东京事务。",
+          "en": "Zong Ze was an official of the Northern–Southern Song transition with responsibilities in the Eastern Capital."
         },
         "source": "songshi",
         "locator": {
@@ -2470,8 +2470,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋著名将领，后世忠义文化代表。",
-          "en": "Well-known Southern Song general and later symbol of loyalty."
+          "zh": "岳飞是南宋著名将领，后世尤以忠义纪念他。",
+          "en": "Yue Fei was a famous Southern Song general who became a remembered symbol of loyalty."
         },
         "source": "songshi",
         "locator": {
@@ -2494,8 +2494,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋初期重要将领。",
-          "en": "Major general of the early Southern Song."
+          "zh": "韩世忠是南宋初年将领中为后世熟知的一位。",
+          "en": "Han Shizhong was a well-known general of the early Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2518,8 +2518,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋初期重要将领。",
-          "en": "Major general of the early Southern Song."
+          "zh": "刘光世曾任南宋初期的重要将领。",
+          "en": "Liu Guangshi was a prominent general of the early Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2542,8 +2542,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋初年将领，与宰辅张浚并非同一人。",
-          "en": "Early Southern Song general, distinct from the minister Zhang Jun (张浚)."
+          "zh": "张俊是南宋初年的将领；另有同音名的宰辅张浚，两人不可混同。",
+          "en": "Zhang Jun was an early Southern Song general, distinct from the chancellor whose name is also pronounced Zhang Jun (张浚)."
         },
         "source": "songshi",
         "locator": {
@@ -2566,8 +2566,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋大臣，张栻之父。",
-          "en": "Southern Song minister and father of Zhang Shi."
+          "zh": "张浚曾任南宋大臣，也是书院学者张栻的父亲。",
+          "en": "Zhang Jun (张浚) was a Southern Song minister and father of the scholar Zhang Shi."
         },
         "source": "songshi",
         "locator": {
@@ -2590,8 +2590,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋大臣，曾任宰相。",
-          "en": "Southern Song minister who served as chancellor."
+          "zh": "虞允文位至南宋宰相，是朝廷中颇受重视的一位大臣。",
+          "en": "Yu Yunwen held prominent office at the Southern Song court and served as chancellor."
         },
         "source": "songshi",
         "locator": {
@@ -2614,8 +2614,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋末年宰相和文学家。",
-          "en": "Late Southern Song chancellor and writer."
+          "zh": "文天祥既为南宋末年宰相，也以文章和诗句流传后世。",
+          "en": "Wen Tianxiang served as chancellor in the last years of the Southern Song and is remembered through his writing and poetry."
         },
         "source": "songshi",
         "locator": {
@@ -2638,8 +2638,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋末年大臣，与末帝赵昺相关。",
-          "en": "Late Southern Song minister associated with the last emperor Zhao Bing."
+          "zh": "陆秀夫任事南宋末年，生平最后阶段与末帝赵昺的朝廷相连。",
+          "en": "Lu Xiufu served in the final years of the Southern Song, his career ending with the court of the last emperor Zhao Bing."
         },
         "source": "songshi",
         "locator": {
@@ -2662,8 +2662,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋末年将领。",
-          "en": "General of the final years of the Southern Song."
+          "zh": "张世杰是南宋末期的重要将领。",
+          "en": "Zhang Shijie was a prominent general of the final Southern Song years."
         },
         "source": "songshi",
         "locator": {
@@ -2686,8 +2686,8 @@
           "en": "Regional and public affairs"
         },
         "description": {
-          "zh": "南宋末年地方行政及边政官员。",
-          "en": "Late Southern Song regional and frontier official."
+          "zh": "李庭芝在南宋末年曾承担地方政务与相关官职。",
+          "en": "Li Tingzhi held regional administrative office late in the Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2710,8 +2710,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "960年建立宋朝，北宋首帝。",
-          "en": "Founded the Song dynasty in 960, its first emperor."
+          "zh": "赵匡胤于960年建立宋朝，是北宋开国皇帝。",
+          "en": "Zhao Kuangyin founded the Song dynasty in 960 and became the first Northern Song emperor."
         },
         "source": "songshi",
         "locator": {
@@ -2739,8 +2739,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "继兄太祖为帝，继续国家整合。",
-          "en": "Succeeded his elder brother Taizu and continued political consolidation."
+          "zh": "赵光义继兄太祖即位，继续推进北宋的国家整合。",
+          "en": "Zhao Guangyi succeeded his elder brother and continued the early dynasty's political consolidation."
         },
         "source": "songshi",
         "locator": {
@@ -2773,8 +2773,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "997年至1022年在位，澶渊之盟在其朝订立。",
-          "en": "Reigned 997–1022; the Chanyuan settlement dates to his reign."
+          "zh": "赵恒在位于997至1022年，澶渊之盟在真宗朝订立。",
+          "en": "Emperor Zhenzong reigned from 997 to 1022, during which the Chanyuan settlement was concluded."
         },
         "source": "songshi",
         "locator": {
@@ -2802,8 +2802,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1022年至1063年在位，庆历新政发生于其朝。",
-          "en": "Reigned 1022–1063; the Qingli reforms took place during his reign."
+          "zh": "赵祯在位四十余年，朝中有过著名的庆历新政。",
+          "en": "Renzong reigned for more than forty years, including the period of the Qingli reforms."
         },
         "source": "songshi",
         "locator": {
@@ -2833,8 +2833,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1063年至1067年在位，承继仁宗。",
-          "en": "Reigned 1063–1067, succeeding Renzong."
+          "zh": "仁宗之后，赵曙即位，1063至1067年为英宗朝。",
+          "en": "Zhao Shu succeeded Renzong and reigned as Yingzong from 1063 to 1067."
         },
         "source": "songshi",
         "locator": {
@@ -2859,8 +2859,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1067年至1085年在位，支持熙宁新政。",
-          "en": "Reigned 1067–1085; supported the Xining reforms."
+          "zh": "赵顼于1067年即位，支持王安石等人的熙宁新政，在位至1085年。",
+          "en": "Zhao Xu acceded in 1067 and supported Wang Anshi's reforms, reigning until 1085."
         },
         "source": "songshi",
         "locator": {
@@ -2885,8 +2885,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1085年至1100年在位，元祐与绍圣政局均发生于其朝。",
-          "en": "Reigned 1085–1100, encompassing the Yuanyou and Shaosheng political periods."
+          "zh": "赵煦在1085至1100年间为帝，元祐、绍圣两段政治时期都发生在哲宗朝。",
+          "en": "Zhao Xu reigned from 1085 to 1100, encompassing both the Yuanyou and Shaosheng political periods."
         },
         "source": "songshi",
         "locator": {
@@ -2909,8 +2909,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1100年至1126年在位，关注书画与宫廷艺术。",
-          "en": "Reigned 1100–1126; closely associated with calligraphy, painting and court art."
+          "zh": "徽宗赵佶在位于1100至1126年，书画及宫廷艺术为其时代格外醒目的文化印记。",
+          "en": "Huizong reigned from 1100 to 1126, closely associated with calligraphy, painting and court art."
         },
         "source": "songshi",
         "locator": {
@@ -2933,8 +2933,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "北宋末帝，靖康年间在位。",
-          "en": "Last Northern Song emperor, reigning during the Jingkang era."
+          "zh": "赵桓在位于靖康年间，是北宋的最后一位皇帝。",
+          "en": "Zhao Huan, Qinzong, reigned during the Jingkang era as the last Northern Song emperor."
         },
         "source": "songshi",
         "locator": {
@@ -2957,8 +2957,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1127年即位，南宋首帝。",
-          "en": "Acceded in 1127, first emperor of the Southern Song."
+          "zh": "赵构于1127年即位，是南宋开国皇帝。",
+          "en": "Zhao Gou took the throne in 1127, founding the Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -2984,8 +2984,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1162年至1189年在位。",
-          "en": "Reigned 1162–1189."
+          "zh": "赵昚于1162年继位，至1189年为孝宗在位时期。",
+          "en": "Zhao Shen reigned as Xiaozong from 1162 to 1189."
         },
         "source": "songshi",
         "locator": {
@@ -3008,8 +3008,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1189年至1194年在位。",
-          "en": "Reigned 1189–1194."
+          "zh": "孝宗之后赵惇即位，1189至1194年为光宗朝。",
+          "en": "Zhao Dun succeeded Xiaozong and reigned as Guangzong from 1189 to 1194."
         },
         "source": "songshi",
         "locator": {
@@ -3032,8 +3032,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1194年至1224年在位。",
-          "en": "Reigned 1194–1224."
+          "zh": "赵扩于1194年即位，至1224年为宁宗朝。",
+          "en": "Zhao Kuo reigned as Ningzong from 1194 to 1224."
         },
         "source": "songshi",
         "locator": {
@@ -3056,8 +3056,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1224年至1264年在位。",
-          "en": "Reigned 1224–1264."
+          "zh": "理宗赵昀在位于1224至1264年。",
+          "en": "Lizong, Zhao Yun, reigned from 1224 to 1264."
         },
         "source": "songshi",
         "locator": {
@@ -3080,8 +3080,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1264年至1274年在位。",
-          "en": "Reigned 1264–1274."
+          "zh": "理宗以后，赵禥为帝，在位于1264至1274年。",
+          "en": "Zhao Qi succeeded Lizong and reigned as Duzong from 1264 to 1274."
         },
         "source": "songshi",
         "locator": {
@@ -3104,8 +3104,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1274年至1276年在位，南宋国势衰微时期的幼帝。",
-          "en": "Child emperor reigning 1274–1276 in the Southern Song's final crisis."
+          "zh": "赵㬎年少即位，1274至1276年间陪伴南宋走到末年的危局之中。",
+          "en": "Zhao Xian was a child when he acceded and reigned from 1274 to 1276 in the Southern Song's final crisis."
         },
         "source": "songshi",
         "locator": {
@@ -3128,8 +3128,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1276年至1278年在位。",
-          "en": "Reigned 1276–1278."
+          "zh": "南宋最后几年，赵昰于1276至1278年间为帝，是为端宗。",
+          "en": "Zhao Shi reigned as Duanzong from 1276 to 1278, in the Southern Song's final years."
         },
         "source": "songshi",
         "locator": {
@@ -3152,8 +3152,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "1278年至1279年在位，宋朝最后一位皇帝。",
-          "en": "Reigned 1278–1279, the last Song emperor."
+          "zh": "赵昺于1278至1279年为帝，是宋朝最后一位皇帝。",
+          "en": "Zhao Bing reigned from 1278 to 1279, the last emperor of the Song."
         },
         "source": "songshi",
         "locator": {
@@ -3176,8 +3176,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "真宗皇后，仁宗初年临朝。",
-          "en": "Empress of Zhenzong and regent in Renzong's early reign."
+          "zh": "真宗皇后刘娥，在仁宗初年临朝参与政务。",
+          "en": "Empress Liu E, wife of Zhenzong, served as regent early in Renzong's reign."
         },
         "source": "songshi",
         "locator": {
@@ -3202,8 +3202,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "仁宗皇后，北宋皇室重要人物。",
-          "en": "Empress of Renzong, an important Northern Song imperial household figure."
+          "zh": "曹皇后是仁宗的皇后，也是北宋皇室中的重要人物。",
+          "en": "Empress Cao was the wife of Renzong and a prominent member of the Northern Song imperial household."
         },
         "source": "songshi",
         "locator": {
@@ -3226,8 +3226,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "英宗皇后，哲宗初年临朝。",
-          "en": "Empress of Yingzong and regent in Zhezong's early reign."
+          "zh": "英宗皇后高滔滔在哲宗初年临朝，参与朝廷政务。",
+          "en": "Empress Gao, wife of Yingzong, acted as regent early in Zhezong's reign."
         },
         "source": "songshi",
         "locator": {
@@ -3250,8 +3250,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "哲宗皇后，两宋之际经历皇室变迁。",
-          "en": "Empress of Zhezong whose life spanned the political transition between Northern and Southern Song."
+          "zh": "孟皇后曾为哲宗之后，一生经历北宋与南宋皇室的变迁。",
+          "en": "Empress Meng, wife of Zhezong, lived through the transition from Northern to Southern Song."
         },
         "source": "songshi",
         "locator": {
@@ -3274,8 +3274,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "高宗皇后，南宋皇室重要人物。",
-          "en": "Empress of Gaozong and a prominent Southern Song imperial household figure."
+          "zh": "高宗皇后吴氏，是南宋皇室中的重要成员。",
+          "en": "Empress Wu, wife of Gaozong, was a prominent figure of the Southern Song imperial household."
         },
         "source": "songshi",
         "locator": {
@@ -3298,8 +3298,8 @@
           "en": "Imperial household"
         },
         "description": {
-          "zh": "理宗皇后，南宋末年参与朝廷决策。",
-          "en": "Empress of Lizong, involved in the late Southern Song court."
+          "zh": "理宗皇后谢道清，曾参与南宋末年朝廷的重要决策。",
+          "en": "Xie Daoqing, empress of Lizong, participated in major decisions at the late Southern Song court."
         },
         "source": "songshi",
         "locator": {
@@ -4337,8 +4337,8 @@
       }
     ],
     "note": {
-      "zh": "人物按主要事迹归类，并非固定政治阵营；生卒未详者留空。边表示文字所列关系，不推断其余关系；原典链接仅为姓名或别号文字命中。",
-      "en": "People are grouped by activity, not assigned fixed political factions. Uncertain life dates are omitted. Edges denote the stated relationships, not inferred links; essay links are literal name or alias matches."
+      "zh": "按主要事迹归类，生卒未详处留空；关系与篇目链接依据现存资料和原文姓名。",
+      "en": "Grouped by principal achievements; uncertain dates are left blank. Relationships and essay links follow their recorded sources."
     },
     "sources": [
       {
@@ -4508,8 +4508,8 @@
           "en": "Song founded"
         },
         "description": {
-          "zh": "赵匡胤建宋，定都开封。",
-          "en": "Zhao Kuangyin founded the Song with its capital at Kaifeng."
+          "zh": "赵匡胤于960年建立宋朝，以开封为国都，北宋历史由此开始。",
+          "en": "In 960 Zhao Kuangyin founded the Song and made Kaifeng its capital."
         },
         "source": "songshi"
       },
@@ -4522,8 +4522,8 @@
           "en": "Wuyue incorporated"
         },
         "description": {
-          "zh": "吴越钱氏归宋，东南政治版图发生变化。",
-          "en": "The Qian rulers of Wuyue submitted to Song authority, changing the southeast's political map."
+          "zh": "吴越钱氏将土地归于宋廷，东南的政治版图由此进一步变化。",
+          "en": "The Qian rulers of Wuyue submitted to the Song court, reshaping the southeast."
         },
         "source": "songshi"
       },
@@ -4536,8 +4536,8 @@
           "en": "Northern Han incorporated"
         },
         "description": {
-          "zh": "北宋结束北汉政权，扩大北方统治区域。",
-          "en": "The Song ended the Northern Han regime, extending its authority in the north."
+          "zh": "北汉政权结束，宋朝的北方统治范围随之扩大。",
+          "en": "The Northern Han polity ended and Song rule extended further across the north."
         },
         "source": "songshi"
       },
@@ -4550,8 +4550,8 @@
           "en": "Al-Biruni’s Chronology of the Ancient Nations"
         },
         "description": {
-          "zh": "比鲁尼用阿拉伯文撰写各民族纪年研究，为不同历法与文化提供比较视角。",
-          "en": "Al-Biruni wrote an Arabic study of chronology across societies, enabling comparison of different calendars and cultures."
+          "zh": "比鲁尼以阿拉伯文研究不同民族怎样计算岁时、记录历史。这部书与宋人的历法知识遥遥相映。",
+          "en": "Al-Biruni examined how different peoples measured time and recorded history, offering a comparison with calendrical studies in Song China."
         },
         "source": "biruni"
       },
@@ -4564,8 +4564,8 @@
           "en": "Chanyuan settlement"
         },
         "description": {
-          "zh": "宋辽达成和议，后续长期往来有了制度框架。",
-          "en": "Song and Liao agreed a settlement that structured subsequent relations."
+          "zh": "宋辽在澶渊达成和议，此后长期的相互往来有了共同遵循的制度框架。",
+          "en": "The Song and Liao reached the Chanyuan settlement, establishing a framework for their subsequent relationship."
         },
         "source": "songshi"
       },
@@ -4578,8 +4578,8 @@
           "en": "Official jiaozi administration"
         },
         "description": {
-          "zh": "益州地区纸币由官府管理，形成具有代表性的纸币制度。",
-          "en": "The state took charge of paper currency in the Yizhou area, creating a notable jiaozi system."
+          "zh": "来自益州地区的纸币交子纳入官府管理，成为古代纸币史中的重要一页。",
+          "en": "Paper money in Yizhou came under official administration, an important chapter in monetary history."
         },
         "source": "songshi"
       },
@@ -4592,8 +4592,8 @@
           "en": "Ibn Sina’s Canon of Medicine"
         },
         "description": {
-          "zh": "伊本·西那完成医学体系著作，后来在伊斯兰世界与欧洲医学教育中影响深远。",
-          "en": "Ibn Sina completed a systematic medical treatise that later influenced medical education in the Islamic world and Europe."
+          "zh": "伊本·西那完成医学著作《医典》，这部书后来在伊斯兰世界与欧洲的一些医学教育传统中长期流传。",
+          "en": "Ibn Sina completed his Canon of Medicine, a work that subsequently circulated widely in Islamic and European medical education."
         },
         "source": "avicenna"
       },
@@ -4606,8 +4606,8 @@
           "en": "Qingli reforms"
         },
         "description": {
-          "zh": "范仲淹等推动吏治、教育与行政改革。",
-          "en": "Fan Zhongyan and colleagues advanced administrative and educational reforms."
+          "zh": "范仲淹等大臣推动庆历新政，吏治、教育及行政制度均成为改革的重要议题。",
+          "en": "Fan Zhongyan and fellow ministers pursued the Qingli reforms, addressing administration, education and official conduct."
         },
         "source": "songshi"
       },
@@ -4620,8 +4620,8 @@
           "en": "Military compendium completed"
         },
         "description": {
-          "zh": "北宋官修技术与制度典籍成书，见证官方知识整理。",
-          "en": "A Northern Song state compendium of technical and institutional knowledge was completed."
+          "zh": "《武经总要》由北宋官府编成，分门别类保存当时的制度知识与专门文献。",
+          "en": "The state compiled the Wujing Zongyao, arranging contemporary institutional and specialist knowledge into an official reference work."
         },
         "source": "wujing"
       },
@@ -4634,8 +4634,8 @@
           "en": "Movable type in the Qingli era"
         },
         "description": {
-          "zh": "沈括追记庆历年间毕昇发明泥活字；此点仅标示该段时期。",
-          "en": "Shen records Bi Sheng's clay movable type in the Qingli era; this point represents that period, not an exact invention year."
+          "zh": "庆历年间，毕昇尝试以泥制字印来排印，沈括后来将活字的故事记入《梦溪笔谈》。",
+          "en": "During Qingli, Bi Sheng devised printing with individual clay types; Shen later recorded the invention in the Dream Pool Essays."
         },
         "source": "mengxi"
       },
@@ -4648,8 +4648,8 @@
           "en": "Norman England"
         },
         "description": {
-          "zh": "英格兰王权更迭，后续土地与税收调查促成重要史料保存。",
-          "en": "A change of English kingship led to major administrative surveys preserved in historical records."
+          "zh": "英格兰王权进入诺曼时期，随后土地与税收调查留下研究当地中世纪社会的重要档案。",
+          "en": "England entered the Norman period, followed by surveys of land and taxation that became important records of medieval society."
         },
         "source": "norman"
       },
@@ -4662,8 +4662,8 @@
           "en": "Xining reforms"
         },
         "description": {
-          "zh": "王安石等推动财政、教育和行政等改革。",
-          "en": "Wang Anshi and colleagues advanced fiscal, educational and administrative reforms."
+          "zh": "神宗支持王安石等人推行熙宁新法，财政、教育和行政事务都经历显著变化。",
+          "en": "Emperor Shenzong supported Wang Anshi's Xining reforms, which transformed finance, education and administration."
         },
         "source": "songshi"
       },
@@ -4676,8 +4676,8 @@
           "en": "Comprehensive Mirror presented"
         },
         "description": {
-          "zh": "司马光主持编纂的长篇编年史完成。",
-          "en": "The extensive chronological history led by Sima Guang was completed."
+          "zh": "司马光主持编纂的《资治通鉴》完成，进奏朝廷；长篇编年史由此传之后世。",
+          "en": "Sima Guang's extensive chronological history, the Comprehensive Mirror, was completed and presented to the court."
         },
         "source": "zizhi"
       },
@@ -4690,8 +4690,8 @@
           "en": "Domesday Book"
         },
         "description": {
-          "zh": "英格兰实施土地与财产调查，留下中世纪行政档案。",
-          "en": "England surveyed land and property, leaving extensive medieval administrative documentation."
+          "zh": "《末日审判书》记录英格兰土地、财产等调查，是研究当地中世纪行政与社会经济的珍贵资料。",
+          "en": "England's Domesday Book recorded surveys of land and property, preserving evidence of medieval administration and economic life."
         },
         "source": "norman"
       },
@@ -4704,8 +4704,8 @@
           "en": "Era of the Dream Pool Essays"
         },
         "description": {
-          "zh": "沈括元祐时期晚年著述，以此年份示意写作区间而非确切成书日。",
-          "en": "Shen wrote in retirement during Yuanyou; this date represents a period rather than a precise publication day."
+          "zh": "元祐时期，晚年沈括将多年见闻写入笔记，梦溪园中的这部著述渐次成形。",
+          "en": "In the Yuanyou era, the ageing Shen gathered observations from his life into the essays that took shape at Dream Pool Garden."
         },
         "source": "mengxi"
       },
@@ -4718,8 +4718,8 @@
           "en": "Conventional founding date of Bologna University"
         },
         "description": {
-          "zh": "博洛尼亚学术团体的传统创立年份，用于东亚与欧洲教育史对照。",
-          "en": "The university's conventional foundation year provides a comparison of Asian and European educational history."
+          "zh": "1088年是博洛尼亚大学传统上采用的创立年份，与同一时期东亚的学校教育可并置阅读。",
+          "en": "1088 is the traditional foundation date of Bologna's university, a parallel point of comparison with education in East Asia."
         },
         "source": "bologna"
       },
@@ -4732,8 +4732,8 @@
           "en": "Su Song's astronomical tower"
         },
         "description": {
-          "zh": "元祐时期兴建仪象台，在北宋机械计时与天文仪器史中重要。",
-          "en": "The Yuanyou-era instrument tower marks a significant moment in Song astronomy and mechanical timekeeping."
+          "zh": "元祐时期，苏颂主持的水运仪象台工程在机械计时与天文观测两方面留下重要历史成果。",
+          "en": "Su Song's water-powered tower project during Yuanyou became an important achievement in mechanical timekeeping and astronomical observation."
         },
         "source": "su"
       },
@@ -4746,8 +4746,8 @@
           "en": "Building Standards issued"
         },
         "description": {
-          "zh": "李诫编订的国家建筑规范刊行。",
-          "en": "The state building standards compiled by Li Jie were issued."
+          "zh": "李诫编成国家建筑规范《营造法式》，正式刊行后为了解北宋建筑制度留下细致文字与图样。",
+          "en": "Li Jie's Building Standards were issued as a state construction manual, preserving detailed descriptions and drawings of Northern Song building practice."
         },
         "source": "yings"
       },
@@ -4760,8 +4760,8 @@
           "en": "Angkor Wat construction era"
         },
         "description": {
-          "zh": "吴哥时期的高棉建筑显示大型宗教空间与水利文明，此年为12世纪阶段示意。",
-          "en": "Khmer architecture at Angkor reflects monumental sacred spaces and hydraulic civilisation; the date marks a general twelfth-century period."
+          "zh": "十二世纪的高棉吴哥，宏大的宗教建筑与水利文明相互映照，吴哥寺是其中著名的历史见证。",
+          "en": "Twelfth-century Angkor brought together monumental religious architecture and a water-management civilisation, memorably represented by Angkor Wat."
         },
         "source": "angkor"
       },
@@ -4774,8 +4774,8 @@
           "en": "Southern Song established"
         },
         "description": {
-          "zh": "赵构即位，宋朝政治中心逐渐南移。",
-          "en": "Zhao Gou acceded and the Song political centre moved south."
+          "zh": "1127年赵构即位，宋朝政治中心逐步移向南方，南宋历史由此开始。",
+          "en": "Zhao Gou acceded in 1127 as the Song political centre shifted south, beginning the Southern Song."
         },
         "source": "songshi"
       },
@@ -4788,8 +4788,8 @@
           "en": "Lin'an as capital"
         },
         "description": {
-          "zh": "杭州成为南宋政务核心，城市格局随之发展。",
-          "en": "Hangzhou became the core of Southern Song government, shaping the city's development."
+          "zh": "杭州临安确立为南宋政务核心，城市随着新的都城地位逐渐发展。",
+          "en": "Lin'an, present-day Hangzhou, became the centre of Southern Song government and developed in its new capital role."
         },
         "source": "songshi"
       },
@@ -4802,8 +4802,8 @@
           "en": "Preface to Dreams of Splendor"
         },
         "description": {
-          "zh": "孟元老以追忆方式记录北宋末年汴京生活。",
-          "en": "Meng Yuanlao recalled urban life in late Northern Song Kaifeng."
+          "zh": "孟元老为《东京梦华录》作序，将南渡后对旧都汴京的回忆写入书中。街巷、节日与市井生活由此得以保存。",
+          "en": "Meng Yuanlao wrote the preface to Dreams of Splendor, preserving memories of old Kaifeng's streets, festivals and everyday life after the move south."
         },
         "source": "tokyo"
       },
@@ -4816,8 +4816,8 @@
           "en": "Chartres west façade era"
         },
         "description": {
-          "zh": "12世纪中叶雕塑与建筑构成哥特艺术发展节点。",
-          "en": "The mid-twelfth-century façade and sculpture mark a stage of Gothic art."
+          "zh": "十二世纪中叶，沙特尔大教堂西立面的雕塑与建筑成为哥特艺术发展中值得留意的一幕。",
+          "en": "The sculptures and architecture of Chartres Cathedral's west façade in the mid-twelfth century mark a notable stage in Gothic art."
         },
         "source": "chartres"
       },
@@ -4830,8 +4830,8 @@
           "en": "Xiaozong accedes"
         },
         "description": {
-          "zh": "高宗禅位，孝宗承继。",
-          "en": "Gaozong abdicated and Xiaozong succeeded."
+          "zh": "高宗禅位，赵昚继位为孝宗。",
+          "en": "Gaozong abdicated, and Zhao Shen took the throne as Xiaozong."
         },
         "source": "songshi"
       },
@@ -4844,8 +4844,8 @@
           "en": "Ningzong accedes"
         },
         "description": {
-          "zh": "光宗后宁宗即位，南宋文教仍持续发展。",
-          "en": "Ningzong succeeded Guangzong in an era of continuing cultural development."
+          "zh": "光宗之后，赵扩即位为宁宗，南宋的文教传统一直延续发展。",
+          "en": "Zhao Kuo succeeded Guangzong as Ningzong, as Southern Song literary and educational traditions continued."
         },
         "source": "songshi"
       },
@@ -4858,8 +4858,8 @@
           "en": "Cahokia urban culture era"
         },
         "description": {
-          "zh": "北美卡霍基亚古城遗址见证密西西比文化的大型聚落；日期用于世纪层级对照。",
-          "en": "The Cahokia site witnesses large Mississippian settlements; the year is a century-scale reference point."
+          "zh": "北美密西西比文化留下卡霍基亚古城，考古遗址见证了当时颇具规模的聚落生活。",
+          "en": "Cahokia, a major settlement of the Mississippian culture in North America, preserves archaeological evidence of a substantial urban community."
         },
         "source": "mounds"
       },
@@ -4872,8 +4872,8 @@
           "en": "Magna Carta"
         },
         "description": {
-          "zh": "约翰王与贵族在政治争议中达成宪章，成为法律史重要文献。",
-          "en": "King John and barons agreed a charter amid political conflict, an important legal-history document."
+          "zh": "英格兰约翰王与贵族在政治争议中订立大宪章，后来的法律史对此多有讨论。",
+          "en": "England's King John reached an agreement with the barons amid political disputes, producing the Magna Carta, an important legal document."
         },
         "source": "magna"
       },
@@ -4886,8 +4886,8 @@
           "en": "Karakorum historical foundation"
         },
         "description": {
-          "zh": "鄂尔浑河谷出现蒙古帝国首都相关历史节点，后续形成重要城市。",
-          "en": "A landmark in the history of the Mongol capital in the Orkhon Valley, later an important city."
+          "zh": "鄂尔浑河谷进入蒙古帝国首都哈剌和林的历史发展脉络，此后逐渐形成重要城市。",
+          "en": "The Orkhon Valley entered the historical story of the Mongol imperial capital, Karakorum, which developed into an important city."
         },
         "source": "mongol"
       },
@@ -4900,8 +4900,8 @@
           "en": "Tripitaka Koreana carving era"
         },
         "description": {
-          "zh": "高丽雕刻大藏经木版，约1237至1248年的大型出版文化工程。",
-          "en": "Korea carved the Tripitaka woodblocks in a major publishing undertaking, approximately 1237–1248."
+          "zh": "十三世纪中叶前后，高丽展开大型雕版出版工程，约1237至1248年间雕刻大藏经的诸多木版。",
+          "en": "Goryeo undertook an immense woodblock publishing project around the middle of the thirteenth century, carving its Buddhist canon between about 1237 and 1248."
         },
         "source": "ipa"
       },
@@ -4914,8 +4914,8 @@
           "en": "Mathematics and forensic treatises"
         },
         "description": {
-          "zh": "秦九韶与宋慈两部著作同年成书，分别深化数学与司法检验知识。",
-          "en": "Qin Jiushao and Song Ci completed treatises in the same year, advancing mathematical and judicial knowledge."
+          "zh": "1247年，秦九韶《数书九章》和宋慈《洗冤集录》同年成书，一部深入数学，一部留下司法检验的知识。",
+          "en": "In 1247 Qin Jiushao completed the Mathematical Treatise in Nine Chapters and Song Ci completed Collected Cases of Injustice Rectified, advancing mathematics and judicial examination respectively."
         },
         "source": "math",
         "additionalSources": [
@@ -4931,8 +4931,8 @@
           "en": "Quanzhou's international trading era"
         },
         "description": {
-          "zh": "泉州连接亚欧海上贸易网络；此点表达跨文化联系，不指定某一航次。",
-          "en": "Quanzhou linked Eurasian maritime networks; this marker represents exchange, not a specific voyage."
+          "zh": "宋元时期泉州的港口连通亚欧海上商贸网络，至今仍能从寺庙、桥梁与窑场遗址追寻跨地域往来的痕迹。",
+          "en": "Song-Yuan Quanzhou connected maritime routes across Asia and beyond; temples, bridges and kiln sites still bear traces of those contacts."
         },
         "source": "quanzhou"
       },
@@ -4945,8 +4945,8 @@
           "en": "Transition at Lin'an"
         },
         "description": {
-          "zh": "元朝接管临安，南宋朝廷继续在南方辗转。",
-          "en": "Yuan authority took over Lin'an as the remaining Southern Song court moved south."
+          "zh": "1276年元朝接管临安，南宋朝廷此后仍辗转于南方。",
+          "en": "The Yuan took control of Lin'an in 1276 while the Southern Song court continued elsewhere in the south."
         },
         "source": "songshi"
       },
@@ -4959,15 +4959,15 @@
           "en": "Song dynasty ends"
         },
         "description": {
-          "zh": "南宋末帝赵昺去世，宋代政治历史结束。",
-          "en": "The last Southern Song emperor Zhao Bing died, ending the dynasty."
+          "zh": "1279年，最后一位宋帝赵昺去世，宋朝历史至此结束。",
+          "en": "In 1279 Zhao Bing, the final Song emperor, died, bringing the dynasty to its end."
         },
         "source": "songshi"
       }
     ],
     "note": {
-      "zh": "部分事件为时期代表点，点位非精确日；双轨并列仅供同期比较，不表示直接因果或技术传播。",
-      "en": "Some markers represent periods rather than exact dates. Parallel tracks enable contemporaneous comparison, not assumed causation or transmission."
+      "zh": "部分年份为某一时期的代表点；中外两轨供同期参读。",
+      "en": "Some dates represent longer periods; the two tracks invite comparison across cultures."
     },
     "sources": [
       {

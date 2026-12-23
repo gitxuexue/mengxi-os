@@ -1,7 +1,7 @@
 from pathlib import Path
 from mengxi import Catalog
 from mengxi.catalog import load_readings
-import json,pytest,re
+import json,pytest,re,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("language",["zh","en"])
 def test_reading_coverage(language):
@@ -10,7 +10,11 @@ def test_reading_coverage(language):
     assert set(data)==set(c.entries), (language,len(data))
     assert len({a["title"]+" "+a["text"] for a in data.values()})==619
     for eid,a in data.items():
-        assert set(a)=={"title","text"},eid
+        assert {"title","text"} <= set(a) <= {"title","text","modernNote"},eid
+        if "modernNote" in a:
+            assert isinstance(a["modernNote"],str) and len(a["modernNote"].strip())>=10,eid
+            assert a["modernNote"] not in a["text"],eid
+            assert c.reading(eid,language)["interpretation"]["modernNote"]==a["modernNote"],eid
         assert isinstance(a["title"],str) and len(a["title"].strip())>=2,eid
         assert isinstance(a["text"],str) and len(a["text"].strip())>=15,eid
         assert a["text"]!=c.entry(eid)["text"],eid
@@ -34,3 +38,18 @@ def test_locale_covers_catalog():
 def test_registry_description_matches_schema_limit():
     metadata=json.loads((ROOT/"server.json").read_text())
     assert 1<=len(metadata["description"])<=100
+
+
+def test_parallel_modern_notes_and_frozen_source():
+    zh,en=load_readings("zh"),load_readings("en")
+    assert len(zh)==len(en)==619
+    assert {k for k in zh if "modernNote" in zh[k]}=={k for k in en if "modernNote" in en[k]}
+    assert hashlib.sha256((ROOT/"data/original.json").read_bytes()).hexdigest()=="c41e8557d236f45413a5573be0bf2d070e18f362102b8703bc7eb985169e011c"
+
+@pytest.mark.parametrize(("language","term"),[("zh","肺泡"),("en","alveoli")])
+def test_modern_note_is_separate_from_body_search(language,term):
+    c=Catalog()
+    reading=c.reading("MX490",language)["interpretation"]
+    assert term in reading["modernNote"]
+    assert term not in reading["text"]
+    assert "MX490" not in {x["id"] for x in c.search_reading(term,language)}

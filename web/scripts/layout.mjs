@@ -4,11 +4,13 @@ import path from "node:path";
 // exposes the original flat URLs for existing clients and Node test imports.
 export const layout = Object.freeze({
   "journey.js": "journey/journey.js",
+  "reading-note.js": "journey/reading-note.js",
   "journey-core.mjs": "journey/journey-core.mjs",
   "campaign-core.mjs": "journey/campaign-core.mjs",
   "campaign-labs.mjs": "journey/campaign-labs.mjs",
   "experience.js": "panorama/experience.js",
   "panorama.js": "panorama/panorama.js",
+  "knowledge-graph.mjs": "panorama/knowledge-graph.mjs",
   "lab-engine.js": "labs/lab-engine.js",
   "labs-v4.js": "labs/labs-v4.js",
   "labs-v4-physics.js": "labs/labs-v4-physics.js",

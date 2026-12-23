@@ -23,6 +23,7 @@ jobs:
       - run: pip install -e '.[mcp,test]'
       - name: Check source data and compiled mirrors
         run: |
+          python scripts/build_readings.py --check
           python scripts/build_catalog.py
           python scripts/build_song_panorama.py --check
           git diff --exit-code -- docs/data/catalog.json

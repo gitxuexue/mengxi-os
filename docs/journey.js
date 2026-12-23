@@ -1,4 +1,5 @@
 import * as J from "./journey-core.mjs";
+import { readingNote } from "./reading-note.js";
 import { GOALS, defaults, labGoal } from "./campaign-labs.mjs";
 import { renderViz } from "./lab-engine.js";
 import { renderExperience, unmountExperience } from "./experience.js";
@@ -90,17 +91,20 @@ window.addEventListener("popstate", () => {
 });
 
 const icons = {
-  strategy: "map",
-  atlas: "map",
+  strategy: "court",
+  atlas: "landscape",
   artifact: "workshop",
-  theater: "quill",
-  audio: "lantern",
-  scilab: "workshop",
-  court: "book",
+  theater: "scholar",
+  audio: "guqin",
+  scilab: "armillary",
+  court: "canon",
   xfiles: "lantern",
 };
+// The illustrations are local Song-style artwork; text remains the accessible label.
 const img = (id, cls = "icon") =>
-  '<img class="' + cls + '" src="./assets/journey-' + id + '.svg" alt="">';
+  '<img class="' + cls + '" src="./assets/illustrations/' + id +
+  '.webp" alt="" width="224" height="224" decoding="async"' +
+  (id === "brand" ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
 const b = (a, label, cls = "primary", attributes = "") =>
   '<button class="button ' +
   cls +
@@ -228,7 +232,7 @@ function header() {
     '<button class="brand" data-action="home" aria-label="' +
     t("返回主页", "Return Home") +
     '">' +
-    img("seal", "brand-mark") +
+    img("brand", "brand-mark") +
     "<span><strong>" +
     t("梦溪万象", "DreamPool OS") +
     "</strong><small>" +
@@ -333,7 +337,7 @@ function achievements(p) {
           '<div class="achievement-card ' +
           (a.earned ? "earned" : "") +
           '">' +
-          img("seal") +
+          img("badge-" + a.id) +
           "<div><strong>" +
           esc(localized(a.title)) +
           "</strong><small>" +
@@ -526,6 +530,7 @@ function reading(s) {
     esc(r.text) +
     "</p></div>" +
     original(e) +
+    readingNote(r, language) +
     '<div class="lesson-actions">' +
     b(
       "read",
@@ -843,7 +848,7 @@ function chapter(s, p) {
       '<div class="lesson-meta">' +
       t("梦溪会试 · 结卷", "FINAL EXAM · COMPLETE") +
       "</div>" +
-      img("seal", "reward-icon") +
+      img("badge-final-exam", "reward-icon") +
       "<h2>" +
       t("八卷融会，梦溪万象", "Eight chapters. One completed scroll.") +
       '</h2><div class="review-grid"><span>' +
@@ -865,7 +870,7 @@ function chapter(s, p) {
     '<div class="lesson-meta">' +
     t("卷尾 · 里程碑", "MILESTONE") +
     "</div>" +
-    img(whole ? "seal" : "book", "reward-icon") +
+    img(whole ? (icons[ch.id] || "seal") : "book", "reward-icon") +
     "<h2>" +
     esc(localized(whole ? ch.title : l?.title || ch.title)) +
     " · " +

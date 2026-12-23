@@ -17,7 +17,7 @@ def make_server():
         return c.search(query,section,category,limit)
     @mcp.tool()
     def get_entry(entry_id: str, language: str = "") -> dict:
-        """Read one original entry; optional zh/en requests an accessible account with source."""
+        """Read an original entry, or a zh/en historical account with source and optional modernNote."""
         return c.reading(entry_id, language) if language else c.entry(entry_id)
     @mcp.tool()
     def list_entries(section: str="", category: str="", engine: str="", offset: int=0, limit: int=20) -> dict:
@@ -51,7 +51,7 @@ def make_server():
         return c.entity(entity_id,limit)
     @mcp.tool()
     def list_labs() -> list[dict]:
-        """List all 24 modern learning models with formulas, bounds and anchors."""
+        """List all 28 modern learning models with formulas, bounds and anchors."""
         return list(c.labs.values())
     @mcp.tool()
     def run_experiment(lab_id:str,params:dict[str,float]|None=None) -> dict:

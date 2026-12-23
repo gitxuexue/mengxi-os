@@ -20,6 +20,17 @@ const animated = new Set([
   "water_clock",
 ]);
 const soundLabs = new Set(["string", "beats", "tuning", "water_clock"]);
+const workshopArt = Object.freeze({
+  printing: "lab-printing", declination: "lab-compass", pinhole: "lab-pinhole",
+  moon: "lab-moon", layers: "lab-layers", segment: "lab-segment", density: "balance",
+  erosion: "lab-erosion", waterlock: "lab-waterlock", stability: "lab-layers",
+  string: "lab-string", inverseSquare: "lantern", solar: "hours", polar: "armillary",
+  tides: "lab-waterlock", rainbow: "lab-rainbow", baseline: "quill",
+  perspective: "lab-perspective", tuning: "lab-tuning", beats: "lab-beats",
+  gnomon: "hours", frustum: "lab-frustum", lever: "balance", flow: "lab-waterlock",
+  weiqi: "lab-weiqi", junliang: "scholar", twelve_qi_cal: "hours",
+  water_clock: "lab-water-clock",
+});
 const esc = (v) =>
   String(v ?? "").replace(
     /[&<>"']/g,
@@ -70,7 +81,7 @@ export function enhanceLab(container, lab, params, output, language = "zh") {
   const wrap = document.createElement("section");
   wrap.className = "labx";
   wrap.dataset.workshopId = lab.id;
-  wrap.innerHTML = `<header class="labx-heading"><b>${L("格物工坊 · 高清观察", "WORKSHOP · LIVE DIAGRAM")}</b><p>${esc(languageLabel(lab.v4?.principle, language))}</p></header>
+  wrap.innerHTML = `<header class="labx-heading"><img class="labx-art" src="./assets/illustrations/${workshopArt[lab.id] || "workshop"}.webp" alt="" width="224" height="224" loading="lazy" decoding="async"><div><b>${L("格物工坊 · 高清观察", "WORKSHOP · LIVE DIAGRAM")}</b><p>${esc(languageLabel(lab.v4?.principle, language))}</p></div></header>
  <div class="labx-diagram"><canvas data-lab-canvas role="img" aria-label="${esc(languageLabel(lab.v4?.principle, language) || lab.title)}" style="display:block;width:100%;height:auto;aspect-ratio:960/450"></canvas></div>
  <div class="labx-controls" aria-label="${L("工坊演示控制", "Workshop demonstration controls")}"></div>
  <div class="labx-audio" hidden aria-live="polite"></div><div class="labx-metrics" aria-label="${L("计算与推理对照", "Computed comparisons")}"></div><div class="labx-extra"></div>

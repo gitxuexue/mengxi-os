@@ -2,133 +2,133 @@
   "engines": {
     "scilab": {
       "name": "The Observatory",
-      "description": "Investigate observations with hands-on scientific models."
+      "description": "From the motion of the heavens to artisans' ingenuity, explore Shen's observations through hands-on demonstrations."
     },
     "court": {
       "name": "The Hall of Evidence",
-      "description": "Distinguish historical testimony, reasoning and verifiable evidence."
+      "description": "Turn the pages of old books, find evidence and follow Shen's investigations."
     },
     "strategy": {
       "name": "The Civic Archive",
-      "description": "Discover institutions, bureaucracy and public affairs."
+      "description": "Follow the offices, documents, taxes and institutions of the Song administration."
     },
     "theater": {
       "name": "The Scholars' Circle",
-      "description": "Meet the people, stories and debates of Song China."
+      "description": "Meet the scholars of the Song through their conversations, jokes and remembered lives."
     },
     "audio": {
       "name": "The Music Workshop",
-      "description": "Explore sound and musical tuning through modern demonstration."
+      "description": "From chimes and zithers to pitch standards, explore the Song world of musical knowledge."
     },
     "artifact": {
       "name": "The Artisan Quarter",
-      "description": "Examine materials, craft, paintings and objects."
+      "description": "Explore the skill behind crafted objects and the artistry of paintings."
     },
     "xfiles": {
       "name": "The Cabinet of Curiosities",
-      "description": "Distinguish puzzling reports from observations and explanations."
+      "description": "Explore curious traces of lightning, unusual objects and dreams through the questions Shen raised."
     },
     "atlas": {
       "name": "The Naturalist's Atlas",
-      "description": "Explore landscapes, local products and seasonal life."
+      "description": "Travel among mountains, rivers and seas through the riches of nature and seasonal life."
     }
   },
   "trails": {
     "capital": {
       "name": "Morning in Bianjing",
-      "description": "Court ceremonies, the palace and official dress"
+      "description": "Discover the capital waking to court audiences, palace life and ceremonial dress."
     },
     "exam": {
       "name": "The Road through the Examinations",
-      "description": "Civil service examinations, libraries and scholarly offices"
+      "description": "Follow scholars from the examination list to libraries and literary offices."
     },
     "government": {
       "name": "Inside Song Government",
-      "description": "Administration, documents, institutions and reform"
+      "description": "Explore government institutions and reform through offices, documents and stories."
     },
     "law": {
       "name": "Cases and Arguments",
-      "description": "Judgments, testimony and reasoning"
+      "description": "Follow testimony and reasoning through Shen's memorable old cases."
     },
     "trade": {
       "name": "Journey of a Copper Coin",
-      "description": "Finance, tea, salt and markets"
+      "description": "Follow money through tea, salt, taxation and busy markets."
     },
     "print": {
       "name": "A Revolution on Paper",
-      "description": "Movable type, copying, printing and libraries"
+      "description": "Explore movable type, copying, printing houses and the world of libraries."
     },
     "light": {
       "name": "Secrets of Light",
-      "description": "Pinhole images, mirrors, rainbows and sight"
+      "description": "Follow Shen from inverted pinhole images to mirrors and rainbows."
     },
     "sky": {
       "name": "Looking at the Heavens",
-      "description": "Moon phases, pole stars, instruments and observations"
+      "description": "Look upward to phases, stars and the instruments that measured the heavens."
     },
     "calendar": {
       "name": "Along the Seasons",
-      "description": "Calendars, sundials, rhythms and time"
+      "description": "Discover how calendars, shadows and solar terms shaped the Song understanding of time."
     },
     "math": {
       "name": "Beyond the Abacus",
-      "description": "Piles, circles, numbers and measurement"
+      "description": "Explore stacked objects, measured arcs and the ingenuity of historical calculation."
     },
     "river": {
       "name": "Where the Water Flows",
-      "description": "Canals, waterways, locks and tides"
+      "description": "Explore waterways, locks and tides that linked the places of Song China."
     },
     "mountains": {
       "name": "The Traces of Mountains",
-      "description": "Landforms, rocks, Yandang Mountain and fossils"
+      "description": "Cliffs at Yandang and shells in Taihang rock tell stories of landscapes changing over time."
     },
     "compass": {
       "name": "The Four Directions",
-      "description": "Magnetism, places and travel"
+      "description": "Follow the compass and historical place names through Shen's travels."
     },
     "craft": {
       "name": "The Artisan's Method",
-      "description": "Wooden structures, inscriptions, crafts and objects"
+      "description": "Meet the ingenuity of artisans through timber pagodas, inscriptions and crafted things."
     },
     "sound": {
       "name": "Sounds of Song",
-      "description": "Musical instruments, pitches and sound"
+      "description": "Chimes and strings reveal careful knowledge of pitch and tuning."
     },
     "paint": {
       "name": "Seeing through a Landscape",
-      "description": "Painting, perspective and appreciation"
+      "description": "Unroll landscapes and examine brushwork, depth and Shen's artistic criticism."
     },
     "poetry": {
       "name": "Poetry and Wine",
-      "description": "Poems, rhetoric and literary exchange"
+      "description": "Enjoy the wit, verse and literary conversations of Song scholars."
     },
     "scholar": {
       "name": "Portraits of Scholars",
-      "description": "Anecdotes and networks of people"
+      "description": "Meet scholars through anecdotes about their character, friendships and encounters."
     },
     "humor": {
       "name": "Laughter in the Essays",
-      "description": "Errors, wit and satire"
+      "description": "A misplaced character or a witty reply can be one of Shen's funniest stories."
     },
     "mystery": {
       "name": "The Strange and the Unknown",
-      "description": "Curious accounts and testable observations"
+      "description": "Read strange tales alongside the questions and observations Shen recorded."
     },
     "nature": {
       "name": "A Naturalist's Handbook",
-      "description": "Animals, plants, seasons and local products"
+      "description": "Discover seasonal plants and animals in the natural knowledge of Song China."
     },
     "medicine": {
       "name": "Herbs and Materia Medica",
-      "description": "Historical identification and observation, not medical advice"
+      "description": "Explore old plant names, forms and materia medica observations."
     },
     "table": {
       "name": "At the Song Table",
-      "description": "Food, spices and regional customs"
+      "description": "From a cup of tea and a fish dish to regional tastes, explore the Song table."
     },
     "continuation": {
       "name": "An Unfinished Scroll",
-      "description": "Supplements, continuations and textual echoes"
+      "description": "Explore the supplement and continuation for stories that carry the scroll a little farther."
     }
   },
   "entities": {
@@ -259,7 +259,7 @@
   "labs": {
     "printing": {
       "title": "Movable type: reuse",
-      "description": "Compare ideal print times after a single typesetting pass; teaching assumptions.",
+      "description": "How long would one copy or a hundred copies take? Compare the time spent setting type with the time spent printing.",
       "params": {
         "setup": "Setup time",
         "copies": "Number of copies",
@@ -272,7 +272,7 @@
     },
     "declination": {
       "title": "Magnetic declination",
-      "description": "Change the true bearing and east-positive magnetic declination.",
+      "description": "Adjust the true bearing and magnetic declination to see how their directions differ.",
       "params": {
         "heading": "True bearing",
         "delta": "Declination"
@@ -283,7 +283,7 @@
     },
     "pinhole": {
       "title": "Pinhole imaging",
-      "description": "Explore the inverted image with similar triangles; diffraction ignored.",
+      "description": "Why is the image upside down when light passes through a small hole? Move the object closer or farther away.",
       "params": {
         "height": "Object height",
         "u": "Object distance",
@@ -296,7 +296,7 @@
     },
     "moon": {
       "title": "Moon phases",
-      "description": "Estimate the visible illuminated fraction over a synodic month.",
+      "description": "Why does the same Moon appear round or crescent-shaped? Follow its illuminated face through a complete phase cycle.",
       "params": {
         "day": "Days since new moon"
       },
@@ -307,7 +307,7 @@
     },
     "layers": {
       "title": "Counting layers",
-      "description": "A modern discrete example of stacked square layers.",
+      "description": "Find the total number of stacked objects without counting each one separately.",
       "params": {
         "n": "Number of layers"
       },
@@ -317,7 +317,7 @@
     },
     "segment": {
       "title": "Circular segment area",
-      "description": "Explore a modern exact circular segment formula.",
+      "description": "Explore how a chord, rise and radius relate to the length of a circular arc.",
       "params": {
         "radius": "Radius",
         "theta": "Central angle"
@@ -329,7 +329,7 @@
     },
     "density": {
       "title": "Material density",
-      "description": "Compare mass and volume; values are illustrative.",
+      "description": "Why do two objects of the same size weigh differently? Compare mass and volume.",
       "params": {
         "mass": "Sample mass",
         "volume": "Sample volume"
@@ -340,7 +340,7 @@
     },
     "erosion": {
       "title": "Erosion over time",
-      "description": "A linear toy model of erosion; reality depends on rock and water.",
+      "description": "Explore how a steady or changing rate of erosion accumulates over time.",
       "params": {
         "rate": "Assumed rate",
         "years": "Time"
@@ -351,7 +351,7 @@
     },
     "waterlock": {
       "title": "Ideal lock chamber",
-      "description": "Two static basins with no leakage; not a design model.",
+      "description": "Join two chambers filled to different heights and observe where their water levels settle.",
       "params": {
         "a": "Basin 1 area",
         "b": "Basin 2 area",
@@ -365,7 +365,7 @@
     },
     "stability": {
       "title": "Center of gravity",
-      "description": "Ideal rigid geometry: center projection near a support edge.",
+      "description": "Tilt the illustrated body and see when its centre of mass passes the edge of its support.",
       "params": {
         "width": "Base width",
         "height": "Center height"
@@ -376,7 +376,7 @@
     },
     "string": {
       "title": "Vibrating string",
-      "description": "Fundamental frequency of an ideal uniform string; synthesized sound.",
+      "description": "Pluck an ideal string to hear how length and tension change its note.",
       "params": {
         "length": "String length",
         "tension": "Tension",
@@ -388,7 +388,7 @@
     },
     "inverseSquare": {
       "title": "Light and distance",
-      "description": "Inverse-square behavior of an ideal point light.",
+      "description": "Move a point light nearer or farther to see how illumination changes.",
       "params": {
         "intensity": "Light intensity",
         "distance": "Distance"
@@ -399,7 +399,7 @@
     },
     "solar": {
       "title": "Solar longitude and seasons",
-      "description": "Illustrative solar terms every 15 degrees from spring equinox.",
+      "description": "Move along the ecliptic and explore how solar longitude marks the seasons.",
       "params": {
         "longitude": "Solar longitude",
         "tilt": "Axial tilt"
@@ -411,7 +411,7 @@
     },
     "polar": {
       "title": "Pole star motion",
-      "description": "Small circle around the celestial pole; simplified observation phase.",
+      "description": "Follow a star as it traces a small circle around the celestial pole.",
       "params": {
         "radius": "Angular radius",
         "phase": "Observation phase"
@@ -423,7 +423,7 @@
     },
     "tides": {
       "title": "Lunar tidal period",
-      "description": "One illustrative semidiurnal component; not a tide forecast.",
+      "description": "Watch one repeating tidal component through time.",
       "params": {
         "amp": "Amplitude",
         "hour": "Time"
@@ -434,7 +434,7 @@
     },
     "rainbow": {
       "title": "Refraction in a water drop",
-      "description": "Snell's law at an air-water interface, not a full rainbow.",
+      "description": "Follow a ray's change of direction as it enters water.",
       "params": {
         "angle": "Incident angle",
         "index": "Refractive index"
@@ -445,7 +445,7 @@
     },
     "baseline": {
       "title": "Statistical baseline",
-      "description": "Growth rates depend on the comparison period.",
+      "description": "The same increase can represent a very different percentage depending on its starting value.",
       "params": {
         "before": "Base period",
         "after": "Report period"
@@ -457,7 +457,7 @@
     },
     "perspective": {
       "title": "Perspective and scale",
-      "description": "Ideal pinhole perspective shows distant objects smaller.",
+      "description": "Why does the same object look smaller as it moves farther away? Compare projected sizes.",
       "params": {
         "height": "Object height",
         "distance": "Viewing distance",
@@ -469,7 +469,7 @@
     },
     "tuning": {
       "title": "Generating musical fifths",
-      "description": "Apply a pure 3:2 fifth and fold into one octave.",
+      "description": "Listen to tones generated by pure fifths and compare them with twelve-tone equal temperament.",
       "params": {
         "base": "Base frequency",
         "steps": "Number of fifths"
@@ -481,7 +481,7 @@
     },
     "beats": {
       "title": "Acoustic beats",
-      "description": "Envelope formed by two nearby sine-wave frequencies.",
+      "description": "Listen to the rise and fall of loudness when two nearby pitches sound together.",
       "params": {
         "a": "First tone",
         "b": "Second tone"
@@ -492,7 +492,7 @@
     },
     "gnomon": {
       "title": "Measuring a shadow",
-      "description": "Ideal horizontal plane with known solar altitude.",
+      "description": "Raise or lower the Sun and watch a vertical rod's shadow change length.",
       "params": {
         "height": "Gnomon height",
         "alt": "Solar altitude"
@@ -503,7 +503,7 @@
     },
     "frustum": {
       "title": "Frustum volume",
-      "description": "Continuous solid geometry compared with discrete stacking.",
+      "description": "Explore the volume of a truncated cone and compare a continuous solid with a stack.",
       "params": {
         "a": "Bottom radius",
         "b": "Top radius",
@@ -515,7 +515,7 @@
     },
     "lever": {
       "title": "Balance and measurement",
-      "description": "Ideal static lever balance to examine proportionality.",
+      "description": "Move weights on either side of a pivot and find the point where they balance.",
       "params": {
         "mass": "Known mass",
         "left": "Left arm",
@@ -527,7 +527,7 @@
     },
     "flow": {
       "title": "Water flow rate",
-      "description": "Cross-section times average velocity; educational only.",
+      "description": "Change a channel's cross-section and mean water speed to explore volume flow.",
       "params": {
         "width": "Channel width",
         "depth": "Effective depth",
@@ -539,7 +539,7 @@
     },
     "weiqi": {
       "title": "Go board: three-state combinatorics",
-      "description": "Each intersection has three states. Arbitrary-precision arithmetic illustrates the board configuration upper bound.",
+      "description": "Three possible states on every intersection multiply into an astonishing number of board configurations.",
       "params": {
         "size": "Board size"
       },
@@ -551,7 +551,7 @@
     },
     "junliang": {
       "title": "Travel ledger: civilian meal arithmetic",
-      "description": "Inspired by historical accounting; count shared refreshments for a small civilian academy excursion.",
+      "description": "Count out tea and refreshments for guests gathering at an academy.",
       "params": {
         "guests": "Guests",
         "servings": "Servings per guest",
@@ -565,7 +565,7 @@
     },
     "twelve_qi_cal": {
       "title": "Twelve-Qi calendar: mean solar-year model",
-      "description": "Enter a Gregorian date for a mean-solar-year teaching approximation to the Twelve-Qi calendar.",
+      "description": "Follow Shen's idea of solar-term months with an approximate conversion from a Gregorian date.",
       "params": {
         "year": "Gregorian year",
         "month": "Gregorian month",
@@ -581,7 +581,7 @@
     },
     "water_clock": {
       "title": "Water-powered clock: escapement rhythm",
-      "description": "An ideal fixed-volume water bucket illustrates filling, a single tick and periodic reset.",
+      "description": "Watch water fill an ideal bucket, trigger a tick and begin the next cycle.",
       "params": {
         "volume": "Bucket volume",
         "rate": "Filling rate",

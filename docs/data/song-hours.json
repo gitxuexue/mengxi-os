@@ -12,8 +12,8 @@
         "en": "Late-night markets around the third watch"
       },
       "description": {
-        "zh": "东京夜间餐饮仍可能十分热闹，许多行人深夜才归；酒楼与食摊在不同时段经营，不等于所有城门通宵开放。",
-        "en": "Late-night diners and returning visitors kept parts of the capital lively. Shops kept different hours; this did not mean every city gate stayed open."
+        "zh": "三更前后的汴京，街角的食摊还亮着灯，酒楼里也有人迟迟未归。各处铺席开收有早有晚，繁华的夜市便由这些不同的作息汇成。",
+        "en": "Around midnight, lamplight still spilled from food stalls and a few diners lingered in the taverns. Shops opened and closed at different hours, giving the capital's nightlife its own rhythm."
       },
       "activity": {
         "zh": "在夜摊辨认胡饼、果脯与热饮。",
@@ -41,8 +41,8 @@
         "en": "Water clocks and quiet streets"
       },
       "description": {
-        "zh": "随着夜市逐渐散去，更漏与报更帮助城中人辨识夜间时刻。沈括专门讨论过前人刻漏设计的误差，说明准确计时何其重要。",
-        "en": "As markets quietened, water clocks and night watches helped mark the hours. Shen Kuo examined earlier water clocks and their errors, showing why reliable timekeeping mattered."
+        "zh": "街巷渐静，更夫报更，水滴在漏壶中一刻不歇。沈括曾仔细比较前人刻漏的构造，连它们日积月累的误差也放在心上。",
+        "en": "The streets grow quiet; watchmen call the hours as water steadily drips through a clock. Shen examined earlier water-clock designs in detail, attentive even to the errors that accumulated over time."
       },
       "activity": {
         "zh": "比较一夜中的更次与水漏。",
@@ -71,8 +71,8 @@
         "en": "Trade before daybreak"
       },
       "description": {
-        "zh": "孟元老记录某些茶坊从五更点灯，经营衣服、图画一类物品，到黎明散场；这种专门的早市是都城日常节奏的一角。",
-        "en": "Meng Yuanlao records that certain tea shops lit lamps in the fifth watch to trade clothing and pictures, dispersing at dawn. Such specialist early markets were one part of city life."
+        "zh": "孟元老记得，都城有几处茶坊五更便点灯开市。卖衣裳、图画的人趁晨光未至聚在这里，天明时又各自散去。",
+        "en": "Meng Yuanlao remembered capital teahouses lighting their lamps in the fifth watch. Dealers in clothes and pictures gathered before sunrise and dispersed at dawn."
       },
       "activity": {
         "zh": "在晓市辨认衣物、图画与纸品。",
@@ -100,8 +100,8 @@
         "en": "Morning market and court"
       },
       "description": {
-        "zh": "北宋汴京有早市和面点摊；官员朝见的时间服饰与礼序须循制度。宫廷朝仪和民间晓市并行，并非所有人同时开始一天。",
-        "en": "Early markets and food sellers served Kaifeng. Court audiences followed their own schedules, dress and ritual order, alongside rather than replacing street life."
+        "zh": "天色初亮，汴京街口已有吃食出售。另一边，赴朝的官员按时辰整理衣冠、依礼入宫。街市的热闹与朝堂的庄重，在同一个都城相映成趣。",
+        "en": "As dawn breaks, food vendors are already at work in Kaifeng. Meanwhile, officials dress for their appointed court audience and follow its rituals. The bustle of the market contrasts with the dignity of the palace."
       },
       "activity": {
         "zh": "观察朝仪和街市的不同节奏。",
@@ -130,8 +130,8 @@
         "en": "Canal boats and markets"
       },
       "description": {
-        "zh": "汴河连接都城供给与广阔内地。画卷可见舟车和搬运者，沈括还介绍过不同水位之间通船的复闸技术，体现水运和工程的密切关系。",
-        "en": "The Bian River connected the capital to its hinterland. The famous scroll depicts boats and labourers, while Shen described a double-lock arrangement that helped vessels pass between levels."
+        "zh": "沿汴河望去，舟船、车马和搬运货物的人穿梭往来。这条水路连通京师与内地；为了让船跨越水位高低，宋人修成了沈括笔下的复闸。",
+        "en": "Boats, carts and workers carrying goods fill the banks of the Bian River. This waterway linked the capital with inland regions; Shen also described the double locks that helped boats negotiate different water levels."
       },
       "activity": {
         "zh": "从画卷中寻找舟、桥、仓与车。",
@@ -159,8 +159,8 @@
         "en": "Tea shops and exchange"
       },
       "description": {
-        "zh": "茶叶既是饮食物产，也是重要的财政和市场商品。《梦溪笔谈》反复讨论茶法与税利，显示价格与政策如何相互影响。",
-        "en": "Tea was both a daily commodity and an important source of revenue. Shen repeatedly discussed tea monopolies and taxes, showing how markets and state policy interacted."
+        "zh": "茶坊里一壶热茶，背后连着山场、商路与官府。沈括留下多篇关于茶法和茶税的笔记，一项政策的改变，往往牵动茶农、商贩和市民的生计。",
+        "en": "Behind a pot of tea lay mountain-growing districts, trade routes and government offices. Shen wrote repeatedly about tea monopolies and taxes, policies that affected growers, merchants and townspeople."
       },
       "activity": {
         "zh": "辨认茶叶产地、茶税与市场。",
@@ -190,8 +190,8 @@
         "en": "Bookstalls, temple fairs and printing"
       },
       "description": {
-        "zh": "相国寺是知名交易场所之一，书籍与纸品是城市物质文化的重要组成部分。沈括记录毕昇的活版，但不能由此断定汴京某个书摊使用该技术。",
-        "en": "The Xiangguo Temple market was a major trading venue. Books and paper were part of urban culture. Shen records Bi Sheng's movable type, though that does not identify the printing method of a particular shop."
+        "zh": "相国寺的市集是汴京有名的交易场所，摊上书籍、纸品来来往往。沈括记下毕昇活版印刷的故事，让人得以从书肆一路想到宋代印书工匠的巧思。",
+        "en": "The Xiangguo Temple market was a celebrated trading ground for the capital, with books and paper changing hands. Shen's account of Bi Sheng's movable type offers a glimpse of the ingenuity behind Song printing."
       },
       "activity": {
         "zh": "比较雕版整页与单字排版的概念。",
@@ -219,8 +219,8 @@
         "en": "Entertainment quarters"
       },
       "description": {
-        "zh": "京城瓦舍聚集多类表演艺人，说故事、歌舞和杂技吸引不同观众。《梦溪笔谈》的乐律笔记展示了听觉娱乐背后的知识传统。",
-        "en": "Capital entertainment quarters brought performers together for storytelling, music, dance and acrobatics. Shen's music essays reveal the intellectual traditions behind sound."
+        "zh": "瓦舍里说书人的故事、歌舞的旋律与杂技的喝彩此起彼伏。翻开沈括的乐律笔记，还能从热闹声响中窥见宋人怎样研究乐器与音高。",
+        "en": "Inside the entertainment quarters, storytellers, singers, dancers and acrobats draw their audiences. Shen's essays on music invite us to look beyond the bustle and discover how Song scholars understood instruments and pitch."
       },
       "activity": {
         "zh": "聆听并辨识不同音乐音高。",
@@ -249,8 +249,8 @@
         "en": "Astronomy and learning"
       },
       "description": {
-        "zh": "司天机构利用观测仪器和漏刻研究时间与天象；学校和科举体现士人教育的制度。此处是主题时段，而非某个官署每日固定日程。",
-        "en": "Astronomers used instruments and water clocks to study the skies and time. Schools and examinations organised scholarly education. This themed hour does not prescribe an office's exact daily schedule."
+        "zh": "斜阳落在圭表上，日影缓缓移动。司天机构借观测仪器和漏刻记录天象；在书院和学校里，士人则循着另一条求学之路探索知识。",
+        "en": "Afternoon light falls across a gnomon as its shadow travels. Astronomers used instruments and water clocks to record the sky, while scholars in schools and academies pursued their own paths of study."
       },
       "activity": {
         "zh": "观察圭表日影随时间的变化。",
@@ -280,8 +280,8 @@
         "en": "Evening tea, incense and painting"
       },
       "description": {
-        "zh": "灯火渐起的城市里，文士和市民各有文化生活。沈括论画并非一味照相式复制，而重视从画家的视角理解空间与景物。",
-        "en": "As lamps came on, scholars and other citizens pursued varied cultural pastimes. Shen's painting criticism emphasises understanding the artist's viewpoint rather than demanding literal visual copying."
+        "zh": "暮色渐浓，灯下有人品茶，也有人舒展书画。沈括看画，尤其欣赏画家怎样取舍山川景物、在尺幅之间营造远近与气韵。",
+        "en": "As evening deepens, people sip tea or unroll paintings by lamplight. Shen appreciated how painters selected views of mountains and rivers, creating depth and atmosphere within a small frame."
       },
       "activity": {
         "zh": "细看山水画空间层次。",
@@ -311,8 +311,8 @@
         "en": "Zhou Bridge night market"
       },
       "description": {
-        "zh": "《东京梦华录》细记州桥周边各种季节食物。商家夜间营业，食客或在市店现买饭菜，丰富的夜市成为北宋都城特色。",
-        "en": "Dreams of Splendor lists seasonal foods around Zhou Bridge. Evening trade and ready-made meals helped make the night market a distinctive part of capital life."
+        "zh": "入夜的州桥边，四时鲜食随季节而变。《东京梦华录》写尽炉火旁与食铺间的热闹：过客不必等回家，便能在这里买一顿热饭。",
+        "en": "After dark near Zhou Bridge, fresh foods change with the seasons. Meng Yuanlao's account evokes busy stalls and cooking fires where passersby could buy a hot meal on their way home."
       },
       "activity": {
         "zh": "根据季节选择合适的市食。",
@@ -340,8 +340,8 @@
         "en": "Homeward under lamplight"
       },
       "description": {
-        "zh": "酒楼灯烛、茶坊和夜间食品铺构成多样城市景象。孟元老记载即便风雪天气也可见夜市；这是一座经营节奏超越白昼的城市。",
-        "en": "Restaurant lamps, tea shops and evening food stalls formed a varied urban scene. Meng recalled markets even in snow and bad weather: commerce extended beyond daylight."
+        "zh": "酒楼灯烛明亮，茶坊还未歇息，归家的人穿过夜间小食铺。孟元老回忆，即使遇见风雪，曾经的汴京也有夜市在营业。",
+        "en": "Tavern candles burn, teahouses have not yet closed, and people pass evening food stalls on their way home. Meng recalled that even wind and snow did not necessarily bring the capital's market life to an end."
       },
       "activity": {
         "zh": "沿夜街辨认酒楼、茶坊和食摊。",
@@ -359,8 +359,8 @@
     }
   ],
   "note": {
-    "zh": "时辰为现代钟点近似换算；都市生活按主题编排，主要依据北宋末年汴京追忆，不是同一日的逐时实录。",
-    "en": "Clock ranges are approximate modern equivalents. Scenes are thematic readings of late Northern Song Kaifeng, not an hour-by-hour record of one particular day."
+    "zh": "以现代钟点标注古代时辰，随《东京梦华录》等文献的主题漫游北宋汴京。",
+    "en": "A thematic journey through Northern Song Kaifeng, with approximate clock times for the traditional hours."
   },
   "sources": [
     {

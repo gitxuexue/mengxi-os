@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/journey-seal.svg" width="84" height="84" alt="DreamPool seal">
+<img src="docs/assets/illustrations/brand.webp" width="84" height="84" alt="DreamPool seal">
 
 # DreamPool OS · 梦溪万象
 
@@ -18,16 +18,16 @@
 
 ## Walk into Song China
 
-A guided learning adventure through Shen Kuo's *Dream Pool Essays* and a living museum of Song civilization. Study all **619 essays** in modern Chinese or English, with the classical source one click away; pause whenever you wish to explore paintings, places, people, books and scientific models. Return to your exact lesson at any time.
+A guided learning adventure through Shen Kuo's *Dream Pool Essays* and a living museum of Song civilization. Read all **619 essays** as intimate, conversational accounts in modern Chinese or English. The classical source and optional present-day notes sit in separate, folded panels; pause whenever you wish to explore paintings, places, people, books and scientific models. Return to your exact lesson at any time.
 
 | Learn | Explore |
 |---|---|
 | Eight chapters, 66 lessons and 1,937 retrieval challenges | Seven realms of Song civilization |
 | Read, recall, revisit and pass the final examination | 27 museum objects with zoom and observation overlays |
-| 28 interactive workshop missions | Twelve hours of daily life; 48 historical places; 133 figures |
-| Earn seals and track your own mastery | Eight related texts, a civilization timeline and 619 searchable essays |
+| 28 interactive workshop missions | Twelve hours of daily life; 48 historical places; 133 figures with a draggable relationship graph |
+| Earn seals and track your own mastery | Eight related texts, responsive dual-track timeline, and 619 searchable essays |
 
-Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
+Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Explore relationships by lighting up one, two or three degrees of connections, with drag, zoom and focus controls. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
 
 **[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
 
@@ -77,9 +77,13 @@ Add either line to your profile README:
 
 ## Develop and test
 
+Edit exactly one of the [619 bilingual Markdown reading cards](data/readings/) by its MX ID. The cards are the single editorial source for the static site and SDK; see the [maintenance guide](data/READING_CARDS.md).
+
 ```sh
 pip install -e '.[mcp,test]'
 python scripts/build_catalog.py
+python scripts/build_readings.py
+python scripts/build_readings.py --check
 python scripts/build_song_panorama.py --check
 node tests/campaign_rules.mjs
 node tests/journey_rules.mjs

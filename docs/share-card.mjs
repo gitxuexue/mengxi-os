@@ -107,9 +107,10 @@ export async function createSongCard({
   if (!ctx) throw new Error("Canvas context unavailable");
   const { width: w, height: h } = CARD_SIZE;
   rect(ctx, 0, 0, w, h, C.paper);
-  const [art, qr] = await Promise.all([
+  const [art, qr, brand] = await Promise.all([
     image("./assets/song-world.webp").catch(() => null),
     image("./assets/dreampool-qr.png").catch(() => null),
+    image("./assets/illustrations/brand.webp").catch(() => null),
   ]);
   if (art) cover(ctx, art, 0, 0, w, 485);
   else rect(ctx, 0, 0, w, 485, "#e9dbbc");
@@ -121,11 +122,10 @@ export async function createSongCard({
   ctx.strokeStyle = C.line;
   ctx.lineWidth = 2;
   ctx.strokeRect(34, 34, w - 68, h - 68);
-  rect(ctx, 68, 59, 72, 72, C.red);
-  ctx.fillStyle = "#fff8ed";
-  ctx.textAlign = "center";
-  ctx.font = "bold 32px " + serif;
-  ctx.fillText("梦溪", 104, 103);
+  if (brand) {
+    rect(ctx, 55, 46, 96, 96, "rgba(250,248,245,0.84)");
+    ctx.drawImage(brand, 55, 46, 96, 96);
+  }
   ctx.textAlign = "left";
   ctx.fillStyle = C.ink;
   ctx.font = "700 39px " + serif;

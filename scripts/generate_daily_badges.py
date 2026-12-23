@@ -1,6 +1,7 @@
 """Generate deterministic daily Song badges for the static Pages deployment."""
 from __future__ import annotations
 import argparse
+import base64
 from datetime import date, datetime
 from html import escape
 import json,sys
@@ -12,11 +13,12 @@ from mengxi.labs import twelve_qi_date
 
 def badge(title: str, value: str, secondary: str, *, accent: str='#3b6e7c') -> str:
     title,value,secondary=map(escape,(title,value,secondary))
+    logo=base64.b64encode((ROOT/'docs/assets/illustrations/brand-favicon.png').read_bytes()).decode('ascii')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="540" height="108" viewBox="0 0 540 108" role="img" aria-label="{title}: {value}; {secondary}">
 <title>{title} · {value}</title>
 <rect x="1" y="1" width="538" height="106" rx="8" fill="#faf8f5" stroke="#d5c8b3" stroke-width="2"/>
-<rect x="15" y="15" width="76" height="78" rx="3" fill="{accent}"/>
-<g fill="#fffaf1" font-family="'Noto Serif CJK SC',serif" font-size="25" font-weight="bold" text-anchor="middle"><text x="53" y="48">梦溪</text><text x="53" y="77">万象</text></g>
+<image x="12" y="9" width="84" height="90" href="data:image/png;base64,{logo}"/>
+<path d="M103 16 V92" fill="none" stroke="{accent}" stroke-opacity=".3"/>
 <g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif"><text x="110" y="26" fill="#52675d" font-size="13" letter-spacing=".5">{title}</text><text x="110" y="56" font-family="Georgia,'Noto Serif CJK SC',serif" font-weight="bold" fill="#203c35" font-size="23">{value}</text><text x="110" y="80" font-size="14" fill="#3b6e7c">{secondary}</text></g>
 </svg>'''
 def render(day: date,destination:Path):

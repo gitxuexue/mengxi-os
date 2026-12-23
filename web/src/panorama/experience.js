@@ -6,12 +6,14 @@ import {
   unmountPanorama,
 } from "./panorama.js";
 
+import { readingNote } from "../journey/reading-note.js";
+
 const sessions = new WeakMap();
 const PAGE_SIZE = 18;
 const regions = [
   {
     id: "strategy",
-    icon: "map",
+    icon: "court",
     feature: "MX001",
     zh: ["庙堂与市井", "从宫门钟鼓到坊间茶税，制度如何塑造大宋人的日常？"],
     en: [
@@ -21,7 +23,7 @@ const regions = [
   },
   {
     id: "theater",
-    icon: "quill",
+    icon: "scholar",
     feature: "MX152",
     zh: [
       "风骨与人情",
@@ -34,7 +36,7 @@ const regions = [
   },
   {
     id: "artifact",
-    icon: "workshop",
+    icon: "vase",
     feature: "MX279",
     zh: [
       "丹青与百工",
@@ -47,7 +49,7 @@ const regions = [
   },
   {
     id: "audio",
-    icon: "lantern",
+    icon: "guqin",
     feature: "MX547",
     zh: [
       "钟磬与乐律",
@@ -60,7 +62,7 @@ const regions = [
   },
   {
     id: "scilab",
-    icon: "workshop",
+    icon: "armillary",
     feature: "MX309",
     zh: [
       "星辰与格物",
@@ -73,7 +75,7 @@ const regions = [
   },
   {
     id: "atlas",
-    icon: "map",
+    icon: "landscape",
     feature: "MX425",
     zh: ["山河与物产", "盐池、边地行旅和奇异的动植物，拼成沈括所见的山河。"],
     en: [
@@ -83,7 +85,7 @@ const regions = [
   },
   {
     id: "court",
-    icon: "book",
+    icon: "canon",
     feature: "MX045",
     zh: [
       "典籍与辨证",
@@ -169,7 +171,16 @@ const esc = (v) =>
   );
 const text = (s, a, b) => (s.language === "en" ? b : a);
 const art = (icon, cls = "ex-icon") =>
-  '<img class="' + cls + '" src="./assets/journey-' + icon + '.svg" alt="">';
+  '<img class="' + cls + '" src="./assets/illustrations/' + icon +
+  '.webp" alt="" width="224" height="224" loading="lazy" decoding="async">';
+const topicArt = Object.freeze({
+  capital: "court", exam: "scholar", government: "seal", law: "quill",
+  trade: "balance", print: "lab-printing", light: "lab-pinhole", sky: "armillary",
+  calendar: "hours", math: "lab-segment", river: "lab-waterlock", mountains: "landscape",
+  compass: "lab-compass", craft: "workshop", sound: "guqin", paint: "scroll",
+  poetry: "book", scholar: "scholar", humor: "lantern", mystery: "lab-moon",
+  nature: "lab-erosion", medicine: "balance", table: "vase", continuation: "canon",
+});
 const entryTitle = (s, id) => s.readings[s.language]?.[id]?.title ?? id;
 const sectionName = (s, e) =>
   text(
@@ -266,8 +277,9 @@ function mountLayout(s) {
         '<button class="ex-topic-card" data-ex-action="topic" data-id="' +
         esc(tr.id) +
         '"><span class="ex-topic-index">' +
-        String(i + 1).padStart(2, "0") +
-        '</span><span class="ex-topic-body"><strong>' +
+        art(topicArt[tr.id] || "book", "ex-topic-icon") +
+        "<small>" + String(i + 1).padStart(2, "0") +
+        '</small></span><span class="ex-topic-body"><strong>' +
         esc(trailName(s, tr)) +
         "</strong><small>" +
         esc(trailDescription(s, tr)) +
@@ -459,7 +471,9 @@ function renderResults(s) {
             esc(e.source_url) +
             '" target="_blank" rel="noopener noreferrer">' +
             t("原典出处", "Source edition") +
-            " ↗</a></details></div></details>"
+            " ↗</a></details>" +
+            readingNote(reading, s.language) +
+            "</div></details>"
           );
         })
         .join("")

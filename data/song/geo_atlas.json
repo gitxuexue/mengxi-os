@@ -7,8 +7,8 @@
         "en": "Shen Kuo’s life"
       },
       "description": {
-        "zh": "按传记顺序展示生平地点；非实际道路复原。",
-        "en": "Biographical stations in sequence, not reconstructed paths."
+        "zh": "沿传记中的地点随沈括一生漫游。",
+        "en": "Follow the places recorded in Shen's biography."
       }
     },
     {
@@ -18,8 +18,8 @@
         "en": "Science and crafts"
       },
       "description": {
-        "zh": "水利、陶瓷、冶炼与自然观察。",
-        "en": "Water engineering, ceramics, metallurgy and natural observation."
+        "zh": "由水利、陶瓷、矿冶走近宋人的百工与自然知识。",
+        "en": "Explore Song crafts and natural observations through waterways, ceramics and metallurgy."
       }
     },
     {
@@ -29,8 +29,8 @@
         "en": "Economy and transport"
       },
       "description": {
-        "zh": "古代都市、运河与海港区域；不绘精确航线。",
-        "en": "Historic cities, canals and port regions, not precise shipping routes."
+        "zh": "循古代都市、运河和海港，看看商贸与交通怎样连接各地。",
+        "en": "Explore how historic cities, canals and ports connected commerce and travel."
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Dream Pool Essays places"
       },
       "description": {
-        "zh": "正文明确地名的文字命中；不保证每次同名指代一致。",
-        "en": "Explicit text matches; historical names may be ambiguous."
+        "zh": "从《梦溪笔谈》中的地名进入各篇故事。",
+        "en": "Enter the essays through the place names Shen recorded."
       }
     }
   ],
@@ -60,8 +60,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括家族籍贯，南宋临安都城所在地区；西湖也是长期人工维护的文化景观。",
-        "en": "Shen Kuo's family origin; later the region of Southern Song capital Lin'an and its managed West Lake landscape."
+        "zh": "此处是沈括家族的故乡。后来南宋定都临安，西湖与城郭共同见证了杭州的千年变迁。",
+        "en": "This was Shen Kuo's ancestral home. Later the Southern Song made Lin'an its capital, with West Lake and the city witnessing Hangzhou's long history."
       },
       "source": "mengxi",
       "period": {
@@ -96,8 +96,8 @@
         "shen"
       ],
       "description": {
-        "zh": "沈括早期任主簿的县邑。",
-        "en": "County where Shen served as registrar early in his career."
+        "zh": "初入仕途的沈括曾在沭阳任主簿，这也是追寻他一生行迹的早期一站。",
+        "en": "Early in his official career, Shen served as registrar in Shuyang, one of the first stops in his long public life."
       },
       "source": "songshi",
       "period": {
@@ -122,8 +122,8 @@
         "essays"
       ],
       "description": {
-        "zh": "江淮运河节点；沈括还追记唐代扬州旧城与富盛景象。",
-        "en": "A Yangzhou canal hub; Shen recalled the prosperity and old city of Tang Yangzhou."
+        "zh": "江淮运河往来舟船汇聚扬州，沈括在笔谈中也追记唐时旧城和昔日繁华。",
+        "en": "Yangzhou stood amid busy traffic on the Jiang-Huai canals. Shen also recalled the old Tang city and its prosperity."
       },
       "source": "mengxi",
       "period": {
@@ -153,8 +153,8 @@
         "essays"
       ],
       "description": {
-        "zh": "北宋国都，汴河舟运以及司天、翰林等官署聚集。",
-        "en": "Northern Song capital, Bian River traffic and court institutions including astronomical and literary offices."
+        "zh": "北宋京师，汴河舟船来往，宫阙与翰林、司天诸官署相聚。阅读梦溪，常会再见这里的朝堂与市井。",
+        "en": "The Northern Song capital brought together Bian River traffic, the palace, Hanlin scholars and astronomical offices. Its streets and court recur throughout the Dream Pool Essays."
       },
       "source": "tokyo1",
       "period": {
@@ -213,8 +213,8 @@
         "essays"
       ],
       "description": {
-        "zh": "北宋河北重要行政中心之一；作为沈括河北任事背景区域展示，不指认具体驻地。",
-        "en": "An important Hebei administrative centre; regional context for Shen's Hebei service, not an identified station."
+        "zh": "河北的重要行政中心，大名府也为读者了解沈括在河北任事时所处的地方背景提供线索。",
+        "en": "An important administrative centre in Hebei, Daming provides regional context for Shen's service in the north."
       },
       "source": "songshi",
       "period": {
@@ -241,8 +241,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括曾任宣州知州，江南文化地理的一处生平节点。",
-        "en": "Shen served as governor of Xuanzhou, a biographical station in Jiangnan."
+        "zh": "江南宣州是沈括曾任知州的地方，也是了解他为官历程的一个坐标。",
+        "en": "Xuanzhou in Jiangnan was a place where Shen served as prefect, a marker of his public career."
       },
       "source": "songshi",
       "period": {
@@ -269,8 +269,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括在此地区任职，记述石油及其烟墨。",
-        "en": "Shen served in the area and recorded petroleum and carbon-black ink."
+        "zh": "沈括任职延州时留意到当地石油，还记下用烟制墨的见闻。",
+        "en": "While serving in Yanzhou, Shen noticed local petroleum and described producing ink from its soot."
       },
       "source": "mengxi",
       "period": {
@@ -305,8 +305,8 @@
         "shen"
       ],
       "description": {
-        "zh": "沈括后期被贬为筠州团练副使；此处标记官职所在区域，非确认个人行程。",
-        "en": "Shen was demoted to a nominal Junzhou post; the marker indicates the office region, not a verified personal route."
+        "zh": "沈括后期受贬，官职被降为筠州团练副使。筠州的名字也进入了这段人生经历的记录。",
+        "en": "Late in his career, Shen was demoted to a post associated with Junzhou. The name marks this episode in his official life."
       },
       "source": "songshi",
       "period": {
@@ -329,8 +329,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括晚年居润州，梦溪园与《梦溪笔谈》的写作密切相关。",
-        "en": "Shen resided in Runzhou late in life; Dream Brook Garden is associated with composition of his essays."
+        "zh": "润州梦溪园，是沈括晚年安居之地。《梦溪笔谈》的书名和书中许多回忆，都让人想到这里。",
+        "en": "Runzhou's Dream Pool Garden was Shen's home in his later years. The book's title and many recollections evoke this place."
       },
       "source": "mengxi",
       "period": {
@@ -362,8 +362,8 @@
         "essays"
       ],
       "description": {
-        "zh": "磁州窑系以白地黑花等民间陶瓷著名，此点为区域中心。",
-        "en": "The Cizhou ceramics tradition is known for painted wares; regional marker."
+        "zh": "磁州窑系瓷器尤以白地黑花著名，一件件日用器物让人窥见宋代民窑的生机。",
+        "en": "Cizhou-type pottery is particularly known for dark decoration on a white ground, reflecting the liveliness of everyday kiln traditions."
       },
       "source": "porcelain",
       "period": {
@@ -389,8 +389,8 @@
         "essays"
       ],
       "description": {
-        "zh": "通航水利的著名案例；沈括记述复闸技术。",
-        "en": "An important water-transport case; Shen describes a double-lock arrangement."
+        "zh": "往来真州的船只过去越堰费力，复闸的出现使漕运更便利。沈括特地写下这段水工见闻。",
+        "en": "Boats once struggled to pass barriers near Zhenzhou. Double locks made transport easier, an achievement Shen recorded."
       },
       "source": "mengxi",
       "period": {
@@ -416,8 +416,8 @@
         "essays"
       ],
       "description": {
-        "zh": "铅山在宋代矿冶生产史中重要；点位是现代县城近似中心。",
-        "en": "Yanshan figures in Song mining and metallurgy; the point approximates the modern county seat."
+        "zh": "信州铅山是宋代矿冶的重要区域。沈括提到当地苦泉等物质变化，颇值得与当地生产史参读。",
+        "en": "Qianshan in Xinzhou was an important mineral-working district. Shen's remarks on its mineral-rich springs can be read alongside its production history."
       },
       "source": "mengxi",
       "period": {
@@ -443,8 +443,8 @@
         "essays"
       ],
       "description": {
-        "zh": "汝瓷窑场区域；天青釉器物尤具代表性，窑址不等于现代市中心。",
-        "en": "Region associated with Ru ware celadons; marker is not a kiln excavation location."
+        "zh": "汝州一带的汝瓷以淡雅天青釉令人神往。窑场遗址与传世器物是认识汝窑的两条线索。",
+        "en": "Ru ware from this region is admired for its gentle blue-green glaze. Kiln sites and surviving vessels offer complementary ways to understand it."
       },
       "source": "porcelain",
       "period": {
@@ -469,8 +469,8 @@
         "essays"
       ],
       "description": {
-        "zh": "定窑区域以白釉瓷著名，点位在曲阳附近。",
-        "en": "Ding ware region known for ivory-white glazed ceramics; approximate Quyang vicinity."
+        "zh": "曲阳附近定窑产区的白瓷，常以温润白釉和简洁器形见长。",
+        "en": "White wares from the Ding kiln region near Quyang are known for their warm glaze and restrained shapes."
       },
       "source": "porcelain",
       "period": {
@@ -493,8 +493,8 @@
         "industry"
       ],
       "description": {
-        "zh": "钧窑相关产区；具体器物年代有讨论，不以一朝一窑概括所有作品。",
-        "en": "Region associated with Jun wares; dating of individual objects remains debated."
+        "zh": "禹州一带是钧瓷产区。蓝紫交融的釉色引人细看，存世器物的年代与窑址也一直为研究者所关注。",
+        "en": "Yuzhou was associated with Jun wares. Their blended blue-purple glazes reward close viewing, while vessel dates and kiln sites remain subjects of research."
       },
       "source": "porcelain",
       "period": {
@@ -516,8 +516,8 @@
         "trade"
       ],
       "description": {
-        "zh": "宋代青白瓷重要生产地，景德年号与镇名传统有关联。",
-        "en": "An important Song production centre for qingbai porcelains, traditionally linked by name to the Jingde reign."
+        "zh": "宋代景德镇是青白瓷的重要生产地。它的镇名又令人联想到宋真宗景德年号的历史传统。",
+        "en": "Song-era Jingdezhen was an important source of bluish-white porcelain. Its name is traditionally associated with Zhenzong's Jingde reign title."
       },
       "source": "porcelain",
       "period": {
@@ -540,8 +540,8 @@
         "essays"
       ],
       "description": {
-        "zh": "建盏与宋代点茶文化相连，黑釉茶盏是代表器物。",
-        "en": "Jian tea bowls relate to Song whisked-tea culture; black-glazed vessels are characteristic."
+        "zh": "一只深釉建盏，便可让人想到宋人的点茶日常；建州茶叶及茶具往往可以相互参读。",
+        "en": "A dark-glazed Jian tea bowl evokes Song tea culture. Tea and vessel traditions from Jianzhou illuminate one another."
       },
       "source": "porcelain",
       "period": {
@@ -573,8 +573,8 @@
         "trade"
       ],
       "description": {
-        "zh": "南宋至元青瓷重要产区，产品流通于海上贸易网络。",
-        "en": "A major Southern Song and Yuan celadon region with maritime distribution."
+        "zh": "南宋至元，龙泉青瓷声名渐盛，经水陆贸易流通远方，留下了丰富的传世器物。",
+        "en": "From the Southern Song to the Yuan, Longquan celadon gained distinction and circulated through broad trading networks."
       },
       "source": "porcelain",
       "period": {
@@ -596,8 +596,8 @@
         "trade"
       ],
       "description": {
-        "zh": "泉州腹地陶瓷产地；相关产品参与海洋商贸。",
-        "en": "A ceramic-producing hinterland of Quanzhou, linked to maritime trade."
+        "zh": "泉州腹地德化也是陶瓷产区，瓷器与港口贸易相连，可以由窑场一路想到宋元海洋商贸。",
+        "en": "Dehua, inland from Quanzhou, links ceramic production with the port's maritime commerce."
       },
       "source": "quanzhou",
       "period": {
@@ -619,8 +619,8 @@
         "essays"
       ],
       "description": {
-        "zh": "四川商品经济和交子纸币制度的重要中心。",
-        "en": "An important centre of Sichuan commerce and the jiaozi paper currency system."
+        "zh": "宋时成都商品经济活跃，交子纸币制度的兴起尤其值得留意。",
+        "en": "Song Chengdu's lively commerce was closely associated with the rise of jiaozi paper currency."
       },
       "source": "songshi",
       "period": {
@@ -660,8 +660,8 @@
         "essays"
       ],
       "description": {
-        "zh": "宋代重要海外贸易港及市舶管理中心。",
-        "en": "A major Song maritime trade port and customs administration centre."
+        "zh": "广州是宋代海外贸易的重要港口，市舶管理也体现国家与远海商贸的联系。",
+        "en": "Guangzhou was a major port for Song overseas trade, where maritime administration connected the state with seaborne commerce."
       },
       "source": "songshi",
       "period": {
@@ -691,8 +691,8 @@
         "essays"
       ],
       "description": {
-        "zh": "宋元世界海洋商贸中心，港口、桥梁、窑场及宗教遗存见证跨地域交流。",
-        "en": "Song–Yuan maritime emporium; docks, bridges, kilns and religious sites witness intercultural exchange."
+        "zh": "从港口到桥梁、窑场与宗教遗迹，泉州保存了宋元海洋商贸和诸方交流的丰富见证。",
+        "en": "Quanzhou's port, bridges, kilns and religious remains preserve rich traces of Song-Yuan maritime trade and cultural encounters."
       },
       "source": "quanzhou",
       "period": {
@@ -717,8 +717,8 @@
         "essays"
       ],
       "description": {
-        "zh": "东海商业港口，与海外交流密切。",
-        "en": "An East China Sea commercial port with extensive overseas exchange."
+        "zh": "明州面向东海，商船与域外交流为这座港城的历史增添了许多远方色彩。",
+        "en": "Mingzhou faced the East China Sea, its history enriched by seaborne trade and overseas contacts."
       },
       "source": "songshi",
       "period": {
@@ -742,8 +742,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括在太行山崖记录海生贝壳痕迹；标记为山脉中段示意。",
-        "en": "Shen noted marine shells in Taihang cliffs; the marker represents the range's central section."
+        "zh": "沈括北行太行，在岩壁中见到古时海生贝壳，借此追想山川在漫长岁月中的变迁。",
+        "en": "Travelling north along the Taihang Mountains, Shen saw marine shells in rock faces and considered the slow transformation of landscapes."
       },
       "source": "mengxi",
       "period": {
@@ -768,8 +768,8 @@
         "essays"
       ],
       "description": {
-        "zh": "沈括依据山峰和峡谷形态讨论流水侵蚀。",
-        "en": "Shen discussed water erosion from the forms of peaks and ravines."
+        "zh": "面对雁荡山的深谷峭壁，沈括思索流水长久冲刷的作用，留下著名的山水观察。",
+        "en": "The ravines and steep walls of Yandang led Shen to consider the long-term work of flowing water."
       },
       "source": "mengxi",
       "period": {
@@ -794,8 +794,8 @@
         "essays"
       ],
       "description": {
-        "zh": "《梦溪笔谈》载登州海市现象与巨嵎山景致。",
-        "en": "The essays record mirages at sea and landscapes around Dengzhou."
+        "zh": "登州近海，沈括记过海市浮现的奇景，也记过巨嵎山岩石坠海的异闻。",
+        "en": "Near the sea at Dengzhou, Shen recorded mirage-like sights and tales of cliffs falling into the waves."
       },
       "source": "mengxi",
       "period": {
@@ -820,8 +820,8 @@
         "essays"
       ],
       "description": {
-        "zh": "北宋西京、名园与士人文化的重要城市。",
-        "en": "Northern Song Western Capital, famous for gardens and literati culture."
+        "zh": "北宋西京洛阳，名园与士人的聚会给这座古城留下了不少文艺记忆。",
+        "en": "Luoyang, the Northern Song western capital, was famed for its gardens and scholarly gatherings."
       },
       "source": "songshi",
       "period": {
@@ -848,8 +848,8 @@
         "essays"
       ],
       "description": {
-        "zh": "江南商业与手工业城市，毗邻水运网络。",
-        "en": "A Jiangnan city of commerce and crafts, connected to waterways."
+        "zh": "苏州的市镇、手工业和水网联系紧密，沿河舟船是江南商贸生活的重要一景。",
+        "en": "Suzhou's markets and crafts were linked to its waterside network, a distinctive feature of Jiangnan commerce."
       },
       "source": "songshi",
       "period": {
@@ -880,8 +880,8 @@
         "essays"
       ],
       "description": {
-        "zh": "太湖流域农业、丝织和文人活动区域。",
-        "en": "An agricultural, silk-producing and literary region near Lake Tai."
+        "zh": "太湖之滨的湖州，有农业、丝织与文士往来的江南风貌。",
+        "en": "On the shores of Lake Tai, Huzhou brought together farming, silk production and literary life."
       },
       "source": "songshi",
       "period": {
@@ -905,8 +905,8 @@
         "essays"
       ],
       "description": {
-        "zh": "运河沿线市镇；沈括记及嘉兴僧人道亲。",
-        "en": "Canal-region settlement; Shen records the Jiaxing monk Daoqin."
+        "zh": "秀州在江南运河沿线，沈括笔下提到的嘉兴僧人道亲，也给这处地名添了一则人物逸闻。",
+        "en": "Xiuzhou lay along the Jiangnan canal; Shen's account of the Jiaxing monk Daoqin gives the place a personal connection."
       },
       "source": "mengxi",
       "period": {
@@ -933,8 +933,8 @@
         "essays"
       ],
       "description": {
-        "zh": "江南运河的重要连接点。",
-        "en": "An important Jiangnan canal junction."
+        "zh": "常州居于江南运河之间，是来往江南的重要连接点。",
+        "en": "Changzhou lay on the Jiangnan canal, an important connection in the region's waterways."
       },
       "source": "songshi",
       "period": {
@@ -960,8 +960,8 @@
         "essays"
       ],
       "description": {
-        "zh": "长江南岸重要都市，王安石晚年居江宁；南宋建康地位重要。",
-        "en": "A major Yangtze city; Wang Anshi retired to Jiangning, later important as Southern Song Jiankang."
+        "zh": "长江南岸的江宁也是王安石晚年居处。到了南宋，建康仍是重要都市。",
+        "en": "Jiangning, south of the Yangtze, was where Wang Anshi spent his later years; Jiankang remained important in the Southern Song."
       },
       "source": "songshi",
       "period": {
@@ -992,8 +992,8 @@
         "essays"
       ],
       "description": {
-        "zh": "江西地区重要行政与水运节点。",
-        "en": "A major administrative and water-transport centre in Jiangxi."
+        "zh": "江西洪州是区域行政中心，也是来往河湖水路的重要一站。",
+        "en": "Hongzhou was a regional administrative centre and a waypoint on Jiangxi's connected waterways."
       },
       "source": "songshi",
       "period": {
@@ -1020,8 +1020,8 @@
         "essays"
       ],
       "description": {
-        "zh": "长江中游的重要古代城址和区域交通中心。",
-        "en": "A historic city and transport centre on the middle Yangtze."
+        "zh": "鄂州坐落长江中游，武昌一带的古城址与水路相连，在区域交通中占有重要位置。",
+        "en": "Ezhou lay on the middle Yangtze; the Wuchang region's old settlements were linked to important waterways."
       },
       "source": "songshi",
       "period": {
@@ -1047,8 +1047,8 @@
         "essays"
       ],
       "description": {
-        "zh": "荆湖北路的重要城市，连通中游江汉地区。",
-        "en": "A major Jinghu Northern administrative city connecting the Jianghan basin."
+        "zh": "江陵府通连江汉水域，舟车往来使它成为荆湖北路的重要城市。",
+        "en": "Jiangling connected the Yangtze-Han waterways and was an important city in Jinghu North."
       },
       "source": "songshi",
       "period": {
@@ -1074,8 +1074,8 @@
         "essays"
       ],
       "description": {
-        "zh": "汉水地区的重要城市；南宋晚期成为重大政治历史事件发生地。",
-        "en": "An important Han River city and site of major late Southern Song events."
+        "zh": "襄阳地处汉水一带，是往来南北的重要城市，也在南宋晚期的历史中占有重要位置。",
+        "en": "Xiangyang stood on the Han River and played a significant role in the later Southern Song."
       },
       "source": "songshi",
       "period": {
@@ -1099,8 +1099,8 @@
         "essays"
       ],
       "description": {
-        "zh": "河东重镇，是理解北宋北方地理的地理参照。",
-        "en": "A major Hedong city and geographical reference for northern Song China."
+        "zh": "河东太原是北方历史地理中的重要城市，与沈括笔下诸多北地地名相映。",
+        "en": "Taiyuan was a prominent city of Hedong and an important reference for Northern Song geography."
       },
       "source": "songshi",
       "period": {
@@ -1127,8 +1127,8 @@
         "essays"
       ],
       "description": {
-        "zh": "关中重要历史都市，《梦溪笔谈》中多涉及长安往事。",
-        "en": "Major Guanzhong historical city; Shen discusses historical Chang'an."
+        "zh": "梦溪书中屡次提及长安旧事，京兆府所在的关中也是理解唐宋历史记忆的一处坐标。",
+        "en": "Shen often recalled stories of Chang'an. The Guanzhong region around Jingzhao connects Tang and Song historical memory."
       },
       "source": "songshi",
       "period": {
@@ -1158,8 +1158,8 @@
         "essays"
       ],
       "description": {
-        "zh": "黄河东岸重要历史渡口区域；点为蒲州近似位置。",
-        "en": "Historic Yellow River crossing region; marker approximates Puzhou."
+        "zh": "河中府近黄河东岸古渡，唐诗里的鹳雀楼景色也使这一带别有诗意。",
+        "en": "Hezhong stood on a historic Yellow River crossing region, also remembered through poetry about the Stork Tower."
       },
       "source": "songshi",
       "period": {
@@ -1186,8 +1186,8 @@
         "essays"
       ],
       "description": {
-        "zh": "赵州桥所在地区，早于宋代建造而延续使用，体现长期工程传统。",
-        "en": "Home region of the Zhaozhou Bridge, constructed before Song and used over centuries."
+        "zh": "赵州桥在宋代以前已经建成，历经岁月仍然使用，诉说着古代水陆工程的绵长历史。",
+        "en": "The Zhaozhou Bridge predates the Song and continued in use, a witness to long-lived engineering traditions."
       },
       "source": "chgis",
       "period": {
@@ -1210,8 +1210,8 @@
         "industry"
       ],
       "description": {
-        "zh": "河北南部传统行政区域，韩琦故里与士人活动背景。",
-        "en": "Historic southern Hebei administrative area, connected with Han Qi's life."
+        "zh": "相州是韩琦故里，亦可从这里追想北宋河北南部的士人风貌。",
+        "en": "Xiangzhou was Han Qi's home region and offers context for scholarly life in southern Hebei."
       },
       "source": "songshi",
       "period": {
@@ -1233,8 +1233,8 @@
         "essays"
       ],
       "description": {
-        "zh": "苏轼曾知徐州；黄河与运河区域水文多变。",
-        "en": "Su Shi served as governor of Xuzhou, in a shifting river and canal landscape."
+        "zh": "苏轼曾任徐州知州；黄河与运河之间不断变化的水文，也伴随这座城市的历史。",
+        "en": "Su Shi served as prefect of Xuzhou, a city shaped by changing waters between the Yellow River and canal region."
       },
       "source": "songshi",
       "period": {
@@ -1258,8 +1258,8 @@
         "essays"
       ],
       "description": {
-        "zh": "淮河与运河相接地区的交通贸易中心。",
-        "en": "A transport and trading centre near the Huai River and canal system."
+        "zh": "淮河与运河相接处的楚州，往来舟船让此地成为淮扬交通与商贸中的重要地点。",
+        "en": "Chuzhou stood near the meeting of the Huai and the canal, a significant point for travel and commerce."
       },
       "source": "canal",
       "period": {
@@ -1283,8 +1283,8 @@
         "essays"
       ],
       "description": {
-        "zh": "欧阳修晚年退居相关地区；毗邻淮河流域。",
-        "en": "Associated with Ouyang Xiu's retirement and the Huai basin."
+        "zh": "想到颍州，便会想到欧阳修晚年的归隐。淮河流域的山水与士人生活，在这里相互映照。",
+        "en": "Yingzhou recalls Ouyang Xiu's later retirement, linking scholarly life to the landscapes of the Huai River basin."
       },
       "source": "songshi",
       "period": {
@@ -1309,8 +1309,8 @@
         "essays"
       ],
       "description": {
-        "zh": "福建地区重要行政、港贸与生产中心。",
-        "en": "An administrative, port-commercial and production centre in Fujian."
+        "zh": "福建福州是地方行政、海上往来和各类物产生产的重要中心。",
+        "en": "Fuzhou was an important centre of Fujian administration, maritime contacts and production."
       },
       "source": "songshi",
       "period": {
@@ -1338,8 +1338,8 @@
         "essays"
       ],
       "description": {
-        "zh": "新安一带文房制造和山地贸易区域，歙州后改徽州。",
-        "en": "Xin'an region of stationery crafts and mountain trade; Shezhou was later renamed Huizhou."
+        "zh": "新安山地物产与文房工艺相连。歙州后来改名徽州，旧地新名可帮助辨识不同时代的记录。",
+        "en": "Xin'an's mountain products were linked with scholars' tools. Shezhou later became Huizhou, a name change worth noting in old records."
       },
       "source": "songshi",
       "period": {
@@ -1364,8 +1364,8 @@
         "essays"
       ],
       "description": {
-        "zh": "五代至北宋政区演变中的荆南水陆交通区域，非独立精确城址。",
-        "en": "Jingnan transport region affected by Five Dynasties and Song administrative change; not a separate exact city."
+        "zh": "荆南一带处于水陆往来之地，五代到北宋之间的政区变迁也使这一旧称具有历史意味。",
+        "en": "The Jingnan region linked river and land routes; its name recalls administrative changes from the Five Dynasties to the Northern Song."
       },
       "source": "songshi",
       "period": {
@@ -1391,8 +1391,8 @@
         "essays"
       ],
       "description": {
-        "zh": "《梦溪笔谈》茶法所及蕲口区域，连入长江与茶叶经营网络。",
-        "en": "Qikou area mentioned in Shen's tea-policy discussion and linked with Yangtze trade."
+        "zh": "蕲州及蕲口一带见于沈括茶法笔记，又与长江水路和茶叶经营连在一起。",
+        "en": "Qizhou and Qikou appear in Shen's notes on tea policy, linked to Yangtze transport and tea commerce."
       },
       "source": "mengxi",
       "period": {
@@ -1416,8 +1416,8 @@
     "run"
   ],
   "note": {
-    "zh": "历史地名对应现代区域中心的近似坐标，不用于复原行政边界、窑址位置或实际行程。地名链接为古文文字匹配；同名及泛称须结合上下文。",
-    "en": "Approximate present-day regional reference points; not reconstructed boundaries, kiln excavation locations or actual routes. Literal name matches require attention to homonymy and context."
+    "zh": "地图以现代区域中心近似标记古地名，行迹、疆界及遗址详况须另查史料；同名地名可回读原文辨认。",
+    "en": "Historical names are shown at approximate modern regional centres; consult specialised maps for historical routes, boundaries and sites."
   },
   "sources": [
     {

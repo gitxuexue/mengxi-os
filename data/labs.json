@@ -6,7 +6,7 @@
     "entries": [
       "MX309"
     ],
-    "description": "比较排版一次后重复印刷的理想耗时；速度参数为教学假设。",
+    "description": "印一次与印百次，需要花多少工夫？试算排版完成后的重复印刷时间。",
     "formula": "T = t_set + n × t_copy",
     "params": [
       {
@@ -53,16 +53,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "毕昇用重复利用的字印与交替准备的铁版提升大批量印书效率。",
-        "en": "Bi Sheng reused individual type and alternated prepared plates for long print runs."
+        "zh": "毕昇把字印拆开、反复使用。印这一版时，另一块铁版已经可以准备下一页。",
+        "en": "Bi Sheng reused individual types and prepared the next plate while the current one was printing."
       },
       "principle": {
-        "zh": "以案例参数演示理想流水线，与单版串行的耗时对比。",
-        "en": "Compare hypothetical two-plate pipelining and serial production."
+        "zh": "调整印数与每份用时，看看排版工夫如何分摊到一册册书中。",
+        "en": "Change the print run and time per copy to see how setting type is shared across the finished books."
       },
       "limitations": {
-        "zh": "现代假设时间；不复刻古版设备。",
-        "en": "Teaching timings, not a reconstruction of the historic press."
+        "zh": "此处以设定的印刷用时作理想估算。",
+        "en": "The model uses illustrative printing times."
       }
     }
   },
@@ -73,7 +73,7 @@
     "entries": [
       "MX440"
     ],
-    "description": "移动地理航向和磁偏角；磁偏角取东偏为正的约定。",
+    "description": "真南方与磁针所指的南方，究竟相差多少？",
     "formula": "磁航向 = (真航向 − D) mod 360°",
     "params": [
       {
@@ -106,16 +106,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括注意到指南针常微偏东，并比较四种支承方式。",
-        "en": "Shen noted needles often deviated from due south and discussed four supports."
+        "zh": "沈括观察到，浮着或悬着的磁针往往并不正指南方，还比较了不同的承托方式。",
+        "en": "Shen noticed that a floating or suspended magnetic needle often missed true south, and he compared ways of supporting it."
       },
       "principle": {
-        "zh": "对比真方向与磁方向，并查看不同理想阻尼。",
-        "en": "Compare true and magnetic headings with illustrative damping."
+        "zh": "转动方向盘，改变磁偏角，再看看几种承托方式下针尖如何摆动。",
+        "en": "Turn the dial and change the declination; compare how the needle swings with different supports."
       },
       "limitations": {
-        "zh": "四种阻尼参数为绘图假设；不估算北宋精确磁偏角。",
-        "en": "Damping values are illustrative; no precise Song-era declination is claimed."
+        "zh": "东偏记为正。阻尼为示意设定，北宋当地的实际偏角不在此推算。",
+        "en": "East is positive. Damping is illustrative; this does not calculate actual Song-era declination."
       }
     }
   },
@@ -126,7 +126,7 @@
     "entries": [
       "MX045"
     ],
-    "description": "以相似三角形展示中央小孔的倒像，忽略衍射。",
+    "description": "光穿过小孔为何会倒立成像？把物体移动远近试一试。",
     "formula": "h′ = −h × v/u",
     "params": [
       {
@@ -173,16 +173,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括讨论小孔倒影及凹面镜距离改变时像的正倒。",
-        "en": "Shen explained inverted pinhole images and the distance-dependent reversal in a concave mirror."
+        "zh": "沈括留意到，小孔的倒影以及凹面镜中图像的正倒，都与物体的位置有关。",
+        "en": "Shen observed that images in a pinhole and a concave mirror changed with the object's position."
       },
       "principle": {
-        "zh": "切换真实几何小孔与近轴反射示意，观察焦点两侧实像、虚像的符号。",
-        "en": "Compare geometric pinhole rays and paraxial mirror rays, including real and virtual images across the focal plane."
+        "zh": "切换小孔与凹面镜，沿光线寻找成像处，留意焦点前后影像如何翻转。",
+        "en": "Switch between pinhole and mirror, follow the light rays, and watch the image reverse across the focal point."
       },
       "limitations": {
-        "zh": "理想几何、忽略衍射与球差；镜面焦距是图解固定值。",
-        "en": "Ideal geometry ignores diffraction and spherical aberration; the mirror focus is illustrative."
+        "zh": "按理想几何绘制，略去衍射与球差。",
+        "en": "Ideal geometric rays; diffraction and spherical aberration are omitted."
       }
     }
   },
@@ -193,7 +193,7 @@
     "entries": [
       "MX131"
     ],
-    "description": "用朔望周期上的相位角估计明亮面积占比。",
+    "description": "同一轮月亮，为何时圆时缺？沿一个朔望周期看月面的明暗。",
     "formula": "f = (1 − cos(2πd/29.53059))/2",
     "params": [
       {
@@ -222,16 +222,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括通过比喻说明月面受太阳照射，盈亏取决于相对位置。",
-        "en": "Shen explained lunar phases using sunlight and the relative position of the Moon."
+        "zh": "沈括用比喻解释月亮的明暗：太阳始终照亮月球一半，人们所见的亮面却随位置而变。",
+        "en": "Shen explained the phases through sunlight: the Sun illuminates half the Moon, but the visible fraction changes with position."
       },
       "principle": {
-        "zh": "显示地月视角的亮面变化；对照周期曲线。",
-        "en": "See illuminated fraction and the associated cycle curve."
+        "zh": "拖动日期，比较月亮的位置、亮面以及曲线的变化。",
+        "en": "Move through the dates and relate the Moon's position to the illuminated fraction and phase curve."
       },
       "limitations": {
-        "zh": "均匀朔望周期，忽略月球轨道摄动。",
-        "en": "Uniform synodic model; ignores orbital perturbations."
+        "zh": "取平均朔望周期，略去轨道摄动。",
+        "en": "A mean synodic cycle is used; orbital perturbations are omitted."
       }
     }
   },
@@ -242,7 +242,7 @@
     "entries": [
       "MX302"
     ],
-    "description": "正方形层堆叠数目的现代离散示例。",
+    "description": "一层层堆起来的物品，怎样不用逐个数便算清总量？",
     "formula": "S = Σk² = n(n+1)(2n+1)/6",
     "params": [
       {
@@ -266,16 +266,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "隙积术把有空隙的层叠物与实心体积区别开来。",
-        "en": "The interstitial-sum method distinguishes stacked objects from a solid volume."
+        "zh": "沈括谈隙积术，留意堆叠物与实心几何体不同，层间有空隙，计数自然有自己的规律。",
+        "en": "In his interstitial-sum discussion, Shen distinguished the count of stacked objects from the volume of a solid."
       },
       "principle": {
-        "zh": "用等轴测平方层叠和连续积分近似对比逐项求和。",
-        "en": "Compare isometric square stacks and a continuum integral approximation with exact summation."
+        "zh": "增加层数，观察每层平方数，再对比逐层相加与连续近似。",
+        "en": "Build more layers, observe each square count, and compare their sum with the continuous approximation."
       },
       "limitations": {
-        "zh": "本模型从一层开始；原典二至十二的算例另行标明。",
-        "en": "The model starts at one layer; the original example used sizes 2 through 12."
+        "zh": "从一层起算；原典另有二至十二的算例。",
+        "en": "This model begins with one layer; the original also contains the historical worked example."
       }
     }
   },
@@ -286,7 +286,7 @@
     "entries": [
       "MX303"
     ],
-    "description": "用现代圆弓面积解析式观察参数变化，不是沈括近似式的实测。",
+    "description": "已知弦、弓高与圆径，能否由此推出圆弧？",
     "formula": "A = r²(θ − sinθ)/2",
     "params": [
       {
@@ -324,16 +324,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "拆会术讨论由弦、矢与圆径估算弧长的土地丈量问题。",
-        "en": "The circle-division account discusses estimating arc length from chord, rise and diameter."
+        "zh": "沈括论拆会术，把丈量土地时遇到的弧长问题归纳成算术。",
+        "en": "Shen discussed how arc lengths in land measurement could be approached through geometry."
       },
       "principle": {
-        "zh": "比较一项教学近似与精确圆弧长，观察相对误差。",
-        "en": "Compare an illustrative approximation against exact arc length."
+        "zh": "改变弦和弓高，比较圆弧精确长度与近似计算的误差。",
+        "en": "Change the chord and rise to compare exact arc length with its approximation."
       },
       "limitations": {
-        "zh": "古文算例独立列示；教学近似不冒称原术完整复原。",
-        "en": "The worked historical example is separate; the teaching approximation is not asserted as a full reconstruction."
+        "zh": "近似式示例与原文算例并列阅读。",
+        "en": "The illustrative approximation is presented alongside the historical worked example."
       }
     }
   },
@@ -344,7 +344,7 @@
     "entries": [
       "MX424"
     ],
-    "description": "用质量与体积比认识不同材料；数值不代表古代石油实测。",
+    "description": "同样大的一块物体，轻重为何不同？",
     "formula": "ρ = m/V",
     "params": [
       {
@@ -377,16 +377,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括以物质差别和观测来思考自然现象。",
-        "en": "Shen often approached natural phenomena through material differences and observation."
+        "zh": "沈括遇见新奇物产时，常将不同材料的重量、外观与产地相互比较。",
+        "en": "When Shen encountered unusual materials, he often compared their weight, appearance and origin."
       },
       "principle": {
-        "zh": "改变等效质量、体积并比较相对于水的密度。",
-        "en": "Adjust sample mass and volume and compare density to water."
+        "zh": "改变质量或体积，把算出的密度与水的密度相比较。",
+        "en": "Vary mass or volume and compare the resulting density with water."
       },
       "limitations": {
-        "zh": "理想均质样品；不作真实材料鉴定。",
-        "en": "Ideal homogeneous sample, not material identification."
+        "zh": "以质地均匀的理想样品为例。",
+        "en": "The calculation assumes an ideal homogeneous sample."
       }
     }
   },
@@ -397,7 +397,7 @@
     "entries": [
       "MX436"
     ],
-    "description": "常速线性侵蚀作为量级思想实验，现实受岩性、水流等诸多因素影响。",
+    "description": "一道不起眼的水流，日积月累能改变多少山石？",
     "formula": "d = kt",
     "params": [
       {
@@ -430,16 +430,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括用流水作用解释雁荡山的峭壁与深谷。",
-        "en": "Shen argued that flowing water could explain the cliffs and ravines of the Yandang Mountains."
+        "zh": "面对雁荡山的奇峰深谷，沈括想到，是流水长久冲刷，将原有山体一点点剥蚀出来。",
+        "en": "Faced with the peaks and ravines of Yandang, Shen proposed that flowing water had gradually worn away the original mountains."
       },
       "principle": {
-        "zh": "观察线性累计侵蚀与一种示意递减速率曲线。",
-        "en": "Compare linear accumulated erosion and an illustrative declining-rate curve."
+        "zh": "调整时间与示意速率，比较等速侵蚀和逐渐减缓的情形。",
+        "en": "Vary time and the illustrative erosion rate; compare steady and slowing erosion."
       },
       "limitations": {
-        "zh": "非当地实测侵蚀率；不外推真实未来地貌。",
-        "en": "Not measured local erosion rates or a terrain forecast."
+        "zh": "曲线演示时间尺度，速率为设定值。",
+        "en": "The curves illustrate timescales using assumed rates."
       }
     }
   },
@@ -450,7 +450,7 @@
     "entries": [
       "MX214"
     ],
-    "description": "等底面积、无泄漏的两闸室静态混合模型，不是水工设计。",
+    "description": "两座水位不同的闸室连通后，水面如何变化？",
     "formula": "h = (A₁h₁ + A₂h₂)/(A₁+A₂)",
     "params": [
       {
@@ -506,16 +506,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "真州复闸减少船只越堰的劳费并改善漕运。",
-        "en": "The Zhenzhou double lock reduced the labor of moving boats over barriers."
+        "zh": "真州复闸使船只不必费力越堰，为繁忙的漕运省去了许多工夫。",
+        "en": "The Zhenzhou double lock reduced the labour of dragging boats over barriers on the busy transport route."
       },
       "principle": {
-        "zh": "开启图解的闸门，观察守恒条件下两水面趋向平衡。",
-        "en": "Open the schematic gate and see conservation of volume drive levels towards equilibrium."
+        "zh": "打开图中的闸门，观察水分到两室后，水位如何趋于一致。",
+        "en": "Open the schematic gate and watch the chamber levels move towards equilibrium."
       },
       "limitations": {
-        "zh": "理想容积守恒、无真实流场或闸门工程设计。",
-        "en": "Ideal volume conservation, not a real flow-field or lock design."
+        "zh": "两闸室各取固定底面积，假设水量守恒；这里只展示理想水位平衡。",
+        "en": "Each chamber has a fixed base area and water volume is conserved; this illustrates ideal water-level equilibrium."
       }
     }
   },
@@ -526,7 +526,7 @@
     "entries": [
       "MX314"
     ],
-    "description": "刚体简化教学模型，展示重心投影接近支撑边缘的几何关系，不用于施工。",
+    "description": "一座简化模型倾斜时，重心落在哪里才会失去平衡？",
     "formula": "θ = arctan(b/2h)",
     "params": [
       {
@@ -559,16 +559,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "喻皓木工故事涉及结构观察，沈括重视做法和经验。",
-        "en": "The account of Yu Hao illustrates craft knowledge and structural observation."
+        "zh": "沈括记下喻皓解决木塔问题的故事，从中可见宋代匠人对结构稳定的敏锐观察。",
+        "en": "Shen's account of Yu Hao and a wooden pagoda illustrates the keen structural observations of Song builders."
       },
       "principle": {
-        "zh": "绘制理想刚体的重心投影及临界倾角。",
-        "en": "Plot the center-of-mass projection and critical tilt of an ideal rigid body."
+        "zh": "改变倾角，观察重心的竖直投影何时越过支撑边缘。",
+        "en": "Change the angle and watch when the vertical projection of the centre of mass passes the edge of support."
       },
       "limitations": {
-        "zh": "不是建筑安全计算。",
-        "en": "Not a structural safety assessment."
+        "zh": "刚体与平面简化示意，不代替建筑安全评估。",
+        "en": "A simplified rigid body and plane, not a building safety assessment."
       }
     }
   },
@@ -579,7 +579,7 @@
     "entries": [
       "MX547"
     ],
-    "description": "均匀张紧弦的基频模型；网页会合成现代示意音。",
+    "description": "拨一根弦，为什么另一根弦也可能跟着震动？",
     "formula": "f₁ = √(T/μ)/(2L)",
     "params": [
       {
@@ -621,16 +621,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括用纸人观察琴弦应声，描述同音共振。",
-        "en": "Shen observed sympathetic string response using a paper figure."
+        "zh": "沈括借纸人观察琴弦应声，看见两弦同音时产生的共振。",
+        "en": "Shen used a paper figure to observe strings responding to one another at matching pitches."
       },
       "principle": {
-        "zh": "以拨弦合成与简化受迫振动表现音高与共振。",
-        "en": "Listen to synthesized plucks and a simplified driven-oscillator response."
+        "zh": "改变弦长与张力，听听音高变化，再观察小纸人的响应。",
+        "en": "Vary length and tension to hear the pitch change, then watch the paper figure respond."
       },
       "limitations": {
-        "zh": "现代合成音色；非历史古琴复原或真实材料测量。",
-        "en": "Modern synthesized timbre, not a reconstruction of a historical qin."
+        "zh": "均匀理想弦；所听音色由网页合成。",
+        "en": "An ideal uniform string with web-synthesised sound."
       }
     }
   },
@@ -642,7 +642,7 @@
       "MX332",
       "MX045"
     ],
-    "description": "点光源逆平方示意，真实镜面过程另有曲面与反射条件。",
+    "description": "同一盏灯摆得更远，照到的光会减弱多少？",
     "formula": "E = I/r²",
     "params": [
       {
@@ -675,16 +675,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "光影与距离是理解沈括光学观察的一条现代线索。",
-        "en": "Light and distance provide a modern lens for reading Shen’s optical observations."
+        "zh": "沈括笔下有许多光影观察。从光与距离的关系出发，也能领会其中的几何之妙。",
+        "en": "Shen wrote about many effects of light and shadow. The relationship between light and distance offers another way to explore their geometry."
       },
       "principle": {
-        "zh": "对比随距离平方衰减的照度曲线及选中点。",
-        "en": "Compare inverse-square falloff and the selected point."
+        "zh": "移动光源距离，看照度按距离平方反比改变。",
+        "en": "Move the light source and watch illumination diminish with the square of distance."
       },
       "limitations": {
-        "zh": "理想点光源、无遮挡。",
-        "en": "Ideal point source, without obstruction."
+        "zh": "设光源为一点，中间无遮挡。",
+        "en": "An unobstructed point light source is assumed."
       }
     }
   },
@@ -695,7 +695,7 @@
     "entries": [
       "MX556"
     ],
-    "description": "用现代黄经作节气示意：0°春分，每15°一节气。",
+    "description": "太阳走过黄道，四季怎样一节一节更替？",
     "formula": "δ = arcsin(sin ε × sin λ)",
     "params": [
       {
@@ -733,16 +733,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括重视天文观测与四时，区分历法与月相。",
-        "en": "Shen emphasized astronomical observation and the seasons."
+        "zh": "沈括尤其重视天象与历法相合，节候不应只凭月亮的圆缺来划分。",
+        "en": "Shen cared about keeping calendrical reckoning in step with observations of the heavens and seasons."
       },
       "principle": {
-        "zh": "显示黄经和黄赤交角对太阳赤纬的影响。",
-        "en": "Show how longitude and obliquity affect solar declination."
+        "zh": "改变黄经和黄赤交角，观察太阳赤纬以及对应的节气。",
+        "en": "Change the Sun's ecliptic longitude and obliquity to see declination and seasonal markers."
       },
       "limitations": {
-        "zh": "简化天球几何；不产生历史天象复算。",
-        "en": "Simplified celestial geometry, not historical ephemerides."
+        "zh": "以春分为零度，每隔十五度一节气；简化天球演示。",
+        "en": "The spring equinox is zero degrees, with terms every fifteen degrees; simplified celestial geometry."
       }
     }
   },
@@ -753,7 +753,7 @@
     "entries": [
       "MX128"
     ],
-    "description": "以天极为中心画小圆；相位为观测时间的简化示意。",
+    "description": "夜里看北方的星，它真的一动不动吗？",
     "formula": "x=r cosθ, y=r sinθ",
     "params": [
       {
@@ -791,16 +791,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括反复校准窥管，说明极星不等同天极。",
-        "en": "Shen recalibrated the sighting tube and distinguished the pole star from the celestial pole."
+        "zh": "沈括反复校准窥管，发现当时所称的极星并不恰在天极之上。",
+        "en": "Shen repeatedly calibrated his sighting tube and found that the named pole star did not sit exactly at the celestial pole."
       },
       "principle": {
-        "zh": "绘制角半径和相位所定义的星位。",
-        "en": "Plot position using angular radius and phase."
+        "zh": "调整角半径和相位，让星星绕天极画出小圆。",
+        "en": "Adjust the angular radius and phase to follow a star circling the celestial pole."
       },
       "limitations": {
-        "zh": "不复算特定历史历元星位。",
-        "en": "Does not reconstruct stellar positions for a historical epoch."
+        "zh": "星位为几何示意，不计算某个历史日期。",
+        "en": "Illustrative geometry, not a star-position calculation for a historical date."
       }
     }
   },
@@ -811,7 +811,7 @@
     "entries": [
       "MX554"
     ],
-    "description": "用单一半日潮成分演示潮位周期；不可用于实际潮汐预测。",
+    "description": "潮水一涨一落，随时间形成怎样的曲线？",
     "formula": "h = a cos(2πt/12.42)",
     "params": [
       {
@@ -844,16 +844,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "原典观察潮汐与月日运动的关系。",
-        "en": "The source explores tides and motions of the Moon and Sun."
+        "zh": "沈括考察潮水起落，将它们与太阳、月亮的运动联系起来。",
+        "en": "Shen examined rising and falling tides in relation to the movements of the Sun and Moon."
       },
       "principle": {
-        "zh": "理想余弦潮高曲线与选中时刻。",
-        "en": "Idealized cosine tide and selected time."
+        "zh": "拖动时间，观察单一理想潮汐成分如何重复。",
+        "en": "Drag time to see a single idealised tidal component repeat."
       },
       "limitations": {
-        "zh": "单周期单波幅，非实测预报。",
-        "en": "Single ideal period and amplitude, not real tidal prediction."
+        "zh": "只取单一半日潮成分；实际航海需使用专门潮汐预报。",
+        "en": "A single semidiurnal component; navigation requires real tide predictions."
       }
     }
   },
@@ -864,7 +864,7 @@
     "entries": [
       "MX360"
     ],
-    "description": "用斯涅尔定律演示空气入水的折射角，不是真实虹的完整光路。",
+    "description": "一束光穿进水中，其行进方向会怎样改变？",
     "formula": "r = asin(sin i/n)",
     "params": [
       {
@@ -897,16 +897,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括记录虹的观测；现代折射律帮助理解光进入介质。",
-        "en": "Shen recorded a rainbow observation; modern refraction clarifies light entering a medium."
+        "zh": "沈括曾记录彩虹的见闻。今天，可以从一束光进入水滴时的转折，走近虹霓之谜。",
+        "en": "Shen recorded observations of rainbows. Following a light ray as it enters water offers a starting point for exploring them."
       },
       "principle": {
-        "zh": "绘制折射线与法线，比较精确折射和小角近似。",
-        "en": "Trace refraction against the normal and compare Snell’s law with the small-angle approximation."
+        "zh": "改变入射角，观察折射线，并比较精确公式与小角近似。",
+        "en": "Change the angle of incidence and compare the exact refracted ray with the small-angle approximation."
       },
       "limitations": {
-        "zh": "仅单次折射，不完整模拟虹的反射和色散。",
-        "en": "Single refraction only, not the full rainbow process."
+        "zh": "演示入水时的一次折射，完整彩虹还涉及反射与色散。",
+        "en": "This shows one refraction; a complete rainbow also involves reflection and dispersion."
       }
     }
   },
@@ -917,7 +917,7 @@
     "entries": [
       "MX190"
     ],
-    "description": "同一结果可随比较基期有不同增长率；数字仅为教学示例。",
+    "description": "同样增加十贯钱，从不同基数算起，增幅为何相差很大？",
     "formula": "g=(C/B − 1)×100%",
     "params": [
       {
@@ -955,16 +955,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "官政档案常包含数值比较与账目。",
-        "en": "Administrative accounts often involve numerical comparisons and records."
+        "zh": "宋代官政笔记里有许多收支数字。沈括记茶税时也会分列账目、比较不同收入。",
+        "en": "Song administrative essays contain many accounts of income and expenditure. Shen separated categories and compared different sources of revenue."
       },
       "principle": {
-        "zh": "展示基数、变化量及百分比，防止把倍数当增长率。",
-        "en": "Show baseline, change, and percent growth without confusing ratios and increase."
+        "zh": "改变基数与增加量，比较实际差额、倍数和增长百分比。",
+        "en": "Change the starting value and increase to compare the absolute change, ratio and percentage growth."
       },
       "limitations": {
-        "zh": "教学数字非古代物价或军事数据。",
-        "en": "Teaching numbers, not historical prices or military data."
+        "zh": "账目所用数字为算术示例。",
+        "en": "The ledger uses illustrative arithmetic values."
       }
     }
   },
@@ -975,7 +975,7 @@
     "entries": [
       "MX284"
     ],
-    "description": "理想针孔透视的投影高度，用于比较近大远小。",
+    "description": "同样大小的物体，画在近处和远处为何不一样大？",
     "formula": "h′=fH/Z",
     "params": [
       {
@@ -1017,16 +1017,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括批评机械仰画飞檐，指出以大观小的山水画视角。",
-        "en": "Shen criticized mechanically lifting eaves and described landscape painting as viewing the large as small."
+        "zh": "沈括不赞成把山水画仅仅当作眼前一景的复制，他提出以大观小，强调画家对整体空间的经营。",
+        "en": "Shen argued against treating a landscape painting as a simple copy of one view, emphasising how the painter composed the scene as a whole."
       },
       "principle": {
-        "zh": "对比单点投影与多视点图解；突出尺度随距离变化。",
-        "en": "Compare single-view projection with an illustrative multi-view landscape."
+        "zh": "改变物距，比较单点投影与多视点构图中的尺度。",
+        "en": "Adjust distance and compare scale in a single-point projection and a multi-view composition."
       },
       "limitations": {
-        "zh": "不把现代透视方程归为宋代画家。",
-        "en": "Modern projection is not attributed to Song painters."
+        "zh": "以现代几何作为理解古画的参照。",
+        "en": "Modern geometry serves as a reference for appreciating the painting."
       }
     }
   },
@@ -1038,7 +1038,7 @@
       "MX083",
       "MX547"
     ],
-    "description": "用纯五度3:2反复转换并折回同一八度，非宋代乐曲复原。",
+    "description": "同一个音阶，沿五度推算与平均分配十二音有何细微差别？",
     "formula": "f=f₀(3/2)ⁿ / 2ᵏ",
     "params": [
       {
@@ -1076,16 +1076,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "十二律与三分损益是古代音律的重要知识。",
-        "en": "Pitch-standard systems and fifth-based generation mattered in historical tuning."
+        "zh": "古代律吕有三分损益之法，沈括以此考察众多音高之间的关系。",
+        "en": "The historical pitch system generated tones through successive third-reductions and additions; Shen examined these relationships."
       },
       "principle": {
-        "zh": "听辨纯五度堆叠与最近十二平均律音高，实时显示音分差。",
-        "en": "Hear stacked fifths against nearest equal-tempered pitches, with live cents difference."
+        "zh": "听纯五度相生与十二平均律的音高，音分刻度会显示两者之差。",
+        "en": "Listen to fifth-generated pitches and equal temperament; the cents scale shows their difference."
       },
       "limitations": {
-        "zh": "现代基频与合成音色，不固定为某历史标准音。",
-        "en": "Modern reference pitch and synthetic tones, not a historical standard."
+        "zh": "所用基频和音色为现代设定。",
+        "en": "Reference pitch and timbre are modern settings."
       }
     }
   },
@@ -1096,7 +1096,7 @@
     "entries": [
       "MX547"
     ],
-    "description": "两个正弦音近频叠加的包络。",
+    "description": "两个几乎一样高的音同时响，为什么听起来忽强忽弱？",
     "formula": "fbeat=|f₁−f₂|",
     "params": [
       {
@@ -1129,16 +1129,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "琴弦相应启发对声音差异与共振的现代实验。",
-        "en": "Sympathetic strings motivate a modern examination of pitch difference and response."
+        "zh": "琴弦应声的观察，让我们进一步追问音高略有差异时，两种声音如何相遇。",
+        "en": "Shen's observations of answering strings invite a further question: how do sounds with slightly different pitches interact?"
       },
       "principle": {
-        "zh": "两正弦音叠加，真实合成拍频；图解纸人响应。",
-        "en": "Superpose two sine tones, synthesize beats, and illustrate paper-figure response."
+        "zh": "把两个音调得更近或更远，听音量的起伏，看看纸人动画怎样随之响应。",
+        "en": "Move the pitches closer together or farther apart, listen to the changing loudness, and watch the illustrated paper figure respond."
       },
       "limitations": {
-        "zh": "理想叠加与动画，并非实物实验。",
-        "en": "Ideal superposition and animation, not a physical measurement."
+        "zh": "用正弦波叠加及动画示意。",
+        "en": "Illustrated with two sine waves and an animation."
       }
     }
   },
@@ -1150,7 +1150,7 @@
       "MX128",
       "MX556"
     ],
-    "description": "理想水平面，太阳高度已知时估计影长。",
+    "description": "立一根竿，太阳从低处升高时，影子会怎样变短？",
     "formula": "s=h/tan α",
     "params": [
       {
@@ -1183,16 +1183,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "圭表测影是古代天文观测的重要形式。",
-        "en": "Gnomon shadows were important in historical astronomical observation."
+        "zh": "古代天文观测常借圭表测量日影，以此察看时令和太阳位置。",
+        "en": "Historical astronomers used the gnomon to observe shadows and study the seasons and the Sun's position."
       },
       "principle": {
-        "zh": "绘制太阳高度角及同一几何射线下的影长。",
-        "en": "Show solar altitude and shadow length by geometric projection."
+        "zh": "改变太阳高度与竿长，沿光线观察地面的投影。",
+        "en": "Vary solar altitude and the gnomon's height, following its shadow along the ground."
       },
       "limitations": {
-        "zh": "地面水平、忽略折射与太阳视直径。",
-        "en": "Level ground, ignores atmospheric refraction and solar disc size."
+        "zh": "设地面水平，略去折射和太阳视直径。",
+        "en": "Level ground; atmospheric refraction and the Sun's apparent diameter are omitted."
       }
     }
   },
@@ -1203,7 +1203,7 @@
     "entries": [
       "MX302"
     ],
-    "description": "连续几何模型用于和离散堆积区别。",
+    "description": "上下圆面大小不同的截锥，其体积如何计算？",
     "formula": "V=πh(r₁²+r₁r₂+r₂²)/3",
     "params": [
       {
@@ -1245,16 +1245,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "隙积与刍童等术把分层计数和理想几何体积联系起来。",
-        "en": "Stacking methods relate discrete counts to ideal geometric volume."
+        "zh": "沈括的隙积、刍童等笔记里，分层计数与几何体积相互联系又各有区别。",
+        "en": "Shen's accounts of stacking and truncated solids connect discrete counts with continuous geometric volume."
       },
       "principle": {
-        "zh": "精确截锥体积与截面中点公式对比。",
-        "en": "Compare exact frustum volume with midpoint-area approximation."
+        "zh": "改变上、下圆面和高度，比较精确截锥体积与中截面近似。",
+        "en": "Adjust both circular faces and height to compare exact frustum volume with a midpoint-area estimate."
       },
       "limitations": {
-        "zh": "只比较理想圆截面，不重构古术。",
-        "en": "Ideal circular cross-sections; not a historical reconstruction."
+        "zh": "本例采用理想圆截面。",
+        "en": "This illustration uses ideal circular cross-sections."
       }
     }
   },
@@ -1265,7 +1265,7 @@
     "entries": [
       "MX043"
     ],
-    "description": "理想天平静力矩平衡，说明一般度量的比例关系。",
+    "description": "天平两侧放上轻重不同的物品，怎样使横梁重新平衡？",
     "formula": "m₂=m₁ l₁/l₂",
     "params": [
       {
@@ -1307,16 +1307,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "杠杆提供了理解古代衡器的简单现代模型。",
-        "en": "A lever illustrates the principle of historical balances."
+        "zh": "从古代衡器到今日杠杆，都体现重量与支点距离之间的关系。",
+        "en": "From historical balances to a simple lever, we can see the relationship between weight and distance from the pivot."
       },
       "principle": {
-        "zh": "对比两边力矩及理想平衡的质量。",
-        "en": "Compare opposing moments and ideal balancing mass."
+        "zh": "移动物品位置，调整质量，让两边的力矩相等。",
+        "en": "Move objects and adjust their mass until the opposing moments match."
       },
       "limitations": {
-        "zh": "无摩擦静力平衡，仅教学用途。",
-        "en": "Frictionless static balance, for teaching only."
+        "zh": "理想静态平衡，略去摩擦。",
+        "en": "An ideal static balance without friction."
       }
     }
   },
@@ -1327,7 +1327,7 @@
     "entries": [
       "MX214"
     ],
-    "description": "均匀截面下截面积乘平均速度，只作物理量教学示意、非工程规划。",
+    "description": "一条水渠每秒流过多少水，与横截面和速度有何关系？",
     "formula": "Q=A v",
     "params": [
       {
@@ -1369,16 +1369,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "水利是宋代运行的重要背景，原典记录真州复闸。",
-        "en": "Waterways mattered in Song society; the source records Zhenzhou locks."
+        "zh": "河渠使宋代水运四通八达，沈括也记下真州复闸的事迹。",
+        "en": "Canals connected Song towns and transport routes; Shen also recorded the Zhenzhou locks."
       },
       "principle": {
-        "zh": "展示断面面积和均匀流速怎样影响流量。",
-        "en": "See how section area and uniform velocity affect volume flow."
+        "zh": "改变断面大小与平均流速，比较单位时间流过的水量。",
+        "en": "Change the cross-sectional area and mean velocity to compare volume passing per unit time."
       },
       "limitations": {
-        "zh": "理想稳态，不用于工程调度。",
-        "en": "Ideal steady flow, not engineering operations."
+        "zh": "设流速均匀、水流稳定；作物理量示意，不用于实际工程。",
+        "en": "Uniform steady flow is assumed; a physical illustration, not engineering operations."
       }
     }
   },
@@ -1390,7 +1390,7 @@
     "entries": [
       "MX306"
     ],
-    "description": "每个交叉点各有空、黑、白三态，使用任意精度整数演示盘面组合上界。",
+    "description": "十九路棋盘，每一交点可以空着、落黑子或落白子。组合起来究竟有多大？",
     "description_en": "Each intersection has three states. Arbitrary-precision arithmetic illustrates the board configuration upper bound.",
     "formula": "S = 3^(N²); log₁₀S = N² log₁₀3",
     "params": [
@@ -1429,16 +1429,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括以二路、三路等棋盘推算局数并讨论巨大数之名称。",
-        "en": "Shen counted configurations on small boards and discussed very large numbers."
+        "zh": "沈括从小棋盘的局数算起，一步步推到惊人的大数，还议论怎样给这些数命名。",
+        "en": "Shen counted arrangements on small boards before considering vast numbers and how to name them."
       },
       "principle": {
-        "zh": "逐格三态、精确大整数与对数标尺。",
-        "en": "Three states per intersection, exact large integer and logarithmic scale."
+        "zh": "改变棋盘尺寸，看三态相乘怎样使整盘组合急剧增长。",
+        "en": "Change the board size and see how three possibilities at each intersection multiply into an immense total."
       },
       "limitations": {
-        "zh": "不等同围棋合法局面或对弈树；大数量级对比为直观参考。",
-        "en": "Not the number of legal Go positions or game trees; scale comparisons are illustrative."
+        "zh": "统计所有摆放组合，并非合法棋局或对弈变化数。",
+        "en": "Counts all placements, not legal Go positions or the game tree."
       }
     }
   },
@@ -1450,7 +1450,7 @@
     "entries": [
       "MX206"
     ],
-    "description": "以历史账簿为灵感，核算小型民间书院出游茶点分配。",
+    "description": "书院聚会备了些茶点，如何让来客分得均匀？用一张简单的分账簿算一算。",
     "description_en": "Inspired by historical accounting; count shared refreshments for a small civilian academy excursion.",
     "formula": "R = guests × servings; B = stock − R",
     "params": [
@@ -1509,16 +1509,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "原典显示沈括善于把耗用问题写成分账算术。",
-        "en": "The text illustrates Shen’s habit of expressing consumption as arithmetic."
+        "zh": "沈括写算术问题时，常把各种耗用分门别类加以计数。",
+        "en": "Shen often broke quantities into categories when setting out arithmetic questions."
       },
       "principle": {
-        "zh": "只用静态来客与每人份数核算民间聚会茶点。",
-        "en": "Only static guest and serving counts for a civilian gathering."
+        "zh": "填写来客数与每人茶点份数，看看聚会所需的总数。",
+        "en": "Enter the number of guests and servings per person to calculate the gathering's needs."
       },
       "limitations": {
-        "zh": "不重现历史军粮算法、运输接力、路线、天数或军事实务规划。",
-        "en": "Does not reproduce historical military logistics, relay transport, routes, durations, or operational planning."
+        "zh": "只是一场书院聚会的静态茶点分配。",
+        "en": "A simple fixed serving count for a civilian gathering."
       }
     }
   },
@@ -1530,7 +1530,7 @@
     "entries": [
       "MX556"
     ],
-    "description": "可输入公历年、月、日，转换为基于均值太阳年的十二气历教学近似。",
+    "description": "如果每月开始于四时节气，而非追着圆月变化，日期会怎样排列？",
     "description_en": "Enter a Gregorian date for a mean-solar-year teaching approximation to the Twelve-Qi calendar.",
     "formula": "Y = 365.2422 d; segment = Y/12; epoch = 2000-02-04",
     "params": [
@@ -1601,16 +1601,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括提议立春、惊蛰等定为气月起始，使四时与月份对应而不依赖阴历闰月。",
-        "en": "Shen proposed starting solar months at terms such as Start of Spring and Awakening of Insects, avoiding lunar intercalation."
+        "zh": "沈括设想以立春、惊蛰等节气为月初，使月令始终跟随季节，免去阴历闰月。",
+        "en": "Shen proposed beginning months at solar terms such as Start of Spring and Awakening of Insects so they followed the seasons without lunar intercalation."
       },
       "principle": {
-        "zh": "固定2000-02-04锚点，以365.2422日除成12个均匀段。",
-        "en": "Anchor to 2000-02-04 and divide a 365.2422-day mean year into twelve uniform segments."
+        "zh": "选一个公历日期，看看均值太阳年分成十二段后对应的气月。",
+        "en": "Choose a Gregorian date and discover its month in a mean solar year divided into twelve parts."
       },
       "limitations": {
-        "zh": "非精确历史历法或天文节气；忽略太阳视运动不均、时区和摄动；日期范围1901–2099。",
-        "en": "Not a precise historical calendar or astronomical solar-term calculation; ignores apparent speed variation, timezone and perturbation; dates 1901–2099."
+        "zh": "1901–2099 年近似换算，以 2000-02-04 为锚点，均分 365.2422 日；实际节气时刻需查天文历。",
+        "en": "Approximate conversion for 1901–2099, anchored to 2000-02-04 with twelve equal parts of 365.2422 days; consult an ephemeris for actual solar-term times."
       }
     }
   },
@@ -1623,7 +1623,7 @@
       "MX129",
       "MX151"
     ],
-    "description": "用一只理想定容水斗模拟注水、触发一次节拍及周期复位。",
+    "description": "一股连续水流，怎样使水斗一满便发出一次节拍？",
     "description_en": "An ideal fixed-volume water bucket illustrates filling, a single tick and periodic reset.",
     "formula": "P = V/q; n = floor(t/P); fill = q(t − nP)",
     "params": [
@@ -1688,16 +1688,16 @@
     "kind": "现代教学模型（非古器实测）",
     "v4": {
       "historical": {
-        "zh": "沈括研究晷漏并创玉壶浮漏；稍晚苏颂《新仪象法要》展示复杂水运仪象台。",
-        "en": "Shen studied gnomons and water clocks; Su Song’s slightly later treatise documented a complex water-powered astronomical tower."
+        "zh": "沈括研究晷漏，制玉壶浮漏；稍晚的苏颂则在《新仪象法要》中记录了宏大的水运仪象台。",
+        "en": "Shen studied water clocks and made a floating clock; somewhat later, Su Song recorded a magnificent water-powered astronomical tower."
       },
       "principle": {
-        "zh": "只以固定容积和流率作现代节拍示意，与苏颂历史器物相联系。",
-        "en": "Modern pulse demonstration using fixed volume and rate, linked to the historic instrument."
+        "zh": "改变注水速度和水斗容积，观察图解中水满触发、复位再计时的循环。",
+        "en": "Vary the inflow and container size to observe the recurring fill, trigger and reset."
       },
       "limitations": {
-        "zh": "不复原古器构造或精确计时精度；合成滴水与铃音为现代示意。",
-        "en": "Not a reconstruction or a claim of historic precision; synthesized drops and chimes are illustrative."
+        "zh": "以固定容积水斗演示节拍，滴水与铃声由网页合成。",
+        "en": "A fixed-volume pulse illustration with web-synthesised water and chime sounds."
       }
     }
   }
