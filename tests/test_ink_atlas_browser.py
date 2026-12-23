@@ -30,6 +30,9 @@ def hit(page, place_id, touch=False, dot=False):
     item=page.locator(f'.pa-map-node[data-id="{place_id}"]')
     region=item.locator('.pa-map-hit' if dot else '.pa-map-label')
     region.scroll_into_view_if_needed()
+    # A sticky table of contents occupies the top of the window. Center
+    # the actual inscription if it is geometrically inside but covered.
+    region.evaluate("""el=>{const b=el.getBoundingClientRect(),nav=document.querySelector('.pa-scroll-nav').getBoundingClientRect();if(b.top<nav.bottom+3)el.scrollIntoView({block:'center',behavior:'instant'})}""")
     box=region.bounding_box()
     assert box and box['width']>0 and box['height']>0
     x,y=box['x']+box['width']/2,box['y']+box['height']/2
@@ -91,29 +94,24 @@ def test_ink_atlas_browser(url,lang,width,tmp_path):
             assert page.locator('#pa-map-detail h3').inner_text()==place['name'][lang]
         assert page.locator('#pa-map-place option').count()==48
         assert page.locator('.pa-map-source').get_attribute('open') is None
-        page.locator('[data-pa-action="map-jianghuai"]').click()
-        assert validate_labels(page)
-        original_view=page.locator('#pa-map-svg').get_attribute('viewBox')
-        assert tuple(map(float,original_view.split()))[2:]==(176,146)
+        assert page.locator("#pa-map-zoom, .pa-map-zoom-tools").count()==0
+        assert page.locator("#pa-map-svg").get_attribute("viewBox")=="0 0 704 584"
+        page.locator("#pa-map-svg").evaluate("svg=>window.__atlasNodes=[...svg.querySelectorAll('.pa-map-node')]")
         for place_id in DENSE:
             hit(page,place_id,touch=touch)
+            # Every actual dot is still individually addressable.
             hit(page,place_id,touch=touch,dot=True)
-            assert page.locator('#pa-map-svg').get_attribute('viewBox')==original_view
-        if width in (390,1280):page.locator('.pa-map-frame').screenshot(path=str(tmp_path/f'atlas-detail-{width}-{lang}.png'))
-        page.locator('[data-pa-action="map-reset"]').click()
-        assert page.locator('#pa-map-svg').get_attribute('viewBox')=='0 0 704 584'
-        assert len(validate_labels(page))==48
+        assert page.locator("#pa-map-svg").evaluate("svg=>window.__atlasNodes.every((n,i)=>n===svg.querySelectorAll('.pa-map-node')[i])")
+        assert validate_labels(page)==points
         if width in (390,1280):page.locator('.pa-map-frame').screenshot(path=str(tmp_path/f'atlas-overview-{width}-{lang}.png'))
         page.locator('#pa-map-place').select_option('qiantang')
         assert page.locator('.pa-map-node.selected').get_attribute('data-id')=='qiantang'
-        page.locator('#pa-map-zoom').fill('2')
-        assert tuple(map(float,page.locator('#pa-map-svg').get_attribute('viewBox').split()))[2:]==(352,292)
-        page.locator('[data-pa-action="map-reset"]').click()
         page.locator('[data-pa-action="map-layer"][data-id="shen"]').click()
-        assert not page.locator('.pa-map-route').count()
-        assert validate_labels(page)
+        assert not page.locator('.pa-map-route:visible').count()
+        assert page.locator('.pa-map-node.selected').is_visible()
         page.locator('[data-pa-action="map-layer"][data-id="shen"]').click()
-        assert page.locator('.pa-map-route').count()
+        assert page.locator('.pa-map-route:visible').count()
+        assert validate_labels(page)==points
         selected=page.locator('.pa-map-node.selected')
         selected.focus(); page.keyboard.press('Enter')
         assert page.locator('.pa-map-node.selected').evaluate("n=>n===document.activeElement")
@@ -122,7 +120,7 @@ def test_ink_atlas_browser(url,lang,width,tmp_path):
         browser.close()
 
 @pytest.mark.parametrize("lang", ["zh", "en"])
-def test_every_local_atlas_view(url, lang):
+def test_every_directory_selection_does_not_reproject(url, lang):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         args={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage']}
@@ -131,13 +129,12 @@ def test_every_local_atlas_view(url, lang):
         page=browser.new_page(viewport={"width":390,"height":844},has_touch=True)
         page.goto(url+f"?view=experience&lang={lang}")
         page.locator("#pa-map-svg image").wait_for()
+        points=validate_labels(page)
+        page.locator("#pa-map-svg").evaluate("svg=>window.__atlasNodes=[...svg.querySelectorAll('.pa-map-node')]")
         for place in DATA["places"]:
             page.locator("#pa-map-place").select_option(place["id"])
-            page.locator('[data-pa-action="map-local"]').click()
-            assert len(validate_labels(page))>=1,place["id"]
             assert page.locator(".pa-map-node.selected").get_attribute("data-id")==place["id"]
-        for action,place_id in [("map-zhongyuan","kaifeng"),("map-southeast","fuzhou")]:
-            page.locator(f'[data-pa-action="{action}"]').click()
-            assert validate_labels(page)
-            hit(page,place_id,touch=True,dot=True)
+            assert page.locator("#pa-map-detail").get_attribute("data-id")==place["id"]
+        assert validate_labels(page)==points
+        assert page.locator("#pa-map-svg").evaluate("svg=>window.__atlasNodes.every((n,i)=>n===svg.querySelectorAll('.pa-map-node')[i])")
         browser.close()

@@ -1,6 +1,7 @@
 /** An independent, non-scored exhibition of the complete Dream Pool collection. */
 import {
   panoramaNavigation,
+  bindPanoramaNavigation,
   panoramaShell,
   mountPanorama,
   unmountPanorama,
@@ -685,7 +686,7 @@ function mountLayout(s) {
       .join("");
   s.root.classList.add("experience");
   s.root.innerHTML =
-    '<section class="ex-hero"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
+    '<section class="ex-hero" id="ex-top"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
     t("返回梦溪万象", "Return to DreamPool") +
     '</button><p class="ex-overline">' +
     t("展卷 · 北宋 · 1088", "THE SONG SCROLL · 1088") +
@@ -922,6 +923,15 @@ function renderResults(s) {
     "</button>";
 }
 function jump(s, id) {
+  if (id === "ex-top") {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+    return;
+  }
   s.root.querySelector("#" + id)?.scrollIntoView({
     block: "start",
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -1142,6 +1152,13 @@ export function renderExperience({
   unmountPanorama(root);
   s.archiveScrollCleanup?.();
   mountLayout(s);
+  const navCleanup = bindPanoramaNavigation(root, (id) => {
+    if (id === "ex-archive") {
+      clearFilter(s);
+      syncFilters(s);
+    }
+    jump(s, id);
+  });
   // Reset on leaving the archive upward, including ordinary scrolling.
   // Explicit theme/person jumps always establish a fresh intent themselves.
   const archive = root.querySelector("#ex-archive");
@@ -1159,6 +1176,7 @@ export function renderExperience({
   let cancelled = false;
   s.archiveScrollCleanup = () => {
     cancelled = true;
+    navCleanup();
     window.removeEventListener("scroll", checkArchive);
   };
   const ready = mountPanorama({

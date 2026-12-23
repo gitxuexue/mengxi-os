@@ -77,13 +77,14 @@ def test_song_illustrations(tmp_path):
                     page.locator("#home-explore").click()
                     page.locator(".pa-book-front").first.wait_for()
                     page.locator("#pa-lab-select").wait_for()
-                    assert page.locator(".pa-nav-card img").count() == 7
+                    assert page.locator(".pa-scroll-links button").count() == 11
+                    assert page.locator("#pa-scroll-select option").count() == 12
                     assert page.locator(".ex-theme img").count() == 8
                     assert page.locator(".ex-topic-card img").count() == 24
                     assert page.locator(".pa-book-front img").count() == 8
                     verify_images()
                     if width in (390,1460):
-                        page.locator(".pa-nav").screenshot(path=str(photos/f"painted-realms-{width}-{language}.png"))
+                        page.locator(".pa-scroll-nav").screenshot(path=str(photos/f"painted-realms-{width}-{language}.png"))
                         page.locator(".ex-themes").screenshot(path=str(photos/f"painted-themes-{width}-{language}.png"))
                     if width == 1460 and language == "zh":
                         page.locator(".ex-topics").screenshot(path=str(photos/"painted-topics-1460-zh.png"))

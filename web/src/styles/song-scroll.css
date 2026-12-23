@@ -370,38 +370,6 @@ html[lang^="en"] .hero h2 {
   font-size: 1.02rem;
   line-height: 1.8;
 }
-.pa-nav.ex-section {
-  padding-block: 24px 35px;
-  margin-block: 10px 0;
-  gap: 10px;
-}
-.pa-nav-card {
-  justify-content: flex-start;
-  background: linear-gradient(135deg, #fffdf4, #ebe6d5);
-  border: 1px solid #bcae90;
-  border-radius: 3px;
-  min-height: 84px;
-  padding: 11px 10px;
-  box-shadow: inset 0 -3px #e1d3b6;
-  color: #244232;
-}
-.pa-nav-card:nth-child(even) {
-  background: linear-gradient(135deg, #f7f8ee, #e1e7d8);
-  box-shadow: inset 0 -3px #c7d1bc;
-}
-.pa-nav-card small {
-  color: #81572e;
-  font-family: Georgia, serif;
-  letter-spacing: 0.08em;
-}
-.pa-nav-card strong {
-  font-size: clamp(13px, 1.15vw, 16px);
-  font-weight: 750;
-}
-.pa-nav-card:hover {
-  background: #e3ebdb;
-  border-color: #68826c;
-}
 
 /* Album leaves: elegant mats, simple margins and a common colour language. */
 .ex-highlight,
@@ -933,9 +901,6 @@ html[lang^="en"] .ex-story {
   .ex-hero-content {
     width: 57%;
   }
-  .pa-nav.ex-section {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 @media (max-width: 760px) {
   :root {
@@ -1076,23 +1041,6 @@ html[lang^="en"] .ex-story {
   }
   .ex-section-heading p {
     font-size: 0.96rem;
-  }
-  .pa-nav.ex-section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-block: 20px 30px;
-    gap: 8px;
-  }
-  .pa-nav-card {
-    min-height: 63px;
-    justify-content: flex-start;
-    padding: 10px 8px;
-  }
-  .experience .pa-nav-card .ex-icon {
-    width: 39px;
-    height: 39px;
-  }
-  .pa-nav-card strong {
-    font-size: 0.88rem;
   }
   .ex-highlight {
     padding: 5px;
@@ -1443,5 +1391,564 @@ html {
       #f8efd94d 74%,
       transparent 90%
     );
+  }
+}
+
+/* Song album, second binding: mineral ink, celadon, stone blue,
+   cinnabar and silk. Distinct visual treatment for each kind of leaf. */
+:root {
+  --album-ink: #1f3c36;
+  --album-deep: #17362f;
+  --album-moss: #456552;
+  --album-celadon: #dce7d8;
+  --album-blue: #365c69;
+  --album-blue-pale: #e1e9e7;
+  --album-vermilion: #963b30;
+  --album-ochre: #845537;
+  --album-silk: #e4d7b9;
+  --album-paper: #faf5e8;
+  --album-white: #fffdf6;
+  --album-line: #b8a887;
+  --ink: var(--album-ink);
+  --ink-dark: var(--album-deep);
+  --paper: #f0e8d9;
+  --paper-light: var(--album-white);
+  --muted: #46564d;
+  --line: var(--album-line);
+  --red: var(--album-vermilion);
+  --jade: var(--album-moss);
+}
+body {
+  background:
+    radial-gradient(ellipse at 9% 8%, #f8ecd4ad, transparent 42rem),
+    radial-gradient(ellipse at 91% 50%, #c7dbce66, transparent 52rem), #f0e8d9;
+}
+.masthead {
+  background: linear-gradient(108deg, #17372f, #234b41 62%, #17372f);
+  border-top-color: #caa878;
+  border-bottom: 3px solid #ad9163;
+  box-shadow: 0 3px 15px #17352e36;
+}
+.masthead .brand[data-action="home"],
+.masthead .brand strong {
+  color: #fff6df;
+}
+.masthead .brand small {
+  color: #d4dfcc;
+}
+.masthead .header-actions .nav-tool {
+  background: transparent;
+  color: #f1ead5;
+  border-color: transparent;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+}
+.masthead .header-actions .nav-tool.active {
+  background: #e4d4ae;
+  color: #253f34;
+  border-color: #d6c59e;
+  border-bottom: 2px solid #ac4c39;
+  box-shadow: inset 0 0 0 1px #faf0d0;
+}
+.masthead .header-actions .nav-tool:not(.active):hover {
+  color: #fffaeb;
+  background: #3d6554;
+  border-color: #6e8b74;
+}
+.masthead .header-actions > button.secondary {
+  background: #294b40;
+  color: #fff2d4;
+  border-color: #8fa38b;
+  box-shadow: none;
+}
+.masthead .header-actions > button.secondary:hover {
+  background: #466a56;
+}
+.masthead :focus-visible {
+  outline-color: #f3ce85;
+}
+.experience {
+  --ex-ink: var(--album-ink);
+  --pa-ink: var(--album-ink);
+  --pa-jade: var(--album-moss);
+  --pa-red: var(--album-vermilion);
+  --pa-paper: var(--album-white);
+  --pa-line: #bcad90;
+}
+.ex-section-heading {
+  border-inline-start-color: var(--local-pigment, var(--album-vermilion));
+  padding-block: 1px 5px;
+}
+.ex-section-heading::before {
+  background: var(--local-pigment, var(--album-vermilion));
+}
+.ex-section-heading h2 {
+  font-weight: 750;
+  color: #233d35;
+  letter-spacing: 0.035em;
+}
+html[lang^="en"] .ex-section-heading h2 {
+  letter-spacing: -0.025em;
+}
+.ex-section-heading .ex-overline {
+  color: var(--local-pigment, var(--album-vermilion));
+  letter-spacing: 0.18em;
+}
+#ex-museum {
+  --local-pigment: var(--album-ochre);
+}
+#ex-hours,
+#ex-books {
+  --local-pigment: var(--album-vermilion);
+}
+#ex-map,
+#ex-themes {
+  --local-pigment: var(--album-moss);
+}
+#ex-constellation,
+#ex-labs {
+  --local-pigment: var(--album-blue);
+}
+.ex-section + .ex-section {
+  border-top: 1px solid #b9a986;
+  box-shadow: inset 0 2px #fff8e8;
+}
+/* Story windows: picture followed by a quiet editorial leaf. */
+.ex-highlights {
+  gap: clamp(12px, 2vw, 25px);
+}
+.ex-highlight {
+  border-radius: 0;
+  border: 1px solid #a99a7c;
+  padding: 0;
+  background: #fffcf3;
+  box-shadow: 0 6px 14px #3d332016;
+}
+.ex-highlight-figure {
+  border: 0;
+  border-bottom: 4px solid #aa8b60;
+  box-shadow: none;
+}
+.ex-highlight-copy {
+  padding: clamp(18px, 2.3vw, 32px);
+}
+.ex-highlight-copy .ex-overline {
+  color: #9a4535;
+  letter-spacing: 0.12em;
+}
+.ex-highlight h3 {
+  font-weight: 700;
+  color: #214236;
+  line-height: 1.38;
+  margin-block: 10px;
+}
+.ex-highlight p {
+  color: #42554a;
+  line-height: 1.8;
+}
+.ex-highlight .ex-text-link {
+  border-top: 1px solid #d0c09d;
+  width: 100%;
+  padding-top: 6px;
+}
+/* Exhibition mounts: artwork with silk mat and separate catalogue label. */
+.pa-museum-grid {
+  gap: clamp(10px, 1.5vw, 22px);
+}
+.pa-museum-card {
+  padding: 0;
+  border-radius: 1px;
+  border: 1px solid #a99b7d;
+  background: #fffdf6;
+  box-shadow: 0 5px 14px #3d312015;
+}
+.pa-museum-card .ex-art-button {
+  background: radial-gradient(ellipse at center, #eee6d0, #d3c19a);
+  border: 0;
+  border-bottom: 1px solid #a38b62;
+  box-shadow:
+    inset 0 0 0 5px #e7d9b6,
+    inset 0 0 0 6px #c0aa80;
+  padding: 11px;
+}
+.pa-museum-card .ex-museum-copy {
+  padding: clamp(12px, 1.6vw, 22px);
+  min-width: 0;
+}
+.pa-museum-card .ex-museum-copy h3 {
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  color: #263e33;
+}
+.pa-museum-card .ex-museum-copy small {
+  color: #805438;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.pa-museum-card .ex-museum-copy p {
+  color: #43534a;
+  line-height: 1.73;
+}
+.pa-museum-card .ex-museum-copy a {
+  color: #884132;
+  font-weight: 700;
+}
+/* Knowledge album leaves with colour-coded headings and quiet margins. */
+.ex-theme {
+  --card-pigment: #4a6854;
+  --card-wash: #e3eadb;
+  --card-border: #a8b69d;
+  position: relative;
+  border: 1px solid var(--card-border);
+  border-top: 5px solid var(--card-pigment);
+  border-radius: 1px;
+  box-shadow: 0 5px 12px #39482c10;
+  background: linear-gradient(155deg, #fffcf0 25%, var(--card-wash));
+  padding: clamp(20px, 2.3vw, 32px);
+}
+.ex-theme:nth-child(4n + 1) {
+  --card-pigment: #884839;
+  --card-wash: #efe0ce;
+  --card-border: #c9b49b;
+}
+.ex-theme:nth-child(4n + 2) {
+  --card-pigment: #436675;
+  --card-wash: #dde9e7;
+  --card-border: #a5b9b7;
+}
+.ex-theme:nth-child(4n + 3) {
+  --card-pigment: #45674f;
+  --card-wash: #dfebda;
+  --card-border: #acbb9d;
+}
+.ex-theme:nth-child(4n) {
+  --card-pigment: #80603b;
+  --card-wash: #eee4c8;
+  --card-border: #c9b787;
+}
+.ex-theme:nth-child(even) {
+  border-color: var(--card-border);
+  border-top-color: var(--card-pigment);
+  background: linear-gradient(155deg, #fffcf0 25%, var(--card-wash));
+}
+.ex-theme-top > span {
+  background: var(--card-pigment);
+  border: 1px solid var(--card-pigment);
+  color: #fffaf0;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 2px #fffafa23;
+}
+.ex-theme h3 {
+  color: #264136;
+  line-height: 1.4;
+}
+.ex-theme p {
+  color: #45534a;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+.ex-theme-feature {
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+.ex-theme-feature small {
+  color: var(--card-pigment);
+}
+.ex-theme .ex-text-link {
+  color: #853d31;
+}
+/* Editorial indexes: thin rules, not glossy cards. */
+.ex-topics {
+  gap: 10px;
+}
+.experience .ex-topic-card,
+.experience .ex-topic-card:nth-child(even) {
+  --index-pigment: #54745e;
+  background: #fffaf0;
+  box-shadow: none;
+  border: 1px solid #c6b696;
+  border-inline-start: 4px solid var(--index-pigment);
+  border-radius: 0;
+  padding: 14px;
+  align-items: center;
+}
+.experience .ex-topic-card:nth-child(3n + 1) {
+  --index-pigment: #9a4d36;
+}
+.experience .ex-topic-card:nth-child(3n + 2) {
+  --index-pigment: #4b6d7a;
+}
+.experience .ex-topic-card:hover {
+  background: #e9eee1;
+  border-color: var(--index-pigment);
+}
+.ex-topic-index {
+  color: var(--index-pigment);
+  font-size: 0.77rem;
+}
+.ex-topic-body strong {
+  color: #213f35;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ex-topic-body small {
+  color: #4d5b4d;
+}
+.experience .ex-topic-count {
+  color: #8b4537;
+  border-top-color: #d4c8ab;
+  font-size: 0.81rem;
+}
+.ex-filters {
+  background: #e0e8d9;
+  border-color: #a4b19d;
+  border-top-color: #496951;
+}
+.ex-collection {
+  max-width: 1120px;
+  gap: 10px;
+}
+.ex-object {
+  border: 1px solid #bfae8e;
+  border-inline-start: 4px solid #ad9972;
+  border-radius: 0;
+  background: #fffcf2;
+  box-shadow: none;
+}
+.ex-object[open] {
+  border-color: #7c9a80;
+  border-inline-start: 4px solid #426950;
+}
+.ex-object[open] > summary {
+  background: #e7ede0;
+  border-bottom-color: #b8c8b1;
+}
+.ex-object-meta {
+  color: #795437;
+  flex-wrap: wrap;
+}
+.ex-object h3 {
+  font-weight: 750;
+  line-height: 1.4;
+}
+.ex-object-action,
+.ex-collapse-bottom {
+  border-radius: 1px;
+  background: #e6ede0;
+  border-color: #9aaa96;
+  color: #254b36;
+}
+.ex-object-body {
+  background: #fffcf4;
+}
+/* Learning leaf: silk margin, cinnabar colophon, three levels of text. */
+.lesson-card {
+  border-radius: 1px;
+  border: 1px solid #ad9b7b;
+  background: #fffdf5;
+  box-shadow:
+    inset 0 0 0 5px #f6efdf,
+    0 8px 24px #3f2e1416;
+}
+.lesson-card::before {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #8e392d 0 12%,
+    #b59968 12% 17%,
+    #335d4c 17% 100%
+  );
+}
+.lesson-card h2 {
+  color: #223e34;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+html[lang^="en"] .lesson-card h2 {
+  letter-spacing: -0.025em;
+}
+.reading-story {
+  max-width: 68ch;
+}
+.reading-story p,
+.ex-story {
+  color: #263b31;
+  line-height: 1.98;
+}
+.story-intro {
+  background: linear-gradient(110deg, #efe0cb, #faf2dc);
+  border: 1px solid #c5ae89;
+  border-inline-start: 4px solid #995446;
+}
+.story-intro p {
+  color: #654b35;
+}
+.lesson-meta > span {
+  background: #f0e3ca;
+  color: #75502e;
+  border-color: #c9b58d;
+}
+.lesson-card .original,
+.ex-original {
+  background: #f2e9d7;
+  border-color: #bfab86;
+  border-inline-start: 3px solid #a98757;
+}
+.lesson-card details.reading-note,
+details.reading-note {
+  background: #e7ede0;
+  border-color: #aac0a6;
+  border-inline-start: 3px solid #52775d;
+}
+.lesson-card .original > summary,
+.ex-original > summary {
+  color: #61462d;
+}
+.journal,
+.review-card,
+.checkpoint,
+.review-grid > article {
+  border-radius: 1px;
+  background: #f6f4e8;
+  border-color: #b4ad91;
+  box-shadow: 0 4px 14px #3b41220a;
+}
+.player-rank {
+  background: linear-gradient(110deg, #d4e4d5, #f2ecd9);
+  border-inline-start-color: #446e56;
+}
+.chapter-list .chapter-item.active {
+  background: #3c6350;
+  color: #fffaf0;
+  border-color: #345742;
+  border-inline-start: 4px solid #d4ac76;
+  box-shadow: inset 0 0 0 1px #b1c5aa68;
+}
+.chapter-list .chapter-item.active > span:last-child {
+  color: #f2d3a5;
+}
+.chapter-list .chapter-item.locked {
+  color: #5d6a5c;
+}
+.achievement-board {
+  background: #eae1cc;
+  border-color: #b19e77;
+  border-radius: 1px;
+}
+.achievement-card {
+  background: #f5ecdc;
+  border-color: #bdad8b;
+}
+.achievement-card.earned {
+  background: #e3ebd9;
+  border-color: #859f79;
+}
+/* Great books: indigo and green silk. */
+.pa-book {
+  border-top: 1px solid #a8997a;
+  border-color: #a8997a;
+  border-radius: 0;
+  box-shadow: 0 4px 10px #48372210;
+  background: #fffdf4;
+}
+.pa-books-grid .pa-book:nth-child(even) {
+  border-top-color: #a8997a;
+}
+.pa-book-front {
+  color: #284438;
+  background: linear-gradient(110deg, #d8e4d4, #e6e3c7);
+  border-right: 6px double #81967d;
+}
+.pa-book:nth-child(2n) .pa-book-front {
+  background: linear-gradient(110deg, #d4e2e4, #e4e9e0);
+  border-right-color: #779598;
+  color: #284851;
+}
+.pa-book:nth-child(3n) .pa-book-front {
+  background: linear-gradient(110deg, #eee0c9, #f1e9d4);
+  border-right-color: #bb9b75;
+  color: #69462f;
+}
+.pa-book-front h3 {
+  line-height: 1.32;
+}
+.pa-book-copy {
+  padding: clamp(16px, 2vw, 26px);
+  color: #3e5147;
+}
+.pa-detail,
+.pa-lab-controls,
+.pa-dial-wrap {
+  background: #fffdf5;
+  border-color: #a7b1a0;
+  border-radius: 1px;
+  box-shadow: 0 4px 13px #2941370c;
+}
+.pa-detail {
+  border-top: 3px solid var(--local-pigment, var(--album-moss));
+}
+.pa-callout {
+  background: #e4ece4;
+  border-inline-start-color: #5b8175;
+}
+.pa-filter button[aria-pressed="true"],
+.pa-hour-buttons button[aria-pressed="true"],
+.pa-hotspot-list button[aria-pressed="true"] {
+  background: #dceadb;
+  color: #29513d;
+  border-color: #769a78;
+}
+@media (max-width: 760px) {
+  .ex-highlight-copy {
+    padding: 15px;
+  }
+  .pa-museum-grid {
+    gap: 10px;
+  }
+  .pa-museum-card .ex-art-button {
+    padding: 9px;
+  }
+  .pa-museum-card .ex-museum-copy {
+    padding: 11px 10px;
+  }
+  .ex-theme {
+    padding: 16px 13px;
+  }
+  .ex-theme p {
+    font-size: 0.91rem;
+  }
+  .experience .ex-topic-card,
+  .experience .ex-topic-card:nth-child(even) {
+    padding: 12px 10px;
+  }
+  .ex-object-meta {
+    gap: 5px;
+  }
+  .pa-book-front {
+    border-right-width: 3px;
+  }
+}
+@media (max-width: 410px) {
+  .ex-theme {
+    padding: 14px 12px;
+  }
+  .pa-book-copy {
+    padding: 13px;
+  }
+  .lesson-card {
+    box-shadow:
+      inset 0 0 0 3px #f6efdf,
+      0 4px 12px #3f2e1410;
+  }
+}
+@media (max-width: 345px) {
+  .ex-theme {
+    padding: 14px 12px;
+  }
+  .pa-book-front {
+    padding: 13px;
+  }
+  .pa-book-copy {
+    padding: 12px;
   }
 }

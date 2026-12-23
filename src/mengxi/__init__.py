@@ -1,5 +1,5 @@
 """DreamPool OS, local read-only catalog and modern educational calculations."""
-__version__ = "4.3.2"
+__version__ = "4.4.0"
 from .catalog import Catalog
 from .labs import compute_lab
 from .song import SongPanorama

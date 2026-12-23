@@ -8,50 +8,6 @@
   --pa-gold: #a06c26;
   --pa-line: #d7ccbc;
 }
-.pa-nav {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 9px;
-  padding-top: 26px;
-  padding-bottom: 26px;
-}
-.pa-nav-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 8px;
-  border: 1px solid var(--pa-line);
-  background: #fcf9f2;
-  text-align: left;
-  border-radius: 3px;
-  min-width: 0;
-}
-.pa-nav-card:hover,
-.pa-nav-card:focus-visible {
-  background: #e6ebdf;
-  border-color: #7c9684;
-}
-.pa-nav-card .ex-icon {
-  width: 35px;
-  height: 35px;
-}
-.pa-nav-card span {
-  min-width: 0;
-  display: grid;
-  gap: 3px;
-  line-height: 1.25;
-}
-.pa-nav-card small {
-  color: var(--pa-gold);
-  font:
-    700 11px/1 ui-monospace,
-    monospace;
-}
-.pa-nav-card strong {
-  font-size: clamp(12px, 1.25vw, 16px);
-  overflow-wrap: break-word;
-}
 .pa-realm {
   scroll-margin-top: 80px;
 }
@@ -1725,9 +1681,6 @@
   height: auto;
 }
 @media (max-width: 1100px) {
-  .pa-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .pa-museum-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1736,13 +1689,6 @@
   }
 }
 @media (max-width: 760px) {
-  .pa-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .pa-nav-card {
-    justify-content: flex-start;
-  }
   .pa-realm {
     scroll-margin-top: 16px;
   }
@@ -2012,27 +1958,6 @@
   font-size: 0.77rem;
   line-height: 1.5;
 }
-.pa-map-zoom-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.pa-map-zoom-tools button {
-  font-size: 0.8rem;
-  padding: 6px 10px;
-}
-.pa-map-zoom-tools button[data-pa-action="map-jianghuai"] {
-  border-color: #aa8150;
-  color: #78582b;
-  background: #faf0d9;
-}
-#pa-map-zoom-value {
-  color: #4c6954;
-  font:
-    700 0.78rem ui-monospace,
-    monospace;
-}
 .pa-map-info {
   min-width: 0;
 }
@@ -2110,16 +2035,283 @@
   }
 }
 @media (max-width: 640px) {
-  .pa-map-zoom-tools {
-    width: 100%;
-  }
-  .pa-map-zoom-tools label {
-    width: 100%;
-  }
   .pa-map-info .pa-map-selector {
     margin-top: 5px;
   }
   .pa-map-frame {
     padding: 4px;
   }
+}
+
+/* Relationship inspection: transparent hit strokes never cover person labels. */
+.pa-graph-canvas {
+  position: relative;
+  min-width: 0;
+}
+.pa-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: help;
+  outline: none;
+}
+.pa-force-frame .pa-graph-edges .pa-edge-active line {
+  stroke: #a25132;
+  stroke-width: 3.2;
+  opacity: 1;
+}
+.pa-edge-hit:focus-visible {
+  stroke: #a2513240;
+}
+.pa-edge-tooltip {
+  position: absolute;
+  z-index: 5;
+  width: min(19rem, calc(100% - 8px));
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #b89963;
+  border-radius: 4px;
+  background: #fffcf0;
+  box-shadow: 0 5px 16px #253f3530;
+  color: #354c3f;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.pa-edge-tooltip[hidden] {
+  display: none;
+}
+.pa-edge-tooltip p {
+  margin: 4px 0;
+}
+.pa-edge-tooltip .pa-edge-kicker {
+  color: #886333;
+  font-size: 0.74rem;
+}
+.pa-edge-tooltip strong {
+  font-size: 0.99rem;
+}
+.pa-edge-tooltip .pa-edge-kind {
+  font-weight: 700;
+  color: #81532b;
+}
+.pa-edge-tooltip .pa-edge-source {
+  border-top: 1px solid #e0d8c5;
+  padding-top: 5px;
+  font-size: 0.76rem;
+}
+
+/* V4.4 — the scroll has a permanent, responsive contents ribbon. */
+.experience .pa-scroll-nav {
+  position: sticky;
+  top: var(--ex-masthead, 78px);
+  z-index: 19;
+  background: #273c36;
+  color: #faf5e7;
+  border-block: 1px solid #ac9671;
+  box-shadow: 0 4px 10px #24362b24;
+}
+.pa-scroll-inner {
+  max-width: 1500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-inline: auto;
+  padding: 6px clamp(12px, 3vw, 40px);
+}
+.pa-scroll-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.experience .pa-scroll-inner button {
+  font: 600 0.84rem/1.4 var(--serif);
+  color: #f7f2e2;
+  background: transparent;
+  border: 1px solid transparent;
+  min-height: 40px;
+  padding: 6px 9px;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+.experience .pa-scroll-inner button:hover,
+.experience .pa-scroll-inner button[aria-current="location"] {
+  border-color: #c9b285;
+  background: #51674f;
+  color: #fff9e3;
+}
+.experience .pa-scroll-inner button:focus-visible,
+.pa-scroll-select select:focus-visible {
+  outline: 2px solid #f8d8a3;
+  outline-offset: 2px;
+}
+.experience button.pa-scroll-top {
+  border-color: #aa9470;
+  color: #f4d7ab;
+  flex: none;
+}
+.pa-scroll-select {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+  font: 600 0.82rem/1.4 var(--serif);
+  white-space: nowrap;
+}
+.pa-scroll-select select {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  color: #fcf8eb;
+  border: 1px solid #af9b76;
+  border-radius: 2px;
+  background: #334a40;
+  padding: 8px 10px;
+  min-height: 40px;
+  font: inherit;
+}
+.experience .ex-section[id],
+.experience #pa-timeline,
+.experience .pa-timeline-row,
+.experience .ex-object,
+.experience .pa-map-node {
+  scroll-margin-top: var(--ex-scroll-offset, 130px);
+}
+@media (max-width: 1250px) {
+  .pa-scroll-links {
+    display: none;
+  }
+  .pa-scroll-select {
+    display: flex;
+  }
+}
+@media (max-width: 500px) {
+  .pa-scroll-inner {
+    gap: 9px;
+    padding: 4px 12px;
+  }
+  .pa-scroll-select > span {
+    display: none;
+  }
+  .experience button.pa-scroll-top {
+    padding-inline: 10px;
+  }
+}
+
+/* One fixed atlas: generous paper width, independent inscriptions. */
+.experience .pa-map-layout {
+  grid-template-columns: minmax(0, 2.2fr) minmax(230px, 1fr);
+  gap: clamp(15px, 2vw, 30px);
+}
+.experience .pa-map-frame {
+  padding: clamp(5px, 1vw, 13px);
+}
+.experience .pa-map-tools {
+  margin-bottom: 16px;
+}
+@media (max-width: 900px) {
+  .experience .pa-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Wide chronological folio. No nested scroll boxes or clipped descriptions. */
+#pa-timeline .pa-timeline-workspace {
+  display: block;
+}
+#pa-timeline .pa-timeline-sheet {
+  overflow: visible;
+  border-radius: 0;
+}
+#pa-timeline #pa-timeline-rows {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+  padding: 0 clamp(8px, 2vw, 25px);
+}
+#pa-timeline .pa-timeline-head,
+#pa-timeline .pa-timeline-row {
+  grid-template-columns: clamp(65px, 10vw, 125px) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(12px, 2vw, 32px);
+}
+#pa-timeline .pa-timeline-head {
+  padding: 14px clamp(8px, 2vw, 25px);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+}
+#pa-timeline .pa-timeline-row {
+  padding-block: 5px;
+}
+#pa-timeline .pa-timeline-year-mark span {
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+  padding: 6px;
+}
+#pa-timeline .pa-timeline-event {
+  min-height: 58px;
+  padding: 12px clamp(10px, 2vw, 20px);
+  background: #f8f2e5;
+  border: 1px solid #c9b99a;
+  border-inline-start: 3px solid #577466;
+  border-radius: 1px;
+}
+#pa-timeline .pa-timeline-event[data-track="world"] {
+  border-inline-start-color: #a57a3a;
+  background: #faf2df;
+}
+#pa-timeline .pa-timeline-event[aria-pressed="true"] {
+  background: #e0e8db;
+  border-color: #537760;
+}
+#pa-timeline .pa-timeline-event[data-track="world"][aria-pressed="true"] {
+  background: #efe2ba;
+  border-color: #a57a3a;
+}
+#pa-timeline .pa-timeline-event b {
+  font-size: clamp(0.99rem, 1.65vw, 1.16rem);
+  line-height: 1.55;
+}
+#pa-timeline .pa-timeline-detail {
+  margin: 0 0 12px clamp(72px, 12vw, 157px);
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: clamp(16px, 3vw, 36px);
+  box-shadow: 0 4px 12px #594e2f0f;
+  background: #fffdf5;
+  border: 1px solid #c4b18c;
+  border-top: 3px solid #557662;
+}
+#pa-timeline .pa-timeline-detail[data-track="world"] {
+  border-top-color: #a57a3a;
+}
+#pa-timeline .pa-timeline-detail .pa-main-text {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.88;
+  max-width: 85ch;
+}
+@media (max-width: 620px) {
+  #pa-timeline .pa-timeline-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0 5px;
+  }
+  #pa-timeline .pa-timeline-detail {
+    margin-left: 0;
+  }
+  #pa-timeline .pa-timeline-event {
+    padding: 9px 10px;
+  }
+}
+#pa-timeline-rows {
+  overflow-anchor: none;
+}
+#pa-timeline .pa-timeline-detail {
+  padding: clamp(14px, 2.1vw, 26px);
 }

@@ -24,10 +24,10 @@ A guided learning adventure through Shen Kuo's *Dream Pool Essays* and a living 
 |---|---|
 | Eight chapters, 66 lessons and 1,937 retrieval challenges | Seven realms of Song civilization |
 | Read, recall, revisit and pass the final examination | 27 museum objects with zoom and observation overlays |
-| 28 interactive workshop missions | Twelve hours of daily life; a ink-wash illustrated atlas with 48 named places; 133 historical figures |
+| 28 interactive workshop missions | Twelve hours of daily life; an ink-wash illustrated atlas with 48 named places; 133 historical figures |
 | Earn seals and track your own mastery | Eight related texts, compact dual-track chronology, 24 curated trails and 619 searchable essays |
 
-Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Explore a single continuous force-directed network of 133 people and 109 recorded relationships. Select a name to reveal related people without replacing the map; drag, zoom, pan or reset the layout. The expressive ink-wash atlas gives each of its 48 named historical places an individual selectable label. Read any essay or consult the compact chronology at your own pace. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
+Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Explore a single continuous force-directed network of 133 people and 109 recorded relationships. Select a name to highlight connections; hover or tap a line to read the recorded relationship. Drag, zoom, pan or reset the layout. The expressive ink-wash atlas gives each of its 48 named historical places an individual selectable label. Browse the full-width Song and world chronology or jump directly to any gallery from the contents ribbon. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
 
 **[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
 

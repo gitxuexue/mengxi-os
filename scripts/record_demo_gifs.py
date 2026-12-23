@@ -50,7 +50,7 @@ def record(out: Path, language: str) -> None:
 
             def scroll(selector: str, offset: int) -> None:
                 page.locator(selector).first.evaluate(
-                    '(el, offset) => window.scrollTo({top: el.getBoundingClientRect().top + scrollY - offset, behavior:"instant"})',
+                    '(el, offset) => {const safe=Number.parseFloat(getComputedStyle(document.querySelector("#experience")).getPropertyValue("--ex-scroll-offset"))||0;window.scrollTo({top: el.getBoundingClientRect().top + scrollY - Math.max(offset,safe), behavior:"instant"})}',
                     offset
                 )
 
@@ -134,6 +134,22 @@ def record(out: Path, language: str) -> None:
                 assert page.locator('.pa-graph-edges line').count() == 109
                 scroll('#pa-people-graph', 130)
                 page.mouse.move(45, 95)
+                if person == "shen":
+                    # Find a genuinely hit-testable part of a painted
+                    # relationship rather than showing an artificial caption.
+                    point = page.locator("#pa-people-graph").evaluate("""svg=>{
+                      for(const hit of svg.querySelectorAll('.pa-edge-hit')){
+                        const len=hit.getTotalLength(),m=hit.getScreenCTM();
+                        for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88]){
+                          const p=hit.getPointAtLength(len*t).matrixTransform(m);
+                          if(document.elementFromPoint(p.x,p.y)===hit)return [p.x,p.y];
+                        }
+                      }
+                      return null;
+                    }""")
+                    assert point
+                    page.mouse.move(*point)
+                    page.locator("#pa-edge-tooltip").wait_for()
                 capture(5)
             assert not errors, errors
             browser.close()

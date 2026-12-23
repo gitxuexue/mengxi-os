@@ -80,7 +80,7 @@ def test_experience_theme_reader():
                     # Re-entry from the explicit Browse button resets ALL state.
                     query.fill("MX309")
                     page.locator(".ex-object > summary").click()
-                    page.locator('[data-ex-action="scroll"][data-id="ex-archive"]').click()
+                    page.locator('.ex-hero [data-ex-action="scroll"][data-id="ex-archive"]').click()
                     expect(query).to_have_value("")
                     expect(theme).to_have_value("")
                     expect(region).to_have_value("")

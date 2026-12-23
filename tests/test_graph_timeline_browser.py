@@ -83,12 +83,17 @@ def assert_all_graph_labels(page):
         if(a.x<b.x+b.w-.5&&a.x+a.w>b.x+.5&&a.y<b.y+b.h-.5&&a.y+a.h>b.y+.5)collisions.push([a.id,b.id]);
       }
       const edges=[...svg.querySelectorAll('.pa-graph-edges line')].map(e=>[e.dataset.from,e.dataset.to]);
-      return {count:nodes.length,collisions,edges,hitOutside,lengthMismatch};
+      const edgeHitMismatch=[...svg.querySelectorAll('.pa-graph-edges line')].filter(e=>{
+        const hit=e.nextElementSibling;
+        return hit?.getAttribute('d')!==`M${e.getAttribute('x1')} ${e.getAttribute('y1')}L${e.getAttribute('x2')} ${e.getAttribute('y2')}`;
+      }).map(e=>[e.dataset.from,e.dataset.to]);
+      return {count:nodes.length,collisions,edges,hitOutside,lengthMismatch,edgeHitMismatch};
     }""")
     assert result["count"]==133,result
     assert not result["collisions"],result["collisions"]
     assert not result["hitOutside"],result["hitOutside"]
     assert not result["lengthMismatch"],result["lengthMismatch"]
+    assert not result["edgeHitMismatch"],result["edgeHitMismatch"]
     assert set(map(tuple,result["edges"]))=={(e["from"],e["to"]) for e in PEOPLE["relations"]}
 
 
@@ -147,9 +152,10 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             for _ in range(2):
                 click_graph_name(page,"wang")
                 assert graph_signature(page)==baseline
-                assert page.locator(".pa-relationship-item").count()==9
+                assert page.locator("#pa-person-detail h3").inner_text()==next(x["name"][lang] for x in PEOPLE["people"] if x["id"]=="wang")
+                assert not page.locator("#pa-person-detail .pa-relationship-directory, #pa-person-detail .pa-graph-level, #pa-person-detail .pa-relationship-item").count()
                 click_graph_name(page,"lv_huiqing")
-                assert page.locator(".pa-relationship-item").count()==1
+                assert page.locator("#pa-person-detail h3").inner_text()==next(x["name"][lang] for x in PEOPLE["people"] if x["id"]=="lv_huiqing")
                 assert graph_signature(page)==baseline
             assert svg.evaluate("(svg)=>window.__sameGraphNode===svg.querySelector('[data-id=\"wang\"]')")
             click_graph_name(page,"wang")
@@ -182,7 +188,7 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             assert page.locator(".pa-timeline-event:visible").count()==expected
             page.locator(".pa-timeline-event:visible").last.click()
             assert page.locator(".pa-timeline-event[aria-pressed=true]").count()==1
-            assert page.locator(".pa-timeline-workspace > #pa-timeline-detail").is_visible()
+            assert page.locator("#pa-timeline-rows > #pa-timeline-detail").is_visible()
             assert_width(page)
             page.locator("#pa-timeline-year").fill("1279")
             assert page.locator("#pa-timeline-period").input_value()=="all"
@@ -300,5 +306,105 @@ def test_graph_labels_fixed_across_wide_font_fallbacks(base,lang,family,spacing)
         click_graph_name(page,"lv_huiqing")
         assert graph_signature(page)==baseline
         assert_all_graph_labels(page)
+        assert_width(page)
+        browser.close()
+
+def edge_point(page, edge):
+    """Find a point on the actual painted and hit-tested edge, avoiding nodes/crossings."""
+    return edge.evaluate("""hit=>{
+      const len=hit.getTotalLength(),matrix=hit.getScreenCTM();
+      for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88]){
+        const p=hit.getPointAtLength(len*t).matrixTransform(matrix);
+        if(document.elementFromPoint(p.x,p.y)===hit)return [p.x,p.y];
+      }
+      return null;
+    }""")
+
+
+def assert_edge_tooltip(page, index, lang):
+    r=PEOPLE["relations"][index]
+    people={person["id"]:person for person in PEOPLE["people"]}
+    source=next(x for x in PEOPLE["sources"] if x["id"]==r["source"])
+    tip=page.locator("#pa-edge-tooltip")
+    assert tip.is_visible()
+    assert people[r["from"]]["name"][lang] in tip.inner_text()
+    assert people[r["to"]]["name"][lang] in tip.inner_text()
+    assert r["kind"][lang] in tip.inner_text()
+    assert source["title"][lang] in tip.inner_text()
+    if r.get("description"):
+        assert r["description"][lang] in tip.inner_text()
+    else:
+        for person, other in [(people[r["to"]],people[r["from"]]),(people[r["from"]],people[r["to"]])]:
+            if person["source"]==r["source"] and other["name"][lang] in person["description"][lang]:
+                assert person["description"][lang] in tip.inner_text()
+                break
+    assert page.locator(".pa-edge-active .pa-edge-hit").get_attribute("data-edge")==str(index)
+    assert page.locator(".pa-edge-active .pa-edge-hit").get_attribute("aria-expanded")=="true"
+
+
+@pytest.mark.parametrize("lang",["zh","en"])
+@pytest.mark.parametrize("touch",[False,True])
+def test_edge_relationship_tooltip(base,lang,touch):
+    with sync_playwright() as p:
+        browser=launch(p)
+        page=browser.new_page(viewport={"width":390 if touch else 1440,"height":900},is_mobile=touch,has_touch=touch,reduced_motion="reduce")
+        page.goto(base+"?view=experience&lang="+lang)
+        svg=page.locator("#pa-people-graph")
+        svg.wait_for()
+        hits=page.locator(".pa-edge-hit")
+        assert hits.count()==len(PEOPLE["relations"])==109
+        assert page.locator(".pa-edge-hit[tabindex='0']").count()==1
+        baseline=graph_signature(page)
+        sidebar=page.locator("#pa-person-detail").inner_text()
+        tip=page.locator("#pa-edge-tooltip")
+        svg.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        # A real pointer/touch hit anywhere on a visible connection.
+        hit=None
+        for index in range(hits.count()):
+            point=edge_point(page,hits.nth(index))
+            if point:
+                hit=index
+                break
+        assert hit is not None, "No visible edge hit-test succeeded"
+        if touch:
+            page.touchscreen.tap(*point)
+        else:
+            page.mouse.move(*point)
+        assert_edge_tooltip(page,hit,lang)
+        assert graph_signature(page)==baseline
+        assert page.locator("#pa-person-detail").inner_text()==sidebar
+        blank=svg.evaluate("""svg=>{
+          const b=svg.getBoundingClientRect();
+          for(const x of [5,b.width-5,b.width/2])for(const y of [5,b.height-5,b.height/2]){
+            const p=[b.left+x,b.top+y],e=document.elementFromPoint(...p);
+            if(e&&svg.contains(e)&&!e.closest('.pa-edge-hit,.pa-person-node'))return p;
+          }
+          return null;
+        }""")
+        assert blank
+        if touch:
+            page.touchscreen.tap(*blank)
+        else:
+            page.mouse.move(*blank)
+        assert not tip.is_visible()
+        assert not page.locator(".pa-edge-active").count()
+        assert graph_signature(page)==baseline
+        if not touch:
+            # The actual keyboard traversal exposes every real edge, not a side-list.
+            svg.focus()
+            svg.press("Tab")
+            assert page.locator(".pa-edge-hit:focus").count()==1
+            start=int(page.locator(".pa-edge-hit:focus").get_attribute("data-edge"))
+            for offset in range(109):
+                index=(start+offset)%109
+                assert_edge_tooltip(page,index,lang)
+                page.keyboard.press("ArrowRight")
+            page.keyboard.press("Escape")
+            assert not tip.is_visible()
+            page.keyboard.press("Enter")
+            assert_edge_tooltip(page,start,lang)
+            page.keyboard.press("Tab")
+            assert not tip.is_visible()
+            assert graph_signature(page)==baseline
         assert_width(page)
         browser.close()
