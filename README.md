@@ -29,7 +29,7 @@ Enter the world of Shen Kuo through eight chapters of a single guided knowledge 
 
 **[Begin the journey →](https://gitxuexue.github.io/mengxi-os/)**
 
-## Run locally
+## Start
 
 ```sh
 git clone https://github.com/gitxuexue/mengxi-os.git
