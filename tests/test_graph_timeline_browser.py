@@ -70,8 +70,11 @@ def graph_depths(root):
 
 def assert_all_graph_labels(page):
     result=page.locator("#pa-people-graph").evaluate("""svg=>{
+      const hitOutside=[],lengthMismatch=[];
       const nodes=[...svg.querySelectorAll('.pa-force-node')].map(n=>{
-        const m=n.transform.baseVal.getItem(0).matrix,b=n.querySelector('.pa-node-name').getBBox();
+        const m=n.transform.baseVal.getItem(0).matrix,t=n.querySelector('.pa-node-name'),b=t.getBBox(),hit=n.querySelector('.pa-label-hit').getBBox(),target=Number(t.getAttribute('textLength'));
+        if(b.x<hit.x-.5||b.y<hit.y-.5||b.x+b.width>hit.x+hit.width+.5||b.y+b.height>hit.y+hit.height+.5)hitOutside.push(n.dataset.id);
+        if(!(target>0)||t.getAttribute('lengthAdjust')!=='spacingAndGlyphs'||Math.abs(t.getComputedTextLength()-target)>1.5)lengthMismatch.push([n.dataset.id,target,t.getComputedTextLength()]);
         return {id:n.dataset.id,x:m.e+b.x,y:m.f+b.y,w:b.width,h:b.height};
       });
       const collisions=[];
@@ -80,10 +83,12 @@ def assert_all_graph_labels(page):
         if(a.x<b.x+b.w-.5&&a.x+a.w>b.x+.5&&a.y<b.y+b.h-.5&&a.y+a.h>b.y+.5)collisions.push([a.id,b.id]);
       }
       const edges=[...svg.querySelectorAll('.pa-graph-edges line')].map(e=>[e.dataset.from,e.dataset.to]);
-      return {count:nodes.length,collisions,edges};
+      return {count:nodes.length,collisions,edges,hitOutside,lengthMismatch};
     }""")
     assert result["count"]==133,result
     assert not result["collisions"],result["collisions"]
+    assert not result["hitOutside"],result["hitOutside"]
+    assert not result["lengthMismatch"],result["lengthMismatch"]
     assert set(map(tuple,result["edges"]))=={(e["from"],e["to"]) for e in PEOPLE["relations"]}
 
 
@@ -269,5 +274,31 @@ def test_graph_native_touch_hits_visible_name_and_reset(base,lang):
         assert_all_graph_labels(page)
         page.locator('[data-pa-action="graph-reset"]').tap()
         assert graph_signature(page)==baseline
+        assert_width(page)
+        browser.close()
+
+
+@pytest.mark.parametrize("lang", ["zh","en"])
+@pytest.mark.parametrize("family,spacing",[
+    ("Arial, sans-serif","0px"),
+    ("Liberation Sans, sans-serif","0px"),
+    ("DejaVu Sans Mono, monospace","2px"),
+    ("Georgia, serif","2.5px"),
+])
+def test_graph_labels_fixed_across_wide_font_fallbacks(base,lang,family,spacing):
+    """Cross-platform typography is normalized by real SVG textLength, not weaker assertions."""
+    with sync_playwright() as p:
+        browser=launch(p)
+        page=browser.new_page(viewport={"width":1280,"height":900},reduced_motion="reduce")
+        page.goto(base+"?lang="+lang)
+        page.add_style_tag(content=f".pa-person-node.pa-force-node .pa-node-name{{font-family:{family}!important;letter-spacing:{spacing}!important;}}")
+        page.locator("#home-explore").click()
+        page.locator("#pa-people-graph .pa-node-name").first.wait_for()
+        assert_all_graph_labels(page)
+        baseline=graph_signature(page)
+        click_graph_name(page,"wang")
+        click_graph_name(page,"lv_huiqing")
+        assert graph_signature(page)==baseline
+        assert_all_graph_labels(page)
         assert_width(page)
         browser.close()

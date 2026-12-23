@@ -7,6 +7,7 @@ import {
   GROUP_COLORS,
   relationshipDepths,
   createForceNetwork,
+  labelWidth,
   camera,
   zoomAt,
   focusCamera,
@@ -1007,8 +1008,9 @@ function renderForceGraph(s) {
     .map((x) => {
       const [a, b] = coords.get(x.id),
         metric = model.metrics.get(x.id),
-        r = metric.radius;
-      return `<g class="pa-person-node pa-force-node" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="-1" role="button" aria-pressed="false" aria-label="${e(s, x.name)} · ${e(s, x.role)}" style="--node-color:${color(x)}"><circle class="pa-node-halo" r="${r + 4}"/><circle class="pa-node-core" r="${r}"/><rect class="pa-label-hit" x="${-metric.textWidth / 2}" y="13" width="${metric.textWidth}" height="22" rx="3"/><text class="pa-node-name" x="0" y="${metric.labelY}" text-anchor="middle">${e(s, x.name)}</text><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
+        r = metric.radius,
+        displayWidth = labelWidth(loc(s, x.name));
+      return `<g class="pa-person-node pa-force-node" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="-1" role="button" aria-pressed="false" aria-label="${e(s, x.name)} · ${e(s, x.role)}" style="--node-color:${color(x)}"><circle class="pa-node-halo" r="${r + 4}"/><circle class="pa-node-core" r="${r}"/><rect class="pa-label-hit" x="${-displayWidth / 2 - 3}" y="6" width="${displayWidth + 6}" height="34" rx="3"/><text class="pa-node-name" x="0" y="${metric.labelY}" text-anchor="middle" textLength="${displayWidth}" lengthAdjust="spacingAndGlyphs">${e(s, x.name)}</text><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
     })
     .join("")}</g></g>`;
   // Label hit boxes follow the actual rendered glyph bounds, not invisible
@@ -1018,11 +1020,16 @@ function renderForceGraph(s) {
       const text = node.querySelector(".pa-node-name"),
         hit = node.querySelector(".pa-label-hit");
       if (!text || !hit) continue;
-      const b = text.getBBox();
-      hit.setAttribute("x", b.x - 2);
-      hit.setAttribute("y", b.y - 2);
-      hit.setAttribute("width", b.width + 4);
-      hit.setAttribute("height", b.height + 4);
+      const b = text.getBBox(),
+        target = Number(text.getAttribute("textLength"));
+      const left = Math.min(-target / 2 - 3, b.x - 2),
+        right = Math.max(target / 2 + 3, b.x + b.width + 2);
+      const top = Math.min(6, b.y - 2),
+        bottom = Math.max(40, b.y + b.height + 2);
+      hit.setAttribute("x", left);
+      hit.setAttribute("y", top);
+      hit.setAttribute("width", right - left);
+      hit.setAttribute("height", bottom - top);
     }
   };
   measure();
