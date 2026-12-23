@@ -1,0 +1,942 @@
+{
+  "MX001": {
+    "zh": {
+      "prompt": "唐代皇帝祭天之前为何分别到宫庙？",
+      "choices": [
+        "提前告知诸神与祖先",
+        "争论三处祭礼孰尊",
+        "为祭天准备贡品",
+        "分别册封各地诸侯"
+      ]
+    },
+    "en": {
+      "prompt": "Why did Tang emperors visit the palace and ancestral temple before sacrificing to Heaven?",
+      "choices": [
+        "To announce the forthcoming sacrifice",
+        "To determine which of three sacrifices ranked highest",
+        "To prepare tribute for the altar",
+        "To enfeoff regional lords"
+      ]
+    }
+  },
+  "MX002": {
+    "zh": {
+      "prompt": "沈括记载的御座覆盖了什么？",
+      "choices": [
+        "编织藤席",
+        "刺绣绢帷",
+        "兽皮软垫",
+        "黄纸册文"
+      ]
+    },
+    "en": {
+      "prompt": "What covered the portable imperial seat?",
+      "choices": [
+        "Woven rattan",
+        "An embroidered silk curtain",
+        "An animal-hide cushion",
+        "Yellow-paper documents"
+      ]
+    }
+  },
+  "MX003": {
+    "zh": {
+      "prompt": "唐代翰林院的工匠为何也叫翰林？",
+      "choices": [
+        "称呼取决于所属机构",
+        "工匠通过了科举",
+        "工匠均任学士",
+        "称呼取决于官品"
+      ]
+    },
+    "en": {
+      "prompt": "Why could Tang artisans also be called Hanlin?",
+      "choices": [
+        "Their institutional affiliation determined the name",
+        "They had passed the examinations",
+        "They were all academicians",
+        "The name depended on their rank"
+      ]
+    }
+  },
+  "MX004": {
+    "zh": {
+      "prompt": "宋学士院迁到外朝后，门铃制度为何还在？",
+      "choices": [
+        "保留唐宫禁的礼仪旧制",
+        "为了计量每次来访的时间",
+        "用来宣布科举名次",
+        "作为朝会开场乐器"
+      ]
+    },
+    "en": {
+      "prompt": "Why did the Song academy retain its bell cord?",
+      "choices": [
+        "It preserved earlier palace procedures",
+        "It measured the duration of visits",
+        "It announced examination rankings",
+        "It performed music opening court"
+      ]
+    }
+  },
+  "MX005": {
+    "zh": {
+      "prompt": "翰林玉堂为何保留烧焦的窗格？",
+      "choices": [
+        "作为太宗夜访的纪念",
+        "防止宫中书籍受潮",
+        "作为抄书流程标记",
+        "辨别各殿建筑年代"
+      ]
+    },
+    "en": {
+      "prompt": "Why was the scorched window retained?",
+      "choices": [
+        "To commemorate Taizong's night visit",
+        "To protect palace books from damp",
+        "To mark the copying process",
+        "To distinguish building periods"
+      ]
+    }
+  },
+  "MX006": {
+    "zh": {
+      "prompt": "东西头供奉官的称谓如何形成？",
+      "choices": [
+        "新旧宫殿分别设有官员",
+        "按官员籍贯分东、西",
+        "按晨间和晚间职责",
+        "按文官武官分类"
+      ]
+    },
+    "en": {
+      "prompt": "How did the east and west attendant names arise?",
+      "choices": [
+        "Officials served at two palace establishments",
+        "Officials were grouped by birthplace",
+        "They served morning or evening shifts",
+        "They were divided into civil and military posts"
+      ]
+    }
+  },
+  "MX007": {
+    "zh": {
+      "prompt": "宋廷最后怎样兼用两种队形？",
+      "choices": [
+        "平时分列，朝见时转横列",
+        "平时横列，朝见时分列",
+        "始终采用相对分列",
+        "仅宰相面前使用横列"
+      ]
+    },
+    "en": {
+      "prompt": "How did the Song court combine the two formations?",
+      "choices": [
+        "Separate rows, moving across for formal audience",
+        "A horizontal line, separating for formal audience",
+        "Two facing rows at all times",
+        "A horizontal line only before the chancellor"
+      ]
+    }
+  },
+  "MX008": {
+    "zh": {
+      "prompt": "章惇提出官员穿靴、持笏板的问题后发生何事？",
+      "choices": [
+        "传统礼节正式写入规定",
+        "旧式衣冠一概废除",
+        "官员可以随意着装",
+        "以帽形代替所有服制"
+      ]
+    },
+    "en": {
+      "prompt": "What happened after Zhang Dun raised clothing and formal tablet practices?",
+      "choices": [
+        "Custom became written regulation",
+        "All previous dress customs were abolished",
+        "Officials could wear anything",
+        "Hat shapes replaced all dress rules"
+      ]
+    }
+  },
+  "MX009": {
+    "zh": {
+      "prompt": "沈括为何认为北方服装适合当地生活？",
+      "choices": [
+        "窄袖短衣长靴便于骑乘并穿行湿草",
+        "宽袖便于保存文书",
+        "长衣更适合宫殿仪仗",
+        "腰带环只能作为身份装饰"
+      ]
+    },
+    "en": {
+      "prompt": "Why did Shen find northern clothing practical?",
+      "choices": [
+        "Narrow sleeves, short robes and tall boots suited riding and wet grass",
+        "Broad sleeves preserved documents",
+        "Long robes suited palace ceremonies",
+        "Belt rings only served as rank symbols"
+      ]
+    }
+  },
+  "MX010": {
+    "zh": {
+      "prompt": "早期幞头共有几根系带？",
+      "choices": [
+        "四根",
+        "两根",
+        "三根",
+        "五根"
+      ]
+    },
+    "en": {
+      "prompt": "How many ties did an early futou hat have?",
+      "choices": [
+        "Four",
+        "Two",
+        "Three",
+        "Five"
+      ]
+    }
+  },
+  "MX011": {
+    "zh": {
+      "prompt": "沈括看到的堂帖子怎样帮助研究制度？",
+      "choices": [
+        "唐代实物的签名格式与宋代札子相似",
+        "印有所有学士名单",
+        "记载每个官员的薪俸",
+        "证明宋代不用宰相署名"
+      ]
+    },
+    "en": {
+      "prompt": "How did the old hall slip help study institutions?",
+      "choices": [
+        "Its signature format resembled Song administrative notes",
+        "It listed every academician",
+        "It recorded every official's salary",
+        "It showed Song chancellors never signed instructions"
+      ]
+    }
+  },
+  "MX012": {
+    "zh": {
+      "prompt": "宋代中书与枢密院札子怎样辨别？",
+      "choices": [
+        "主要官员的签名顺序相反",
+        "纸张一律为同一种颜色",
+        "用两种不同的乐谱标识",
+        "以出行仪仗的形状区分"
+      ]
+    },
+    "en": {
+      "prompt": "How were Secretariat and Privy Council notes distinguished?",
+      "choices": [
+        "Chiefs signed at opposite ends",
+        "Both always used the same paper colour",
+        "They used two kinds of music notation",
+        "They used different ceremony shapes"
+      ]
+    }
+  },
+  "MX013": {
+    "zh": {
+      "prompt": "低级官员面见宰相时通常怎样？",
+      "choices": [
+        "被吏员高声传唤并站立",
+        "受到轻声邀请并入座",
+        "直接与宰相对坐用膳",
+        "一律行高级官员的拜舞礼"
+      ]
+    },
+    "en": {
+      "prompt": "How did lower officials visit the chancellor?",
+      "choices": [
+        "Called forward loudly and remained standing",
+        "Quietly invited and offered seats",
+        "Immediately dined with the chancellor",
+        "Always performed the senior official's ceremonial dance"
+      ]
+    }
+  },
+  "MX014": {
+    "zh": {
+      "prompt": "宋代较低职位的新任官员怎样谢恩？",
+      "choices": [
+        "在阶下拜谢而不舞",
+        "在阶上拜舞",
+        "在翰林办公室里谢恩",
+        "在馆阁树下行礼"
+      ]
+    },
+    "en": {
+      "prompt": "How did lower-ranking Song appointees thank the court?",
+      "choices": [
+        "Bowed below the steps without dancing",
+        "Bowed and danced on the steps",
+        "Thanked the court at a Hanlin desk",
+        "Performed the ceremony under a library tree"
+      ]
+    }
+  },
+  "MX015": {
+    "zh": {
+      "prompt": "学士们争夺槐厅的原因是什么？",
+      "choices": [
+        "传闻坐此厅的人更容易成为宰相",
+        "此厅独享最高津贴",
+        "此厅可以直接骑马进入",
+        "此厅掌管全国税赋"
+      ]
+    },
+    "en": {
+      "prompt": "Why did scholars compete for the locust-tree office?",
+      "choices": [
+        "Its occupant was believed more likely to become chancellor",
+        "Only it received the highest allowance",
+        "It allowed direct entry on horseback",
+        "It controlled all national taxation"
+      ]
+    }
+  },
+  "MX016": {
+    "zh": {
+      "prompt": "所谓“带坠”是怎样的现象？",
+      "choices": [
+        "兼任待制反而降低仪礼班次",
+        "升迁后必定获得加俸",
+        "兼职使官员免去礼节",
+        "官员失去了所有正式职务"
+      ]
+    },
+    "en": {
+      "prompt": "What did the joking term for a title dragging its wearer down describe?",
+      "choices": [
+        "A concurrent advisory title lowered ceremonial precedence",
+        "Promotion always increased salary",
+        "A second title removed formal etiquette",
+        "The official lost every office"
+      ]
+    }
+  },
+  "MX017": {
+    "zh": {
+      "prompt": "宋代三馆官员称学士沿用了什么旧例？",
+      "choices": [
+        "唐代允许校书官称学士",
+        "唐代学士全任宰相",
+        "宋代只有医官称学士",
+        "五代取消所有馆职"
+      ]
+    },
+    "en": {
+      "prompt": "Which precedent explained Song library officials being called academicians?",
+      "choices": [
+        "Tang proofreaders had been permitted the title",
+        "Every Tang academician had become chancellor",
+        "Only Song physicians used the title",
+        "The Five Dynasties abolished library posts"
+      ]
+    }
+  },
+  "MX019": {
+    "zh": {
+      "prompt": "五司厅与延州正厅的职责有何区别？",
+      "choices": [
+        "前者统筹区域事务，后者只管本州",
+        "前者只管本州，后者统筹天下",
+        "两厅都只负责文书抄写",
+        "前者主持礼乐，后者负责医药"
+      ]
+    },
+    "en": {
+      "prompt": "How did the five-office hall and prefectural hall differ?",
+      "choices": [
+        "Regional administration versus prefecture administration",
+        "Prefecture administration versus all imperial affairs",
+        "Both only copied documents",
+        "Music ceremonies versus medicine"
+      ]
+    }
+  },
+  "MX020": {
+    "zh": {
+      "prompt": "沈括依据什么判断银台司实际隶属枢密院？",
+      "choices": [
+        "文书往来、人员及膳食制度等",
+        "建筑高度与窗户数量",
+        "地方官员的私人传闻",
+        "机构名称单独即可证明"
+      ]
+    },
+    "en": {
+      "prompt": "What evidence revealed the Yintai office's actual affiliation?",
+      "choices": [
+        "Documents, staffing and institutional arrangements",
+        "Building height and window counts",
+        "Private rumours from local officials",
+        "Its name alone"
+      ]
+    }
+  },
+  "MX022": {
+    "zh": {
+      "prompt": "前代为何把藏书分放在多处？",
+      "choices": [
+        "分散火灾、水患和流失风险",
+        "提高抄书字体的统一程度",
+        "区分官员日常穿着",
+        "集中管理所有文书"
+      ]
+    },
+    "en": {
+      "prompt": "Why did earlier dynasties store library collections separately?",
+      "choices": [
+        "To reduce risks from fire, floods and loss",
+        "To standardize copied handwriting",
+        "To distinguish officials' dress",
+        "To centralize all paper records"
+      ]
+    }
+  },
+  "MX023": {
+    "zh": {
+      "prompt": "翰林学士杨亿为什么请求外任？",
+      "choices": [
+        "职位清贵却缺乏足够收入",
+        "无法进入任何馆阁",
+        "不再具有学士身份",
+        "希望学习乐律演奏"
+      ]
+    },
+    "en": {
+      "prompt": "Why did academician Yang Yi request an outside appointment?",
+      "choices": [
+        "His prestigious post brought insufficient income",
+        "He could enter no scholarly office",
+        "He had lost his academician title",
+        "He wished to study music"
+      ]
+    }
+  },
+  "MX024": {
+    "zh": {
+      "prompt": "陈襄新任学士时改变了什么习惯？",
+      "choices": [
+        "不再使用女演员",
+        "全面取消宴乐",
+        "只允许宰相参加",
+        "让科举考生入席"
+      ]
+    },
+    "en": {
+      "prompt": "What did Chen Xiang change at his Hanlin appointment?",
+      "choices": [
+        "He dispensed with female performers",
+        "He abolished all official entertainment",
+        "He allowed only the chancellor to attend",
+        "He seated examination candidates"
+      ]
+    }
+  },
+  "MX025": {
+    "zh": {
+      "prompt": "学究考试撤去帐幕并取消供茶，主要为何？",
+      "choices": [
+        "防止借帐幕及服务人员传递答案",
+        "为了增加考生的礼仪负担",
+        "因考场无处铺设帐幕",
+        "因学究考试不允许使用纸墨"
+      ]
+    },
+    "en": {
+      "prompt": "Why did the classics exam remove tents and customary refreshments?",
+      "choices": [
+        "To prevent hidden cheating through tents and attendants",
+        "To burden candidates with more ceremony",
+        "There was no room for tents",
+        "Candidates were forbidden paper and ink"
+      ]
+    }
+  },
+  "MX026": {
+    "zh": {
+      "prompt": "王安石重新选出殿试第一名后产生什么先例？",
+      "choices": [
+        "详定官可以另定等级",
+        "考生可自行选择排名",
+        "揭名后不得调整任何名次",
+        "废止考试阅卷制度"
+      ]
+    },
+    "en": {
+      "prompt": "What precedent followed Wang Anshi's new top choice?",
+      "choices": [
+        "Reviewing examiners could establish a new ranking",
+        "Candidates could choose their ranks",
+        "Rankings could never change after names were revealed",
+        "Examination marking was abolished"
+      ]
+    }
+  },
+  "MX027": {
+    "zh": {
+      "prompt": "欧阳修等为何被笑称步行学士？",
+      "choices": [
+        "原来官阶不许骑马入宫门",
+        "他们不会骑马",
+        "翰林院没有马厩",
+        "宋代官员都必须步行"
+      ]
+    },
+    "en": {
+      "prompt": "Why were Ouyang Xiu and others called walking academicians?",
+      "choices": [
+        "Their junior rank barred horseback entry at the palace gate",
+        "They could not ride horses",
+        "The academy had no stables",
+        "Every Song official had to walk"
+      ]
+    }
+  },
+  "MX028": {
+    "zh": {
+      "prompt": "沈括如何解释宋代皇帝仪仗的职名？",
+      "choices": [
+        "与周代礼制文献对照",
+        "依据仪仗的售价",
+        "用官员籍贯来区分",
+        "认为仪仗没有任何历史来源"
+      ]
+    },
+    "en": {
+      "prompt": "How did Shen explain names in the Song imperial procession?",
+      "choices": [
+        "By comparing them with Zhou ritual texts",
+        "By calculating their costs",
+        "By distinguishing attendants' birthplaces",
+        "He assumed no historical origins"
+      ]
+    }
+  },
+  "MX029": {
+    "zh": {
+      "prompt": "沈括购得的五代文书内容是什么？",
+      "choices": [
+        "任命宰相刘句主管财政",
+        "任命毕昇管理印书",
+        "规定宋学士院排列队形",
+        "收录帝王祭天礼仪"
+      ]
+    },
+    "en": {
+      "prompt": "What was the subject of the Five Dynasties document Shen bought?",
+      "choices": [
+        "Appointing Liu Ju to supervise state finances",
+        "Appointing Bi Sheng to manage printing",
+        "Regulating Song Hanlin court formations",
+        "Recording imperial sacrifices to Heaven"
+      ]
+    }
+  },
+  "MX030": {
+    "zh": {
+      "prompt": "沈括怎样验证手中古公文的日期？",
+      "choices": [
+        "与史书记录互相印证",
+        "根据纸张质量猜测",
+        "按印章大小推算",
+        "只相信卖家口述"
+      ]
+    },
+    "en": {
+      "prompt": "How did Shen verify the date of the old document?",
+      "choices": [
+        "He compared it with historical records",
+        "He guessed from the paper quality",
+        "He calculated it from seal size",
+        "He relied solely on the seller"
+      ]
+    }
+  },
+  "MX045": {
+    "zh": {
+      "prompt": "沈括用什么解释倒悬塔影？",
+      "choices": [
+        "光线经狭窄处成倒像",
+        "海水翻转",
+        "塔随观察者移动",
+        "塔影由风吹出"
+      ]
+    },
+    "en": {
+      "prompt": "What explained the inverted tower image?",
+      "choices": [
+        "Light passing through a narrow opening forms an inverted image",
+        "The sea turned upside down",
+        "The tower moved with the observer",
+        "Wind displaced the tower's image"
+      ]
+    }
+  },
+  "MX128": {
+    "zh": {
+      "prompt": "沈括连续观测北极星后发现什么？",
+      "choices": [
+        "北极星绕真正不动的天极画圆",
+        "北极星就是完全不动的天极",
+        "北极星围太阳画圆",
+        "天极每晚跟随月亮移动"
+      ]
+    },
+    "en": {
+      "prompt": "What did repeated observations of the pole star show?",
+      "choices": [
+        "It circled the true celestial pole",
+        "It was exactly the unmoving pole",
+        "It circled the Sun",
+        "The celestial pole followed the Moon"
+      ]
+    }
+  },
+  "MX131": {
+    "zh": {
+      "prompt": "沈括用半边涂白的弹丸解释什么？",
+      "choices": [
+        "观察角度改变使月相看起来不同",
+        "月亮自行发光的强弱变化",
+        "地球阴影每天遮住整个月亮",
+        "月亮形状不断改变"
+      ]
+    },
+    "en": {
+      "prompt": "What did Shen's half-painted ball illustrate?",
+      "choices": [
+        "Different viewing angles produce different lunar phases",
+        "The Moon changes the strength of its own light",
+        "Earth's shadow covers the entire Moon daily",
+        "The Moon continually changes shape"
+      ]
+    }
+  },
+  "MX190": {
+    "zh": {
+      "prompt": "评价陈恕茶税增长为何必须看更早账册？",
+      "choices": [
+        "基期受战事影响，增长后尚未恢复旧水平",
+        "账册只记录税率，不能计算收入",
+        "茶税增长完全来自提高茶价",
+        "陈恕的政策没有任何记录"
+      ]
+    },
+    "en": {
+      "prompt": "Why did Shen consult earlier accounts of Chen Shu's tea revenue?",
+      "choices": [
+        "Conflict had depressed the base year, and the increase had not regained the earlier level",
+        "The ledger contained tax rates but never revenue",
+        "The entire rise came from increased tea prices",
+        "There were no records of Chen's policy"
+      ]
+    }
+  },
+  "MX214": {
+    "zh": {
+      "prompt": "复闸相较堤堰如何改善漕运？",
+      "choices": [
+        "减少过船劳力并容许更大载量",
+        "要求每船运量变少",
+        "让船只能在一个水位行驶",
+        "用山路代替所有水运"
+      ]
+    },
+    "en": {
+      "prompt": "How did paired canal locks improve transport over dams?",
+      "choices": [
+        "Less labour and larger boat cargoes",
+        "Lower cargo capacity per boat",
+        "Boats could travel at only one water level",
+        "Mountain roads replaced all water transport"
+      ]
+    }
+  },
+  "MX284": {
+    "zh": {
+      "prompt": "沈括认为画马能否表现毛发主要取决于什么？",
+      "choices": [
+        "画中尺度及毛发可见程度",
+        "画家官职",
+        "画纸颜色",
+        "只能遵循不画毛的习惯"
+      ]
+    },
+    "en": {
+      "prompt": "What determines whether a painter should show a horse's coat?",
+      "choices": [
+        "The depicted scale and visibility of hair",
+        "The painter's official rank",
+        "The paper colour",
+        "An absolute convention not to show hair"
+      ]
+    }
+  },
+  "MX302": {
+    "zh": {
+      "prompt": "酒罐堆的计算与连续几何体体积有何不同？",
+      "choices": [
+        "需要计入各层离散个数及间隙",
+        "直接用整体体积即能精确计数",
+        "无论层数都只有同样个数",
+        "只需知道最上层大小"
+      ]
+    },
+    "en": {
+      "prompt": "How did counting the stacked jars differ from solid geometry?",
+      "choices": [
+        "Discrete objects and layer gaps had to be accounted for",
+        "Total volume alone gave an exact count",
+        "Every stack had the same count",
+        "Only the top layer mattered"
+      ]
+    }
+  },
+  "MX303": {
+    "zh": {
+      "prompt": "拆会术旨在解决什么问题？",
+      "choices": [
+        "估算圆弧以还原被分割的圆田",
+        "计算每层酒罐数量",
+        "测定当地磁偏角",
+        "计算两地潮汐时间差"
+      ]
+    },
+    "en": {
+      "prompt": "What problem did Shen's segmented-circle method address?",
+      "choices": [
+        "Estimating an arc to reconstruct a divided circular field",
+        "Counting each layer of stacked jars",
+        "Measuring magnetic declination",
+        "Calculating tide times between places"
+      ]
+    }
+  },
+  "MX309": {
+    "zh": {
+      "prompt": "毕昇活字为何适合大量印刷？",
+      "choices": [
+        "单字模可复用且两块版交替排印",
+        "每一页都重新雕成整版",
+        "用字越多，越需反复重刻整版",
+        "只能用在数量很少的印本"
+      ]
+    },
+    "en": {
+      "prompt": "Why was Bi Sheng's invention efficient for large editions?",
+      "choices": [
+        "Reusable individual pieces and alternating prepared plates",
+        "Every page was carved anew as a single block",
+        "More characters meant repeated carving of full plates",
+        "It worked only for very small editions"
+      ]
+    }
+  },
+  "MX314": {
+    "zh": {
+      "prompt": "喻皓的建议怎样解决木塔摇晃？",
+      "choices": [
+        "牢固联接各层地板形成整体",
+        "增加顶部瓦片的重量",
+        "减少所有楼层的连接",
+        "将木地板全部移除"
+      ]
+    },
+    "en": {
+      "prompt": "How did Yu Hao stop the pagoda swaying?",
+      "choices": [
+        "Fasten floors firmly into an integrated structure",
+        "Add more roof tiles",
+        "Reduce connections between floors",
+        "Remove every wooden floor"
+      ]
+    }
+  },
+  "MX332": {
+    "zh": {
+      "prompt": "沈括如何看待透光古铜镜的铸造解释？",
+      "choices": [
+        "觉得有道理，但其他相似镜子未必能投影",
+        "认定所有铜镜都具相同效果",
+        "断言墙上的图案与镜背无关",
+        "拒绝做任何比较观察"
+      ]
+    },
+    "en": {
+      "prompt": "How did Shen evaluate the casting explanation of the patterned mirror?",
+      "choices": [
+        "Plausible, but other similar mirrors did not necessarily project patterns",
+        "He asserted all bronze mirrors behaved identically",
+        "He insisted the projected image was unrelated to the mirror back",
+        "He refused to compare other mirrors"
+      ]
+    }
+  },
+  "MX360": {
+    "zh": {
+      "prompt": "观察彩虹时什么条件会影响能否看见？",
+      "choices": [
+        "观察位置与太阳方向",
+        "溪水的深度本身",
+        "彩虹是否真的饮水",
+        "观察者的官职"
+      ]
+    },
+    "en": {
+      "prompt": "What affected whether the rainbow was visible?",
+      "choices": [
+        "Observer position and direction relative to the Sun",
+        "Only the stream depth",
+        "Whether the rainbow physically drank water",
+        "The observer's rank"
+      ]
+    }
+  },
+  "MX424": {
+    "zh": {
+      "prompt": "沈括用天然石油制成了什么？",
+      "choices": [
+        "名为延川石液的墨",
+        "烧硬的活字泥模",
+        "铜镜表面图案",
+        "用于量度磁偏角的磁石"
+      ]
+    },
+    "en": {
+      "prompt": "What did Shen make using naturally occurring oil?",
+      "choices": [
+        "An ink called Yanchuan Stone Liquid",
+        "Fired-clay movable type",
+        "A bronze mirror pattern",
+        "A lodestone for magnetic measurements"
+      ]
+    }
+  },
+  "MX436": {
+    "zh": {
+      "prompt": "沈括用何种现象解释雁荡山深谷奇峰？",
+      "choices": [
+        "长期水流冲刷带走周围物质",
+        "人工把每座岩峰雕刻出来",
+        "山谷从不发生任何变化",
+        "太阳照射使山峰每天生长"
+      ]
+    },
+    "en": {
+      "prompt": "What process explained Yandang Mountain's deep valleys?",
+      "choices": [
+        "Water gradually carried away surrounding material",
+        "People carved each rocky peak",
+        "The valleys never changed",
+        "Sunlight made peaks grow daily"
+      ]
+    }
+  },
+  "MX440": {
+    "zh": {
+      "prompt": "沈括比较磁针支撑方式后认为哪种更稳定？",
+      "choices": [
+        "用细丝悬挂",
+        "直接放在硬平面",
+        "放在水面漂浮",
+        "固定住不能转动"
+      ]
+    },
+    "en": {
+      "prompt": "Which needle support did Shen find more stable?",
+      "choices": [
+        "Suspension on a fine thread",
+        "A hard flat surface",
+        "Floating on water",
+        "Fixing the needle so it could not turn"
+      ]
+    }
+  },
+  "MX547": {
+    "zh": {
+      "prompt": "纸人为什么会在另一根弦上跳动？",
+      "choices": [
+        "音律相应的弦发生共振",
+        "所有弦必定同时振动",
+        "纸人使弦主动发声",
+        "纸人本身产生乐律"
+      ]
+    },
+    "en": {
+      "prompt": "Why did paper figures jump on another string?",
+      "choices": [
+        "Sympathetic vibration between matching tones",
+        "Every string necessarily vibrated at once",
+        "The paper figure actively played the string",
+        "The paper itself generated the musical tones"
+      ]
+    }
+  },
+  "MX554": {
+    "zh": {
+      "prompt": "沈括为何反对潮汐只由太阳升落造成？",
+      "choices": [
+        "潮汐时间逐日变化并与月亮位置对应",
+        "海潮每日时间完全相同",
+        "潮汐只在新年发生",
+        "河流与海岸完全隔绝"
+      ]
+    },
+    "en": {
+      "prompt": "Why did Shen reject sunrise and sunset as the sole explanation for tides?",
+      "choices": [
+        "Tide times shifted daily and corresponded with the Moon",
+        "Tides occurred at identical times every day",
+        "Tides occurred only at the new year",
+        "Rivers were completely isolated from the coast"
+      ]
+    }
+  },
+  "MX556": {
+    "zh": {
+      "prompt": "沈括的太阳历改革怎样安排月份？",
+      "choices": [
+        "每月从主要节气开始，月相另外标记",
+        "每月必须从新月开始",
+        "每月都只有二十天",
+        "每年固定增加一个闰月"
+      ]
+    },
+    "en": {
+      "prompt": "How did Shen's solar-calendar proposal organize months?",
+      "choices": [
+        "Begin months at major solar terms and record lunar phases separately",
+        "Require each month to begin at new moon",
+        "Give every month twenty days",
+        "Add a leap month every year"
+      ]
+    }
+  },
+  "MX610": {
+    "zh": {
+      "prompt": "赵普认为天下最大的是什么？",
+      "choices": [
+        "道理",
+        "帝王的权势",
+        "财富",
+        "官职的高低"
+      ]
+    },
+    "en": {
+      "prompt": "What did Zhao Pu say was greatest under Heaven?",
+      "choices": [
+        "Reason and principle",
+        "Imperial power",
+        "Wealth",
+        "Official rank"
+      ]
+    }
+  }
+}

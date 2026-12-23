@@ -1,0 +1,121 @@
+"""Real Chromium acceptance of the single guided journey and responsive layout."""
+import json, os, pathlib
+from playwright.sync_api import sync_playwright
+
+BASE = os.getenv("BASE_URL", "http://127.0.0.1:8765/")
+OUT = pathlib.Path(os.getenv("ARTIFACT_DIR", "/tmp/dreampool-smoke"))
+OUT.mkdir(parents=True, exist_ok=True)
+errors = []
+with sync_playwright() as p:
+    cfg = {"headless": True, "args": ["--no-sandbox"]}
+    if os.getenv("CHROMIUM_PATH"):
+        cfg["executable_path"] = os.environ["CHROMIUM_PATH"]
+    elif pathlib.Path("/usr/lib/chromium/chromium").exists():
+        cfg["executable_path"] = "/usr/bin/chromium"
+    browser = p.chromium.launch(**cfg)
+    for width in (320, 390, 768, 1024, 1460, 1920):
+        for lang in ("zh", "en"):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(BASE + "?lang=" + lang)
+            page.locator('[data-action=start]').wait_for()
+            assert page.locator('[data-action=start]').count() == 1
+            assert page.locator(".hero .lead").evaluate("(el)=>el.getBoundingClientRect().width") >= min(width - 50, 300)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            if width in (390, 1460):
+                page.screenshot(path=str(OUT / f"home-{width}-{lang}.png"), full_page=True)
+            page.locator('[data-action=start]').click()
+            page.locator(".reading-story").wait_for()
+            assert page.locator("details.original").count() == 1
+            assert page.locator("details.original").get_attribute("open") is None
+            assert page.locator(".reading-story").evaluate("(el)=>el.getBoundingClientRect().width") >= min(width - 74, 320)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert page.locator(".chapter-list li").count() == 8
+            assert page.locator(".chapter-list button,.chapter-list a").count() == 0
+            if width in (390, 1460):
+                page.screenshot(path=str(OUT / f"lesson-{width}-{lang}.png"), full_page=True)
+            # One language toggle leaves the same entry active and preserves save.
+            old = page.locator(".original summary").inner_text().split("·")[-1].strip()
+            page.locator('[data-action=language]').click()
+            assert page.locator(".original summary").inner_text().split("·")[-1].strip() == old
+            assert page.locator("html").get_attribute("lang") == ("en" if lang == "zh" else "zh-Hans")
+            page.reload()
+            page.locator(".reading-story").wait_for()
+            assert page.locator(".original summary").inner_text().endswith(old)
+            page.close()
+
+    d = browser.new_page(viewport={"width":1460,"height":900}, accept_downloads=True)
+    d.on("pageerror", lambda e: errors.append(str(e)))
+    d.goto(BASE+"?lang=zh")
+    d.locator('[data-action=start]').click()
+    # Expose course/state in test context only, never in production UI.
+    d.evaluate("""async () => {
+      window.TestJ = await import('./journey-core.mjs');
+      window.TestLab = await import('./campaign-labs.mjs');
+      const data=await Promise.all(['catalog','vernacular','english','journey-questions'].map(x=>fetch('./data/'+x+'.json').then(r=>r.json())));
+      window.TestCourse=TestJ.buildJourney(...data);
+    }""")
+    q = """() => {const s=JSON.parse(localStorage.getItem('mengxi-journey-v3')).state;
+       const n=TestJ.nextStep(s,TestCourse);
+       return TestJ.getQuestion(n,TestCourse,'zh');}"""
+    d.locator('[data-action=read]').click()
+    question = d.evaluate(q)
+    wrong = next(x["id"] for x in question["options"] if x["id"]!=question["answerId"])
+    d.locator(f'[data-choice="{wrong}"]').click()
+    assert d.locator('.feedback.incorrect').count()==1
+    d.screenshot(path=str(OUT/"correction.png"),full_page=True)
+    d.locator('[data-action=read]').click()
+    # Traverse first actual lesson with an injected mistake and retry.
+    for _ in range(70):
+        step=d.evaluate("()=>TestJ.nextStep(JSON.parse(localStorage.getItem('mengxi-journey-v3')).state,TestCourse)")
+        if step["kind"]=="chapter":
+            d.locator('[data-action=advance]').click()
+            break
+        if step["kind"] in ("learn","correction"):
+            d.locator('[data-action=read]').click()
+        elif step["kind"]=="quiz":
+            answer=d.evaluate(q)["answerId"]
+            d.locator(f'[data-choice="{answer}"]').click()
+        elif step["kind"]=="lab":
+            assert d.locator("#lab-submit").is_disabled()
+            for k,v in d.evaluate("(id)=>TestLab.GOALS[id].solution",step["labId"]).items():
+                d.locator(f'input[type=number][data-param="{k}"]').fill(str(v))
+            assert d.locator("#lab-submit").is_enabled()
+            d.locator("#lab-submit").click()
+    else: raise AssertionError("No lesson checkpoint")
+    d.locator("#journal summary").click()
+    with d.expect_download() as download:
+        d.locator('[data-action=export]').click()
+    downloaded=OUT/"journey-save.json"
+    download.value.save_as(downloaded)
+    assert json.loads(downloaded.read_text())["format"]=="mengxi-journey-v3"
+    d.locator("#import-file").set_input_files(downloaded)
+    d.get_by_text("存档载入成功。").wait_for()
+    # Fast-forward using the same domain transitions to first actual workshop.
+    d.evaluate("""() => {const J=TestJ,C=TestCourse;let s=J.createJourney(),n;
+      while((n=J.nextStep(s,C)).kind!=='lab'){
+        if(n.kind==='learn'||n.kind==='correction')s=J.markRead(s,C);
+        else if(n.kind==='quiz')s=J.answerStep(s,C,J.getQuestion(n,C,'zh').answerId);
+        else if(n.kind==='chapter')s=J.advanceChapter(s,C);else throw Error('No lab');
+      }
+      localStorage.setItem('mengxi-journey-v3',JSON.stringify({started:true,state:s}));
+      }""")
+    d.reload()
+    d.locator("#lab-submit").wait_for()
+    assert d.locator("#lab-submit").is_disabled()
+    # Load test helper again after reload; solve actual controls.
+    solution=d.evaluate("""async () => {const {GOALS}=await import('./campaign-labs.mjs');
+       const id=document.querySelector('.lesson-meta span:last-child').innerText; return GOALS[id].solution}""")
+    for k,v in solution.items():
+        d.locator(f'input[type=number][data-param="{k}"]').fill(str(v))
+    assert d.locator("#lab-submit").is_enabled()
+    d.screenshot(path=str(OUT/"workshop.png"),full_page=True)
+    d.locator("#lab-submit").click()
+    assert d.locator("#lab-submit").count()==0 or d.locator("#lab-submit").is_disabled()
+    d.goto(BASE+"campaign.html?lang=en")
+    d.locator(".lesson-card").wait_for()
+    assert "campaign.html" not in d.url
+    assert d.locator("html").get_attribute("lang")=="en"
+    assert not errors, errors
+    browser.close()
+print("12 desktop/mobile bilingual layouts; canonical route, correction, save, workshop and reload passed")

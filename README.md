@@ -1,44 +1,35 @@
 <div align="center">
-
-<img src="docs/assets/seal.svg" width="88" height="88" alt="DreamPool seal">
+<img src="docs/assets/journey-seal.svg" width="88" height="88" alt="DreamPool seal">
 
 # DreamPool OS · 梦溪万象
 
-**Your story begins in Song China.**
+**One extraordinary book. A whole world.**
 
-A bilingual knowledge adventure through Shen Kuo's *Dream Pool Essays* (《梦溪笔谈》), with a playable story campaign, accessible reading, and all 619 classical entries.
-
-[![Play now](https://img.shields.io/badge/Play-The%20Song%20Adventure-a44735)](https://gitxuexue.github.io/mengxi-os/campaign.html)
-[![Explore library](https://img.shields.io/badge/Explore-619%20essays-315e55)](https://gitxuexue.github.io/mengxi-os/)
+[![Begin the journey](https://img.shields.io/badge/Play-Begin%20the%20journey-963d30)](https://gitxuexue.github.io/mengxi-os/)
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 
-[简体中文](README_ZH.md) · [Start the campaign](https://gitxuexue.github.io/mengxi-os/campaign.html) · [Read the full corpus](https://gitxuexue.github.io/mengxi-os/#explore)
+[简体中文](README_ZH.md)
 
-<img src="docs/assets/museum-home.webp" alt="DreamPool OS world" width="100%">
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-world.webp" alt="Illustrated Song dynasty city" width="100%"></a>
 
 </div>
 
-## Play, discover, understand
+## Follow the scroll
 
-Begin as a seeker in the Northern Song. Investigate historical accounts, choose how to pursue knowledge, allocate resources, build a reputation and work toward a scholar's legacy. The campaign is a fictional learning framework grounded in a real collection of essays.
+Enter the world of Shen Kuo through eight chapters of a single guided knowledge adventure. Read, investigate, retrieve knowledge from memory, practise at workshops, and earn chapter seals. Your journal records the journey; every return resumes at the next step.
 
-| World | Experience |
+| Journey | Experience |
 |---|---|
-| Story campaign | Eight regions, three professions, 619 investigative cases, 24 timed expeditions, three branching endings and persistent local saves |
-| Bilingual library | All 619 essays, independently written accessible Chinese and English accounts, with expandable complete classical Chinese sources |
-| 24 thematic trails | The capital, exams, trade, printing, calendars, landscapes, literature, natural history and more |
-| 24 scientific models | Distinct hands-on orders use real calculation kernels; 18 are mandatory phases in their linked cases |
-| Knowledge atlas | 619 clickable nodes, people, places, topics and a historical timeline |
-| Personal journal | Search, bookmark, mark reading and export study cards |
+| 619 essays | Modern Chinese and English reading accounts; classical Chinese sources on demand |
+| 8 chapters · 66 lessons | Institutions, people, landscapes, craft, music, evidence, marvels and science |
+| 1,857 challenges | Immediate recall, interleaved revision and chapter assessment with feedback and retries |
+| 24 workshops | Interactive calculations integrated into the journey, with achievable commission targets |
+| Knowledge seals | Journal, renown, first-pass accuracy, retrieval completion and portable saves |
 
-<img src="docs/assets/museum-demo.gif" alt="Real browser walkthrough of the DreamPool world and campaign" width="100%">
+**[Begin the journey →](https://gitxuexue.github.io/mengxi-os/)**
 
-## Start
-
-**Web:** [play on GitHub Pages](https://gitxuexue.github.io/mengxi-os/). The static app needs no account, backend or model credentials. Language and game progress are saved locally.
-
-**Local:**
+## Run locally
 
 ```sh
 git clone https://github.com/gitxuexue/mengxi-os.git
@@ -47,53 +38,34 @@ python -m http.server 8765 --directory docs
 # http://localhost:8765/
 ```
 
-**CLI / SDK:** install from source or the GitHub Release wheel.
+No account, backend or model credentials are required for the web journey. Progress and language are saved locally.
+
+## CLI, SDK and MCP
 
 ```sh
-pip install -e .
+pip install -e '.[mcp]'
 mengxi stats
 mengxi find "Bi Sheng" --language en
 mengxi entry MX309 --language en
 mengxi entry MX309 --language zh
-mengxi entry MX309
 mengxi lab moon --params '{"day":7.4}'
 mengxi build-index dreampool.sqlite
+mengxi-mcp
 ```
 
-**MCP:** optional local stdio integration provides 12 read-only tools, four resources and four prompts; search and entry retrieval accept optional zh/en reading accounts. Install with `pip install -e '.[mcp]'`, then run `mengxi-mcp`. The server uses local bundled data.
+The local SDK and MCP expose the source archive, bilingual readings, indexes and scientific models. [Data sources](docs/data/README.md) · [Models](docs/models.md).
 
-## Architecture
-
-```mermaid
-flowchart LR
-  A["619 classical entries"] --> B["Deterministic catalog compiler"]
-  G["Gazetteer + teaching models"] --> B
-  B --> C["Frozen source archive"]
-  T["Independent zh/en reading accounts"] --> W["Bilingual static world"]
-  C --> W
-  C --> P["Python CLI / SDK / MCP"]
-  T --> P
-  C --> D["JSONL / SQLite dataset"]
-  T --> D
-  W --> R["Story campaign"]
-  L["24 bounded calculations"] --> W
-  L --> P
-```
-
-Accessible accounts are independently written reading summaries, not line-by-line scholarly translations. The original comprises 517 main entries, 91 supplements and 11 continuations. Original sources stay intact; rare-glyph uncertainty is marked. Fictional campaign characters and economic mechanics are educational inventions, and modern models are simplified demonstrations. See [sources and method](docs/data/README.md) and [model methodology](docs/models.md).
-
-## Reproduce
+## Reproduce and test
 
 ```sh
 python scripts/build_catalog.py
 pip install -e '.[mcp,test]'
 pytest -q tests/test_catalog.py tests/test_readings.py
-node tests/campaign_rules.mjs
+node tests/journey_rules.mjs
 python -m playwright install chromium
 python -m http.server 8765 --directory docs
-# in another shell:
-python tests/browser_smoke.py
-python tests/campaign_browser.py
+# In a second shell:
+python tests/journey_browser.py
 ```
 
-Release assets include the local SDK, bilingual JSONL/SQLite archive and checksums. Contributions to accessible interpretation, historical collation, campaign content and tested models are welcome.
+Release assets include the Python package, bilingual JSONL/SQLite dataset and checksums.

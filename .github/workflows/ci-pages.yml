@@ -24,6 +24,7 @@ jobs:
       - run: python scripts/build_catalog.py && git diff --exit-code docs/data/catalog.json
       - run: pytest -q tests/test_catalog.py tests/test_readings.py
       - run: node tests/campaign_rules.mjs
+      - run: node tests/journey_rules.mjs
       - run: python -m playwright install --with-deps chromium
       - name: Test the real web entry point
         run: |
@@ -33,8 +34,7 @@ jobs:
             curl --fail --silent http://127.0.0.1:8765/ >/dev/null && break
             sleep 1
           done
-          python tests/browser_smoke.py
-          ARTIFACT_DIR=/tmp/dreampool-smoke/campaign python tests/campaign_browser.py
+          python tests/journey_browser.py
       - run: python -m build
       - run: pip install --force-reinstall --no-deps dist/*.whl && cd /tmp && mengxi stats
       - uses: actions/upload-artifact@v4
