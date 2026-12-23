@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mengxi-os"
-version = "3.0.0"
+version = "3.1.0"
 description = "DreamPool OS: searchable Dream Pool Essays, Song-era knowledge routes and local science models"
 readme = "README.md"
 requires-python = ">=3.11"

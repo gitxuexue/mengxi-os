@@ -18,13 +18,13 @@ with sync_playwright() as p:
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(BASE + "?lang=" + lang)
-            page.locator('[data-action=start]').wait_for()
-            assert page.locator('[data-action=start]').count() == 1
+            page.locator('#home-learn').wait_for()
+            assert page.locator('#home-learn').count() == 1 and page.locator('#home-explore').count() == 1
             assert page.locator(".hero .lead").evaluate("(el)=>el.getBoundingClientRect().width") >= min(width - 50, 300)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             if width in (390, 1460):
                 page.screenshot(path=str(OUT / f"home-{width}-{lang}.png"), full_page=True)
-            page.locator('[data-action=start]').click()
+            page.locator('#home-learn').click()
             page.locator(".reading-story").wait_for()
             assert page.locator("details.original").count() == 1
             assert page.locator("details.original").get_attribute("open") is None
@@ -42,12 +42,74 @@ with sync_playwright() as p:
             page.reload()
             page.locator(".reading-story").wait_for()
             assert page.locator(".original summary").inner_text().endswith(old)
+            state = page.evaluate("localStorage.getItem('mengxi-journey-v3')")
+            page.locator('.global-nav [data-action=home]').click()
+            page.locator('#home-explore').click()
+            assert page.locator('#experience').is_visible() and not page.locator('#journey').is_visible()
+            assert page.locator('.ex-theme').count()==8 and page.locator('.ex-topic-card').count()==24
+            assert page.locator('#ex-count').inner_text().count('619')>=1
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            page.locator('#ex-highlights').scroll_into_view_if_needed()
+            page.wait_for_function("Array.from(document.querySelectorAll('.ex-highlight-figure img')).every(x=>x.complete&&x.naturalWidth>0)")
+            if width in (390,1460):
+                page.screenshot(path=str(OUT / f"experience-{width}-{lang}.png"))
+            page.locator('.ex-art-button').first.click()
+            assert page.locator('#ex-art-dialog').get_attribute('open') is not None
+            first=page.locator('#ex-art-image').get_attribute('src')
+            page.keyboard.press('ArrowRight')
+            assert page.locator('#ex-art-image').get_attribute('src')!=first
+            page.keyboard.press('Escape')
+            assert page.locator('#ex-art-dialog').get_attribute('open') is None
+            assert page.locator('.ex-museum-card').count()==4
+            page.locator('#ex-museum').scroll_into_view_if_needed()
+            page.wait_for_function("Array.from(document.querySelectorAll('.ex-museum-card img')).every(x=>x.complete&&x.naturalWidth>0)")
+            page.locator('.ex-museum-card .ex-art-button').first.click()
+            assert 'met-song-39936' in page.locator('#ex-art-image').get_attribute('src')
+            page.keyboard.press('Escape')
+            page.locator('#ex-search').fill('MX309')
+            assert page.locator('.ex-object').count()==1
+            page.locator('.ex-object > summary').click()
+            assert page.locator('.ex-object[open] .ex-story').is_visible()
+            assert page.locator('.ex-original').get_attribute('open') is None
+            page.locator('[data-action=language]').click()
+            assert page.locator('#ex-search').input_value()=='MX309'
+            assert page.locator('.ex-object[open]').count()==1
+            assert page.evaluate("localStorage.getItem('mengxi-journey-v3')")==state
+            page.locator('.global-nav [data-action=home]').click()
+            assert page.locator('#home-learn').is_visible() and page.locator('#home-explore').is_visible()
+            page.locator('#home-learn').click()
+            assert page.locator('.original summary').inner_text().endswith(old)
+            assert page.evaluate("localStorage.getItem('mengxi-journey-v3')")==state
             page.close()
+
+    gallery=browser.new_page(viewport={"width":1460,"height":900})
+    gallery.on("pageerror",lambda e:errors.append(str(e)))
+    gallery.goto(BASE+"?view=experience&lang=en")
+    gallery.locator('.ex-object').first.wait_for()
+    observed=[]
+    for n in range(1,36):
+        if n>1:
+            gallery.locator('#ex-page').fill(str(n))
+            gallery.locator('[data-ex-action=jump]').click()
+        observed += gallery.locator('.ex-object').evaluate_all("(els)=>els.map(e=>e.dataset.entry)")
+    assert len(observed)==len(set(observed))==619
+    gallery.locator('[data-ex-action=clear]').click()
+    for item in gallery.locator('#ex-region option').evaluate_all("(els)=>els.filter(e=>e.value).map(e=>e.value)"):
+        gallery.locator('#ex-region').select_option(item)
+        assert gallery.locator('.ex-object').count()>0
+    gallery.locator('[data-ex-action=clear]').click()
+    for item in gallery.locator('#ex-topic option').evaluate_all("(els)=>els.filter(e=>e.value).map(e=>e.value)"):
+        gallery.locator('#ex-topic').select_option(item)
+        assert gallery.locator('.ex-object').count()>0
+    gallery.goto(BASE+"?lang=en#entry/MX619")
+    gallery.locator('.ex-object[data-entry=MX619][open]').wait_for()
+    assert gallery.locator('.ex-object').count()==1
+    gallery.close()
 
     d = browser.new_page(viewport={"width":1460,"height":900}, accept_downloads=True)
     d.on("pageerror", lambda e: errors.append(str(e)))
     d.goto(BASE+"?lang=zh")
-    d.locator('[data-action=start]').click()
+    d.locator('#home-learn').click()
     # Expose course/state in test context only, never in production UI.
     d.evaluate("""async () => {
       window.TestJ = await import('./journey-core.mjs');
@@ -64,6 +126,13 @@ with sync_playwright() as p:
     d.locator(f'[data-choice="{wrong}"]').click()
     assert d.locator('.feedback.incorrect').count()==1
     d.screenshot(path=str(OUT/"correction.png"),full_page=True)
+    correction_state=d.evaluate("localStorage.getItem('mengxi-journey-v3')")
+    d.locator('.global-nav [data-action=experience]').click()
+    d.locator('#ex-search').fill('MX309')
+    assert d.locator('.ex-object').count()==1
+    d.locator('.global-nav [data-action=start]').click()
+    assert d.locator('.feedback.incorrect').count()==1
+    assert d.evaluate("localStorage.getItem('mengxi-journey-v3')")==correction_state
     d.locator('[data-action=read]').click()
     # Traverse first actual lesson with an injected mistake and retry.
     for _ in range(70):
@@ -140,4 +209,4 @@ with sync_playwright() as p:
     d.screenshot(path=str(OUT/"complete.png"),full_page=True)
     assert not errors, errors
     browser.close()
-print("12 desktop/mobile bilingual layouts; canonical route, correction, save, workshop and reload passed")
+print("12 bilingual responsive layouts across two independent modes; browsing, return, exact learning resume, correction, save, workshop and completion passed")

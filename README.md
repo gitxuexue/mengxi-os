@@ -15,9 +15,9 @@
 
 </div>
 
-## Follow the scroll
+## Two ways into Song China
 
-Enter the world of Shen Kuo through eight chapters of a single guided knowledge adventure. Read, investigate, retrieve knowledge from memory, practise at workshops, and earn chapter seals. Your journal records the journey; every return resumes at the next step.
+Choose guided learning or leisurely exploration from the home page. Learn through eight chapters, investigate from memory, practise workshops and earn seals; or unroll the panorama, enlarge Song-inspired paintings and browse the complete bilingual collection at your own pace. Return home at any time and resume the exact learning step.
 
 | Journey | Experience |
 |---|---|
@@ -25,6 +25,7 @@ Enter the world of Shen Kuo through eight chapters of a single guided knowledge 
 | 8 chapters · 66 lessons | Institutions, people, landscapes, craft, music, evidence, marvels and science |
 | 1,937 challenges | Immediate recall, interleaved revision and chapter assessment, and a cross-chapter final with feedback and retries |
 | 24 workshops | Interactive calculations integrated into the journey, with achievable commission targets |
+| Free exploration | Four Song-inspired panoramas, four museum objects, eight galleries, 24 themes and a searchable collection of all 619 essays |
 | Knowledge seals | Journal, renown, first-pass accuracy, retrieval completion and portable saves |
 
 **[Begin the journey →](https://gitxuexue.github.io/mengxi-os/)**
