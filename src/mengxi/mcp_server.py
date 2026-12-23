@@ -7,13 +7,16 @@ def make_server():
     mcp=FastMCP("DreamPool OS / 梦溪万象")
     c=Catalog()
     @mcp.tool()
-    def search_entries(query: str, section: str="", category: str="", limit: int=12) -> list[dict]:
-        """Search 619 original-text entries, titles, entities, and catalog summaries."""
+    def search_entries(query: str, section: str="", category: str="", limit: int=12, language: str="") -> list[dict]:
+        """Search original entries; optional zh/en searches accessible accounts (without section/category filters)."""
+        if language:
+            if section or category: raise ValueError("section/category filters are available for original-text search")
+            return c.search_reading(query,language,limit)
         return c.search(query,section,category,limit)
     @mcp.tool()
-    def get_entry(entry_id: str) -> dict:
-        """Read one complete original entry with evidence, provenance and quiz."""
-        return c.entry(entry_id)
+    def get_entry(entry_id: str, language: str = "") -> dict:
+        """Read one original entry; optional zh/en requests an accessible account with source."""
+        return c.reading(entry_id, language) if language else c.entry(entry_id)
     @mcp.tool()
     def list_entries(section: str="", category: str="", engine: str="", offset: int=0, limit: int=20) -> dict:
         """List a bounded slice of the chronological corpus."""

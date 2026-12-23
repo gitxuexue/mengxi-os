@@ -4,38 +4,39 @@
 
 # DreamPool OS · 梦溪万象
 
-**One book, an entire Song dynasty.**
+**Your story begins in Song China.**
 
-A source-first, interactive digital museum built around Shen Kuo's *Dream Pool Essays* (《梦溪笔谈》).
+A bilingual knowledge adventure through Shen Kuo's *Dream Pool Essays* (《梦溪笔谈》), with a playable story campaign, accessible reading, and all 619 classical entries.
 
-[![Open museum](https://img.shields.io/badge/开卷-Visit%20the%20museum-315e55)](https://gitxuexue.github.io/mengxi-os/)
+[![Play now](https://img.shields.io/badge/Play-The%20Song%20Adventure-a44735)](https://gitxuexue.github.io/mengxi-os/campaign.html)
+[![Explore library](https://img.shields.io/badge/Explore-619%20essays-315e55)](https://gitxuexue.github.io/mengxi-os/)
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
-[![License](https://img.shields.io/badge/Code-MIT-a44735)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 
-[简体中文](README_ZH.md) · [Live museum](https://gitxuexue.github.io/mengxi-os/) · [Complete corpus](docs/data/catalog.json) · [Methodology](docs/data/README.md)
+[简体中文](README_ZH.md) · [Start the campaign](https://gitxuexue.github.io/mengxi-os/campaign.html) · [Read the full corpus](https://gitxuexue.github.io/mengxi-os/#explore)
 
-<img src="docs/assets/museum-home.webp" alt="DreamPool OS museum homepage" width="100%">
+<img src="docs/assets/museum-home.webp" alt="DreamPool OS world" width="100%">
 
 </div>
 
-## Explore every entry
+## Play, discover, understand
 
-The full corpus comprises **517 main-text entries, 91 supplements and 11 continuations**. Every entry is searchable in original Chinese, has a stable identifier, a primary reading gallery, source-linked evidence, a recognition quiz, topic trails and related entries. Bookmark or mark reading progress locally; no login, hosted model, tracker or paid service is required.
+Begin as a seeker in the Northern Song. Investigate historical accounts, choose how to pursue knowledge, allocate resources, build a reputation and work toward a scholar's legacy. The campaign is a fictional learning framework grounded in a real collection of essays.
 
-| Exhibit | Experience |
+| World | Experience |
 |---|---|
-| 8 galleries | Investigate scientific observations, reasoning, institutions, literati, musical acoustics, art, wonder, and natural history |
-| 24 curated trails | Song capital, exams, trade, printing, calendars, landscapes, poetry, cuisine, materia medica and more |
-| 24 modern science models | Adjust parameters, inspect formulas, compare outputs and read the source anchor |
-| Song knowledge atlas | 619 clickable entry nodes, explicit person/place/topic matches, modern geographic index, historical context timeline |
-| Polymath challenge | Source-recognition exercises for every entry, progress tracking, shareable exhibit and study cards |
+| Story campaign | Eight regions, three professions, 619 investigative cases, 24 timed expeditions, three branching endings and persistent local saves |
+| Bilingual library | All 619 essays, independently written accessible Chinese and English accounts, with expandable complete classical Chinese sources |
+| 24 thematic trails | The capital, exams, trade, printing, calendars, landscapes, literature, natural history and more |
+| 24 scientific models | Distinct hands-on orders use real calculation kernels; 18 are mandatory phases in their linked cases |
+| Knowledge atlas | 619 clickable nodes, people, places, topics and a historical timeline |
+| Personal journal | Search, bookmark, mark reading and export study cards |
 
-<img src="docs/assets/museum-demo.gif" alt="Real local browser walkthrough: museum, full corpus, original entry, lab, atlas and quiz" width="100%">
+<img src="docs/assets/museum-demo.gif" alt="Real browser walkthrough of the DreamPool world and campaign" width="100%">
 
 ## Start
 
-**Web:** [open the museum](https://gitxuexue.github.io/mengxi-os/). Pages serves static HTML, CSS, ES modules and a frozen JSON corpus. No API calls to third-party model providers.
+**Web:** [play on GitHub Pages](https://gitxuexue.github.io/mengxi-os/). The static app needs no account, backend or model credentials. Language and game progress are saved locally.
 
 **Local:**
 
@@ -51,41 +52,48 @@ python -m http.server 8765 --directory docs
 ```sh
 pip install -e .
 mengxi stats
-mengxi search 毕昇
+mengxi find "Bi Sheng" --language en
+mengxi entry MX309 --language en
+mengxi entry MX309 --language zh
 mengxi entry MX309
 mengxi lab moon --params '{"day":7.4}'
 mengxi build-index dreampool.sqlite
 ```
 
-**MCP:** twelve read-only tools, four resources and four prompts, including full-text search, entries, source-linked trails, related records and bounded model calculations. Install the optional extra with `pip install -e '.[mcp]'`, then configure a stdio client with command `mengxi-mcp`. It uses the bundled local archive and starts no remote service.
+**MCP:** optional local stdio integration provides 12 read-only tools, four resources and four prompts; search and entry retrieval accept optional zh/en reading accounts. Install with `pip install -e '.[mcp]'`, then run `mengxi-mcp`. The server uses local bundled data.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A["619 original-text entries"] --> B["Deterministic catalog compiler"]
-  G["Editorial gazetteer + model specs"] --> B
-  B --> C["Static JSON archive"]
-  C --> W["GitHub Pages museum"]
-  C --> P["Python CLI / SDK"]
-  C --> M["Read-only MCP"]
+  A["619 classical entries"] --> B["Deterministic catalog compiler"]
+  G["Gazetteer + teaching models"] --> B
+  B --> C["Frozen source archive"]
+  T["Independent zh/en reading accounts"] --> W["Bilingual static world"]
+  C --> W
+  C --> P["Python CLI / SDK / MCP"]
+  T --> P
   C --> D["JSONL / SQLite dataset"]
-  L["24 bounded calculation kernels"] --> W
+  T --> D
+  W --> R["Story campaign"]
+  L["24 bounded calculations"] --> W
   L --> P
-  L --> M
 ```
 
-The catalog is source-first. Cross-edition links and marked rare-glyph readings support further collation. Original text remains separate from the automatically indexed labels and manually curated interpretations. The modern physics and mathematics models are educational idealizations, not historical-device reconstructions, and map points are approximate modern coordinates, not assertions about historical borders. See [data notes](docs/data/README.md) and [model methodology](docs/models.md).
+Accessible accounts are independently written reading summaries, not line-by-line scholarly translations. The original comprises 517 main entries, 91 supplements and 11 continuations. Original sources stay intact; rare-glyph uncertainty is marked. Fictional campaign characters and economic mechanics are educational inventions, and modern models are simplified demonstrations. See [sources and method](docs/data/README.md) and [model methodology](docs/models.md).
 
 ## Reproduce
 
 ```sh
 python scripts/build_catalog.py
 pip install -e '.[mcp,test]'
-pytest -q tests/test_catalog.py
+pytest -q tests/test_catalog.py tests/test_readings.py
+node tests/campaign_rules.mjs
+python -m playwright install chromium
 python -m http.server 8765 --directory docs
-# in another shell after playwright install chromium:
+# in another shell:
 python tests/browser_smoke.py
+python tests/campaign_browser.py
 ```
 
-Release assets include a reproducible local SDK, JSONL/SQLite archive and checksums. The [MCP manifest](server.json) is a manual-installation descriptor; npm/PyPI/hosted services are not required. Contributions to glyph collation, sources, translations and rigorously tested models are welcome.
+Release assets include the local SDK, bilingual JSONL/SQLite archive and checksums. Contributions to accessible interpretation, historical collation, campaign content and tested models are welcome.

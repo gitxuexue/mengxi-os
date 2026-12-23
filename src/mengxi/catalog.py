@@ -17,6 +17,19 @@ def load_catalog() -> dict[str, Any]:
         raise ValueError("corpus integrity: expected 619 records")
     return data
 
+@lru_cache(maxsize=2)
+def load_readings(language: str) -> dict[str, Any]:
+    """Separate accessible accounts; never mutate the classical source."""
+    name = {"zh": "vernacular.json", "en": "english.json"}.get(language)
+    if name is None:
+        raise ValueError("language must be zh or en")
+    bundled = files("mengxi").joinpath(name)
+    path = bundled if bundled.is_file() else Path(__file__).resolve().parents[2] / "docs/data" / name
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("invalid reading corpus")
+    return data
+
 def bound(limit: int, max_limit: int = 30) -> int:
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= max_limit:
         raise ValueError(f"limit must be an integer 1–{max_limit}")
@@ -48,6 +61,29 @@ class Catalog:
     def entry(self, entry_id: str) -> dict:
         if entry_id not in self.entries:raise ValueError("entry not found")
         return self.entries[entry_id]
+    def reading(self, entry_id: str, language: str = "zh") -> dict:
+        e = self.entry(entry_id)
+        account = load_readings(language).get(entry_id)
+        return {"id": entry_id, "language": language, "interpretation": account,
+                "kind": "independently written accessible account; not a line-by-line scholarly translation",
+                "original": e["text"], "source_url": e["source_url"]}
+
+    def search_reading(self, query: str, language: str = "en", limit: int = 12) -> list[dict]:
+        bound(limit)
+        if not isinstance(query, str) or len(query)>200:
+            raise ValueError("query must be at most 200 characters")
+        tokens=query.casefold().split()
+        matches=[]
+        for entry_id, account in load_readings(language).items():
+            if entry_id not in self.entries:
+                continue
+            title=account["title"].casefold()
+            hay=(entry_id+" "+account["title"]+" "+account["text"]).casefold()
+            if all(t in hay for t in tokens):
+                score=sum(4*(t in title)+hay.count(t) for t in tokens)
+                matches.append((score,entry_id,account))
+        return [{"id":entry_id, **account, "source_url":self.entry(entry_id)["source_url"]}
+                for _,entry_id,account in sorted(matches,key=lambda a:(-a[0],a[1]))[:limit]]
     def related(self, entry_id: str) -> list[dict]:
         e=self.entry(entry_id)
         return [{**summary(self.entry(r["id"])),"shared":r["shared"],"basis":r["basis"]} for r in e["related"]]

@@ -2,9 +2,9 @@
   "$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name":"io.github.gitxuexue/mengxi-os",
   "title":"DreamPool OS",
-  "description":"Local Dream Pool Essays archive: 619 entries, trails, source lookup and 24 learning models.",
+  "description":"Local bilingual Dream Pool Essays archive: 619 entries, accessible accounts, trails and 24 learning models.",
   "repository":{"url":"https://github.com/gitxuexue/mengxi-os","source":"github"},
-  "version":"1.0.0",
-  "websiteUrl":"https://github.com/gitxuexue/mengxi-os/tree/v1.0.0#start",
-  "_meta":{"io.modelcontextprotocol.registry/publisher-provided":{"distribution":"manual","installation":"https://github.com/gitxuexue/mengxi-os/releases/tag/v1.0.0","note":"Install the GitHub release wheel or source with the optional mcp extra. No PyPI package or hosted remote is advertised."}}
+  "version":"2.0.0",
+  "websiteUrl":"https://github.com/gitxuexue/mengxi-os/tree/v2.0.0#start",
+  "_meta":{"io.modelcontextprotocol.registry/publisher-provided":{"distribution":"manual","installation":"https://github.com/gitxuexue/mengxi-os/releases/tag/v2.0.0","note":"Install the GitHub release wheel or source with the optional mcp extra. No PyPI package or hosted remote is advertised."}}
 }

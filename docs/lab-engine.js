@@ -33,7 +33,8 @@ export function computeLab(lab,params={}){
  if(Object.values(result).some(x=>!Number.isFinite(x)))throw Error('非有限结果');
  return result;
 }
-export function renderViz(lab,p,result){
+export function renderViz(lab,p,result,language="zh"){
+ const L=(zh,en)=>language==="en"?en:zh;
  const s=(text,x,y,size=12)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#486556" font-size="${size}">${text}</text>`;
  const line=(a,b,c,d,stroke='#58776a',width=2)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke}" stroke-width="${width}"/>`;
  const circle=(x,y,r,fill='#325b50',st='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${st}"/>`;
@@ -42,9 +43,9 @@ export function renderViz(lab,p,result){
   case 'compass':{
    const c=160,y=120,rx=80;body+=circle(c,y,rx,'#e9e7ce','#7b987b')+circle(c,y,4);
    for(let i=0;i<12;i++){const a=rad(i*30);body+=line(c+Math.sin(a)*72,y-Math.cos(a)*72,c+Math.sin(a)*79,y-Math.cos(a)*79);}
-   body+=s('北 N',c,29)+s('东 E',254,y+5)+s('南 S',c,220)+s('西 W',68,y+5);
+   body+=s(L('北 N','N'),c,29)+s(L('东 E','E'),254,y+5)+s(L('南 S','S'),c,220)+s(L('西 W','W'),68,y+5);
    for(const [angle,color] of [[p.heading,'#9f4634'],[result.magnetic,'#315e55']]){const a=rad(angle);body+=line(c,y,c+Math.sin(a)*67,y-Math.cos(a)*67,color,4)+circle(c+Math.sin(a)*67,y-Math.cos(a)*67,4,color);}
-   body+=s('朱：真航向　青：磁航向',160,238,10);break;
+   body+=s(L('朱：真航向　青：磁航向','Red: true / green: magnetic'),160,238,10);break;
   }
   case 'moon':{
    const frac=result.lit/100,phase=rad(result.angle),wax=p.day<=29.53059/2;
@@ -54,31 +55,31 @@ export function renderViz(lab,p,result){
     const rx=Math.max(.001,Math.abs(Math.cos(phase))*78),outerSweep=wax?1:0,innerSweep=wax?(Math.cos(phase)<0?1:0):(Math.cos(phase)<0?0:1);
     body+=`<path d="M160 42 A78 78 0 0 ${outerSweep} 160 198 A${rx} 78 0 0 ${innerSweep} 160 42Z" fill="#f2e3b6"/>`;
    }
-   body+=s('可见明亮比例 '+result.lit.toFixed(1)+'%',160,229);break;
+   body+=s(L('可见明亮比例 ','Illuminated fraction ')+result.lit.toFixed(1)+'%',160,229);break;
   }
   case 'polar':{
    for(const r of [32,64,96])body+=circle(160,120,r,'none','#b5c6a7');
    body+=line(160,16,160,224,'#bdc6a6',1)+line(56,120,264,120,'#bdc6a6',1)+circle(160,120,4,'#b8864c');
-   const x=160+result.x*12,y=120-result.y*12;body+=line(160,120,x,y,'#9b4634')+circle(x,y,7,'#a44735');body+=s('天极',160,111)+s('观测星位置',x,Math.max(12,y-11));break;
+   const x=160+result.x*12,y=120-result.y*12;body+=line(160,120,x,y,'#9b4634')+circle(x,y,7,'#a44735');body+=s(L('天极','Celestial pole'),160,111)+s(L('观测星位置','Star position'),x,Math.max(12,y-11));break;
   }
   case 'wave':{
    const vals=[];for(let i=0;i<=240;i++){let a=i/240*2*Math.PI*3,y=Math.sin(a);if(lab.id==='beats')y=(Math.sin(a*5)+Math.sin(a*(5+Math.min(4,result.beat/30))))/2;if(lab.id==='tides')y=Math.cos(i/240*4*Math.PI);
    vals.push((40+i).toFixed(1)+','+(120-55*y).toFixed(1));}
-   body+=line(31,120,289,120,'#99ad92',1)+line(40,35,40,205,'#99ad92',1)+`<polyline points="${vals.join(' ')}" fill="none" stroke="#a44735" stroke-width="3"/>`;body+=s('波形示意 · 横轴按示意周期归一化',160,223,10);break;
+   body+=line(31,120,289,120,'#99ad92',1)+line(40,35,40,205,'#99ad92',1)+`<polyline points="${vals.join(' ')}" fill="none" stroke="#a44735" stroke-width="3"/>`;body+=s(L('波形示意 · 横轴按示意周期归一化','Illustrative waveform · normalized period'),160,223,10);break;
   }
   case 'optics':{
    const x=160;body+=line(20,120,300,120,'#9bad90',1)+line(160,35,160,105,'#3d6756',5)+line(160,135,160,205,'#3d6756',5);
    const a=Math.min(72,22+(p.height??p.angle??p.alt??6)*2),b=Math.max(10,Math.min(66,a*(p.v??p.distance??1)/(p.u??p.distance??3)));
    body+=line(56,120,56,120-a,'#a44735',4)+line(264,120,264,120+b,'#315e55',4)+line(56,120-a,x,120,'#b68d52',2)+line(x,120,264,120+b,'#b68d52',2)+line(56,120,x,120,'#b68d52',1);
-   if(lab.id==='rainbow'){const inc=rad(p.angle),out=rad(result.angleOut);body=line(20,120,300,120,'#315e55',3)+line(160,22,160,216,'#99ad92',1)+line(160-Math.sin(inc)*98,120-Math.cos(inc)*98,160,120,'#a44735',3)+line(160,120,160+Math.sin(out)*100,120+Math.cos(out)*100,'#b68d52',3)+s('空气 / 水滴介质边界',160,110,10);}
-   if(lab.id==='gnomon'){const shadow=Math.min(180,Math.max(10,result.shadow*20));body=line(32,190,300,190,'#58776a',2)+line(95,190,95,60,'#315e55',4)+line(95,60,95+shadow,190,'#b68d52',3)+line(95,195,95+shadow,195,'#a44735',3)+s('竿高与影长（示意比例）',160,220);}
-   else if(lab.id!=='rainbow')body+=s('几何光路示意 · 不按比例',160,229);
+   if(lab.id==='rainbow'){const inc=rad(p.angle),out=rad(result.angleOut);body=line(20,120,300,120,'#315e55',3)+line(160,22,160,216,'#99ad92',1)+line(160-Math.sin(inc)*98,120-Math.cos(inc)*98,160,120,'#a44735',3)+line(160,120,160+Math.sin(out)*100,120+Math.cos(out)*100,'#b68d52',3)+s(L('空气 / 水滴介质边界','Air / water interface'),160,110,10);}
+   if(lab.id==='gnomon'){const shadow=Math.min(180,Math.max(10,result.shadow*20));body=line(32,190,300,190,'#58776a',2)+line(95,190,95,60,'#315e55',4)+line(95,60,95+shadow,190,'#b68d52',3)+line(95,195,95+shadow,195,'#a44735',3)+s(L('竿高与影长（示意比例）','Gnomon and shadow (illustrative)'),160,220);}
+   else if(lab.id!=='rainbow')body+=s(L('几何光路示意 · 不按比例','Idealized optical path · not to scale'),160,229);
    break;
   }
   case 'layers':{
    const n=lab.id==='layers'?Math.min(12,Math.max(1,Math.round(p.n))):8;
    for(let k=0;k<n;k++){const width=(k+1)*20;body+=`<rect x="${160-width/2}" y="${43+k*(160/n)}" width="${width}" height="${Math.max(2,160/n-3)}" rx="2" fill="${k%2?'#9aaf8b':'#5b826f'}" stroke="#d9d5b4"/>`;}
-   body+=s(lab.id==='layers'?'层数示意（最多显示12层）':'体积与层叠示意',160,225,11);break;
+   body+=s(lab.id==='layers'?L('层数示意（最多显示12层）','Layers (up to 12 shown)'):L('体积与层叠示意','Volume and layers'),160,225,11);break;
   }
   case 'circle':{
    body+=circle(160,120,83,'#f1ead1','#536f58');const theta=(p.theta??p.longitude??90);const a=rad(theta-90);const x=160+83*Math.cos(a),y=120+83*Math.sin(a);
@@ -88,15 +89,15 @@ export function renderViz(lab,p,result){
    const h1=lab.id==='waterlock'?p.h1/6:p.depth/5,h2=lab.id==='waterlock'?p.h2/6:p.velocity/3;
    for(const [x,h] of [[32,h1],[184,h2]])body+=`<rect x="${x}" y="45" width="104" height="150" rx="4" fill="none" stroke="#647b66" stroke-width="2"/><rect x="${x+3}" y="${192-142*h}" width="98" height="${142*h}" fill="#82b4a2" opacity=".85"/>`;
    if(lab.id==='waterlock'){const y=192-142*result.level/6;body+=line(20,y,300,y,'#a44735',2);}
-   body+=s('水量与水位 · 示意',160,224);break;
+   body+=s(L('水量与水位 · 示意','Water volume and level'),160,224);break;
   }
-  case 'stability':body+=`<rect x="108" y="57" width="104" height="155" fill="#c2b18a" stroke="#687e64" stroke-width="3"/>`+line(74,212,246,212,'#315e55',4)+circle(160,115,7,'#a44735')+line(160,115,216,212,'#a44735',2)+s('理想重心投影',160,43)+s(result.angle.toFixed(1)+'°',160,231);break;
+  case 'stability':body+=`<rect x="108" y="57" width="104" height="155" fill="#c2b18a" stroke="#687e64" stroke-width="3"/>`+line(74,212,246,212,'#315e55',4)+circle(160,115,7,'#a44735')+line(160,115,216,212,'#a44735',2)+s(L('理想重心投影','Ideal center projection'),160,43)+s(result.angle.toFixed(1)+'°',160,231);break;
   case 'print':{
-   const words=Array.from('梦溪笔谈格物致知');for(let i=0;i<words.length;i++){const x=48+i%4*57,y=35+Math.floor(i/4)*62;body+=`<rect x="${x}" y="${y}" width="49" height="51" rx="3" fill="#d2c4a2" stroke="#9b784a"/>`+s(words[i],x+24,y+33,22)}body+=s('字印模块 → 重复排版',160,184)+s('印数 '+p.copies+' · 总时间 '+result.total.toFixed(1)+' min',160,212);break;
+   const words=Array.from('梦溪笔谈格物致知');for(let i=0;i<words.length;i++){const x=48+i%4*57,y=35+Math.floor(i/4)*62;body+=`<rect x="${x}" y="${y}" width="49" height="51" rx="3" fill="#d2c4a2" stroke="#9b784a"/>`+s(words[i],x+24,y+33,22)}body+=s(L('字印模块 → 重复排版','Reusable type modules'),160,184)+s(L('印数 ','Copies ')+p.copies+L(' · 总时间 ',' · Total time ')+result.total.toFixed(1)+' min',160,212);break;
   }
   default:{
-   const values=Object.values(result),max=Math.max(1,...values.map(Math.abs));for(let i=0;i<values.length;i++){const width=200*Math.abs(values[i])/max;body+=`<rect x="48" y="${35+i*85}" width="224" height="28" rx="3" fill="#d6dfc5"/><rect x="48" y="${35+i*85}" width="${Math.max(1,width)}" height="28" rx="3" fill="${i%2?'#a88952':'#4e7a65'}"/>`+s(values[i].toFixed(2),160,85+i*85,14);}body+=s('结果归一化示意，实际数值见下方',160,224,11);break;
+   const values=Object.values(result),max=Math.max(1,...values.map(Math.abs));for(let i=0;i<values.length;i++){const width=200*Math.abs(values[i])/max;body+=`<rect x="48" y="${35+i*85}" width="224" height="28" rx="3" fill="#d6dfc5"/><rect x="48" y="${35+i*85}" width="${Math.max(1,width)}" height="28" rx="3" fill="${i%2?'#a88952':'#4e7a65'}"/>`+s(values[i].toFixed(2),160,85+i*85,14);}body+=s(L('结果归一化示意，实际数值见下方','Normalized display; see computed values'),160,224,11);break;
   }
  }
- return `<svg viewBox="0 0 320 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${lab.title}参数图示">${body}</svg>`;
+ return `<svg viewBox="0 0 320 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${lab.title}${L('参数图示',' parameter illustration')}">${body}</svg>`;
 }

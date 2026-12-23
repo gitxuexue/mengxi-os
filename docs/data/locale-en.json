@@ -1,0 +1,546 @@
+{
+  "engines": {
+    "scilab": {
+      "name": "The Observatory",
+      "description": "Investigate observations with hands-on scientific models."
+    },
+    "court": {
+      "name": "The Hall of Evidence",
+      "description": "Distinguish historical testimony, reasoning and verifiable evidence."
+    },
+    "strategy": {
+      "name": "The Civic Archive",
+      "description": "Discover institutions, bureaucracy and public affairs."
+    },
+    "theater": {
+      "name": "The Scholars' Circle",
+      "description": "Meet the people, stories and debates of Song China."
+    },
+    "audio": {
+      "name": "The Music Workshop",
+      "description": "Explore sound and musical tuning through modern demonstration."
+    },
+    "artifact": {
+      "name": "The Artisan Quarter",
+      "description": "Examine materials, craft, paintings and objects."
+    },
+    "xfiles": {
+      "name": "The Cabinet of Curiosities",
+      "description": "Distinguish puzzling reports from observations and explanations."
+    },
+    "atlas": {
+      "name": "The Naturalist's Atlas",
+      "description": "Explore landscapes, local products and seasonal life."
+    }
+  },
+  "trails": {
+    "capital": {
+      "name": "Morning in Bianjing",
+      "description": "Court ceremonies, the palace and official dress"
+    },
+    "exam": {
+      "name": "The Road through the Examinations",
+      "description": "Civil service examinations, libraries and scholarly offices"
+    },
+    "government": {
+      "name": "Inside Song Government",
+      "description": "Administration, documents, institutions and reform"
+    },
+    "law": {
+      "name": "Cases and Arguments",
+      "description": "Judgments, testimony and reasoning"
+    },
+    "trade": {
+      "name": "Journey of a Copper Coin",
+      "description": "Finance, tea, salt and markets"
+    },
+    "print": {
+      "name": "A Revolution on Paper",
+      "description": "Movable type, copying, printing and libraries"
+    },
+    "light": {
+      "name": "Secrets of Light",
+      "description": "Pinhole images, mirrors, rainbows and sight"
+    },
+    "sky": {
+      "name": "Looking at the Heavens",
+      "description": "Moon phases, pole stars, instruments and observations"
+    },
+    "calendar": {
+      "name": "Along the Seasons",
+      "description": "Calendars, sundials, rhythms and time"
+    },
+    "math": {
+      "name": "Beyond the Abacus",
+      "description": "Piles, circles, numbers and measurement"
+    },
+    "river": {
+      "name": "Where the Water Flows",
+      "description": "Canals, waterways, locks and tides"
+    },
+    "mountains": {
+      "name": "The Traces of Mountains",
+      "description": "Landforms, rocks, Yandang Mountain and fossils"
+    },
+    "compass": {
+      "name": "The Four Directions",
+      "description": "Magnetism, places and travel"
+    },
+    "craft": {
+      "name": "The Artisan's Method",
+      "description": "Wooden structures, inscriptions, crafts and objects"
+    },
+    "sound": {
+      "name": "Sounds of Song",
+      "description": "Musical instruments, pitches and sound"
+    },
+    "paint": {
+      "name": "Seeing through a Landscape",
+      "description": "Painting, perspective and appreciation"
+    },
+    "poetry": {
+      "name": "Poetry and Wine",
+      "description": "Poems, rhetoric and literary exchange"
+    },
+    "scholar": {
+      "name": "Portraits of Scholars",
+      "description": "Anecdotes and networks of people"
+    },
+    "humor": {
+      "name": "Laughter in the Essays",
+      "description": "Errors, wit and satire"
+    },
+    "mystery": {
+      "name": "The Strange and the Unknown",
+      "description": "Curious accounts and testable observations"
+    },
+    "nature": {
+      "name": "A Naturalist's Handbook",
+      "description": "Animals, plants, seasons and local products"
+    },
+    "medicine": {
+      "name": "Herbs and Materia Medica",
+      "description": "Historical identification and observation, not medical advice"
+    },
+    "table": {
+      "name": "At the Song Table",
+      "description": "Food, spices and regional customs"
+    },
+    "continuation": {
+      "name": "An Unfinished Scroll",
+      "description": "Supplements, continuations and textual echoes"
+    }
+  },
+  "entities": {
+    "person-02": "Emperor Taizu",
+    "person-03": "Emperor Taizong",
+    "person-04": "Emperor Zhenzong",
+    "person-05": "Emperor Renzong",
+    "person-06": "Emperor Shenzong",
+    "person-07": "Wang Anshi",
+    "person-08": "Su Shi",
+    "person-09": "Ouyang Xiu",
+    "person-10": "Fan Zhongyan",
+    "person-12": "Bao Zheng",
+    "person-13": "Kou Zhun",
+    "person-14": "Bi Sheng",
+    "person-15": "Yu Hao",
+    "person-16": "Wei Pu",
+    "person-18": "Han Qi",
+    "person-19": "Wen Yanbo",
+    "person-20": "Cai Xiang",
+    "person-21": "Li Cheng",
+    "person-25": "Zhang Dun",
+    "person-26": "Yang Yi",
+    "person-28": "Yan Shu",
+    "person-30": "Wang Yucheng",
+    "person-31": "Zhao Pu",
+    "person-32": "Di Qing",
+    "person-34": "Chen Shu",
+    "person-35": "Song Minqiu",
+    "place-01": "Eastern Capital (Kaifeng)",
+    "place-02": "Hangzhou",
+    "place-03": "Runzhou (Zhenjiang)",
+    "place-04": "Yangzhou",
+    "place-05": "Zhenzhou",
+    "place-06": "Luoyang",
+    "place-07": "Chang'an",
+    "place-08": "Yanzhou (Fuyan)",
+    "place-09": "Taiyuan",
+    "place-10": "Chengdu",
+    "place-11": "Kuizhou",
+    "place-12": "Jiangling",
+    "place-13": "Xiangyang",
+    "place-14": "Hongzhou",
+    "place-15": "Mount Lu",
+    "place-16": "Jianzhou",
+    "place-17": "Quanzhou",
+    "place-18": "Guangzhou",
+    "place-19": "Wenzhou (Yandang)",
+    "place-20": "Suzhou",
+    "place-21": "Mingzhou",
+    "place-22": "Yuezhou",
+    "place-23": "Xuanzhou",
+    "place-24": "Chuzhou",
+    "place-26": "Yingzhou",
+    "place-27": "Yingzhou (Ying River)",
+    "place-28": "Dengzhou",
+    "place-29": "Suizhou",
+    "place-30": "Luzhou",
+    "place-31": "Hezhong Prefecture",
+    "place-32": "Wuding River",
+    "place-33": "Taihang Mountains",
+    "place-34": "Liao Southern Capital",
+    "place-35": "Liao Qingzhou",
+    "concept-01": "Civil service exams",
+    "concept-02": "Government offices",
+    "concept-03": "Ceremonial rites",
+    "concept-04": "Books and manuscripts",
+    "concept-05": "Political debate",
+    "concept-06": "Money and grain",
+    "concept-07": "Commerce",
+    "concept-08": "Water management",
+    "concept-09": "Architecture",
+    "concept-10": "Manufacturing",
+    "concept-11": "Astronomy",
+    "concept-12": "Calendars",
+    "concept-13": "Mathematics",
+    "concept-14": "Optics",
+    "concept-15": "Magnetism",
+    "concept-16": "Geology",
+    "concept-17": "Music theory",
+    "concept-18": "Poetry and prose",
+    "concept-19": "Painting and calligraphy",
+    "concept-20": "Food and drink",
+    "concept-21": "Herbal knowledge",
+    "concept-22": "Animals",
+    "concept-23": "Curious accounts",
+    "concept-24": "Textual research",
+    "concept-25": "Institutional decisions",
+    "concept-26": "Place names"
+  },
+  "categories": {
+    "故事": "Institutions and traditions",
+    "辨证": "Textual investigation",
+    "乐律": "Music theory",
+    "象数": "Numbers and patterns",
+    "人事": "People",
+    "官政": "Government",
+    "权智": "Wit and judgment",
+    "艺文": "Literature",
+    "书画": "Painting and calligraphy",
+    "技艺": "Crafts",
+    "器用": "Objects",
+    "神奇": "Marvels",
+    "异事（异疾附）": "Strange accounts and illnesses",
+    "谬误（谲诈附）": "Errors and deception",
+    "讥谑（谬误附）": "Humor and errors",
+    "杂志一": "Miscellany I",
+    "杂志二": "Miscellany II",
+    "药议": "Materia medica",
+    "异事": "Strange accounts",
+    "杂志": "Miscellany",
+    "续笔谈": "Continuation",
+    "光学": "Optics",
+    "天文": "Astronomy",
+    "数学": "Mathematics",
+    "地理": "Geography",
+    "物理": "Physics",
+    "统计": "Statistics",
+    "水利": "Water management",
+    "地质": "Geology",
+    "音乐": "Music",
+    "工艺": "Crafts",
+    "艺术": "Art",
+    "度量": "Measurement",
+    "力学": "Mechanics",
+    "声学": "Acoustics"
+  },
+  "labs": {
+    "printing": {
+      "title": "Movable type: reuse",
+      "description": "Compare ideal print times after a single typesetting pass; teaching assumptions.",
+      "params": {
+        "setup": "Setup time",
+        "copies": "Number of copies",
+        "print": "Time per copy"
+      },
+      "outputs": {
+        "total": "Total time",
+        "per": "Time per copy"
+      }
+    },
+    "declination": {
+      "title": "Magnetic declination",
+      "description": "Change the true bearing and east-positive magnetic declination.",
+      "params": {
+        "heading": "True bearing",
+        "delta": "Declination"
+      },
+      "outputs": {
+        "magnetic": "Magnetic bearing"
+      }
+    },
+    "pinhole": {
+      "title": "Pinhole imaging",
+      "description": "Explore the inverted image with similar triangles; diffraction ignored.",
+      "params": {
+        "height": "Object height",
+        "u": "Object distance",
+        "v": "Image distance"
+      },
+      "outputs": {
+        "image": "Image height (negative is inverted)",
+        "magnification": "Magnification"
+      }
+    },
+    "moon": {
+      "title": "Moon phases",
+      "description": "Estimate the visible illuminated fraction over a synodic month.",
+      "params": {
+        "day": "Days since new moon"
+      },
+      "outputs": {
+        "lit": "Illuminated fraction",
+        "angle": "Phase angle"
+      }
+    },
+    "layers": {
+      "title": "Counting layers",
+      "description": "A modern discrete example of stacked square layers.",
+      "params": {
+        "n": "Number of layers"
+      },
+      "outputs": {
+        "count": "Objects"
+      }
+    },
+    "segment": {
+      "title": "Circular segment area",
+      "description": "Explore a modern exact circular segment formula.",
+      "params": {
+        "radius": "Radius",
+        "theta": "Central angle"
+      },
+      "outputs": {
+        "area": "Segment area",
+        "arc": "Arc length"
+      }
+    },
+    "density": {
+      "title": "Material density",
+      "description": "Compare mass and volume; values are illustrative.",
+      "params": {
+        "mass": "Sample mass",
+        "volume": "Sample volume"
+      },
+      "outputs": {
+        "density": "Density"
+      }
+    },
+    "erosion": {
+      "title": "Erosion over time",
+      "description": "A linear toy model of erosion; reality depends on rock and water.",
+      "params": {
+        "rate": "Assumed rate",
+        "years": "Time"
+      },
+      "outputs": {
+        "depth": "Eroded depth"
+      }
+    },
+    "waterlock": {
+      "title": "Ideal lock chamber",
+      "description": "Two static basins with no leakage; not a design model.",
+      "params": {
+        "a": "Basin 1 area",
+        "b": "Basin 2 area",
+        "h1": "Basin 1 depth",
+        "h2": "Basin 2 depth"
+      },
+      "outputs": {
+        "level": "Final depth",
+        "exchange": "Absolute volume exchange"
+      }
+    },
+    "stability": {
+      "title": "Center of gravity",
+      "description": "Ideal rigid geometry: center projection near a support edge.",
+      "params": {
+        "width": "Base width",
+        "height": "Center height"
+      },
+      "outputs": {
+        "angle": "Ideal tipping angle"
+      }
+    },
+    "string": {
+      "title": "Vibrating string",
+      "description": "Fundamental frequency of an ideal uniform string; synthesized sound.",
+      "params": {
+        "length": "String length",
+        "tension": "Tension",
+        "density": "Linear density"
+      },
+      "outputs": {
+        "frequency": "Fundamental frequency"
+      }
+    },
+    "inverseSquare": {
+      "title": "Light and distance",
+      "description": "Inverse-square behavior of an ideal point light.",
+      "params": {
+        "intensity": "Light intensity",
+        "distance": "Distance"
+      },
+      "outputs": {
+        "lux": "Illuminance"
+      }
+    },
+    "solar": {
+      "title": "Solar longitude and seasons",
+      "description": "Illustrative solar terms every 15 degrees from spring equinox.",
+      "params": {
+        "longitude": "Solar longitude",
+        "tilt": "Axial tilt"
+      },
+      "outputs": {
+        "decl": "Solar declination",
+        "sector": "Solar term index"
+      }
+    },
+    "polar": {
+      "title": "Pole star motion",
+      "description": "Small circle around the celestial pole; simplified observation phase.",
+      "params": {
+        "radius": "Angular radius",
+        "phase": "Observation phase"
+      },
+      "outputs": {
+        "x": "Horizontal angle",
+        "y": "Vertical angle"
+      }
+    },
+    "tides": {
+      "title": "Lunar tidal period",
+      "description": "One illustrative semidiurnal component; not a tide forecast.",
+      "params": {
+        "amp": "Amplitude",
+        "hour": "Time"
+      },
+      "outputs": {
+        "height": "Illustrative height"
+      }
+    },
+    "rainbow": {
+      "title": "Refraction in a water drop",
+      "description": "Snell's law at an air-water interface, not a full rainbow.",
+      "params": {
+        "angle": "Incident angle",
+        "index": "Refractive index"
+      },
+      "outputs": {
+        "angleOut": "Refraction angle"
+      }
+    },
+    "baseline": {
+      "title": "Statistical baseline",
+      "description": "Growth rates depend on the comparison period.",
+      "params": {
+        "before": "Base period",
+        "after": "Report period"
+      },
+      "outputs": {
+        "growth": "Growth",
+        "ratio": "Ratio"
+      }
+    },
+    "perspective": {
+      "title": "Perspective and scale",
+      "description": "Ideal pinhole perspective shows distant objects smaller.",
+      "params": {
+        "height": "Object height",
+        "distance": "Viewing distance",
+        "focal": "Focal length"
+      },
+      "outputs": {
+        "projected": "Projected height"
+      }
+    },
+    "tuning": {
+      "title": "Generating musical fifths",
+      "description": "Apply a pure 3:2 fifth and fold into one octave.",
+      "params": {
+        "base": "Base frequency",
+        "steps": "Number of fifths"
+      },
+      "outputs": {
+        "frequency": "Folded pitch",
+        "ratio": "Frequency ratio"
+      }
+    },
+    "beats": {
+      "title": "Acoustic beats",
+      "description": "Envelope formed by two nearby sine-wave frequencies.",
+      "params": {
+        "a": "First tone",
+        "b": "Second tone"
+      },
+      "outputs": {
+        "beat": "Beat frequency"
+      }
+    },
+    "gnomon": {
+      "title": "Measuring a shadow",
+      "description": "Ideal horizontal plane with known solar altitude.",
+      "params": {
+        "height": "Gnomon height",
+        "alt": "Solar altitude"
+      },
+      "outputs": {
+        "shadow": "Shadow length"
+      }
+    },
+    "frustum": {
+      "title": "Frustum volume",
+      "description": "Continuous solid geometry compared with discrete stacking.",
+      "params": {
+        "a": "Bottom radius",
+        "b": "Top radius",
+        "h": "Height"
+      },
+      "outputs": {
+        "volume": "Volume"
+      }
+    },
+    "lever": {
+      "title": "Balance and measurement",
+      "description": "Ideal static lever balance to examine proportionality.",
+      "params": {
+        "mass": "Known mass",
+        "left": "Left arm",
+        "right": "Right arm"
+      },
+      "outputs": {
+        "mass2": "Balanced mass"
+      }
+    },
+    "flow": {
+      "title": "Water flow rate",
+      "description": "Cross-section times average velocity; educational only.",
+      "params": {
+        "width": "Channel width",
+        "depth": "Effective depth",
+        "velocity": "Mean velocity"
+      },
+      "outputs": {
+        "flow": "Volume flow"
+      }
+    }
+  },
+  "sections": {
+    "正编": "Main collection",
+    "补笔谈": "Supplement",
+    "续笔谈": "Continuation"
+  }
+}
