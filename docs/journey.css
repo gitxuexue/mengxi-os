@@ -257,3 +257,8 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
 .story-intro .icon { width:44px;height:44px; }
 .story-intro p { margin:0;font-family:var(--serif);line-height:1.8; font-size:1rem; }
 @media(max-width:760px){.journey-shell{display:flex;flex-direction:column}.journey-content{order:-1;width:100%}.journey-aside{width:100%}.story-intro{padding:10px 12px}.story-intro .icon{width:35px;height:35px}}
+/* Keep the language control and reading progress within reach throughout the scroll. */
+.masthead { position:sticky; top:0; z-index:20; background:#f7f1e4f7; backdrop-filter:blur(9px); }
+.chapter-heading { scroll-margin-top:94px; }
+.journey-aside { top:98px; }
+@media(max-width:760px) { .chapter-heading { scroll-margin-top:78px; } }

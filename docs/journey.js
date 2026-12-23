@@ -32,7 +32,7 @@ const persist=()=>{if(!write(key,JSON.stringify({started,state})))notice(t('无�
 let timer;
 function notice(msg){$('#notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',4000)}
 function setLang(l){language=l;write(langKey,l);const url=new URL(location.href);url.searchParams.set('lang',l);url.hash='';history.replaceState(null,'',url);render()}
-function focusLesson(){const el=$('#lesson');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:'instant'})}
+function focusLesson(){const el=$('#lesson');el?.focus({preventScroll:true});$('.chapter-heading')?.scrollIntoView({block:'start',behavior:'instant'})}
 function update(next,focus=true){state=next;feedback='';persist();render();if(focus)focusLesson()}
 function header(){
  document.documentElement.lang=t('zh-Hans','en');$('#skip').textContent=t('跳到正文','Skip to content');
