@@ -1,0 +1,21 @@
+{
+ "MX309":{"title":"毕昇的一字一印","subtitle":"活字印刷 · 让文字组件化","description":"沈括记录毕昇将单字制成独立字印并重复排版，从雕整版转向可复用的字组。把它看作一种可组合的生产流程，能够理解知识复制为何不再完全依赖整页雕版。","lab":"printing","category_en":"Movable type"},
+ "MX440":{"title":"指南针并不正指南","subtitle":"磁偏角 · 观测中的误差","description":"文字明确记下指南针略偏东，也比较了不同支承方式。面对方向测量，应区别磁子午线与地理子午线。现代示意实验展示角度差，而不声称重建当年的精确磁场。","lab":"declination","category_en":"Magnetic declination"},
+ "MX045":{"title":"倒过来的世界","subtitle":"阳燧与小孔成像","description":"从凹面镜、窗隙和影子的观察切入，沈括注意到光路交叉与倒像。现代几何光学可用相似三角形展示小孔成像；这是现代简化模型，不是宋代仪器的复原。","lab":"pinhole","category_en":"Optics"},
+ "MX131":{"title":"月亮为什么有盈亏","subtitle":"天文 · 以月相证球形","description":"沈括以月自身没有光、被太阳照亮来解释盈亏。这一条将日常可见的月相变成推理工具。现代模型用球面受光面积表示可见明亮比例。","lab":"moon","category_en":"Lunar phases"},
+ "MX302":{"title":"一堆不整齐的棋子","subtitle":"隙积术 · 离散求和","description":"这一条讨论带有空隙的物体堆积计数。用逐层求和理解离散体积，与把整堆误当作连续实体进行对照。","lab":"layers","category_en":"Discrete mathematics"},
+ "MX303":{"title":"把拆开的圆重新合圆","subtitle":"会圆术 · 圆弧与弓形","description":"沈括关注分割圆田后如何恢复圆形与面积。这里展示精确现代圆弓面积公式及参数变化，区别于对宋代术文的复原。","lab":"segment","category_en":"Geometry"},
+ "MX424":{"title":"从地下涌出的黑色液体","subtitle":"博物志 · 石油与制墨","description":"沈括记录鄜延地区的石油、采集与用烟制墨的经历。它既是材料史的见证，也提醒我们区分古者记录与现代环境、安全和能源知识。","lab":"density","category_en":"Materials"},
+ "MX436":{"title":"雁荡山是怎样变成奇峰的","subtitle":"地貌 · 观察水与岩石","description":"沈括将山峰奇险与水冲刷、土石残留联系起来。地貌形成往往跨越极长时间，实景由多种地质过程共同塑造。","lab":"erosion","category_en":"Geomorphology"},
+ "MX214":{"title":"船怎样跨过水位差","subtitle":"漕运 · 复闸水利","description":"淮南漕渠的历史记录反映水利工程与交通需求。用理想化闸室与水量守恒展示水位变化，不把模型当作具体古闸的工程图。","lab":"waterlock","category_en":"Canal engineering"},
+ "MX314":{"title":"梵天寺的木塔为何晃动","subtitle":"建筑 · 结构与稳定","description":"建塔工匠遇到塔摇动的问题，向喻皓求解。可借简单结构示意思考支撑与稳定，避免把古代经验当作现代施工规范。","lab":"stability","category_en":"Architecture"},
+ "MX547":{"title":"琴弦上的纸人会跳舞","subtitle":"声学 · 共振","description":"记载用纸人观察琴瑟不同琴弦的应声。现代理想弦模型用频率、弦长和张力关系解释共振条件。网页声响是现代合成示意，并非宋代音乐复原。","lab":"string","category_en":"Resonance"},
+ "MX332":{"title":"镜背的文字为什么出现在墙上","subtitle":"器物 · 透光镜","description":"沈括记录古镜能把背面花纹呈现在照亮的墙上，并提出观察解释。现代展示用曲率和亮度差模拟反射图形，非对古镜具体工艺的断言。","lab":"inverseSquare","category_en":"Bronze mirrors"},
+ "MX556":{"title":"一年不再数十二个月","subtitle":"十二气历 · 时间制度","description":"沈括设想以十二气对应各月的开端，用季节节律代替浮动的月份。这里将二十四节气与现代太阳黄经的概念并置，不假定古历已实际普及。","lab":"solar","category_en":"Calendar"},
+ "MX128":{"title":"找出天上真正不动的点","subtitle":"观测 · 北极星与天极","description":"沈括以连续观察认识北极星并非正处天极。模型把星星围绕天极的视运动表达为圆周轨迹，用观察半径理解天极位置。","lab":"polar","category_en":"Astronomy"},
+ "MX554":{"title":"海潮跟着太阳还是月亮","subtitle":"水文 · 反证思维","description":"沈括反驳把潮汐完全归因于太阳出没的说法，注意潮时与月球之间的关系。这里用理想月潮周期示意，真实潮汐还受地形等多因素影响。","lab":"tides","category_en":"Tides"},
+ "MX360":{"title":"虹真的在溪涧饮水吗","subtitle":"自然观察 · 虹的视角","description":"笔谈记录使辽途中观察虹垂至涧水。现代光学将虹理解为水滴中的折射、内反射与色散，虹的位置与观察者有关。","lab":"rainbow","category_en":"Rainbow"},
+ "MX190":{"title":"茶法增收十倍的说法是否可靠","subtitle":"制度 · 追问统计基线","description":"沈括查阅旧财计，指出所谓增收需结合此前税源骤减的背景。它是一堂关于比较基期和政策叙事的历史课。","lab":"baseline","category_en":"Fiscal evidence"},
+ "MX284":{"title":"画马为什么不画毛","subtitle":"书画 · 取舍与观察","description":"沈括质疑画工用毛细作为不画马毛的解释，转而讨论画面尺度和绘画表现。现代展示用尺度与视觉透视帮助理解表现选择。","lab":"perspective","category_en":"Art"},
+ "MX610":{"title":"天下何物最大","subtitle":"名士 · 道理最大","description":"赵普的回答以简明方式呈现宋人所记的君臣问答。阅读时区别沈括保存的逸闻与后人对该逸闻的解读。","category_en":"Political anecdotes"}
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mengxi-os"
+version = "1.0.0"
+description = "DreamPool OS: searchable Dream Pool Essays, Song-era knowledge routes and local science models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name="gitxuexue"}]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Education"]
+[project.optional-dependencies]
+mcp = ["mcp>=1.15,<2"]
+test = ["pytest>=8", "playwright>=1.50", "build>=1.2"]
+[project.scripts]
+mengxi = "mengxi.cli:main"
+mengxi-mcp = "mengxi.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mengxi"]
+[tool.hatch.build.targets.wheel.force-include]
+"docs/data/catalog.json" = "mengxi/catalog.json"
+
+[project.urls]
+Homepage = "https://gitxuexue.github.io/mengxi-os/"
+Repository = "https://github.com/gitxuexue/mengxi-os"
