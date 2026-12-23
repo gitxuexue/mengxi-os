@@ -1,0 +1,13 @@
+# Song panorama source datasets
+
+This directory contains independently authored bilingual historical reference cards and museum object metadata. The canonical JSON files are:
+
+- `museum_treasures.json`: museum-sourced object metadata with image and license details.
+- `twelve_hours.json`: themed scenes from Song city life, mainly using the retrospective *Dreams of Splendor of the Eastern Capital*. The hours are approximate modern clock equivalents, not a reconstructed single day.
+- `geo_atlas.json`: historical regions referenced to approximate modern latitude and longitude; no exact historic boundaries, site survey or navigation route is claimed. The short biographical route is a sequence of selected documented stations, not the physical paths travelled.
+- `figures_and_timeline.json`: people and explicit labelled relationships, plus a dual-track historical chronology. Category groups are subject groupings, not assumed factions or proof of personal association. Representative period markers are labelled in their descriptions. Unknown dates remain null; same-name/alias matches are documentary pointers, not assertions of attribution. The *History of Song* is a Yuan-era retrospective compilation; the records and catalog index remain the relevant primary historical reference, not a guarantee of every date.
+- `song_canon.json`: eight primary sources and thematic essay cross-references.
+
+Every card provides a source identifier (or, for museum items, the object institution URL and rights information). Source registries give work/institution and URL; biographical locators identify relevant named accounts or indexed volumes where available. Twelve-hour and canon links are thematic connections; atlas/person links are literal names or aliases in the frozen corpus. Empty links mean no reliable literal match was found, not an invitation to fabricate one.
+
+`python scripts/build_song_panorama.py` creates the static mirrors under `docs/data/song-*.json`; `--check` verifies byte-for-byte freshness. No map API, remote data download or licensed biographical dataset is required at runtime. The curated content draws on public-domain historical works and openly accessible institutional descriptions, not a bulk redistribution of CBDB or CHGIS.

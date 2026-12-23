@@ -28,7 +28,7 @@ with sync_playwright() as p:
             page.locator(".reading-story").wait_for()
             assert page.locator("details.original").count() == 1
             assert page.locator("details.original").get_attribute("open") is None
-            assert page.locator(".reading-story").evaluate("(el)=>el.getBoundingClientRect().width") >= min(width - 74, 320)
+            assert page.locator(".reading-story").evaluate("(el)=>el.getBoundingClientRect().width") >= min(width - 40, 320)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             assert page.locator(".chapter-list li").count() == 8
             assert page.locator(".chapter-list button,.chapter-list a").count() == 0
@@ -42,7 +42,7 @@ with sync_playwright() as p:
             page.reload()
             page.locator(".reading-story").wait_for()
             assert page.locator(".original summary").inner_text().endswith(old)
-            state = page.evaluate("localStorage.getItem('mengxi-journey-v3')")
+            state = page.evaluate("localStorage.getItem('mengxi-journey-v4')")
             page.locator('.global-nav [data-action=home]').click()
             page.locator('#home-explore').click()
             assert page.locator('#experience').is_visible() and not page.locator('#journey').is_visible()
@@ -60,11 +60,12 @@ with sync_playwright() as p:
             assert page.locator('#ex-art-image').get_attribute('src')!=first
             page.keyboard.press('Escape')
             assert page.locator('#ex-art-dialog').get_attribute('open') is None
-            assert page.locator('.ex-museum-card').count()==4
+            assert page.locator('.ex-museum-card').count()>=24
             page.locator('#ex-museum').scroll_into_view_if_needed()
-            page.wait_for_function("Array.from(document.querySelectorAll('.ex-museum-card img')).every(x=>x.complete&&x.naturalWidth>0)")
+            page.locator('.ex-museum-card img').evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
             page.locator('.ex-museum-card .ex-art-button').first.click()
-            assert 'met-song-39936' in page.locator('#ex-art-image').get_attribute('src')
+            page.locator('#pa-museum-modal[open]').wait_for()
+            assert page.locator('#pa-museum-modal img').first.evaluate('(img)=>img.naturalWidth>0')
             page.keyboard.press('Escape')
             page.locator('#ex-search').fill('MX309')
             assert page.locator('.ex-object').count()==1
@@ -74,12 +75,12 @@ with sync_playwright() as p:
             page.locator('[data-action=language]').click()
             assert page.locator('#ex-search').input_value()=='MX309'
             assert page.locator('.ex-object[open]').count()==1
-            assert page.evaluate("localStorage.getItem('mengxi-journey-v3')")==state
+            assert page.evaluate("localStorage.getItem('mengxi-journey-v4')")==state
             page.locator('.global-nav [data-action=home]').click()
             assert page.locator('#home-learn').is_visible() and page.locator('#home-explore').is_visible()
             page.locator('#home-learn').click()
             assert page.locator('.original summary').inner_text().endswith(old)
-            assert page.evaluate("localStorage.getItem('mengxi-journey-v3')")==state
+            assert page.evaluate("localStorage.getItem('mengxi-journey-v4')")==state
             page.close()
 
     gallery=browser.new_page(viewport={"width":1460,"height":900})
@@ -117,26 +118,27 @@ with sync_playwright() as p:
       const data=await Promise.all(['catalog','vernacular','english','journey-questions'].map(x=>fetch('./data/'+x+'.json').then(r=>r.json())));
       window.TestCourse=TestJ.buildJourney(...data);
     }""")
-    q = """() => {const s=JSON.parse(localStorage.getItem('mengxi-journey-v3')).state;
+    q = """() => {const s=JSON.parse(localStorage.getItem('mengxi-journey-v4')).state;
        const n=TestJ.nextStep(s,TestCourse);
        return TestJ.getQuestion(n,TestCourse,'zh');}"""
     d.locator('[data-action=read]').click()
     question = d.evaluate(q)
     wrong = next(x["id"] for x in question["options"] if x["id"]!=question["answerId"])
     d.locator(f'[data-choice="{wrong}"]').click()
+    if d.locator('[data-action=commit-answer]').count(): d.locator('[data-action=commit-answer]').click()
     assert d.locator('.feedback.incorrect').count()==1
     d.screenshot(path=str(OUT/"correction.png"),full_page=True)
-    correction_state=d.evaluate("localStorage.getItem('mengxi-journey-v3')")
+    correction_state=d.evaluate("localStorage.getItem('mengxi-journey-v4')")
     d.locator('.global-nav [data-action=experience]').click()
     d.locator('#ex-search').fill('MX309')
     assert d.locator('.ex-object').count()==1
     d.locator('.global-nav [data-action=start]').click()
     assert d.locator('.feedback.incorrect').count()==1
-    assert d.evaluate("localStorage.getItem('mengxi-journey-v3')")==correction_state
+    assert d.evaluate("localStorage.getItem('mengxi-journey-v4')")==correction_state
     d.locator('[data-action=read]').click()
     # Traverse first actual lesson with an injected mistake and retry.
     for _ in range(70):
-        step=d.evaluate("()=>TestJ.nextStep(JSON.parse(localStorage.getItem('mengxi-journey-v3')).state,TestCourse)")
+        step=d.evaluate("()=>TestJ.nextStep(JSON.parse(localStorage.getItem('mengxi-journey-v4')).state,TestCourse)")
         if step["kind"]=="chapter":
             d.locator('[data-action=advance]').click()
             break
@@ -145,6 +147,7 @@ with sync_playwright() as p:
         elif step["kind"]=="quiz":
             answer=d.evaluate(q)["answerId"]
             d.locator(f'[data-choice="{answer}"]').click()
+            if d.locator('[data-action=commit-answer]').count(): d.locator('[data-action=commit-answer]').click()
         elif step["kind"]=="lab":
             assert d.locator("#lab-submit").is_disabled()
             for k,v in d.evaluate("(id)=>TestLab.GOALS[id].solution",step["labId"]).items():
@@ -157,7 +160,7 @@ with sync_playwright() as p:
         d.locator('[data-action=export]').click()
     downloaded=OUT/"journey-save.json"
     download.value.save_as(downloaded)
-    assert json.loads(downloaded.read_text())["format"]=="mengxi-journey-v3"
+    assert json.loads(downloaded.read_text())["format"]=="mengxi-journey-v4"
     d.locator("#import-file").set_input_files(downloaded)
     d.get_by_text("存档载入成功。").wait_for()
     # Fast-forward using the same domain transitions to first actual workshop.
@@ -167,7 +170,7 @@ with sync_playwright() as p:
         else if(n.kind==='quiz')s=J.answerStep(s,C,J.getQuestion(n,C,'zh').answerId);
         else if(n.kind==='chapter')s=J.advanceChapter(s,C);else throw Error('No lab');
       }
-      localStorage.setItem('mengxi-journey-v3',JSON.stringify({started:true,state:s}));
+      localStorage.setItem('mengxi-journey-v4',JSON.stringify({started:true,state:s}));
       }""")
     d.reload()
     d.locator("#lab-submit").wait_for()
@@ -198,7 +201,7 @@ with sync_playwright() as p:
         else if(n.kind==='lab')s=J.completeLab(s,C,L.GOALS[n.labId].solution);
         else throw Error('Unexpected step');
       }
-      localStorage.setItem('mengxi-journey-v3',JSON.stringify({started:true,state:s}));
+      localStorage.setItem('mengxi-journey-v4',JSON.stringify({started:true,state:s}));
       }""")
     d.reload()
     d.get_by_text("Eight chapters. One completed scroll.").wait_for()

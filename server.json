@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gitxuexue/mengxi-os",
   "title": "DreamPool OS",
-  "description": "Bilingual Dream Pool Essays: guided learning, 619 readings, Song panorama and 24 models.",
+  "description": "Dream Pool Essays: 619 bilingual readings, Song civilization panorama, 28 interactive workshops.",
   "repository": {
     "url": "https://github.com/gitxuexue/mengxi-os",
     "source": "github"
   },
-  "version": "3.1.0",
-  "websiteUrl": "https://github.com/gitxuexue/mengxi-os/tree/v3.1.0#start",
+  "version": "4.0.0",
+  "websiteUrl": "https://github.com/gitxuexue/mengxi-os/tree/v4.0.0#cli-sdk-and-mcp",
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "distribution": "manual",
-      "installation": "https://github.com/gitxuexue/mengxi-os/releases/tag/v3.1.0",
+      "installation": "https://github.com/gitxuexue/mengxi-os/releases/tag/v4.0.0",
       "note": "Install the GitHub release wheel or source with the optional mcp extra. No PyPI package or hosted remote is advertised."
     }
   }

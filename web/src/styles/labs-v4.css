@@ -1,0 +1,187 @@
+/* Scoped Song-light workshop enhancements: existing page styles are unaffected. */
+.labx {
+  --lx-paper: #faf8f5;
+  --lx-ink: #1f2328;
+  --lx-jade: #2d7a5e;
+  --lx-blue: #3b6e7c;
+  --lx-line: #d8d7cc;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--lx-ink);
+  text-align: left;
+  line-height: 1.55;
+  margin: 0.25rem 0 1rem;
+}
+.labx * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.labx-heading {
+  display: block;
+  margin: 0.1rem 0 0.65rem;
+}
+.labx-heading > b {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--lx-blue);
+}
+.labx-heading p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.labx-diagram {
+  background: var(--lx-paper);
+  border: 1px solid #ccd4c5;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  box-shadow: 0 8px 24px #45513c0d;
+}
+.labx-diagram canvas {
+  max-width: 100%;
+  vertical-align: middle;
+}
+.labx-controls {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.7rem 0;
+}
+.labx-button,
+.labx-select {
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--lx-blue);
+  background: #f4f6ee;
+  border: 1px solid #b9cabb;
+  border-radius: 0.35rem;
+  padding: 0.48rem 0.72rem;
+  min-height: 38px;
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.labx-button:hover,
+.labx-button[aria-pressed="true"] {
+  background: #dcebbf;
+  color: #1d543d;
+  border-color: #88ae90;
+}
+.labx-button:focus-visible,
+.labx-select:focus-visible {
+  outline: 3px solid #b7791f;
+  outline-offset: 2px;
+}
+.labx-audio {
+  background: #ebf2e6;
+  color: #345c46;
+  font-size: 0.81rem;
+  border-left: 3px solid var(--lx-jade);
+  padding: 0.5rem 0.7rem;
+  overflow-wrap: anywhere;
+  margin: 0.5rem 0;
+}
+.labx-audio[data-audio-state="unavailable"] {
+  background: #f3e8d4;
+  color: #7a511b;
+  border-left-color: #b7791f;
+}
+.labx-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+.labx-metric {
+  border: 1px solid #d8d7cc;
+  border-radius: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  background: #fffdf9;
+  color: var(--lx-ink);
+  overflow-wrap: anywhere;
+}
+.labx-metric > span {
+  display: block;
+  color: #526b64;
+  font-size: 0.76rem;
+}
+.labx-metric > strong {
+  display: block;
+  font-size: 1.06rem;
+  color: #275e4b;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  margin: 0.24rem 0;
+}
+.labx-metric > small {
+  display: block;
+  font-size: 0.73rem;
+  color: #676c61;
+  line-height: 1.45;
+}
+.labx-source {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  border-top: 1px solid var(--lx-line);
+  padding: 0.7rem 0 0;
+  margin-top: 0.5rem;
+}
+.labx-source b,
+.labx-extra > strong {
+  font-size: 0.79rem;
+  color: var(--lx-blue);
+}
+.labx-source p,
+.labx-extra p {
+  font-size: 0.8rem;
+  margin: 0.25rem 0;
+  color: #596a62;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.labx-bigint {
+  display: block;
+  font:
+    600 0.85rem/1.7 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid #e4d4a9;
+  background: #faf1db;
+  color: #654d22;
+  padding: 0.7rem;
+  border-radius: 0.4rem;
+  margin: 0.3rem 0;
+}
+.labx-extra:empty {
+  display: none;
+}
+@media (max-width: 520px) {
+  .labx-metrics,
+  .labx-source {
+    grid-template-columns: 1fr;
+  }
+  .labx-button,
+  .labx-select {
+    font-size: 0.76rem;
+    max-width: 100%;
+    min-height: 40px;
+  }
+  .labx-metric {
+    padding: 0.55rem 0.65rem;
+  }
+  .labx-source p {
+    font-size: 0.79rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .labx * {
+    transition: none !important;
+  }
+}

@@ -1,5 +1,6 @@
 """DreamPool OS, local read-only catalog and modern educational calculations."""
-__version__ = "3.1.0"
+__version__ = "4.0.0"
 from .catalog import Catalog
 from .labs import compute_lab
-__all__ = ["Catalog", "compute_lab", "__version__"]
+from .song import SongPanorama
+__all__ = ["Catalog", "compute_lab", "SongPanorama", "__version__"]

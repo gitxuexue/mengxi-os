@@ -1,0 +1,2796 @@
+{
+  "version": 1,
+  "treasures": [
+    {
+      "id": "met-39936",
+      "category": "painting",
+      "title": {
+        "zh": "翠竹双雀图",
+        "en": "Finches and bamboo"
+      },
+      "date": {
+        "zh": "12世纪初",
+        "en": "early 12th century"
+      },
+      "artist": {
+        "zh": "宋徽宗",
+        "en": "Emperor Huizong"
+      },
+      "medium": {
+        "zh": "绢本设色手卷",
+        "en": "Handscroll; ink and color on silk"
+      },
+      "description": {
+        "zh": "两只雀鸟停在竹枝间。淡墨与设色、斜出的竹枝和穿插的空处组织了画面。",
+        "en": "Two finches rest among bamboo stems. Light color, diagonal branches and intervening open space structure the painting."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 39936,
+      "accession": "1981.278",
+      "url": "https://www.metmuseum.org/art/collection/search/39936",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "John M. Crawford Jr. Collection, Purchase, Douglas Dillon Gift, 1981",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39936",
+      "image": "assets/met-song-39936.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP151504_CRD.jpg",
+      "width": 2200,
+      "height": 1187,
+      "sha256": "adcb4db569c3f43e35da60fc65f1489aae6b6836fc4ed462a4b80f68039378cc",
+      "entries": [
+        "MX294",
+        "MX279"
+      ],
+      "hotspots": [
+        {
+          "x": 34,
+          "y": 38,
+          "title": {
+            "zh": "上方雀鸟",
+            "en": "Upper bird"
+          },
+          "description": {
+            "zh": "一只鸟身朝斜伸的竹枝停栖。",
+            "en": "One bird perches on a diagonal branch."
+          }
+        },
+        {
+          "x": 56,
+          "y": 58,
+          "title": {
+            "zh": "下方雀鸟",
+            "en": "Lower bird"
+          },
+          "description": {
+            "zh": "另一只鸟与竹枝交错，形成上下呼应。",
+            "en": "A second bird echoes the first among the stems."
+          }
+        },
+        {
+          "x": 68,
+          "y": 30,
+          "title": {
+            "zh": "竹叶",
+            "en": "Bamboo leaves"
+          },
+          "description": {
+            "zh": "叶片沿斜向枝条分布。",
+            "en": "Leaves follow the diagonal bamboo."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              34,
+              38
+            ],
+            [
+              56,
+              58
+            ],
+            [
+              68,
+              30
+            ]
+          ]
+        }
+      ],
+      "original_title": "Finches and bamboo",
+      "places": []
+    },
+    {
+      "id": "met-40086",
+      "category": "painting",
+      "title": {
+        "zh": "高士观瀑图",
+        "en": "Scholar viewing a waterfall"
+      },
+      "date": {
+        "zh": "13世纪初",
+        "en": "early 13th century"
+      },
+      "artist": {
+        "zh": "马远",
+        "en": "Ma Yuan"
+      },
+      "medium": {
+        "zh": "绢本设色册页",
+        "en": "Album leaf; ink and color on silk"
+      },
+      "description": {
+        "zh": "松枝、岩石和空处构成近景，疏朗的景物把视线引向远方。",
+        "en": "Pine branches, rocks and open space form a foreground that directs the eye into the distance."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 40086,
+      "accession": "1973.120.9",
+      "url": "https://www.metmuseum.org/art/collection/search/40086",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Ex coll.: C. C. Wang Family, Gift of The Dillon Fund, 1973",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40086",
+      "image": "assets/met-song-40086.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP154090.jpg",
+      "width": 1703,
+      "height": 1500,
+      "sha256": "554f0e878d7fd2d17a98a0b8dec3605ac19bce02885a4e83158dcb97e20d9fc5",
+      "entries": [
+        "MX298",
+        "MX284"
+      ],
+      "hotspots": [
+        {
+          "x": 37,
+          "y": 34,
+          "title": {
+            "zh": "松枝",
+            "en": "Pine branches"
+          },
+          "description": {
+            "zh": "曲折的松枝围住近景。",
+            "en": "Twisted branches frame the foreground."
+          }
+        },
+        {
+          "x": 60,
+          "y": 72,
+          "title": {
+            "zh": "人物附近",
+            "en": "Figure and rock"
+          },
+          "description": {
+            "zh": "细小人物与岩石的尺度相互映衬。",
+            "en": "The small human figure contrasts with the rock."
+          }
+        },
+        {
+          "x": 72,
+          "y": 42,
+          "title": {
+            "zh": "画中空处",
+            "en": "Open space"
+          },
+          "description": {
+            "zh": "浅淡笔墨给景物留下空间。",
+            "en": "Pale washes leave room between features."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              37,
+              34
+            ],
+            [
+              60,
+              72
+            ],
+            [
+              72,
+              42
+            ]
+          ]
+        }
+      ],
+      "original_title": "Scholar viewing a waterfall",
+      "places": []
+    },
+    {
+      "id": "met-39668",
+      "category": "painting",
+      "title": {
+        "zh": "树色平远图",
+        "en": "Old Trees, Level Distance"
+      },
+      "date": {
+        "zh": "约1080年",
+        "en": "ca. 1080"
+      },
+      "artist": {
+        "zh": "郭熙",
+        "en": "Guo Xi"
+      },
+      "medium": {
+        "zh": "绢本设色手卷",
+        "en": "Handscroll; ink and color on silk"
+      },
+      "description": {
+        "zh": "近处树木与薄雾将视线导向远方，平远布局使长卷呈现开阔的纵深。",
+        "en": "The foreground trees and mist lead toward a distant expanse, giving the handscroll spatial depth."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 39668,
+      "accession": "1981.276",
+      "url": "https://www.metmuseum.org/art/collection/search/39668",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "Gift of John M. Crawford Jr., in honor of Douglas Dillon, 1981",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39668",
+      "image": "assets/met-song-39668.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP167812_CRD.jpg",
+      "width": 2400,
+      "height": 1281,
+      "sha256": "a88daa15a37906ed1be7dbec05e59dd882d9e15b67f5f27ef5098d52211b4490",
+      "entries": [
+        "MX284",
+        "MX298"
+      ],
+      "hotspots": [
+        {
+          "x": 57,
+          "y": 35,
+          "title": {
+            "zh": "老树",
+            "en": "Old trees"
+          },
+          "description": {
+            "zh": "枝干交织在近景中央。",
+            "en": "Interlaced branches dominate the foreground."
+          }
+        },
+        {
+          "x": 68,
+          "y": 73,
+          "title": {
+            "zh": "水岸",
+            "en": "Riverbank"
+          },
+          "description": {
+            "zh": "岸线从近景延伸开去。",
+            "en": "The bank extends away from the foreground."
+          }
+        },
+        {
+          "x": 34,
+          "y": 48,
+          "title": {
+            "zh": "平远",
+            "en": "Level distance"
+          },
+          "description": {
+            "zh": "浅淡笔墨把远景与近景分隔。",
+            "en": "Faint ink separates near and distant features."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              57,
+              35
+            ],
+            [
+              68,
+              73
+            ],
+            [
+              34,
+              48
+            ]
+          ]
+        }
+      ],
+      "original_title": "Old Trees, Level Distance",
+      "places": []
+    },
+    {
+      "id": "met-40007",
+      "category": "painting",
+      "title": {
+        "zh": "云山图",
+        "en": "Cloudy Mountains"
+      },
+      "date": {
+        "zh": "1200年前",
+        "en": "before 1200"
+      },
+      "artist": {
+        "zh": "米友仁",
+        "en": "Mi Youren"
+      },
+      "medium": {
+        "zh": "纸本水墨手卷",
+        "en": "Handscroll; ink on paper"
+      },
+      "description": {
+        "zh": "层叠山形在淡墨与云气之间浮现，墨色深浅构成山水的层次。",
+        "en": "Mountain forms emerge through pale ink and clouds; varying ink density creates layers."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 40007,
+      "accession": "1973.121.1",
+      "url": "https://www.metmuseum.org/art/collection/search/40007",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Ex coll.: C. C. Wang Family, Purchase, Gift of J. Pierpont Morgan, by exchange, 1973",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40007",
+      "image": "assets/met-song-40007.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP212993_4_CRD.jpg",
+      "width": 2220,
+      "height": 954,
+      "sha256": "11096d3f99c6bf10c98b93dbc1307409dc4fa177ffd3c86a3f06d204d5d08268",
+      "entries": [
+        "MX298",
+        "MX294"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 30,
+          "title": {
+            "zh": "远峰",
+            "en": "Distant peaks"
+          },
+          "description": {
+            "zh": "山峰在浅墨中显现。",
+            "en": "Peaks emerge in pale ink."
+          }
+        },
+        {
+          "x": 65,
+          "y": 62,
+          "title": {
+            "zh": "浓淡墨迹",
+            "en": "Dense and pale ink"
+          },
+          "description": {
+            "zh": "深色墨迹与浅淡面形成层次。",
+            "en": "Darker touches contrast with pale washes."
+          }
+        },
+        {
+          "x": 35,
+          "y": 44,
+          "title": {
+            "zh": "云气",
+            "en": "Misty interval"
+          },
+          "description": {
+            "zh": "山与山之间留有淡色的空间。",
+            "en": "Pale intervals separate the mountains."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              50,
+              30
+            ],
+            [
+              65,
+              62
+            ],
+            [
+              35,
+              44
+            ]
+          ]
+        }
+      ],
+      "original_title": "Cloudy Mountains",
+      "places": []
+    },
+    {
+      "id": "met-44638",
+      "category": "painting",
+      "title": {
+        "zh": "月下观梅图",
+        "en": "Viewing plum blossoms by moonlight"
+      },
+      "date": {
+        "zh": "13世纪初",
+        "en": "early 13th century"
+      },
+      "artist": {
+        "zh": "马远",
+        "en": "Ma Yuan"
+      },
+      "medium": {
+        "zh": "绢本设色扇面，后装册页",
+        "en": "Fan mounted as an album leaf; ink and color on silk"
+      },
+      "description": {
+        "zh": "圆形扇面中，浅淡山石与近景梅枝相互映衬。",
+        "en": "Pale landscape and foreground plum branches contrast within the circular fan composition."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 44638,
+      "accession": "1986.493.2",
+      "url": "https://www.metmuseum.org/art/collection/search/44638",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Gift of John M. Crawford Jr., in honor of Alfreda Murck, 1986",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/44638",
+      "image": "assets/met-song-44638.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP160432.jpg",
+      "width": 1796,
+      "height": 1678,
+      "sha256": "eac9e018bf34d19725910bc6436bff8640124c2a1acd4ab2434720a9375050b6",
+      "entries": [
+        "MX279",
+        "MX298"
+      ],
+      "hotspots": [
+        {
+          "x": 67,
+          "y": 43,
+          "title": {
+            "zh": "梅枝",
+            "en": "Plum branches"
+          },
+          "description": {
+            "zh": "枝条从近景曲折伸出。",
+            "en": "Twisted branches rise from the foreground."
+          }
+        },
+        {
+          "x": 26,
+          "y": 39,
+          "title": {
+            "zh": "远山",
+            "en": "Distant mountains"
+          },
+          "description": {
+            "zh": "远方山形以浅淡墨色表现。",
+            "en": "Distant mountains appear in pale ink."
+          }
+        },
+        {
+          "x": 53,
+          "y": 69,
+          "title": {
+            "zh": "近景",
+            "en": "Foreground"
+          },
+          "description": {
+            "zh": "枝干与岩石聚在画面下部。",
+            "en": "Branches and rocks gather in the lower composition."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              67,
+              43
+            ],
+            [
+              26,
+              39
+            ],
+            [
+              53,
+              69
+            ]
+          ]
+        }
+      ],
+      "original_title": "Viewing plum blossoms by moonlight",
+      "places": []
+    },
+    {
+      "id": "met-40133",
+      "category": "painting",
+      "title": {
+        "zh": "兰花图",
+        "en": "Orchids"
+      },
+      "date": {
+        "zh": "13世纪中叶前期",
+        "en": "second quarter of the 13th century"
+      },
+      "artist": {
+        "zh": "马麟",
+        "en": "Ma Lin"
+      },
+      "medium": {
+        "zh": "绢本设色册页",
+        "en": "Album leaf; ink and color on silk"
+      },
+      "description": {
+        "zh": "疏密不同的细长叶片与轻淡花朵形成优雅的非对称构图。",
+        "en": "Slender leaves and delicately colored flowers create an asymmetrical composition."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 40133,
+      "accession": "1973.120.10",
+      "url": "https://www.metmuseum.org/art/collection/search/40133",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Ex coll.: C. C. Wang Family, Gift of The Dillon Fund, 1973",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40133",
+      "image": "assets/met-song-40133.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP154082.jpg",
+      "width": 1535,
+      "height": 1800,
+      "sha256": "3857fc25bec8e1d19024b8bcb587e3fbb22177245fda9bb5128d3472bce0e6ed",
+      "entries": [
+        "MX294",
+        "MX279"
+      ],
+      "hotspots": [
+        {
+          "x": 39,
+          "y": 43,
+          "title": {
+            "zh": "花朵",
+            "en": "Orchid flowers"
+          },
+          "description": {
+            "zh": "淡色花朵分布在细茎上。",
+            "en": "Pale blossoms grow on slender stems."
+          }
+        },
+        {
+          "x": 63,
+          "y": 74,
+          "title": {
+            "zh": "叶片",
+            "en": "Leaves"
+          },
+          "description": {
+            "zh": "叶片从下方斜向伸展。",
+            "en": "Leaves extend diagonally from below."
+          }
+        },
+        {
+          "x": 80,
+          "y": 29,
+          "title": {
+            "zh": "留白",
+            "en": "Open silk"
+          },
+          "description": {
+            "zh": "大面积空处衬出兰花。",
+            "en": "Open silk sets off the flowers."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              39,
+              43
+            ],
+            [
+              63,
+              74
+            ],
+            [
+              80,
+              29
+            ]
+          ]
+        }
+      ],
+      "original_title": "Orchids",
+      "places": []
+    },
+    {
+      "id": "met-36005",
+      "category": "painting",
+      "title": {
+        "zh": "山市晴岚图",
+        "en": "Mountain Market, Clearing Mist"
+      },
+      "date": {
+        "zh": "13世纪初",
+        "en": "early 13th century"
+      },
+      "artist": {
+        "zh": "夏圭",
+        "en": "Xia Gui"
+      },
+      "medium": {
+        "zh": "绢本水墨册页",
+        "en": "Album leaf; ink on silk"
+      },
+      "description": {
+        "zh": "近处树木和远方山峦之间有大片浅色空间，形成山间云雾的层次。",
+        "en": "Trees and distant mountains are separated by large pale areas suggestive of mist."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 36005,
+      "accession": "13.100.102",
+      "url": "https://www.metmuseum.org/art/collection/search/36005",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "John Stewart Kennedy Fund, 1913",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/36005",
+      "image": "assets/met-song-36005.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP154073.jpg",
+      "width": 1108,
+      "height": 1189,
+      "sha256": "75a8ebe90c7ca234b48197ca2fef56c540742fbc1024da946cfbc16a59a96566",
+      "entries": [
+        "MX298",
+        "MX284"
+      ],
+      "hotspots": [
+        {
+          "x": 67,
+          "y": 16,
+          "title": {
+            "zh": "远山",
+            "en": "Upper mountain"
+          },
+          "description": {
+            "zh": "岩石在上部若隐若现。",
+            "en": "Rocky forms appear in the upper scene."
+          }
+        },
+        {
+          "x": 36,
+          "y": 68,
+          "title": {
+            "zh": "近处树丛",
+            "en": "Foreground trees"
+          },
+          "description": {
+            "zh": "深色树木集中在下方。",
+            "en": "Dark trees gather below."
+          }
+        },
+        {
+          "x": 48,
+          "y": 44,
+          "title": {
+            "zh": "晴岚",
+            "en": "Misty interval"
+          },
+          "description": {
+            "zh": "上部与下部景物之间留出空间。",
+            "en": "Open space separates the upper and lower motifs."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              67,
+              16
+            ],
+            [
+              36,
+              68
+            ],
+            [
+              48,
+              44
+            ]
+          ]
+        }
+      ],
+      "original_title": "Mountain Market, Clearing Mist",
+      "places": []
+    },
+    {
+      "id": "met-40090",
+      "category": "painting",
+      "title": {
+        "zh": "泽畔行吟图",
+        "en": "Poet strolling by a marshy bank"
+      },
+      "date": {
+        "zh": "13世纪初",
+        "en": "early 13th century"
+      },
+      "artist": {
+        "zh": "梁楷",
+        "en": "Liang Kai"
+      },
+      "medium": {
+        "zh": "绢本设色扇面，后装册页",
+        "en": "Fan mounted as an album leaf; ink on silk"
+      },
+      "description": {
+        "zh": "空阔水岸中只有少量景物，简笔把人物置于广大的空间之中。",
+        "en": "A few sparse motifs place a small figure in a wide marsh landscape."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 40090,
+      "accession": "1989.363.14",
+      "url": "https://www.metmuseum.org/art/collection/search/40090",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Bequest of John M. Crawford Jr., 1988",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40090",
+      "image": "assets/met-song-40090.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP-18542-002.jpg",
+      "width": 1386,
+      "height": 1800,
+      "sha256": "154254e7d3796eca44dc7e3e6fb89baec1fb107f7aa81f849315b5f8c8e5423d",
+      "entries": [
+        "MX298",
+        "MX284"
+      ],
+      "hotspots": [
+        {
+          "x": 51,
+          "y": 59,
+          "title": {
+            "zh": "岸边",
+            "en": "Riverbank"
+          },
+          "description": {
+            "zh": "画面下方用斜线勾出岸形。",
+            "en": "Diagonal lines define the bank below."
+          }
+        },
+        {
+          "x": 43,
+          "y": 43,
+          "title": {
+            "zh": "远景",
+            "en": "Distance"
+          },
+          "description": {
+            "zh": "淡墨让远处景物融入背景。",
+            "en": "Pale ink lets distant features merge into the background."
+          }
+        },
+        {
+          "x": 66,
+          "y": 31,
+          "title": {
+            "zh": "画面空处",
+            "en": "Open space"
+          },
+          "description": {
+            "zh": "大面积淡色营造开阔感。",
+            "en": "A broad pale field creates spaciousness."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "composition",
+          "points": [
+            [
+              51,
+              59
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              66,
+              31
+            ]
+          ]
+        }
+      ],
+      "original_title": "Poet strolling by a marshy bank",
+      "places": []
+    },
+    {
+      "id": "met-51242",
+      "category": "ceramics",
+      "title": {
+        "zh": "北宋印花青釉碗",
+        "en": "Northern celadon bowl"
+      },
+      "date": {
+        "zh": "11—12世纪",
+        "en": "11th–12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "模印纹饰青釉炻器",
+        "en": "Stoneware with mold-impressed design under celadon glaze (Northern celadon ware)"
+      },
+      "description": {
+        "zh": "碗内壁模印纹饰重复排列，中心圆形与弧形纹样一同构成器物的装饰节奏。",
+        "en": "Repeated mold-impressed decoration covers the interior around the circular center."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 51242,
+      "accession": "09.34",
+      "url": "https://www.metmuseum.org/art/collection/search/51242",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "Harris Brisbane Dick and Rogers Funds, 1909",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/51242",
+      "image": "assets/met-song-51242.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/5912.jpg",
+      "width": 1589,
+      "height": 1500,
+      "sha256": "d2e49705867fdca214c4cab4b8cc2d28b0eeac72d99a01f20419b1c09d1752d6",
+      "entries": [
+        "MX321",
+        "MX444"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 61,
+          "title": {
+            "zh": "内底圆纹",
+            "en": "Central motif"
+          },
+          "description": {
+            "zh": "碗中央的圆形装饰。",
+            "en": "The circular motif at the center."
+          }
+        },
+        {
+          "x": 38,
+          "y": 35,
+          "title": {
+            "zh": "模印纹饰",
+            "en": "Impressed ornament"
+          },
+          "description": {
+            "zh": "内壁纹饰以重复形式展开。",
+            "en": "Repeated impressions extend across the interior."
+          }
+        },
+        {
+          "x": 77,
+          "y": 56,
+          "title": {
+            "zh": "碗沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "圆形的碗沿界定器形。",
+            "en": "The circular rim defines the vessel."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              61
+            ],
+            [
+              38,
+              35
+            ],
+            [
+              77,
+              56
+            ]
+          ]
+        }
+      ],
+      "original_title": "Bowl",
+      "places": []
+    },
+    {
+      "id": "met-52589",
+      "category": "ceramics",
+      "title": {
+        "zh": "定窑系白釉碗",
+        "en": "Ding-type white bowl"
+      },
+      "date": {
+        "zh": "11世纪",
+        "en": "11th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "象牙白釉瓷器（定窑系）",
+        "en": "Porcelain with ivory white glaze (Ding type ware)"
+      },
+      "description": {
+        "zh": "简净的器形与象牙白釉凸显圆弧轮廓；馆藏将其归为定窑系白瓷。",
+        "en": "A restrained profile and ivory-white glaze emphasize the bowl’s rounded outline; the museum classifies it as Ding-type ware."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 52589,
+      "accession": "17.175.6",
+      "url": "https://www.metmuseum.org/art/collection/search/52589",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Rogers Fund, 1917",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/52589",
+      "image": "assets/met-song-52589.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/17_175_6_O1_sf.jpg",
+      "width": 2000,
+      "height": 1500,
+      "sha256": "e2ca16602b734e1af0adcd63fae3dbed2880bd619f8f4f993758667b286fe79c",
+      "entries": [
+        "MX444",
+        "MX460"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 41,
+          "title": {
+            "zh": "口沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "口沿呈圆形。",
+            "en": "The rim forms a circle."
+          }
+        },
+        {
+          "x": 54,
+          "y": 59,
+          "title": {
+            "zh": "白釉",
+            "en": "White glaze"
+          },
+          "description": {
+            "zh": "釉面沿器身向下延伸。",
+            "en": "The glaze extends down the body."
+          }
+        },
+        {
+          "x": 50,
+          "y": 81,
+          "title": {
+            "zh": "底部",
+            "en": "Base"
+          },
+          "description": {
+            "zh": "下部收束，使器形挺秀。",
+            "en": "The narrowing lower body gives the bowl its profile."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              41
+            ],
+            [
+              54,
+              59
+            ],
+            [
+              50,
+              81
+            ]
+          ]
+        }
+      ],
+      "original_title": "Bowl",
+      "places": [
+        "ding"
+      ]
+    },
+    {
+      "id": "met-50234",
+      "category": "ceramics",
+      "title": {
+        "zh": "龙泉窑青釉浮纹碗",
+        "en": "Longquan relief-decorated celadon bowl"
+      },
+      "date": {
+        "zh": "12—13世纪",
+        "en": "12th–13th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "青釉浮雕纹饰瓷质炻器（龙泉窑）",
+        "en": "Porcelaneous ware with relief decoration under celadon glaze (Longquan ware)"
+      },
+      "description": {
+        "zh": "这件龙泉窑器以青釉罩覆浮纹，弧面、口沿与内壁纹饰可从同一视角欣赏。",
+        "en": "This Longquan bowl combines a celadon glaze with relief decoration, uniting rim, curved body and interior motifs."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 50234,
+      "accession": "34.113.8",
+      "url": "https://www.metmuseum.org/art/collection/search/50234",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Fletcher Fund, 1934",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/50234",
+      "image": "assets/met-song-50234.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/34_113_8_O.jpg",
+      "width": 2029,
+      "height": 1539,
+      "sha256": "3fa4d4754ca5c1ce858844a1f89bfb2842040b269071955988bb5b043b9612e6",
+      "entries": [
+        "MX321",
+        "MX444"
+      ],
+      "hotspots": [
+        {
+          "x": 48,
+          "y": 34,
+          "title": {
+            "zh": "内壁",
+            "en": "Interior"
+          },
+          "description": {
+            "zh": "内壁的纹饰与弧度相伴。",
+            "en": "Decoration follows the curved interior."
+          }
+        },
+        {
+          "x": 16,
+          "y": 43,
+          "title": {
+            "zh": "口沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "较宽的圆形口沿。",
+            "en": "The wide circular rim."
+          }
+        },
+        {
+          "x": 55,
+          "y": 82,
+          "title": {
+            "zh": "外壁",
+            "en": "Body"
+          },
+          "description": {
+            "zh": "外壁逐渐收向底部。",
+            "en": "The external wall narrows toward the base."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              48,
+              34
+            ],
+            [
+              16,
+              43
+            ],
+            [
+              55,
+              82
+            ]
+          ]
+        }
+      ],
+      "original_title": "Bowl",
+      "places": [
+        "longquan"
+      ]
+    },
+    {
+      "id": "met-42455",
+      "category": "ceramics",
+      "title": {
+        "zh": "建窑兔毫盏",
+        "en": "Jian hare’s-fur tea bowl"
+      },
+      "date": {
+        "zh": "11—12世纪",
+        "en": "11th–12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "兔毫纹釉炻器（建窑）",
+        "en": "Stoneware with \"hare's-fur\" glaze (Jian ware)"
+      },
+      "description": {
+        "zh": "深色釉面有细长条纹，建盏与宋代品茶文化密切相关。",
+        "en": "Fine streaks run through the dark glaze; Jian tea bowls are closely associated with Song tea culture."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 42455,
+      "accession": "91.1.226",
+      "url": "https://www.metmuseum.org/art/collection/search/42455",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Edward C. Moore Collection, Bequest of Edward C. Moore, 1891",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/42455",
+      "image": "assets/met-song-42455.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP372022.jpg",
+      "width": 2399,
+      "height": 1800,
+      "sha256": "97813a3d5a58cd57daae2ed38b01cf5d9eb0ab4a6a78d670bd59ef3abd998486",
+      "entries": [
+        "MX444",
+        "MX460",
+        "MX532"
+      ],
+      "hotspots": [
+        {
+          "x": 53,
+          "y": 37,
+          "title": {
+            "zh": "盏口",
+            "en": "Lip"
+          },
+          "description": {
+            "zh": "宽口便于观看盏内。",
+            "en": "The broad opening reveals the interior."
+          }
+        },
+        {
+          "x": 47,
+          "y": 60,
+          "title": {
+            "zh": "兔毫釉",
+            "en": "Hare’s-fur streaks"
+          },
+          "description": {
+            "zh": "细长釉纹在器身上向下分布。",
+            "en": "Fine glaze streaks run down the bowl."
+          }
+        },
+        {
+          "x": 50,
+          "y": 74,
+          "title": {
+            "zh": "小足",
+            "en": "Small foot"
+          },
+          "description": {
+            "zh": "底部短足承托器身。",
+            "en": "A small foot supports the vessel."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              53,
+              37
+            ],
+            [
+              47,
+              60
+            ],
+            [
+              50,
+              74
+            ]
+          ]
+        }
+      ],
+      "original_title": "Tea bowl",
+      "places": [
+        "jian"
+      ]
+    },
+    {
+      "id": "met-51079",
+      "category": "ceramics",
+      "title": {
+        "zh": "吉州窑木叶纹盏",
+        "en": "Jizhou tea bowl with leaf decoration"
+      },
+      "date": {
+        "zh": "12—13世纪",
+        "en": "12th–13th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "黑、褐釉与颜料炻器（吉州窑）",
+        "en": "Stoneware with black and brown glaze and pigment (Jizhou ware)"
+      },
+      "description": {
+        "zh": "深色的茶盏中以一片浅色叶形构成对比，叶脉留下自然纹理。",
+        "en": "A pale leaf motif contrasts with the dark tea bowl, preserving the pattern of its veins."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 51079,
+      "accession": "29.100.220",
+      "url": "https://www.metmuseum.org/art/collection/search/51079",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/51079",
+      "image": "assets/met-song-51079.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP342590.jpg",
+      "width": 2399,
+      "height": 1800,
+      "sha256": "177c46bbfe141ed6e945310521073db8f1abeef7bcee0976a7f820cd2f1701b6",
+      "entries": [
+        "MX444",
+        "MX460"
+      ],
+      "hotspots": [
+        {
+          "x": 60,
+          "y": 65,
+          "title": {
+            "zh": "叶纹",
+            "en": "Leaf motif"
+          },
+          "description": {
+            "zh": "浅色叶形落在盏内底部。",
+            "en": "The pale leaf rests within the dark bowl."
+          }
+        },
+        {
+          "x": 50,
+          "y": 31,
+          "title": {
+            "zh": "深釉",
+            "en": "Dark glaze"
+          },
+          "description": {
+            "zh": "深色内壁衬托叶形。",
+            "en": "The dark interior sets off the leaf."
+          }
+        },
+        {
+          "x": 25,
+          "y": 50,
+          "title": {
+            "zh": "口沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "圆形口沿围合图案。",
+            "en": "The circular rim encloses the motif."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              60,
+              65
+            ],
+            [
+              50,
+              31
+            ],
+            [
+              25,
+              50
+            ]
+          ]
+        }
+      ],
+      "original_title": "Tea Bowl with Leaf Decoration",
+      "places": []
+    },
+    {
+      "id": "met-52679",
+      "category": "ceramics",
+      "title": {
+        "zh": "官窑开片青釉瓶",
+        "en": "Guan crackled celadon vase"
+      },
+      "date": {
+        "zh": "12—13世纪",
+        "en": "12th–13th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "青釉开片炻器（官窑）",
+        "en": "Stoneware with crackled celadon glaze (Guan ware)"
+      },
+      "description": {
+        "zh": "修长颈与鼓起的腹部形成柔和曲线；开片青釉为器表带来细密肌理。",
+        "en": "Its elongated neck and rounded body form a gentle profile; crackled celadon glaze adds surface texture."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 52679,
+      "accession": "18.56.57",
+      "url": "https://www.metmuseum.org/art/collection/search/52679",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Rogers Fund, 1918",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/52679",
+      "image": "assets/met-song-52679.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP335586.jpg",
+      "width": 1399,
+      "height": 1800,
+      "sha256": "9c25065aa2919b2db15d688caaad8d7965c25501e4b68ab03c44c249a994fddf",
+      "entries": [
+        "MX321",
+        "MX444"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 28,
+          "title": {
+            "zh": "细颈",
+            "en": "Neck"
+          },
+          "description": {
+            "zh": "修长颈部由口沿向下过渡。",
+            "en": "The slender neck descends from the mouth."
+          }
+        },
+        {
+          "x": 49,
+          "y": 57,
+          "title": {
+            "zh": "开片釉",
+            "en": "Crackled glaze"
+          },
+          "description": {
+            "zh": "细密釉纹覆盖瓶身。",
+            "en": "Fine crackling covers the body."
+          }
+        },
+        {
+          "x": 53,
+          "y": 82,
+          "title": {
+            "zh": "腹部与足",
+            "en": "Body and foot"
+          },
+          "description": {
+            "zh": "圆鼓腹部下接收束的底足。",
+            "en": "The rounded body narrows to its foot."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              28
+            ],
+            [
+              49,
+              57
+            ],
+            [
+              53,
+              82
+            ]
+          ]
+        }
+      ],
+      "original_title": "Vase",
+      "places": []
+    },
+    {
+      "id": "met-48480",
+      "category": "ceramics",
+      "title": {
+        "zh": "钧窑紫斑釉瓶",
+        "en": "Jun purple-splashed vase"
+      },
+      "date": {
+        "zh": "宋代（960—1279）",
+        "en": "Song dynasty (960–1279)"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "紫斑釉炻器（钧窑）",
+        "en": "Stoneware with purple splashed glaze (Jun ware)"
+      },
+      "description": {
+        "zh": "釉面紫红与蓝色交融，鲜明色彩使简练的轮廓富于变化。",
+        "en": "Purple and blue merge across the glaze; vivid color gives variety to the simple profile."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 48480,
+      "accession": "26.292.8",
+      "url": "https://www.metmuseum.org/art/collection/search/48480",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Gift of Mrs. Samuel T. Peters, 1926",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/48480",
+      "image": "assets/met-song-48480.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/26_292_8_S2_sf.jpg",
+      "width": 1200,
+      "height": 1800,
+      "sha256": "6c6ada6e9fd655b6b66b63efb3519b41b591cc25d5a218bcff71eba507f98057",
+      "entries": [
+        "MX378",
+        "MX321"
+      ],
+      "hotspots": [
+        {
+          "x": 52,
+          "y": 33,
+          "title": {
+            "zh": "口部蓝釉",
+            "en": "Blue glaze at mouth"
+          },
+          "description": {
+            "zh": "口部呈深蓝色。",
+            "en": "A deep blue appears at the mouth."
+          }
+        },
+        {
+          "x": 46,
+          "y": 57,
+          "title": {
+            "zh": "紫斑",
+            "en": "Purple splash"
+          },
+          "description": {
+            "zh": "紫红釉色覆盖腹部。",
+            "en": "Purple glaze spreads over the body."
+          }
+        },
+        {
+          "x": 63,
+          "y": 75,
+          "title": {
+            "zh": "釉色过渡",
+            "en": "Glaze transition"
+          },
+          "description": {
+            "zh": "色彩在下半部相互过渡。",
+            "en": "Colors blend in the lower body."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              52,
+              33
+            ],
+            [
+              46,
+              57
+            ],
+            [
+              63,
+              75
+            ]
+          ]
+        }
+      ],
+      "original_title": "Vase",
+      "places": [
+        "junware"
+      ]
+    },
+    {
+      "id": "met-42440",
+      "category": "ceramics",
+      "title": {
+        "zh": "磁州窑叶纹罐",
+        "en": "Cizhou jar with leaf decoration"
+      },
+      "date": {
+        "zh": "12世纪",
+        "en": "12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "白色化妆土上褐彩、透明釉炻器（磁州窑）",
+        "en": "Stoneware painted in brown on white slip under transparent glaze (Cizhou ware)"
+      },
+      "description": {
+        "zh": "浅色器身上绘有褐色叶纹，器形与自由分布的花叶装饰富有日用气息。",
+        "en": "Brown leaf motifs decorate the pale body, giving this utilitarian form visual rhythm."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 42440,
+      "accession": "42.191",
+      "url": "https://www.metmuseum.org/art/collection/search/42440",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "Gift of Mrs. Wilfred H. Wolfs, in memory of her father, John Platt, 1942",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/42440",
+      "image": "assets/met-song-42440.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP-14610-005.jpg",
+      "width": 2400,
+      "height": 1799,
+      "sha256": "09d18775dcf87d948f68e46e21828bf249dd16e5166978ffa78566388200d6ae",
+      "entries": [
+        "MX294",
+        "MX321"
+      ],
+      "hotspots": [
+        {
+          "x": 47,
+          "y": 37,
+          "title": {
+            "zh": "罐口",
+            "en": "Mouth"
+          },
+          "description": {
+            "zh": "宽口与小耳构成上部轮廓。",
+            "en": "The broad mouth and small handles form the upper outline."
+          }
+        },
+        {
+          "x": 59,
+          "y": 59,
+          "title": {
+            "zh": "褐色叶纹",
+            "en": "Brown leaves"
+          },
+          "description": {
+            "zh": "叶形纹样分布在浅色器身上。",
+            "en": "Leaf motifs are painted on the pale body."
+          }
+        },
+        {
+          "x": 48,
+          "y": 81,
+          "title": {
+            "zh": "圈足",
+            "en": "Foot"
+          },
+          "description": {
+            "zh": "短足承托圆润罐腹。",
+            "en": "A low foot supports the rounded body."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              47,
+              37
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              48,
+              81
+            ]
+          ]
+        }
+      ],
+      "original_title": "Jar with Leaf Decoration",
+      "places": [
+        "ci"
+      ]
+    },
+    {
+      "id": "met-48485",
+      "category": "ceramics",
+      "title": {
+        "zh": "景德镇青白釉刻花碗",
+        "en": "Jingdezhen qingbai incised bowl"
+      },
+      "date": {
+        "zh": "11—12世纪",
+        "en": "11th–12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "青白釉下刻划纹瓷器（景德镇青白瓷）",
+        "en": "Porcelain with incised decoration under bluish white glaze (Jingdezhen qingbai ware)"
+      },
+      "description": {
+        "zh": "清淡釉色与刻划纹饰共同塑造器物，碗壁细节在光影中显出。",
+        "en": "Incised decoration and a pale glaze shape the vessel; details emerge through light and shadow."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 48485,
+      "accession": "29.100.366",
+      "url": "https://www.metmuseum.org/art/collection/search/48485",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/48485",
+      "image": "assets/met-song-48485.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/76028.jpg",
+      "width": 900,
+      "height": 566,
+      "sha256": "71514e4b66a22a95583dc83994f64fa4d11b8be42b7ee57764627e23e5f99589",
+      "entries": [
+        "MX321",
+        "MX444"
+      ],
+      "hotspots": [
+        {
+          "x": 52,
+          "y": 37,
+          "title": {
+            "zh": "口沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "碗口向外展开。",
+            "en": "The bowl opens outward."
+          }
+        },
+        {
+          "x": 47,
+          "y": 46,
+          "title": {
+            "zh": "内壁刻划纹",
+            "en": "Incised interior"
+          },
+          "description": {
+            "zh": "馆藏记录说明内壁釉下有刻划装饰。",
+            "en": "The collection record identifies incised decoration under the glaze."
+          }
+        },
+        {
+          "x": 50,
+          "y": 78,
+          "title": {
+            "zh": "器形",
+            "en": "Profile"
+          },
+          "description": {
+            "zh": "外壁向底部收束。",
+            "en": "The exterior narrows toward the base."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              52,
+              37
+            ],
+            [
+              47,
+              46
+            ],
+            [
+              50,
+              78
+            ]
+          ]
+        }
+      ],
+      "original_title": "Bowl",
+      "places": [
+        "jingdezhen"
+      ]
+    },
+    {
+      "id": "met-39919",
+      "category": "artifact",
+      "title": {
+        "zh": "吴江舟中诗卷",
+        "en": "Poem Written in a Boat on the Wu River"
+      },
+      "date": {
+        "zh": "约1095年",
+        "en": "ca. 1095"
+      },
+      "artist": {
+        "zh": "米芾",
+        "en": "Mi Fu"
+      },
+      "medium": {
+        "zh": "纸本墨书手卷",
+        "en": "Handscroll; ink on paper"
+      },
+      "description": {
+        "zh": "舒展行书中墨色浓淡和笔画粗细互相变化，读来有起伏节奏。",
+        "en": "The flowing script varies in ink density and stroke width, creating an expressive rhythm."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 39919,
+      "accession": "1984.174",
+      "url": "https://www.metmuseum.org/art/collection/search/39919",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "Gift of John M. Crawford Jr., in honor of Professor Wen Fong, 1984",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39919",
+      "image": "assets/met-song-39919.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP118649_CRD.jpg",
+      "width": 1941,
+      "height": 840,
+      "sha256": "ce48f75752caffcd55c2fc03fc8a68afba4e602e87bfb936855d4cab8131d4a2",
+      "entries": [
+        "MX295",
+        "MX574"
+      ],
+      "hotspots": [
+        {
+          "x": 23,
+          "y": 41,
+          "title": {
+            "zh": "粗细变化",
+            "en": "Stroke weight"
+          },
+          "description": {
+            "zh": "粗细有别的笔画形成变化。",
+            "en": "Strokes of different weights create variation."
+          }
+        },
+        {
+          "x": 58,
+          "y": 51,
+          "title": {
+            "zh": "行间空处",
+            "en": "Spacing"
+          },
+          "description": {
+            "zh": "纵向字行之间留出间隔。",
+            "en": "Open intervals separate the vertical columns."
+          }
+        },
+        {
+          "x": 82,
+          "y": 36,
+          "title": {
+            "zh": "题签与印记",
+            "en": "Inscriptions and seals"
+          },
+          "description": {
+            "zh": "手卷右侧可见题记与印章。",
+            "en": "Inscriptions and seals appear at the right."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              23,
+              41
+            ],
+            [
+              58,
+              51
+            ],
+            [
+              82,
+              36
+            ]
+          ]
+        }
+      ],
+      "original_title": "Poem Written in a Boat on the Wu River",
+      "places": []
+    },
+    {
+      "id": "met-39918",
+      "category": "artifact",
+      "title": {
+        "zh": "廉颇蔺相如列传卷",
+        "en": "Biographies of Lian Po and Lin Xiangru"
+      },
+      "date": {
+        "zh": "约1095年",
+        "en": "ca. 1095"
+      },
+      "artist": {
+        "zh": "黄庭坚",
+        "en": "Huang Tingjian"
+      },
+      "medium": {
+        "zh": "纸本墨书手卷",
+        "en": "Handscroll; ink on paper"
+      },
+      "description": {
+        "zh": "长卷墨迹笔势舒展，字行之间有不同疏密，呈现书写的速度感。",
+        "en": "The long scroll has expansive brushwork and varied spacing suggestive of the movement of writing."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 39918,
+      "accession": "1989.363.4",
+      "url": "https://www.metmuseum.org/art/collection/search/39918",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "Bequest of John M. Crawford Jr., 1988",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39918",
+      "image": "assets/met-song-39918.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP153769.jpg",
+      "width": 1961,
+      "height": 913,
+      "sha256": "7b1b1b66f46afd8aeea22a4d14dec1ae5816be2036ccdc1564d9559658bd9fd0",
+      "entries": [
+        "MX295",
+        "MX574",
+        "MX573"
+      ],
+      "hotspots": [
+        {
+          "x": 20,
+          "y": 49,
+          "title": {
+            "zh": "行草笔势",
+            "en": "Running-script movement"
+          },
+          "description": {
+            "zh": "笔画在纵向字行中连缀。",
+            "en": "Strokes join across the vertical columns."
+          }
+        },
+        {
+          "x": 50,
+          "y": 32,
+          "title": {
+            "zh": "疏密",
+            "en": "Spacing"
+          },
+          "description": {
+            "zh": "不同字的形态与邻字留白不同。",
+            "en": "Forms occupy different amounts of neighboring space."
+          }
+        },
+        {
+          "x": 78,
+          "y": 64,
+          "title": {
+            "zh": "墨色",
+            "en": "Ink"
+          },
+          "description": {
+            "zh": "深浅不一的墨色表现运笔。",
+            "en": "Changing ink density reveals the brush movement."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              20,
+              49
+            ],
+            [
+              50,
+              32
+            ],
+            [
+              78,
+              64
+            ]
+          ]
+        }
+      ],
+      "original_title": "Biographies of Lian Po and Lin Xiangru",
+      "places": []
+    },
+    {
+      "id": "met-39958",
+      "category": "artifact",
+      "title": {
+        "zh": "维摩诘经卷",
+        "en": "The Vimalakirti Sutra"
+      },
+      "date": {
+        "zh": "1119年1月13日题记",
+        "en": "dated January 13, 1119"
+      },
+      "artist": {
+        "zh": "佚名",
+        "en": "Unidentified artist"
+      },
+      "medium": {
+        "zh": "紫绢金银书绘手卷",
+        "en": "Handscroll; gold and silver on purple silk"
+      },
+      "description": {
+        "zh": "经文与图像以金银色在深紫绢面展开，体现宋代写经的精细工艺。",
+        "en": "Gold and silver writing and imagery unfold across purple silk, showing the refinement of Song manuscript production."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 39958,
+      "accession": "47.18.2",
+      "url": "https://www.metmuseum.org/art/collection/search/39958",
+      "license": "Public Domain / Met Open Access",
+      "period": "Northern Song dynasty (960–1127",
+      "credit": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39958",
+      "image": "assets/met-song-39958.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP212868_CRD.jpg",
+      "width": 2000,
+      "height": 978,
+      "sha256": "9a3ad2fa79f0f43cc09bdfa6be95c7337dff808407142e369b2e08d883238ee9",
+      "entries": [
+        "MX309",
+        "MX295"
+      ],
+      "hotspots": [
+        {
+          "x": 23,
+          "y": 44,
+          "title": {
+            "zh": "经文",
+            "en": "Scripture text"
+          },
+          "description": {
+            "zh": "左方密布竖行经文。",
+            "en": "Dense vertical columns fill the left portion."
+          }
+        },
+        {
+          "x": 74,
+          "y": 42,
+          "title": {
+            "zh": "图像",
+            "en": "Illustrated scene"
+          },
+          "description": {
+            "zh": "右方的金色图像与经文呼应。",
+            "en": "Gold imagery on the right accompanies the text."
+          }
+        },
+        {
+          "x": 48,
+          "y": 62,
+          "title": {
+            "zh": "紫绢底色",
+            "en": "Purple silk"
+          },
+          "description": {
+            "zh": "深紫绢面衬托金银文字。",
+            "en": "The purple silk sets off the gold and silver writing."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              23,
+              44
+            ],
+            [
+              74,
+              42
+            ],
+            [
+              48,
+              62
+            ]
+          ]
+        }
+      ],
+      "original_title": "The Vimalakirti Sutra",
+      "places": []
+    },
+    {
+      "id": "met-57471",
+      "category": "artifact",
+      "title": {
+        "zh": "湖州式八瓣铜合金镜",
+        "en": "Eight-lobed copper-alloy mirror"
+      },
+      "date": {
+        "zh": "12世纪",
+        "en": "12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "铜合金",
+        "en": "Copper alloy"
+      },
+      "description": {
+        "zh": "八瓣轮廓与镜背中央结构表现宋代铜镜的造型。沈括曾记录铜镜曲面和透光镜现象。",
+        "en": "The eight-lobed outline and central feature reveal the form of Song mirrors. Shen Kuo discussed mirror curvature and so-called magic mirrors."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 57471,
+      "accession": "12.39.1",
+      "url": "https://www.metmuseum.org/art/collection/search/57471",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1127)",
+      "credit": "Anonymous Gift, 1912",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/57471",
+      "image": "assets/met-song-57471.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/LC-12_39_1_001.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "4098cdbac5c7ab6167a16b963d3ca48beb53ebac19f150bca0f2bce67fbab978",
+      "entries": [
+        "MX329",
+        "MX332",
+        "MX363"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 54,
+          "title": {
+            "zh": "镜背中央",
+            "en": "Mirror back center"
+          },
+          "description": {
+            "zh": "圆镜中央有可见的结构。",
+            "en": "A central feature is visible on the back."
+          }
+        },
+        {
+          "x": 25,
+          "y": 37,
+          "title": {
+            "zh": "八瓣边缘",
+            "en": "Lobed outline"
+          },
+          "description": {
+            "zh": "起伏的边沿围住圆形镜身。",
+            "en": "The lobed edge surrounds the circular body."
+          }
+        },
+        {
+          "x": 66,
+          "y": 65,
+          "title": {
+            "zh": "铜合金表面",
+            "en": "Copper-alloy surface"
+          },
+          "description": {
+            "zh": "器物现有表面可见颜色差异。",
+            "en": "Variations are visible on the existing metal surface."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              54
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              66,
+              65
+            ]
+          ]
+        }
+      ],
+      "original_title": "Mirror",
+      "places": [
+        "huzhou"
+      ]
+    },
+    {
+      "id": "met-44351",
+      "category": "artifact",
+      "title": {
+        "zh": "玉梳背",
+        "en": "Jade comb top"
+      },
+      "date": {
+        "zh": "10世纪",
+        "en": "10th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "软玉",
+        "en": "Jade (nephrite)"
+      },
+      "description": {
+        "zh": "半圆形玉梳背表面有细密雕纹，体现日常饰物的精致。",
+        "en": "Detailed carved motifs cover the semicircular jade comb top, refining a small personal adornment."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 44351,
+      "accession": "1994.605.50",
+      "url": "https://www.metmuseum.org/art/collection/search/44351",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Charlotte C. and John C. Weber Collection, Gift of Charlotte C. and John C. Weber, 1994",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/44351",
+      "image": "assets/met-song-44351.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/L35682.jpg",
+      "width": 2400,
+      "height": 1742,
+      "sha256": "b2370d27955bb48fb7e72f44c1ae15351c442e505e0933c67f7610bce8c53533",
+      "entries": [
+        "MX336",
+        "MX328"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 43,
+          "title": {
+            "zh": "雕纹",
+            "en": "Carved motif"
+          },
+          "description": {
+            "zh": "中央繁密纹饰沿弧线展开。",
+            "en": "Dense motifs follow the curved shape."
+          }
+        },
+        {
+          "x": 27,
+          "y": 51,
+          "title": {
+            "zh": "边缘",
+            "en": "Edge"
+          },
+          "description": {
+            "zh": "弧形边沿围合纹饰。",
+            "en": "The curved border encloses the carving."
+          }
+        },
+        {
+          "x": 60,
+          "y": 67,
+          "title": {
+            "zh": "下缘",
+            "en": "Lower edge"
+          },
+          "description": {
+            "zh": "平直下缘与弧形上部相对。",
+            "en": "A straight lower edge contrasts with the curved top."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              43
+            ],
+            [
+              27,
+              51
+            ],
+            [
+              60,
+              67
+            ]
+          ]
+        }
+      ],
+      "original_title": "Comb top",
+      "places": []
+    },
+    {
+      "id": "met-55429",
+      "category": "artifact",
+      "title": {
+        "zh": "漆器花口碗",
+        "en": "Lobed lacquer bowl"
+      },
+      "date": {
+        "zh": "11—12世纪",
+        "en": "11th–12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "漆器",
+        "en": "Lacquer"
+      },
+      "description": {
+        "zh": "波浪状花口、光润漆面与高足结合，形成柔和而明快的轮廓。",
+        "en": "A lobed lip, lustrous surface and elevated foot combine in a soft, distinct silhouette."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 55429,
+      "accession": "2025.606.4",
+      "url": "https://www.metmuseum.org/art/collection/search/55429",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Gift of Charlotte C. Weber, 2025",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/55429",
+      "image": "assets/met-song-55429.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/DP-46068-001.jpg",
+      "width": 2398,
+      "height": 1800,
+      "sha256": "c0cd778026a5fc1935412a02683007cfc02aab4b910b56721da2bd9f333542e7",
+      "entries": [
+        "MX350",
+        "MX321"
+      ],
+      "hotspots": [
+        {
+          "x": 48,
+          "y": 37,
+          "title": {
+            "zh": "花口",
+            "en": "Lobed lip"
+          },
+          "description": {
+            "zh": "碗口起伏如花瓣。",
+            "en": "The lip rises and falls like petals."
+          }
+        },
+        {
+          "x": 52,
+          "y": 56,
+          "title": {
+            "zh": "漆面",
+            "en": "Lacquer surface"
+          },
+          "description": {
+            "zh": "器表深色漆面有光泽。",
+            "en": "The dark lacquer surface catches the light."
+          }
+        },
+        {
+          "x": 50,
+          "y": 81,
+          "title": {
+            "zh": "高足",
+            "en": "Foot"
+          },
+          "description": {
+            "zh": "短而高的底足抬升碗身。",
+            "en": "A raised foot elevates the bowl."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              48,
+              37
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              50,
+              81
+            ]
+          ]
+        }
+      ],
+      "original_title": "Lobed bowl",
+      "places": []
+    },
+    {
+      "id": "met-61119",
+      "category": "artifact",
+      "title": {
+        "zh": "银质盖盒",
+        "en": "Covered silver box"
+      },
+      "date": {
+        "zh": "宋代（960—1279）",
+        "en": "Song dynasty (960–1279)"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "锤揲银器",
+        "en": "Beaten silver"
+      },
+      "description": {
+        "zh": "圆形盖面由细密纹饰组织，锤揲银器的图案富于层次。",
+        "en": "Dense ornament organizes the circular lid of the beaten-silver box."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 61119,
+      "accession": "23.183.5",
+      "url": "https://www.metmuseum.org/art/collection/search/61119",
+      "license": "Public Domain / Met Open Access",
+      "period": "Song dynasty (960–1279)",
+      "credit": "Rogers Fund, 1923",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/61119",
+      "image": "assets/met-song-61119.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/23_183_5_53884.jpg",
+      "width": 1851,
+      "height": 1800,
+      "sha256": "c99acba713976be80d9321189b06d10f3476f0ab3cc065eb870b44217e6ca8ce",
+      "entries": [
+        "MX321",
+        "MX522"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 45,
+          "title": {
+            "zh": "中央纹饰",
+            "en": "Central ornament"
+          },
+          "description": {
+            "zh": "中心纹样与周围枝纹交错。",
+            "en": "The central design intertwines with surrounding motifs."
+          }
+        },
+        {
+          "x": 25,
+          "y": 43,
+          "title": {
+            "zh": "圆形边饰",
+            "en": "Circular border"
+          },
+          "description": {
+            "zh": "外围纹饰沿圆形轮廓排列。",
+            "en": "The border follows the circular outline."
+          }
+        },
+        {
+          "x": 58,
+          "y": 80,
+          "title": {
+            "zh": "盖盒边缘",
+            "en": "Edge of lid"
+          },
+          "description": {
+            "zh": "圆形器沿围住繁密纹样。",
+            "en": "The circular edge frames the dense ornament."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              45
+            ],
+            [
+              25,
+              43
+            ],
+            [
+              58,
+              80
+            ]
+          ]
+        }
+      ],
+      "original_title": "Covered Box",
+      "places": []
+    },
+    {
+      "id": "met-60831",
+      "category": "artifact",
+      "title": {
+        "zh": "银质头饰",
+        "en": "Silver headdress"
+      },
+      "date": {
+        "zh": "南宋后期",
+        "en": "late Song dynasty (960–1279)"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "银器",
+        "en": "Silver"
+      },
+      "description": {
+        "zh": "细长的装饰与弧形主体构成富于立体感的银质头饰。",
+        "en": "Slender ornaments and a curved main body give the silver headdress a distinctive three-dimensional structure."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 60831,
+      "accession": "24.26",
+      "url": "https://www.metmuseum.org/art/collection/search/60831",
+      "license": "Public Domain / Met Open Access",
+      "period": "late Song dynasty (960–1279)",
+      "credit": "Rogers Fund, 1924",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/60831",
+      "image": "assets/met-song-60831.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/24_26.JPG",
+      "width": 814,
+      "height": 776,
+      "sha256": "fa8eee60b0d8a6308a1c07215812ac5610fbe242d3c9b0bf68eefe525af4e540",
+      "entries": [
+        "MX328",
+        "MX524"
+      ],
+      "hotspots": [
+        {
+          "x": 37,
+          "y": 25,
+          "title": {
+            "zh": "竖立装饰",
+            "en": "Upright ornament"
+          },
+          "description": {
+            "zh": "长形饰件由主体向上伸展。",
+            "en": "A tall ornament projects upward from the main body."
+          }
+        },
+        {
+          "x": 66,
+          "y": 28,
+          "title": {
+            "zh": "镂空构件",
+            "en": "Openwork component"
+          },
+          "description": {
+            "zh": "细长支架上可见装饰结构。",
+            "en": "Decorative components rise on slender supports."
+          }
+        },
+        {
+          "x": 52,
+          "y": 72,
+          "title": {
+            "zh": "主体",
+            "en": "Main body"
+          },
+          "description": {
+            "zh": "弧形主体承接上方饰件。",
+            "en": "The curved body supports the upper ornaments."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              37,
+              25
+            ],
+            [
+              66,
+              28
+            ],
+            [
+              52,
+              72
+            ]
+          ]
+        }
+      ],
+      "original_title": "Headdress",
+      "places": []
+    },
+    {
+      "id": "met-61179",
+      "category": "artifact",
+      "title": {
+        "zh": "花卉卷草纹银碟",
+        "en": "Silver saucer with floral scrolls"
+      },
+      "date": {
+        "zh": "12世纪末",
+        "en": "late 12th century"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "錾刻、锤揲银器",
+        "en": "Silver with chased and repoussé decoration"
+      },
+      "description": {
+        "zh": "花瓣般的边沿与中心纹饰构成浅碟，金属表面的浮纹显出工艺层次。",
+        "en": "A petal-like rim and central decoration shape the shallow silver saucer, with relief revealing its workmanship."
+      },
+      "museum": "The Metropolitan Museum of Art",
+      "museum_zh": "大都会艺术博物馆",
+      "museum_id": 61179,
+      "accession": "24.208.4",
+      "url": "https://www.metmuseum.org/art/collection/search/61179",
+      "license": "Public Domain / Met Open Access",
+      "period": "Southern Song dynasty (1127–1279)",
+      "credit": "Fletcher Fund, 1924",
+      "provider": "The Met Collection API",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/61179",
+      "image": "assets/met-song-61179.webp",
+      "image_source": "https://images.metmuseum.org/CRDImages/as/original/24_208_4_Int.JPG",
+      "width": 925,
+      "height": 737,
+      "sha256": "7305871f57dc8ed09727772b1c79d575eb862b4f5dc615f056d8db187f6c816f",
+      "entries": [
+        "MX321",
+        "MX522"
+      ],
+      "hotspots": [
+        {
+          "x": 50,
+          "y": 48,
+          "title": {
+            "zh": "中央圆形",
+            "en": "Central circle"
+          },
+          "description": {
+            "zh": "碟心由圈纹围合。",
+            "en": "A circular form marks the center."
+          }
+        },
+        {
+          "x": 29,
+          "y": 37,
+          "title": {
+            "zh": "卷草纹",
+            "en": "Floral scroll"
+          },
+          "description": {
+            "zh": "装饰在浅碟内侧延展。",
+            "en": "Ornament extends across the interior."
+          }
+        },
+        {
+          "x": 77,
+          "y": 53,
+          "title": {
+            "zh": "花瓣形边沿",
+            "en": "Lobed edge"
+          },
+          "description": {
+            "zh": "外圈为起伏的花瓣状。",
+            "en": "The outer edge forms lobes like petals."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              50,
+              48
+            ],
+            [
+              29,
+              37
+            ],
+            [
+              77,
+              53
+            ]
+          ]
+        }
+      ],
+      "original_title": "Saucer with Floral Scrolls",
+      "places": []
+    },
+    {
+      "id": "cma-1957.40",
+      "category": "ceramics",
+      "title": {
+        "zh": "汝窑天青釉笔洗",
+        "en": "Brush Washer"
+      },
+      "date": {
+        "zh": "11世纪末—1127年",
+        "en": "late 1000s–1127"
+      },
+      "artist": {
+        "zh": "佚名工匠",
+        "en": "Unrecorded maker"
+      },
+      "medium": {
+        "zh": "汝窑瓷质炻器",
+        "en": "porcelaneous stoneware, Ru ware"
+      },
+      "description": {
+        "zh": "浅青蓝釉与细密开片覆盖笔洗，器形低浅，表现北宋汝瓷的温润与素雅。",
+        "en": "A soft blue-green glaze and fine crackle cover this shallow brush washer, exemplifying the restrained elegance of Northern Song Ru ware."
+      },
+      "museum": "The Cleveland Museum of Art",
+      "museum_zh": "克利夫兰艺术博物馆",
+      "museum_id": 134843,
+      "accession": "1957.40",
+      "url": "https://www.clevelandart.org/art/1957.40",
+      "license": "CC0",
+      "period": "Northern Song dynasty (960–1127)",
+      "credit": "John L. Severance Fund",
+      "provider": "CMA Open Access API",
+      "api": "https://openaccess-api.clevelandart.org/api/artworks/1957.40",
+      "image": "assets/cma-song-1957.40.webp",
+      "image_source": "https://openaccess-cdn.clevelandart.org/1957.40/1957.40_print.jpg",
+      "width": 2400,
+      "height": 1283,
+      "sha256": "088e2dbc93327f04edae907d49015f93d45aff19cb23ef6fd4edc115a45e1f7d",
+      "entries": [
+        "MX295",
+        "MX321"
+      ],
+      "hotspots": [
+        {
+          "x": 46,
+          "y": 43,
+          "title": {
+            "zh": "釉面开片",
+            "en": "Glaze crackle"
+          },
+          "description": {
+            "zh": "浅青釉面可见细微开片。",
+            "en": "Fine crackling is visible in the blue-green glaze."
+          }
+        },
+        {
+          "x": 17,
+          "y": 47,
+          "title": {
+            "zh": "口沿",
+            "en": "Rim"
+          },
+          "description": {
+            "zh": "低浅口沿随圆形器身展开。",
+            "en": "The low rim follows the round form."
+          }
+        },
+        {
+          "x": 56,
+          "y": 78,
+          "title": {
+            "zh": "底足",
+            "en": "Base"
+          },
+          "description": {
+            "zh": "器底收束，承托浅盘。",
+            "en": "The narrowing base supports the shallow vessel."
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "craft",
+          "points": [
+            [
+              46,
+              43
+            ],
+            [
+              17,
+              47
+            ],
+            [
+              56,
+              78
+            ]
+          ]
+        }
+      ],
+      "original_title": "Brush Washer",
+      "places": [
+        "ru"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "met-open-access",
+      "title": {
+        "zh": "大都会艺术博物馆开放馆藏",
+        "en": "The Met Open Access"
+      },
+      "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"
+    },
+    {
+      "id": "cma-open-access",
+      "title": {
+        "zh": "克利夫兰艺术博物馆开放馆藏",
+        "en": "CMA Open Access"
+      },
+      "url": "https://www.clevelandart.org/open-access"
+    }
+  ]
+}

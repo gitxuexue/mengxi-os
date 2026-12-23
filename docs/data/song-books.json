@@ -1,0 +1,374 @@
+{
+  "books": [
+    {
+      "id": "mengxi",
+      "title": {
+        "zh": "梦溪笔谈",
+        "en": "Dream Pool Essays"
+      },
+      "author": {
+        "zh": "沈括",
+        "en": "Shen Kuo"
+      },
+      "date": {
+        "zh": "北宋晚期",
+        "en": "Late Northern Song"
+      },
+      "description": {
+        "zh": "沈括以亲历、见闻和前代文献讨论自然、数学、技艺、制度与人事。书中既有观察、验算和质疑，也保存了不可简单视为定论的历史记载。",
+        "en": "Shen combined personal observations, reports and earlier texts to explore nature, mathematics, technology, institutions and people. His account ranges from experiments and critical reasoning to historical observations that invite further enquiry."
+      },
+      "achievement": {
+        "zh": "观察与辨证并重",
+        "en": "Observation and critical inquiry"
+      },
+      "inquiry": {
+        "zh": "问：为何贝壳可成为古代地貌的线索？",
+        "en": "How can shells provide clues about ancient landscapes?"
+      },
+      "source": "mengxi",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87",
+      "entries": [
+        "MX309",
+        "MX424",
+        "MX433",
+        "MX436"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "instrument",
+      "title": {
+        "zh": "新仪象法要",
+        "en": "New Design for an Armillary and Celestial Globe"
+      },
+      "author": {
+        "zh": "苏颂",
+        "en": "Su Song"
+      },
+      "date": {
+        "zh": "北宋元祐至绍圣间",
+        "en": "Yuanyou–Shaosheng era"
+      },
+      "description": {
+        "zh": "围绕水运仪象台，苏颂记录了仪器结构、天象观测与计时机构。相比沈括对历算和漏刻的讨论，此书以图样、技术说明见长。",
+        "en": "Su Song documented the structure, astronomical observation and timekeeping mechanisms of a water-powered tower. Its diagrams and technical descriptions complement Shen's discussions of calendrical mathematics and water clocks."
+      },
+      "achievement": {
+        "zh": "天文仪器与机械计时",
+        "en": "Astronomical instruments and mechanical timekeeping"
+      },
+      "inquiry": {
+        "zh": "问：连续水流与离散计时间隔有什么关系？",
+        "en": "How can continuous water flow be transformed into discrete time intervals?"
+      },
+      "source": "su",
+      "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE%E6%8F%90%E8%A6%81/%E5%8D%B7106",
+      "entries": [
+        "MX129",
+        "MX147",
+        "MX150"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "building",
+      "title": {
+        "zh": "营造法式",
+        "en": "Building Standards"
+      },
+      "author": {
+        "zh": "李诫",
+        "en": "Li Jie"
+      },
+      "date": {
+        "zh": "1103年刊行",
+        "en": "Issued 1103"
+      },
+      "description": {
+        "zh": "北宋国家工程规范，以材、分等模数表达构件规格，并分类记录工料和图样。与沈括记喻皓《木经》形成有趣对照，可观察匠人经验如何进入制度。",
+        "en": "The national building standards describe component dimensions using modular units, alongside categories of materials, labour and drawings. Compare Shen's account of Yu Hao's building knowledge to see how craft experience entered formal standards."
+      },
+      "achievement": {
+        "zh": "建筑模数与工料标准",
+        "en": "Building modules and material standards"
+      },
+      "inquiry": {
+        "zh": "问：统一模数为何能帮助工匠协作？",
+        "en": "Why do consistent dimensional modules help craftspeople collaborate?"
+      },
+      "source": "yings",
+      "url": "https://zh.wikisource.org/wiki/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F",
+      "entries": [
+        "MX300",
+        "MX314"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "military",
+      "title": {
+        "zh": "武经总要",
+        "en": "Collection of the Most Important Military Classics"
+      },
+      "author": {
+        "zh": "曾公亮、丁度等",
+        "en": "Zeng Gongliang, Ding Du and others"
+      },
+      "date": {
+        "zh": "1044年",
+        "en": "1044"
+      },
+      "description": {
+        "zh": "北宋官修典籍，汇总当时官方制度与技术知识；史料说明政府如何编纂、分类和传播专门知识。阅读聚焦文献组织与历史制度，联系梦溪的典章、物资和官政。",
+        "en": "An official Northern Song compilation gathering institutional and technical knowledge. It shows how the government classified and transmitted specialised information. Explore its documentary organisation alongside Shen's notes on institutions and public administration."
+      },
+      "achievement": {
+        "zh": "官修知识体系",
+        "en": "State compilation and specialised knowledge"
+      },
+      "inquiry": {
+        "zh": "问：官修分类典籍如何保存当代知识？",
+        "en": "How does a categorised official compendium preserve contemporary knowledge?"
+      },
+      "source": "wujing",
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E7%B6%93%E7%B8%BD%E8%A6%81",
+      "entries": [
+        "MX003",
+        "MX013",
+        "MX025"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "river",
+      "title": {
+        "zh": "清明上河图",
+        "en": "Along the River During the Qingming Festival"
+      },
+      "author": {
+        "zh": "张择端",
+        "en": "Zhang Zeduan"
+      },
+      "date": {
+        "zh": "北宋晚期",
+        "en": "Late Northern Song"
+      },
+      "description": {
+        "zh": "这幅长卷从乡野、河岸延伸至街市，表现舟船、桥梁、运输、商铺与多样人物。画作和《东京梦华录》可以互读，共同窥见北宋都市的经济生活。",
+        "en": "The scroll moves from outskirts through riverbanks to city streets, depicting boats, bridges, transport, shops and varied inhabitants. Read it alongside Dreams of Splendor to explore urban economic life in Northern Song China."
+      },
+      "achievement": {
+        "zh": "长卷中的都市生活",
+        "en": "City life in a handscroll"
+      },
+      "inquiry": {
+        "zh": "问：河桥为何同时是交通节点和视觉中心？",
+        "en": "Why is the bridge both a transport hub and a visual centre?"
+      },
+      "source": "river",
+      "url": "https://www.dpm.org.cn/collection/paint/228226.html",
+      "entries": [
+        "MX214",
+        "MX399"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "tokyo",
+      "title": {
+        "zh": "东京梦华录",
+        "en": "Dreams of Splendor of the Eastern Capital"
+      },
+      "author": {
+        "zh": "孟元老",
+        "en": "Meng Yuanlao"
+      },
+      "date": {
+        "zh": "1147年序",
+        "en": "Preface 1147"
+      },
+      "description": {
+        "zh": "南渡后的孟元老回忆北宋汴京，记下坊巷、食肆、市场、节庆和演艺。与沈括对朝仪、茶叶、水运的笔记互补，使读者看见制度之外的城市日常。",
+        "en": "Writing after the move south, Meng Yuanlao recalled Northern Song Kaifeng's streets, restaurants, shops, festivals and entertainments. Read with Shen's court, tea and transport essays to reconstruct everyday urban culture."
+      },
+      "achievement": {
+        "zh": "追忆汴京市井",
+        "en": "Remembering Kaifeng street life"
+      },
+      "inquiry": {
+        "zh": "问：回忆性记录与当时图画分别能提供什么证据？",
+        "en": "What kinds of evidence do retrospective writing and contemporary images offer?"
+      },
+      "source": "tokyo",
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84",
+      "entries": [
+        "MX013",
+        "MX190",
+        "MX214",
+        "MX444"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "math",
+      "title": {
+        "zh": "数书九章",
+        "en": "Mathematical Treatise in Nine Chapters"
+      },
+      "author": {
+        "zh": "秦九韶",
+        "en": "Qin Jiushao"
+      },
+      "date": {
+        "zh": "1247年",
+        "en": "1247"
+      },
+      "description": {
+        "zh": "南宋秦九韶整理九类数学问题，包括历法计算、田域测量、市场贸易等；大衍求一术及高次方程求解尤具代表性。它延展沈括数学思想的历史视野。",
+        "en": "Qin organised nine categories of mathematical problems, including calendrical computation, land measurement and commerce. His methods for congruences and numerical equations are particularly notable, extending the historical perspective beyond Shen's mathematical essays."
+      },
+      "achievement": {
+        "zh": "同余计算与数值求解",
+        "en": "Congruence arithmetic and numerical methods"
+      },
+      "inquiry": {
+        "zh": "问：余数条件如何逐步约束一个未知数？",
+        "en": "How can remainder conditions progressively constrain an unknown?"
+      },
+      "source": "math",
+      "url": "https://lib.tsinghua.edu.cn/info/1056/8041.htm",
+      "entries": [
+        "MX302",
+        "MX303",
+        "MX556"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    },
+    {
+      "id": "forensics",
+      "title": {
+        "zh": "洗冤集录",
+        "en": "Collected Cases of Injustice Rectified"
+      },
+      "author": {
+        "zh": "宋慈",
+        "en": "Song Ci"
+      },
+      "date": {
+        "zh": "1247年",
+        "en": "1247"
+      },
+      "description": {
+        "zh": "宋慈在司法实践中强调认真检验、复核与防止误判，编纂此书以供同僚参照。这与沈括辨证篇的求证精神形成跨学科的对话。",
+        "en": "Song Ci stressed careful examination, verification and prevention of error in judicial practice, compiling this book for colleagues. It creates a cross-disciplinary dialogue with Shen's spirit of critical inquiry."
+      },
+      "achievement": {
+        "zh": "证据复核与司法责任",
+        "en": "Evidence verification and judicial responsibility"
+      },
+      "inquiry": {
+        "zh": "问：为何重复核查证据比仓促作结更重要？",
+        "en": "Why is checking evidence again preferable to a hasty conclusion?"
+      },
+      "source": "forensics",
+      "url": "https://zh.wikisource.org/wiki/%E6%B4%97%E5%86%A4%E9%9B%86%E9%8C%84",
+      "entries": [
+        "MX057",
+        "MX062",
+        "MX075"
+      ],
+      "entryBasis": {
+        "zh": "主题互读",
+        "en": "Thematic comparison"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "forensics",
+      "title": {
+        "zh": "洗冤集录",
+        "en": "Collected Cases of Injustice Rectified"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%B4%97%E5%86%A4%E9%9B%86%E9%8C%84"
+    },
+    {
+      "id": "math",
+      "title": {
+        "zh": "清华大学图书馆：数书九章善本",
+        "en": "Tsinghua University Library: Mathematical Treatise in Nine Chapters rare edition"
+      },
+      "url": "https://lib.tsinghua.edu.cn/info/1056/8041.htm"
+    },
+    {
+      "id": "mengxi",
+      "title": {
+        "zh": "梦溪笔谈",
+        "en": "Dream Pool Essays"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+    },
+    {
+      "id": "river",
+      "title": {
+        "zh": "故宫博物院：张择端清明上河图卷",
+        "en": "Palace Museum: Zhang Zeduan, Along the River During the Qingming Festival"
+      },
+      "url": "https://www.dpm.org.cn/collection/paint/228226.html"
+    },
+    {
+      "id": "su",
+      "title": {
+        "zh": "四库全书总目提要卷106：新仪象法要",
+        "en": "Siku catalog, vol. 106: New Design for an Armillary and Celestial Globe"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE%E6%8F%90%E8%A6%81/%E5%8D%B7106"
+    },
+    {
+      "id": "tokyo",
+      "title": {
+        "zh": "东京梦华录",
+        "en": "Dreams of Splendor of the Eastern Capital"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84"
+    },
+    {
+      "id": "wujing",
+      "title": {
+        "zh": "武经总要",
+        "en": "Collection of the Most Important Military Classics"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E7%B6%93%E7%B8%BD%E8%A6%81"
+    },
+    {
+      "id": "yings",
+      "title": {
+        "zh": "营造法式",
+        "en": "Building Standards"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F"
+    }
+  ]
+}

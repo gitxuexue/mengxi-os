@@ -1,4 +1,4 @@
-# 24 modern educational models / 二十四个现代教学模型
+# 28 modern educational models / 二十八个现代教学模型
 
 All models are explicit bounded mathematical illustrations associated with classical-text themes. They are not physical reconstructions, medical guidance, structural specifications, or evidence of historical measurements. Inputs are illustrative unless specifically identified. Python and JavaScript computations are independently implemented and cross-checked at default and boundary values.
 
@@ -28,3 +28,11 @@ All models are explicit bounded mathematical illustrations associated with class
 | 截锥体体积 | MX302 | `V=πh(r₁²+r₁r₂+r₂²)/3` | 连续几何模型用于和离散堆积区别。 |
 | 衡量与杠杆平衡 | MX043 | `m₂=m₁ l₁/l₂` | 理想天平静力矩平衡，说明一般度量的比例关系。 |
 | 河渠流量量级 | MX214 | `Q=A v` | 均匀截面下截面积乘平均速度，只作物理量教学示意、非工程规划。 |
+| 围棋盘面组合 | MX306 | `N=3^(n²)` | 三种状态的格点组合上界，不是合法围棋局面数；另有任意精度整数展示。 |
+| 书院茶点登记 | MX206（生活算术扩展） | `R=g×s; B=stock−R` | 民间聚会定量茶点及余量核算。 |
+| 十二气历均值年 | MX556 | `Y=365.2422; M=Y/12` | 公历转教学近似历：以 2000-02-04 为立春锚点，均分十二个节气月；采用 UTC+08:00 公历日期，不宣称现代真实节气时刻。 |
+| 水运仪象台 | MX129, MX151（苏颂科技扩展） | `T=V/q; ticks=floor(tq/V)` | 等流量水斗周期的示意，不是古代实际仪器参数。 |
+
+## Twelve-Qi calendar convention
+
+The workshop, Python SDK, calendar MCP resource and daily badges use the same mean solar-year model and Gregorian civil date. The public resource's “today” is the UTC+08:00 date. Real solar-term intervals do not always contain 30 or 31 civil days: a mean-month model therefore intentionally does not claim precise astronomical term instants. The inverse interface returns matching civil dates under this model.

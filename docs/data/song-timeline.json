@@ -1,0 +1,653 @@
+{
+  "start": 960,
+  "end": 1279,
+  "tracks": [
+    {
+      "id": "song",
+      "name": {
+        "zh": "大宋文明",
+        "en": "Song civilisation"
+      }
+    },
+    {
+      "id": "world",
+      "name": {
+        "zh": "同期世界",
+        "en": "Contemporary world"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "t01",
+      "year": 960,
+      "track": "song",
+      "title": {
+        "zh": "宋朝建立",
+        "en": "Song founded"
+      },
+      "description": {
+        "zh": "赵匡胤建宋，定都开封。",
+        "en": "Zhao Kuangyin founded the Song with its capital at Kaifeng."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t02",
+      "year": 978,
+      "track": "song",
+      "title": {
+        "zh": "吴越纳土",
+        "en": "Wuyue incorporated"
+      },
+      "description": {
+        "zh": "吴越钱氏归宋，东南政治版图发生变化。",
+        "en": "The Qian rulers of Wuyue submitted to Song authority, changing the southeast's political map."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t03",
+      "year": 979,
+      "track": "song",
+      "title": {
+        "zh": "北汉归宋",
+        "en": "Northern Han incorporated"
+      },
+      "description": {
+        "zh": "北宋结束北汉政权，扩大北方统治区域。",
+        "en": "The Song ended the Northern Han regime, extending its authority in the north."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t32",
+      "year": 1000,
+      "track": "world",
+      "title": {
+        "zh": "比鲁尼《古代民族年代学》",
+        "en": "Al-Biruni’s Chronology of the Ancient Nations"
+      },
+      "description": {
+        "zh": "比鲁尼用阿拉伯文撰写各民族纪年研究，为不同历法与文化提供比较视角。",
+        "en": "Al-Biruni wrote an Arabic study of chronology across societies, enabling comparison of different calendars and cultures."
+      },
+      "source": "biruni"
+    },
+    {
+      "id": "t04",
+      "year": 1005,
+      "track": "song",
+      "title": {
+        "zh": "澶渊之盟",
+        "en": "Chanyuan settlement"
+      },
+      "description": {
+        "zh": "宋辽达成和议，后续长期往来有了制度框架。",
+        "en": "Song and Liao agreed a settlement that structured subsequent relations."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t05",
+      "year": 1023,
+      "track": "song",
+      "title": {
+        "zh": "官办交子务",
+        "en": "Official jiaozi administration"
+      },
+      "description": {
+        "zh": "益州地区纸币由官府管理，形成具有代表性的纸币制度。",
+        "en": "The state took charge of paper currency in the Yizhou area, creating a notable jiaozi system."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t33",
+      "year": 1025,
+      "track": "world",
+      "title": {
+        "zh": "伊本·西那《医典》",
+        "en": "Ibn Sina’s Canon of Medicine"
+      },
+      "description": {
+        "zh": "伊本·西那完成医学体系著作，后来在伊斯兰世界与欧洲医学教育中影响深远。",
+        "en": "Ibn Sina completed a systematic medical treatise that later influenced medical education in the Islamic world and Europe."
+      },
+      "source": "avicenna"
+    },
+    {
+      "id": "t06",
+      "year": 1043,
+      "track": "song",
+      "title": {
+        "zh": "庆历新政",
+        "en": "Qingli reforms"
+      },
+      "description": {
+        "zh": "范仲淹等推动吏治、教育与行政改革。",
+        "en": "Fan Zhongyan and colleagues advanced administrative and educational reforms."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t07",
+      "year": 1044,
+      "track": "song",
+      "title": {
+        "zh": "《武经总要》成书",
+        "en": "Military compendium completed"
+      },
+      "description": {
+        "zh": "北宋官修技术与制度典籍成书，见证官方知识整理。",
+        "en": "A Northern Song state compendium of technical and institutional knowledge was completed."
+      },
+      "source": "wujing"
+    },
+    {
+      "id": "t08",
+      "year": 1045,
+      "track": "song",
+      "title": {
+        "zh": "庆历年间活字",
+        "en": "Movable type in the Qingli era"
+      },
+      "description": {
+        "zh": "沈括追记庆历年间毕昇发明泥活字；此点仅标示该段时期。",
+        "en": "Shen records Bi Sheng's clay movable type in the Qingli era; this point represents that period, not an exact invention year."
+      },
+      "source": "mengxi"
+    },
+    {
+      "id": "t22",
+      "year": 1066,
+      "track": "world",
+      "title": {
+        "zh": "诺曼王朝时期英格兰",
+        "en": "Norman England"
+      },
+      "description": {
+        "zh": "英格兰王权更迭，后续土地与税收调查促成重要史料保存。",
+        "en": "A change of English kingship led to major administrative surveys preserved in historical records."
+      },
+      "source": "norman"
+    },
+    {
+      "id": "t09",
+      "year": 1069,
+      "track": "song",
+      "title": {
+        "zh": "熙宁变法",
+        "en": "Xining reforms"
+      },
+      "description": {
+        "zh": "王安石等推动财政、教育和行政等改革。",
+        "en": "Wang Anshi and colleagues advanced fiscal, educational and administrative reforms."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t10",
+      "year": 1084,
+      "track": "song",
+      "title": {
+        "zh": "《资治通鉴》奏进",
+        "en": "Comprehensive Mirror presented"
+      },
+      "description": {
+        "zh": "司马光主持编纂的长篇编年史完成。",
+        "en": "The extensive chronological history led by Sima Guang was completed."
+      },
+      "source": "zizhi"
+    },
+    {
+      "id": "t23",
+      "year": 1086,
+      "track": "world",
+      "title": {
+        "zh": "《末日审判书》",
+        "en": "Domesday Book"
+      },
+      "description": {
+        "zh": "英格兰实施土地与财产调查，留下中世纪行政档案。",
+        "en": "England surveyed land and property, leaving extensive medieval administrative documentation."
+      },
+      "source": "norman"
+    },
+    {
+      "id": "t11",
+      "year": 1088,
+      "track": "song",
+      "title": {
+        "zh": "梦溪笔谈写作时期",
+        "en": "Era of the Dream Pool Essays"
+      },
+      "description": {
+        "zh": "沈括元祐时期晚年著述，以此年份示意写作区间而非确切成书日。",
+        "en": "Shen wrote in retirement during Yuanyou; this date represents a period rather than a precise publication day."
+      },
+      "source": "mengxi"
+    },
+    {
+      "id": "t24",
+      "year": 1088,
+      "track": "world",
+      "title": {
+        "zh": "博洛尼亚大学传统创立年",
+        "en": "Conventional founding date of Bologna University"
+      },
+      "description": {
+        "zh": "博洛尼亚学术团体的传统创立年份，用于东亚与欧洲教育史对照。",
+        "en": "The university's conventional foundation year provides a comparison of Asian and European educational history."
+      },
+      "source": "bologna"
+    },
+    {
+      "id": "t12",
+      "year": 1092,
+      "track": "song",
+      "title": {
+        "zh": "苏颂仪象台工程时期",
+        "en": "Su Song's astronomical tower"
+      },
+      "description": {
+        "zh": "元祐时期兴建仪象台，在北宋机械计时与天文仪器史中重要。",
+        "en": "The Yuanyou-era instrument tower marks a significant moment in Song astronomy and mechanical timekeeping."
+      },
+      "source": "su"
+    },
+    {
+      "id": "t13",
+      "year": 1103,
+      "track": "song",
+      "title": {
+        "zh": "《营造法式》颁行",
+        "en": "Building Standards issued"
+      },
+      "description": {
+        "zh": "李诫编订的国家建筑规范刊行。",
+        "en": "The state building standards compiled by Li Jie were issued."
+      },
+      "source": "yings"
+    },
+    {
+      "id": "t25",
+      "year": 1120,
+      "track": "world",
+      "title": {
+        "zh": "吴哥寺建筑时期",
+        "en": "Angkor Wat construction era"
+      },
+      "description": {
+        "zh": "吴哥时期的高棉建筑显示大型宗教空间与水利文明，此年为12世纪阶段示意。",
+        "en": "Khmer architecture at Angkor reflects monumental sacred spaces and hydraulic civilisation; the date marks a general twelfth-century period."
+      },
+      "source": "angkor"
+    },
+    {
+      "id": "t14",
+      "year": 1127,
+      "track": "song",
+      "title": {
+        "zh": "南宋建立",
+        "en": "Southern Song established"
+      },
+      "description": {
+        "zh": "赵构即位，宋朝政治中心逐渐南移。",
+        "en": "Zhao Gou acceded and the Song political centre moved south."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t15",
+      "year": 1138,
+      "track": "song",
+      "title": {
+        "zh": "临安确立都城地位",
+        "en": "Lin'an as capital"
+      },
+      "description": {
+        "zh": "杭州成为南宋政务核心，城市格局随之发展。",
+        "en": "Hangzhou became the core of Southern Song government, shaping the city's development."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t16",
+      "year": 1147,
+      "track": "song",
+      "title": {
+        "zh": "《东京梦华录》序",
+        "en": "Preface to Dreams of Splendor"
+      },
+      "description": {
+        "zh": "孟元老以追忆方式记录北宋末年汴京生活。",
+        "en": "Meng Yuanlao recalled urban life in late Northern Song Kaifeng."
+      },
+      "source": "tokyo"
+    },
+    {
+      "id": "t26",
+      "year": 1150,
+      "track": "world",
+      "title": {
+        "zh": "沙特尔大教堂西立面时期",
+        "en": "Chartres west façade era"
+      },
+      "description": {
+        "zh": "12世纪中叶雕塑与建筑构成哥特艺术发展节点。",
+        "en": "The mid-twelfth-century façade and sculpture mark a stage of Gothic art."
+      },
+      "source": "chartres"
+    },
+    {
+      "id": "t17",
+      "year": 1162,
+      "track": "song",
+      "title": {
+        "zh": "孝宗即位",
+        "en": "Xiaozong accedes"
+      },
+      "description": {
+        "zh": "高宗禅位，孝宗承继。",
+        "en": "Gaozong abdicated and Xiaozong succeeded."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t18",
+      "year": 1194,
+      "track": "song",
+      "title": {
+        "zh": "宁宗即位",
+        "en": "Ningzong accedes"
+      },
+      "description": {
+        "zh": "光宗后宁宗即位，南宋文教仍持续发展。",
+        "en": "Ningzong succeeded Guangzong in an era of continuing cultural development."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t27",
+      "year": 1200,
+      "track": "world",
+      "title": {
+        "zh": "卡霍基亚都市文化时期",
+        "en": "Cahokia urban culture era"
+      },
+      "description": {
+        "zh": "北美卡霍基亚古城遗址见证密西西比文化的大型聚落；日期用于世纪层级对照。",
+        "en": "The Cahokia site witnesses large Mississippian settlements; the year is a century-scale reference point."
+      },
+      "source": "mounds"
+    },
+    {
+      "id": "t28",
+      "year": 1215,
+      "track": "world",
+      "title": {
+        "zh": "英格兰大宪章",
+        "en": "Magna Carta"
+      },
+      "description": {
+        "zh": "约翰王与贵族在政治争议中达成宪章，成为法律史重要文献。",
+        "en": "King John and barons agreed a charter amid political conflict, an important legal-history document."
+      },
+      "source": "magna"
+    },
+    {
+      "id": "t29",
+      "year": 1220,
+      "track": "world",
+      "title": {
+        "zh": "哈剌和林历史起点",
+        "en": "Karakorum historical foundation"
+      },
+      "description": {
+        "zh": "鄂尔浑河谷出现蒙古帝国首都相关历史节点，后续形成重要城市。",
+        "en": "A landmark in the history of the Mongol capital in the Orkhon Valley, later an important city."
+      },
+      "source": "mongol"
+    },
+    {
+      "id": "t30",
+      "year": 1240,
+      "track": "world",
+      "title": {
+        "zh": "高丽大藏经木版雕刻时期",
+        "en": "Tripitaka Koreana carving era"
+      },
+      "description": {
+        "zh": "高丽雕刻大藏经木版，约1237至1248年的大型出版文化工程。",
+        "en": "Korea carved the Tripitaka woodblocks in a major publishing undertaking, approximately 1237–1248."
+      },
+      "source": "ipa"
+    },
+    {
+      "id": "t19",
+      "year": 1247,
+      "track": "song",
+      "title": {
+        "zh": "《数书九章》《洗冤集录》",
+        "en": "Mathematics and forensic treatises"
+      },
+      "description": {
+        "zh": "秦九韶与宋慈两部著作同年成书，分别深化数学与司法检验知识。",
+        "en": "Qin Jiushao and Song Ci completed treatises in the same year, advancing mathematical and judicial knowledge."
+      },
+      "source": "math",
+      "additionalSources": [
+        "forensics"
+      ]
+    },
+    {
+      "id": "t31",
+      "year": 1250,
+      "track": "world",
+      "title": {
+        "zh": "泉州的国际商贸时代",
+        "en": "Quanzhou's international trading era"
+      },
+      "description": {
+        "zh": "泉州连接亚欧海上贸易网络；此点表达跨文化联系，不指定某一航次。",
+        "en": "Quanzhou linked Eurasian maritime networks; this marker represents exchange, not a specific voyage."
+      },
+      "source": "quanzhou"
+    },
+    {
+      "id": "t20",
+      "year": 1276,
+      "track": "song",
+      "title": {
+        "zh": "临安政局转折",
+        "en": "Transition at Lin'an"
+      },
+      "description": {
+        "zh": "元朝接管临安，南宋朝廷继续在南方辗转。",
+        "en": "Yuan authority took over Lin'an as the remaining Southern Song court moved south."
+      },
+      "source": "songshi"
+    },
+    {
+      "id": "t21",
+      "year": 1279,
+      "track": "song",
+      "title": {
+        "zh": "宋朝结束",
+        "en": "Song dynasty ends"
+      },
+      "description": {
+        "zh": "南宋末帝赵昺去世，宋代政治历史结束。",
+        "en": "The last Southern Song emperor Zhao Bing died, ending the dynasty."
+      },
+      "source": "songshi"
+    }
+  ],
+  "note": {
+    "zh": "部分事件为时期代表点，点位非精确日；双轨并列仅供同期比较，不表示直接因果或技术传播。",
+    "en": "Some markers represent periods rather than exact dates. Parallel tracks enable contemporaneous comparison, not assumed causation or transmission."
+  },
+  "sources": [
+    {
+      "id": "angkor",
+      "title": {
+        "zh": "联合国教科文组织：吴哥",
+        "en": "UNESCO: Angkor"
+      },
+      "url": "https://whc.unesco.org/en/list/668"
+    },
+    {
+      "id": "avicenna",
+      "title": {
+        "zh": "牛津大学博德利图书馆：《医典》馆藏说明",
+        "en": "Bodleian Libraries: the Canon of Medicine manuscript context"
+      },
+      "url": "https://visit.bodleian.ox.ac.uk/sites/default/files/bodwhatson/documents/media/mim-canon-medicine.pdf"
+    },
+    {
+      "id": "biruni",
+      "title": {
+        "zh": "伦敦大学学院：比鲁尼《古代民族年代学》",
+        "en": "UCL: Al-Biruni’s Chronology of the Ancient Nations"
+      },
+      "url": "https://www.ucl.ac.uk/arts-humanities/hebrew-jewish/hjs-research/research-projects-hjs/calendars-late-antiquity-and-middle-ages-standardization-and-fixation/al-birunis-chronology-ancient-nations"
+    },
+    {
+      "id": "bologna",
+      "title": {
+        "zh": "博洛尼亚大学校史",
+        "en": "University of Bologna: institutional history"
+      },
+      "url": "https://www.unibo.it/en/university/who-we-are/our-history/nine-centuries-of-history"
+    },
+    {
+      "id": "chartres",
+      "title": {
+        "zh": "联合国教科文组织：沙特尔大教堂",
+        "en": "UNESCO: Chartres Cathedral"
+      },
+      "url": "https://whc.unesco.org/en/list/81"
+    },
+    {
+      "id": "forensics",
+      "title": {
+        "zh": "洗冤集录",
+        "en": "Collected Cases of Injustice Rectified"
+      },
+      "url": "https://zh.wikisource.org/wiki/洗冤集錄"
+    },
+    {
+      "id": "ipa",
+      "title": {
+        "zh": "联合国教科文组织：特里帕塔卡大藏经木板",
+        "en": "UNESCO: Tripitaka Koreana woodblocks"
+      },
+      "url": "https://whc.unesco.org/en/list/737"
+    },
+    {
+      "id": "magna",
+      "title": {
+        "zh": "英国图书馆：1215年大宪章原件",
+        "en": "British Library: original 1215 Magna Carta"
+      },
+      "url": "https://searcharchives.bl.uk/catalog/040-001102110"
+    },
+    {
+      "id": "math",
+      "title": {
+        "zh": "清华大学图书馆：数书九章善本",
+        "en": "Tsinghua University Library: Mathematical Treatise in Nine Chapters rare edition"
+      },
+      "url": "https://lib.tsinghua.edu.cn/info/1056/8041.htm"
+    },
+    {
+      "id": "mengxi",
+      "title": {
+        "zh": "梦溪笔谈",
+        "en": "Dream Pool Essays"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+    },
+    {
+      "id": "mongol",
+      "title": {
+        "zh": "联合国教科文组织：鄂尔浑河谷文化景观",
+        "en": "UNESCO: Orkhon Valley Cultural Landscape"
+      },
+      "url": "https://whc.unesco.org/en/list/1081"
+    },
+    {
+      "id": "mounds",
+      "title": {
+        "zh": "联合国教科文组织：卡霍基亚遗址",
+        "en": "UNESCO: Cahokia Mounds State Historic Site"
+      },
+      "url": "https://whc.unesco.org/en/list/198"
+    },
+    {
+      "id": "norman",
+      "title": {
+        "zh": "英国国家档案馆：末日审判书",
+        "en": "UK National Archives: Domesday Book"
+      },
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday/"
+    },
+    {
+      "id": "quanzhou",
+      "title": {
+        "zh": "联合国教科文组织：泉州宋元世界海洋商贸中心",
+        "en": "UNESCO: Quanzhou, Emporium of the World in Song–Yuan China"
+      },
+      "url": "https://whc.unesco.org/en/list/1561"
+    },
+    {
+      "id": "songshi",
+      "title": {
+        "zh": "宋史（元代官修，点校本目录）",
+        "en": "History of Song (Yuan official history, indexed text)"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29"
+    },
+    {
+      "id": "su",
+      "title": {
+        "zh": "四库全书总目提要卷106：新仪象法要",
+        "en": "Siku catalog, vol. 106: New Design for an Armillary and Celestial Globe"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE%E6%8F%90%E8%A6%81/%E5%8D%B7106"
+    },
+    {
+      "id": "tokyo",
+      "title": {
+        "zh": "东京梦华录",
+        "en": "Dreams of Splendor of the Eastern Capital"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84"
+    },
+    {
+      "id": "wujing",
+      "title": {
+        "zh": "武经总要",
+        "en": "Collection of the Most Important Military Classics"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E7%B6%93%E7%B8%BD%E8%A6%81"
+    },
+    {
+      "id": "yings",
+      "title": {
+        "zh": "营造法式",
+        "en": "Building Standards"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F"
+    },
+    {
+      "id": "zizhi",
+      "title": {
+        "zh": "资治通鉴",
+        "en": "Comprehensive Mirror for Aid in Government"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91"
+    }
+  ]
+}

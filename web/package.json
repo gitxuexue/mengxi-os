@@ -1,0 +1,17 @@
+{
+  "name": "dreampool-web",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && python -m http.server 8765 --directory ../docs",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "format": "prettier --write src"
+  },
+  "devDependencies": {
+    "vite": "8.4.5",
+    "vitest": "5.1.2",
+    "prettier": "3.10.3"
+  }
+}

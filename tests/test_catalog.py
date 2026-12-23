@@ -14,7 +14,7 @@ def test_full_corpus():
     assert len(c.entries)==619
     assert list(c.entries)==[f"MX{i:03}" for i in range(1,620)]
     assert c.data["stats"]["sections"]=={"正编":517,"补笔谈":91,"续笔谈":11}
-    assert len(c.data["engines"])==8 and len(c.trails)==24 and len(c.labs)==24
+    assert len(c.data["engines"])==8 and len(c.trails)==24 and len(c.labs)==28
     for x in c.entries.values():
         assert x["text"].strip() and x["source_url"].startswith("https://zh.wikisource.org/")
         assert "【译文】" not in x["text"] and "【注释】" not in x["text"] and "〖image" not in x["text"]
@@ -72,8 +72,9 @@ def test_mcp_actual_stdio():
         async with stdio_client(StdioServerParameters(command=sys.executable,args=["-m","mengxi.mcp_server"],env=dict(os.environ))) as (reader,writer):
             async with ClientSession(reader,writer) as sess:
                 await sess.initialize()
-                assert len((await sess.list_tools()).tools)==12
-                assert len((await sess.list_resources()).resources)==4
+                assert len((await sess.list_tools()).tools)==16
+                assert len((await sess.list_resources()).resources)==5
+                assert len((await sess.list_resource_templates()).resourceTemplates)==1
                 assert len((await sess.list_prompts()).prompts)==4
                 res=await sess.call_tool("search_entries",{"query":"毕昇"})
                 assert not res.isError and "MX309" in str(res)

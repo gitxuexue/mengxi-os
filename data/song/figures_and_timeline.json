@@ -1,0 +1,5135 @@
+{
+  "figure_data": {
+    "people": [
+      {
+        "id": "shen",
+        "name": {
+          "zh": "沈括",
+          "en": "Shen Kuo"
+        },
+        "born": 1031,
+        "died": 1095,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "《梦溪笔谈》作者，兼涉历法、地质、声律及制度。",
+          "en": "Author of the Dream Pool Essays, spanning calendars, geology, music and institutions."
+        },
+        "source": "mengxi",
+        "locator": {
+          "zh": "沈括相关记述",
+          "en": "Records associated with Shen Kuo"
+        },
+        "entries": []
+      },
+      {
+        "id": "bi",
+        "name": {
+          "zh": "毕昇",
+          "en": "Bi Sheng"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "沈括笔下泥活字发明者；生卒未能从原典确定。",
+          "en": "Inventor of clay movable type recorded by Shen; exact life dates are not established by the essay."
+        },
+        "source": "mengxi",
+        "locator": {
+          "zh": "毕昇相关记述",
+          "en": "Records associated with Bi Sheng"
+        },
+        "entries": [
+          "MX309"
+        ]
+      },
+      {
+        "id": "susong",
+        "name": {
+          "zh": "苏颂",
+          "en": "Su Song"
+        },
+        "born": 1020,
+        "died": 1101,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "主持水运仪象台工程，编撰《新仪象法要》。",
+          "en": "Directed the astronomical clock tower project and wrote its illustrated account."
+        },
+        "source": "su",
+        "locator": {
+          "zh": "苏颂相关记述",
+          "en": "Records associated with Su Song"
+        },
+        "entries": []
+      },
+      {
+        "id": "han",
+        "name": {
+          "zh": "韩公廉",
+          "en": "Han Gonglian"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "参与苏颂仪象台设计的技术人员。",
+          "en": "Technical specialist who worked on Su Song's astronomical instrument project."
+        },
+        "source": "su",
+        "locator": {
+          "zh": "韩公廉相关记述",
+          "en": "Records associated with Han Gonglian"
+        },
+        "entries": []
+      },
+      {
+        "id": "yu",
+        "name": {
+          "zh": "喻皓",
+          "en": "Yu Hao"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋初建筑工匠，《梦溪笔谈》记述其建塔故事。",
+          "en": "Early Northern Song builder; Shen recounts his pagoda construction expertise."
+        },
+        "source": "mengxi",
+        "locator": {
+          "zh": "喻皓相关记述",
+          "en": "Records associated with Yu Hao"
+        },
+        "entries": [
+          "MX300",
+          "MX314"
+        ]
+      },
+      {
+        "id": "li_jie",
+        "name": {
+          "zh": "李诫",
+          "en": "Li Jie"
+        },
+        "born": 1065,
+        "died": 1110,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "主管建筑工程，编定《营造法式》。",
+          "en": "Architectural administrator who compiled the Building Standards."
+        },
+        "source": "yings",
+        "locator": {
+          "zh": "李诫相关记述",
+          "en": "Records associated with Li Jie"
+        },
+        "entries": []
+      },
+      {
+        "id": "qiao",
+        "name": {
+          "zh": "乔维岳",
+          "en": "Qiao Weiyue"
+        },
+        "born": 926,
+        "died": 1000,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋水运行政官，史传载有通航水闸事迹。",
+          "en": "Northern Song water-transport administrator recorded for canal-lock work."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷307 · 乔维岳",
+          "en": "History of Song, volume 307 · Qiao Weiyue"
+        },
+        "entries": []
+      },
+      {
+        "id": "yan_su",
+        "name": {
+          "zh": "燕肃",
+          "en": "Yan Su"
+        },
+        "born": 961,
+        "died": 1040,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "官员、画家与计时器研究者，擅制器。",
+          "en": "Official, painter and timekeeping-device investigator."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷298 · 燕肃",
+          "en": "History of Song, volume 298 · Yan Su"
+        },
+        "entries": []
+      },
+      {
+        "id": "wei_pu",
+        "name": {
+          "zh": "卫朴",
+          "en": "Wei Pu"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "精于历算，受沈括推举参加历法工作。",
+          "en": "Calendar mathematician recommended by Shen for calendar work."
+        },
+        "source": "mengxi",
+        "locator": {
+          "zh": "卫朴相关记述",
+          "en": "Records associated with Wei Pu"
+        },
+        "entries": [
+          "MX140",
+          "MX149",
+          "MX310"
+        ]
+      },
+      {
+        "id": "liu_yi",
+        "name": {
+          "zh": "刘益",
+          "en": "Liu Yi"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋数学家，代数方法见于后人记录。",
+          "en": "Northern Song mathematician whose algebraic methods are recorded by later writers."
+        },
+        "source": "math",
+        "locator": {
+          "zh": "刘益相关记述",
+          "en": "Records associated with Liu Yi"
+        },
+        "entries": []
+      },
+      {
+        "id": "qin",
+        "name": {
+          "zh": "秦九韶",
+          "en": "Qin Jiushao"
+        },
+        "born": 1208,
+        "died": 1268,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "南宋《数书九章》作者，讨论余数与数值求解。",
+          "en": "Southern Song mathematician, author of Mathematical Treatise in Nine Chapters."
+        },
+        "source": "qinlife",
+        "locator": {
+          "zh": "朱一文据史料考订所列生卒（与部分旧说不同）",
+          "en": "Dates according to Zhu Yiwen’s historical research; older estimates differ"
+        },
+        "entries": []
+      },
+      {
+        "id": "yang_hui",
+        "name": {
+          "zh": "杨辉",
+          "en": "Yang Hui"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "南宋数学著作家，整理算术和三角数表传统。",
+          "en": "Southern Song mathematical author who organised arithmetic and triangular-number traditions."
+        },
+        "source": "yishu",
+        "locator": {
+          "zh": "杨辉相关记述",
+          "en": "Records associated with Yang Hui"
+        },
+        "entries": []
+      },
+      {
+        "id": "song_ci",
+        "name": {
+          "zh": "宋慈",
+          "en": "Song Ci"
+        },
+        "born": 1186,
+        "died": 1249,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "南宋司法官，编成《洗冤集录》。",
+          "en": "Southern Song judicial official who compiled Collected Cases of Injustice Rectified."
+        },
+        "source": "forensics",
+        "locator": {
+          "zh": "宋慈相关记述",
+          "en": "Records associated with Song Ci"
+        },
+        "entries": []
+      },
+      {
+        "id": "tang_shenwei",
+        "name": {
+          "zh": "唐慎微",
+          "en": "Tang Shenwei"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋本草学家，编撰证类本草。",
+          "en": "Northern Song materia medica scholar who compiled an evidence-classified herbal."
+        },
+        "source": "herbal",
+        "locator": {
+          "zh": "唐慎微相关记述",
+          "en": "Records associated with Tang Shenwei"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhu_gong",
+        "name": {
+          "zh": "朱肱",
+          "en": "Zhu Gong"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋医家，撰《类证活人书》。",
+          "en": "Northern Song medical author known for Classified Patterns for Saving Lives."
+        },
+        "source": "yishu",
+        "locator": {
+          "zh": "朱肱相关记述",
+          "en": "Records associated with Zhu Gong"
+        },
+        "entries": []
+      },
+      {
+        "id": "xu_shu",
+        "name": {
+          "zh": "许叔微",
+          "en": "Xu Shuwei"
+        },
+        "born": 1080,
+        "died": 1154,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "宋代医学著作家，重视伤寒辨证。",
+          "en": "Song medical writer who examined patterns of febrile illness."
+        },
+        "source": "yishu",
+        "locator": {
+          "zh": "许叔微相关记述",
+          "en": "Records associated with Xu Shuwei"
+        },
+        "entries": []
+      },
+      {
+        "id": "wang_wei",
+        "name": {
+          "zh": "王惟一",
+          "en": "Wang Weiyi"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋医官，主持针灸铜人及图经编订。",
+          "en": "Northern Song medical official associated with bronze acupuncture figures and a medical atlas."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "王惟一相关记述",
+          "en": "Records associated with Wang Weiyi"
+        },
+        "entries": []
+      },
+      {
+        "id": "liu_xisou",
+        "name": {
+          "zh": "刘羲叟",
+          "en": "Liu Xisou"
+        },
+        "born": 1017,
+        "died": 1060,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "北宋历算与史学学者。",
+          "en": "Northern Song calendar and historical scholar."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷432 · 刘羲叟",
+          "en": "History of Song, volume 432 · Liu Xisou"
+        },
+        "entries": []
+      },
+      {
+        "id": "chen_yang",
+        "name": {
+          "zh": "陈旸",
+          "en": "Chen Yang"
+        },
+        "born": null,
+        "died": null,
+        "group": "science",
+        "role": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        },
+        "description": {
+          "zh": "《乐书》作者，整理音乐制度与器乐传统。",
+          "en": "Author of the Book of Music, documenting instruments and musical traditions."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷432 · 陈旸",
+          "en": "History of Song, volume 432 · Chen Yang"
+        },
+        "entries": []
+      },
+      {
+        "id": "wang",
+        "name": {
+          "zh": "王安石",
+          "en": "Wang Anshi"
+        },
+        "born": 1021,
+        "died": 1086,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "熙宁变法核心人物，也是文学家与学者。",
+          "en": "Principal figure of the Xining reforms as well as a writer and scholar."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷327 · 王安石",
+          "en": "History of Song, volume 327 · Wang Anshi"
+        },
+        "entries": [
+          "MX026",
+          "MX169",
+          "MX260",
+          "MX580",
+          "MX592",
+          "MX618",
+          "MX619"
+        ]
+      },
+      {
+        "id": "lv_huiqing",
+        "name": {
+          "zh": "吕惠卿",
+          "en": "Lü Huiqing"
+        },
+        "born": 1032,
+        "died": 1111,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "熙宁新政的重要执行者，后与王安石有政治分歧。",
+          "en": "Important implementer of Xining reforms; later diverged politically from Wang Anshi."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "吕惠卿相关记述",
+          "en": "Records associated with Lü Huiqing"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_dun",
+        "name": {
+          "zh": "章惇",
+          "en": "Zhang Dun"
+        },
+        "born": 1035,
+        "died": 1105,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋大臣，绍圣时期新法恢复的重要政治人物。",
+          "en": "Northern Song minister important in restoring New Policies during Shaosheng."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "章惇相关记述",
+          "en": "Records associated with Zhang Dun"
+        },
+        "entries": [
+          "MX008",
+          "MX577"
+        ]
+      },
+      {
+        "id": "zeng_bu",
+        "name": {
+          "zh": "曾布",
+          "en": "Zeng Bu"
+        },
+        "born": 1036,
+        "died": 1107,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "参与熙宁新政，曾任宰辅。",
+          "en": "Participant in Xining reforms and later senior minister."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "曾布相关记述",
+          "en": "Records associated with Zeng Bu"
+        },
+        "entries": []
+      },
+      {
+        "id": "cai_que",
+        "name": {
+          "zh": "蔡确",
+          "en": "Cai Que"
+        },
+        "born": 1037,
+        "died": 1093,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋大臣，曾任宰辅，政治经历与新旧党争相关。",
+          "en": "Northern Song senior minister involved in reform-era political disputes."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "蔡确相关记述",
+          "en": "Records associated with Cai Que"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_ding",
+        "name": {
+          "zh": "李定",
+          "en": "Li Ding"
+        },
+        "born": null,
+        "died": null,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋御史，参与审理苏轼乌台诗案。",
+          "en": "Northern Song censor involved in the Wutai Poetry Case against Su Shi."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷329 · 李定",
+          "en": "History of Song, volume 329 · Li Ding"
+        },
+        "entries": [
+          "MX326"
+        ]
+      },
+      {
+        "id": "deng_wan",
+        "name": {
+          "zh": "邓绾",
+          "en": "Deng Wan"
+        },
+        "born": null,
+        "died": null,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "支持熙宁新政，曾任御史等职。",
+          "en": "Supporter of the Xining reforms who held censorial office."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷329 · 邓绾",
+          "en": "History of Song, volume 329 · Deng Wan"
+        },
+        "entries": []
+      },
+      {
+        "id": "cai_jing",
+        "name": {
+          "zh": "蔡京",
+          "en": "Cai Jing"
+        },
+        "born": 1047,
+        "died": 1126,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "徽宗时期长期掌握政务，亦留有书法。",
+          "en": "Long-serving senior minister under Huizong, also known for calligraphy."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "蔡京相关记述",
+          "en": "Records associated with Cai Jing"
+        },
+        "entries": []
+      },
+      {
+        "id": "wang_pang",
+        "name": {
+          "zh": "王雱",
+          "en": "Wang Pang"
+        },
+        "born": 1044,
+        "died": 1076,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "王安石之子，参与新学经典阐释。",
+          "en": "Son of Wang Anshi, involved in interpretation of classical texts for the New Learning."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷327 · 王雱",
+          "en": "History of Song, volume 327 · Wang Pang"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_shangying",
+        "name": {
+          "zh": "张商英",
+          "en": "Zhang Shangying"
+        },
+        "born": 1043,
+        "died": 1122,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋大臣，曾任宰相。",
+          "en": "Northern Song minister who served as chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷351 · 张商英",
+          "en": "History of Song, volume 351 · Zhang Shangying"
+        },
+        "entries": []
+      },
+      {
+        "id": "wang_shao",
+        "name": {
+          "zh": "王韶",
+          "en": "Wang Shao"
+        },
+        "born": 1030,
+        "died": 1081,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋在西北任事的官员，参与熙河地区政务。",
+          "en": "Northern Song official involved in administration in the Xihe region."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷328 · 王韶",
+          "en": "History of Song, volume 328 · Wang Shao"
+        },
+        "entries": [
+          "MX486",
+          "MX566"
+        ]
+      },
+      {
+        "id": "fu_bi",
+        "name": {
+          "zh": "富弼",
+          "en": "Fu Bi"
+        },
+        "born": 1004,
+        "died": 1083,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "庆历时期参与朝廷政务，曾任宰辅。",
+          "en": "Senior minister active in the Qingli era and later chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "富弼相关记述",
+          "en": "Records associated with Fu Bi"
+        },
+        "entries": [
+          "MX162"
+        ]
+      },
+      {
+        "id": "fan",
+        "name": {
+          "zh": "范仲淹",
+          "en": "Fan Zhongyan"
+        },
+        "born": 989,
+        "died": 1052,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "庆历新政核心大臣，《岳阳楼记》作者。",
+          "en": "Key minister of the Qingli reforms and author of the Yueyang Tower essay."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "范仲淹相关记述",
+          "en": "Records associated with Fan Zhongyan"
+        },
+        "entries": [
+          "MX205",
+          "MX216",
+          "MX351",
+          "MX487",
+          "MX523"
+        ]
+      },
+      {
+        "id": "han_qi",
+        "name": {
+          "zh": "韩琦",
+          "en": "Han Qi"
+        },
+        "born": 1008,
+        "died": 1075,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "仁宗至神宗间重要宰辅，曾参与庆历政务。",
+          "en": "Major minister from the Renzong to Shenzong reigns, active during Qingli."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "韩琦相关记述",
+          "en": "Records associated with Han Qi"
+        },
+        "entries": [
+          "MX272",
+          "MX335",
+          "MX580"
+        ]
+      },
+      {
+        "id": "du_yan",
+        "name": {
+          "zh": "杜衍",
+          "en": "Du Yan"
+        },
+        "born": 978,
+        "died": 1057,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "庆历时期的宰相，以吏治著称。",
+          "en": "Qingli-era chancellor known for administrative integrity."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "杜衍相关记述",
+          "en": "Records associated with Du Yan"
+        },
+        "entries": []
+      },
+      {
+        "id": "yan_shu",
+        "name": {
+          "zh": "晏殊",
+          "en": "Yan Shu"
+        },
+        "born": 991,
+        "died": 1055,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋宰相与词人，曾有文士门生。",
+          "en": "Northern Song chancellor and lyric poet with scholarly protégés."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "晏殊相关记述",
+          "en": "Records associated with Yan Shu"
+        },
+        "entries": [
+          "MX177"
+        ]
+      },
+      {
+        "id": "bao",
+        "name": {
+          "zh": "包拯",
+          "en": "Bao Zheng"
+        },
+        "born": 999,
+        "died": 1062,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋官员，因司法与监察声誉成为后世著名人物。",
+          "en": "Northern Song official remembered for judicial and censorial administration."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "包拯相关记述",
+          "en": "Records associated with Bao Zheng"
+        },
+        "entries": [
+          "MX398"
+        ]
+      },
+      {
+        "id": "zhang_yong",
+        "name": {
+          "zh": "张咏",
+          "en": "Zhang Yong"
+        },
+        "born": 946,
+        "died": 1015,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "北宋早期地方行政官，在蜀地任事。",
+          "en": "Early Northern Song administrator associated with Sichuan."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷293 · 张咏",
+          "en": "History of Song, volume 293 · Zhang Yong"
+        },
+        "entries": [
+          "MX356",
+          "MX615"
+        ]
+      },
+      {
+        "id": "wen_yanbo",
+        "name": {
+          "zh": "文彦博",
+          "en": "Wen Yanbo"
+        },
+        "born": 1006,
+        "died": 1097,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "历任北宋重要宰辅，经历多朝政务。",
+          "en": "Senior Northern Song minister serving several reigns."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "文彦博相关记述",
+          "en": "Records associated with Wen Yanbo"
+        },
+        "entries": [
+          "MX157",
+          "MX162",
+          "MX267",
+          "MX572"
+        ]
+      },
+      {
+        "id": "lv_yijian",
+        "name": {
+          "zh": "吕夷简",
+          "en": "Lü Yijian"
+        },
+        "born": 978,
+        "died": 1044,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "真宗、仁宗时期大臣，仁宗朝宰相。",
+          "en": "Minister under Zhenzong and Renzong, serving as chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "吕夷简相关记述",
+          "en": "Records associated with Lü Yijian"
+        },
+        "entries": []
+      },
+      {
+        "id": "kou_zhun",
+        "name": {
+          "zh": "寇准",
+          "en": "Kou Zhun"
+        },
+        "born": 961,
+        "died": 1023,
+        "group": "reform",
+        "role": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        },
+        "description": {
+          "zh": "真宗朝宰辅，与澶渊之盟时期政务相关。",
+          "en": "Senior minister under Zhenzong, associated with the Chanyuan settlement."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷281 · 寇准",
+          "en": "History of Song, volume 281 · Kou Zhun"
+        },
+        "entries": [
+          "MX092"
+        ]
+      },
+      {
+        "id": "sima",
+        "name": {
+          "zh": "司马光",
+          "en": "Sima Guang"
+        },
+        "born": 1019,
+        "died": 1086,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "主编《资治通鉴》，反对熙宁新法若干措施。",
+          "en": "Chief compiler of the Comprehensive Mirror; opposed aspects of the Xining policies."
+        },
+        "source": "zizhi",
+        "locator": {
+          "zh": "司马光相关记述",
+          "en": "Records associated with Sima Guang"
+        },
+        "entries": [
+          "MX162"
+        ]
+      },
+      {
+        "id": "lv_gongzhu",
+        "name": {
+          "zh": "吕公著",
+          "en": "Lü Gongzhu"
+        },
+        "born": 1018,
+        "died": 1089,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "元祐时期重要宰辅。",
+          "en": "Senior minister in the Yuanyou era."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷336 · 吕公著",
+          "en": "History of Song, volume 336 · Lü Gongzhu"
+        },
+        "entries": []
+      },
+      {
+        "id": "lv_dafang",
+        "name": {
+          "zh": "吕大防",
+          "en": "Lü Dafang"
+        },
+        "born": 1027,
+        "died": 1097,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋大臣，元祐时任宰相。",
+          "en": "Northern Song minister serving as chancellor in Yuanyou."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷340 · 吕大防",
+          "en": "History of Song, volume 340 · Lü Dafang"
+        },
+        "entries": []
+      },
+      {
+        "id": "fan_chunren",
+        "name": {
+          "zh": "范纯仁",
+          "en": "Fan Chunren"
+        },
+        "born": 1027,
+        "died": 1101,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "范仲淹之子，元祐时期宰相。",
+          "en": "Son of Fan Zhongyan and a Yuanyou chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "范纯仁相关记述",
+          "en": "Records associated with Fan Chunren"
+        },
+        "entries": []
+      },
+      {
+        "id": "liu_zhi",
+        "name": {
+          "zh": "刘挚",
+          "en": "Liu Zhi"
+        },
+        "born": 1030,
+        "died": 1098,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋御史与宰辅，元祐政局相关人物。",
+          "en": "Northern Song censor and senior minister involved in Yuanyou politics."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷340 · 刘挚",
+          "en": "History of Song, volume 340 · Liu Zhi"
+        },
+        "entries": []
+      },
+      {
+        "id": "liu_an",
+        "name": {
+          "zh": "刘安世",
+          "en": "Liu Anshi"
+        },
+        "born": 1048,
+        "died": 1125,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋谏官，交游与司马光学术政治传统相关。",
+          "en": "Northern Song remonstrance official associated with Sima Guang's circle."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷345 · 刘安世",
+          "en": "History of Song, volume 345 · Liu Anshi"
+        },
+        "entries": []
+      },
+      {
+        "id": "cheng_hao",
+        "name": {
+          "zh": "程颢",
+          "en": "Cheng Hao"
+        },
+        "born": 1032,
+        "died": 1085,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋思想家，二程之一。",
+          "en": "Northern Song philosopher, one of the two Cheng brothers."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷427 · 程颢",
+          "en": "History of Song, volume 427 · Cheng Hao"
+        },
+        "entries": []
+      },
+      {
+        "id": "cheng_yi",
+        "name": {
+          "zh": "程颐",
+          "en": "Cheng Yi"
+        },
+        "born": 1033,
+        "died": 1107,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "理学家，与兄程颢形成洛学传统。",
+          "en": "Neo-Confucian thinker associated with the Luo school and his brother Cheng Hao."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷427 · 程颐",
+          "en": "History of Song, volume 427 · Cheng Yi"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhou_dunyi",
+        "name": {
+          "zh": "周敦颐",
+          "en": "Zhou Dunyi"
+        },
+        "born": 1017,
+        "died": 1073,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋思想家，《太极图说》作者。",
+          "en": "Northern Song philosopher, author of the Explanation of the Diagram of the Supreme Ultimate."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷427 · 周敦颐",
+          "en": "History of Song, volume 427 · Zhou Dunyi"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_zai",
+        "name": {
+          "zh": "张载",
+          "en": "Zhang Zai"
+        },
+        "born": 1020,
+        "died": 1077,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋思想家，关学代表。",
+          "en": "Northern Song thinker associated with the Guan school."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷427 · 张载",
+          "en": "History of Song, volume 427 · Zhang Zai"
+        },
+        "entries": []
+      },
+      {
+        "id": "shao_yong",
+        "name": {
+          "zh": "邵雍",
+          "en": "Shao Yong"
+        },
+        "born": 1012,
+        "died": 1077,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋思想家，研究象数与易学。",
+          "en": "Northern Song philosopher interested in numerical cosmology and the Changes."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷427 · 邵雍",
+          "en": "History of Song, volume 427 · Shao Yong"
+        },
+        "entries": [
+          "MX139"
+        ]
+      },
+      {
+        "id": "hu_yuan",
+        "name": {
+          "zh": "胡瑗",
+          "en": "Hu Yuan"
+        },
+        "born": 993,
+        "died": 1059,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋教育家，重视分科教学。",
+          "en": "Northern Song educator associated with practical, differentiated instruction."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷432 · 胡瑗",
+          "en": "History of Song, volume 432 · Hu Yuan"
+        },
+        "entries": []
+      },
+      {
+        "id": "sun_fu",
+        "name": {
+          "zh": "孙复",
+          "en": "Sun Fu"
+        },
+        "born": 992,
+        "died": 1057,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋经学家，研治《春秋》。",
+          "en": "Northern Song classical scholar specialising in the Spring and Autumn Annals."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷432 · 孙复",
+          "en": "History of Song, volume 432 · Sun Fu"
+        },
+        "entries": []
+      },
+      {
+        "id": "shi_jie",
+        "name": {
+          "zh": "石介",
+          "en": "Shi Jie"
+        },
+        "born": 1005,
+        "died": 1045,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "北宋经学家，参与教育与政论。",
+          "en": "Northern Song classical scholar active in education and political writing."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷432 · 石介",
+          "en": "History of Song, volume 432 · Shi Jie"
+        },
+        "entries": []
+      },
+      {
+        "id": "yang_shi",
+        "name": {
+          "zh": "杨时",
+          "en": "Yang Shi"
+        },
+        "born": 1053,
+        "died": 1135,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "二程学派的传承者，南渡前后思想家。",
+          "en": "Transmitter of the Cheng school around the Northern–Southern Song transition."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷428 · 杨时",
+          "en": "History of Song, volume 428 · Yang Shi"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhu_xi",
+        "name": {
+          "zh": "朱熹",
+          "en": "Zhu Xi"
+        },
+        "born": 1130,
+        "died": 1200,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "南宋思想家和教育家，以四书注释影响后世。",
+          "en": "Southern Song thinker and educator whose Four Books commentaries were influential."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷429 · 朱熹",
+          "en": "History of Song, volume 429 · Zhu Xi"
+        },
+        "entries": []
+      },
+      {
+        "id": "lu_jiu",
+        "name": {
+          "zh": "陆九渊",
+          "en": "Lu Jiuyuan"
+        },
+        "born": 1139,
+        "died": 1193,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "南宋儒学思想家，强调心的道德认识。",
+          "en": "Southern Song Confucian thinker emphasising moral understanding through the mind."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷434 · 陆九渊",
+          "en": "History of Song, volume 434 · Lu Jiuyuan"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_shi",
+        "name": {
+          "zh": "张栻",
+          "en": "Zhang Shi"
+        },
+        "born": 1133,
+        "died": 1180,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "南宋学者，参与书院教育并与朱熹交游。",
+          "en": "Southern Song scholar associated with academy education and Zhu Xi."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷429 · 张栻",
+          "en": "History of Song, volume 429 · Zhang Shi"
+        },
+        "entries": []
+      },
+      {
+        "id": "lv_zuqian",
+        "name": {
+          "zh": "吕祖谦",
+          "en": "Lü Zuqian"
+        },
+        "born": 1137,
+        "died": 1181,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "南宋学者，与朱熹等研讨经典。",
+          "en": "Southern Song scholar who discussed the classics with Zhu Xi and others."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷434 · 吕祖谦",
+          "en": "History of Song, volume 434 · Lü Zuqian"
+        },
+        "entries": []
+      },
+      {
+        "id": "ye_shi",
+        "name": {
+          "zh": "叶适",
+          "en": "Ye Shi"
+        },
+        "born": 1150,
+        "died": 1223,
+        "group": "debate",
+        "role": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        },
+        "description": {
+          "zh": "南宋思想家，重视制度及经济实际。",
+          "en": "Southern Song thinker concerned with institutions and practical economics."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷434 · 叶适",
+          "en": "History of Song, volume 434 · Ye Shi"
+        },
+        "entries": []
+      },
+      {
+        "id": "ouyang",
+        "name": {
+          "zh": "欧阳修",
+          "en": "Ouyang Xiu"
+        },
+        "born": 1007,
+        "died": 1072,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋文坛领袖，参与史书编撰和科举选才。",
+          "en": "Leading Northern Song writer involved in historical compilation and examinations."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷319 · 欧阳修",
+          "en": "History of Song, volume 319 · Ouyang Xiu"
+        },
+        "entries": [
+          "MX027",
+          "MX246",
+          "MX261",
+          "MX274",
+          "MX375",
+          "MX582",
+          "MX618"
+        ]
+      },
+      {
+        "id": "su_shi",
+        "name": {
+          "zh": "苏轼",
+          "en": "Su Shi"
+        },
+        "born": 1037,
+        "died": 1101,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗文、书法名家，曾在杭州等地任官。",
+          "en": "Northern Song poet, essayist and calligrapher who held local office including Hangzhou."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷338 · 苏轼",
+          "en": "History of Song, volume 338 · Su Shi"
+        },
+        "entries": [
+          "MX182"
+        ]
+      },
+      {
+        "id": "su_xun",
+        "name": {
+          "zh": "苏洵",
+          "en": "Su Xun"
+        },
+        "born": 1009,
+        "died": 1066,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋散文家，苏轼、苏辙之父。",
+          "en": "Northern Song essayist and father of Su Shi and Su Zhe."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷443 · 苏洵",
+          "en": "History of Song, volume 443 · Su Xun"
+        },
+        "entries": [
+          "MX615"
+        ]
+      },
+      {
+        "id": "su_zhe",
+        "name": {
+          "zh": "苏辙",
+          "en": "Su Zhe"
+        },
+        "born": 1039,
+        "died": 1112,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋散文家与官员，苏轼之弟。",
+          "en": "Northern Song essayist and official, younger brother of Su Shi."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷339 · 苏辙",
+          "en": "History of Song, volume 339 · Su Zhe"
+        },
+        "entries": []
+      },
+      {
+        "id": "zeng_gong",
+        "name": {
+          "zh": "曾巩",
+          "en": "Zeng Gong"
+        },
+        "born": 1019,
+        "died": 1083,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋散文家，在欧阳修主持的科举中获进士。",
+          "en": "Northern Song essayist who succeeded in the examination overseen by Ouyang Xiu."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷319 · 曾巩",
+          "en": "History of Song, volume 319 · Zeng Gong"
+        },
+        "entries": [
+          "MX345"
+        ]
+      },
+      {
+        "id": "mei",
+        "name": {
+          "zh": "梅尧臣",
+          "en": "Mei Yaochen"
+        },
+        "born": 1002,
+        "died": 1060,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗人，与欧阳修交游。",
+          "en": "Northern Song poet and literary associate of Ouyang Xiu."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷443 · 梅尧臣",
+          "en": "History of Song, volume 443 · Mei Yaochen"
+        },
+        "entries": []
+      },
+      {
+        "id": "su_shunqin",
+        "name": {
+          "zh": "苏舜钦",
+          "en": "Su Shunqin"
+        },
+        "born": 1008,
+        "died": 1048,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗人，经营苏州沧浪亭。",
+          "en": "Northern Song poet associated with Suzhou's Canglang Pavilion."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷442 · 苏舜钦",
+          "en": "History of Song, volume 442 · Su Shunqin"
+        },
+        "entries": []
+      },
+      {
+        "id": "huang_tj",
+        "name": {
+          "zh": "黄庭坚",
+          "en": "Huang Tingjian"
+        },
+        "born": 1045,
+        "died": 1105,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗人书法家，与苏轼文人圈关系密切。",
+          "en": "Northern Song poet and calligrapher associated with Su Shi's literary circle."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 黄庭坚",
+          "en": "History of Song, volume 444 · Huang Tingjian"
+        },
+        "entries": []
+      },
+      {
+        "id": "qin_guan",
+        "name": {
+          "zh": "秦观",
+          "en": "Qin Guan"
+        },
+        "born": 1049,
+        "died": 1100,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋词人，苏门学士之一。",
+          "en": "Northern Song lyric poet associated with Su Shi's disciples."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 秦观",
+          "en": "History of Song, volume 444 · Qin Guan"
+        },
+        "entries": []
+      },
+      {
+        "id": "chao_bz",
+        "name": {
+          "zh": "晁补之",
+          "en": "Chao Buzhi"
+        },
+        "born": 1053,
+        "died": 1110,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋文学家，苏门学士之一。",
+          "en": "Northern Song writer associated with Su Shi's disciples."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 晁补之",
+          "en": "History of Song, volume 444 · Chao Buzhi"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_lei",
+        "name": {
+          "zh": "张耒",
+          "en": "Zhang Lei"
+        },
+        "born": 1054,
+        "died": 1114,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗文家，苏门学士之一。",
+          "en": "Northern Song poet and essayist associated with Su Shi's disciples."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 张耒",
+          "en": "History of Song, volume 444 · Zhang Lei"
+        },
+        "entries": []
+      },
+      {
+        "id": "chen_sd",
+        "name": {
+          "zh": "陈师道",
+          "en": "Chen Shidao"
+        },
+        "born": 1053,
+        "died": 1102,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋诗人，与黄庭坚文学传统相关。",
+          "en": "Northern Song poet associated with Huang Tingjian's literary tradition."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 陈师道",
+          "en": "History of Song, volume 444 · Chen Shidao"
+        },
+        "entries": []
+      },
+      {
+        "id": "wen_tong",
+        "name": {
+          "zh": "文同",
+          "en": "Wen Tong"
+        },
+        "born": 1018,
+        "died": 1079,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "以墨竹知名，与苏轼有亲友往来。",
+          "en": "Painter of ink bamboo, connected to Su Shi as kin and friend."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷443 · 文同",
+          "en": "History of Song, volume 443 · Wen Tong"
+        },
+        "entries": []
+      },
+      {
+        "id": "mi_fu",
+        "name": {
+          "zh": "米芾",
+          "en": "Mi Fu"
+        },
+        "born": null,
+        "died": 1107,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋书画家、鉴赏家。",
+          "en": "Northern Song calligrapher, painter and connoisseur."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史卷444及米友仁馆藏说明，生年有异说",
+          "en": "History of Song vol. 444 and Met Mi Youren record; sources disagree on birth year"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_gonglin",
+        "name": {
+          "zh": "李公麟",
+          "en": "Li Gonglin"
+        },
+        "born": 1049,
+        "died": 1106,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋画家，以白描人物等著名。",
+          "en": "Northern Song painter known particularly for figure drawing in ink outlines."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷444 · 李公麟",
+          "en": "History of Song, volume 444 · Li Gonglin"
+        },
+        "entries": []
+      },
+      {
+        "id": "guo_xi",
+        "name": {
+          "zh": "郭熙",
+          "en": "Guo Xi"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋山水画家，神宗朝画院相关人物。",
+          "en": "Northern Song landscape painter associated with Shenzong's court."
+        },
+        "source": "painting",
+        "locator": {
+          "zh": "郭熙相关记述",
+          "en": "Records associated with Guo Xi"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_cheng",
+        "name": {
+          "zh": "李成",
+          "en": "Li Cheng"
+        },
+        "born": 919,
+        "died": 967,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "五代至北宋山水画家，沈括评其画法。",
+          "en": "Five Dynasties to early Northern Song landscape painter whose technique Shen discussed."
+        },
+        "source": "mengxi",
+        "locator": {
+          "zh": "李成相关记述",
+          "en": "Records associated with Li Cheng"
+        },
+        "entries": [
+          "MX284"
+        ]
+      },
+      {
+        "id": "fan_kuan",
+        "name": {
+          "zh": "范宽",
+          "en": "Fan Kuan"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "北宋山水画家，以雄伟山势著名。",
+          "en": "Northern Song landscape painter renowned for monumental mountains."
+        },
+        "source": "painting",
+        "locator": {
+          "zh": "范宽相关记述",
+          "en": "Records associated with Fan Kuan"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_zd",
+        "name": {
+          "zh": "张择端",
+          "en": "Zhang Zeduan"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "《清明上河图》作者，擅绘都市交通和建筑。",
+          "en": "Artist of Along the River During the Qingming Festival, depicting urban buildings and traffic."
+        },
+        "source": "river",
+        "locator": {
+          "zh": "张择端相关记述",
+          "en": "Records associated with Zhang Zeduan"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_qz",
+        "name": {
+          "zh": "李清照",
+          "en": "Li Qingzhao"
+        },
+        "born": 1084,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "宋代词人，与赵明诚研究收藏金石资料。",
+          "en": "Song lyric poet who worked with Zhao Mingcheng on collecting and studying inscriptions."
+        },
+        "source": "epigraph",
+        "locator": {
+          "zh": "李清照相关记述",
+          "en": "Records associated with Li Qingzhao"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhao_mc",
+        "name": {
+          "zh": "赵明诚",
+          "en": "Zhao Mingcheng"
+        },
+        "born": 1081,
+        "died": 1129,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "金石学家，《金石录》作者，李清照丈夫。",
+          "en": "Epigrapher, author of Record of Metal and Stone, and husband of Li Qingzhao."
+        },
+        "source": "epigraph",
+        "locator": {
+          "zh": "赵明诚相关记述",
+          "en": "Records associated with Zhao Mingcheng"
+        },
+        "entries": []
+      },
+      {
+        "id": "lu_you",
+        "name": {
+          "zh": "陆游",
+          "en": "Lu You"
+        },
+        "born": 1125,
+        "died": 1210,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋诗人，留有大量诗文和行旅记录。",
+          "en": "Southern Song poet known for numerous poems and travel writings."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷395 · 陆游",
+          "en": "History of Song, volume 395 · Lu You"
+        },
+        "entries": []
+      },
+      {
+        "id": "yang_wl",
+        "name": {
+          "zh": "杨万里",
+          "en": "Yang Wanli"
+        },
+        "born": 1127,
+        "died": 1206,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋诗人，诗作常细察自然生活。",
+          "en": "Southern Song poet with keen observations of nature and daily life."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷433 · 杨万里",
+          "en": "History of Song, volume 433 · Yang Wanli"
+        },
+        "entries": []
+      },
+      {
+        "id": "fan_cd",
+        "name": {
+          "zh": "范成大",
+          "en": "Fan Chengda"
+        },
+        "born": 1126,
+        "died": 1193,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋诗人和官员，以田园诗和行纪见长。",
+          "en": "Southern Song poet and official known for rural poetry and travel accounts."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷386 · 范成大",
+          "en": "History of Song, volume 386 · Fan Chengda"
+        },
+        "entries": []
+      },
+      {
+        "id": "xin_qj",
+        "name": {
+          "zh": "辛弃疾",
+          "en": "Xin Qiji"
+        },
+        "born": 1140,
+        "died": 1207,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋词人和官员，词作关乎山河与时代感慨。",
+          "en": "Southern Song lyric poet and official whose verse reflects landscape and historical change."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷401 · 辛弃疾",
+          "en": "History of Song, volume 401 · Xin Qiji"
+        },
+        "entries": []
+      },
+      {
+        "id": "ma_yuan",
+        "name": {
+          "zh": "马远",
+          "en": "Ma Yuan"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋宫廷画家，因精炼山水构图著名。",
+          "en": "Southern Song court painter known for concentrated landscape compositions."
+        },
+        "source": "metma",
+        "locator": {
+          "zh": "马远相关记述",
+          "en": "Records associated with Ma Yuan"
+        },
+        "entries": []
+      },
+      {
+        "id": "xia_gui",
+        "name": {
+          "zh": "夏圭",
+          "en": "Xia Gui"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋山水画家，以水墨景象见长。",
+          "en": "Southern Song landscape painter known for atmospheric ink scenes."
+        },
+        "source": "metxia",
+        "locator": {
+          "zh": "夏圭相关记述",
+          "en": "Records associated with Xia Gui"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_di",
+        "name": {
+          "zh": "李迪",
+          "en": "Li Di"
+        },
+        "born": null,
+        "died": null,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "南宋画院画家，以花鸟与动物题材著名。",
+          "en": "Southern Song court painter known for birds, flowers and animals."
+        },
+        "source": "met",
+        "locator": {
+          "zh": "李迪相关记述",
+          "en": "Records associated with Li Di"
+        },
+        "entries": []
+      },
+      {
+        "id": "mi_youren",
+        "name": {
+          "zh": "米友仁",
+          "en": "Mi Youren"
+        },
+        "born": 1074,
+        "died": 1153,
+        "group": "literature",
+        "role": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        },
+        "description": {
+          "zh": "米芾之子，以云山墨戏闻名。",
+          "en": "Son of Mi Fu, renowned for misty mountain paintings."
+        },
+        "source": "metmi",
+        "locator": {
+          "zh": "米友仁相关记述",
+          "en": "Records associated with Mi Youren"
+        },
+        "entries": []
+      },
+      {
+        "id": "di_qing",
+        "name": {
+          "zh": "狄青",
+          "en": "Di Qing"
+        },
+        "born": 1008,
+        "died": 1057,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋将领，曾任枢密使。",
+          "en": "Northern Song general who served as military commissioner."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷290 · 狄青",
+          "en": "History of Song, volume 290 · Di Qing"
+        },
+        "entries": [
+          "MX173",
+          "MX228",
+          "MX229",
+          "MX236"
+        ]
+      },
+      {
+        "id": "yang_ye",
+        "name": {
+          "zh": "杨业",
+          "en": "Yang Ye"
+        },
+        "born": null,
+        "died": 986,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋初年将领，事迹后衍化为杨家将故事。",
+          "en": "Early Northern Song general whose life inspired later Yang family legends."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷272 · 杨业",
+          "en": "History of Song, volume 272 · Yang Ye"
+        },
+        "entries": []
+      },
+      {
+        "id": "yang_yz",
+        "name": {
+          "zh": "杨延昭",
+          "en": "Yang Yanzhao"
+        },
+        "born": 958,
+        "died": 1014,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "杨业之子，北宋边地任职。",
+          "en": "Son of Yang Ye, serving in Northern Song frontier administration."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷272 · 杨延昭",
+          "en": "History of Song, volume 272 · Yang Yanzhao"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhong_sh",
+        "name": {
+          "zh": "种世衡",
+          "en": "Zhong Shiheng"
+        },
+        "born": 985,
+        "died": 1045,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋西北地方及边地官员。",
+          "en": "Northern Song official serving in the northwest."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷335 · 种世衡",
+          "en": "History of Song, volume 335 · Zhong Shiheng"
+        },
+        "entries": [
+          "MX245",
+          "MX569"
+        ]
+      },
+      {
+        "id": "zhong_sd",
+        "name": {
+          "zh": "种师道",
+          "en": "Zhong Shidao"
+        },
+        "born": 1051,
+        "died": 1126,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋末年将领，种世衡之孙。",
+          "en": "Late Northern Song general, grandson of Zhong Shiheng."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷335 · 种师道",
+          "en": "History of Song, volume 335 · Zhong Shidao"
+        },
+        "entries": []
+      },
+      {
+        "id": "cao_bin",
+        "name": {
+          "zh": "曹彬",
+          "en": "Cao Bin"
+        },
+        "born": 931,
+        "died": 999,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋开国时期将领。",
+          "en": "General of the Northern Song foundation era."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "曹彬相关记述",
+          "en": "Records associated with Cao Bin"
+        },
+        "entries": []
+      },
+      {
+        "id": "pan_mei",
+        "name": {
+          "zh": "潘美",
+          "en": "Pan Mei"
+        },
+        "born": 925,
+        "died": 991,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "北宋开国时期将领，史实与后世小说形象有别。",
+          "en": "Early Northern Song general; his historical record differs from later literary portrayals."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "潘美相关记述",
+          "en": "Records associated with Pan Mei"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_jixun",
+        "name": {
+          "zh": "李继勋",
+          "en": "Li Jixun"
+        },
+        "born": 916,
+        "died": 977,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "后周至北宋时期将领。",
+          "en": "General during the Later Zhou and early Northern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "李继勋相关记述",
+          "en": "Records associated with Li Jixun"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_ji",
+        "name": {
+          "zh": "李纲",
+          "en": "Li Gang"
+        },
+        "born": 1083,
+        "died": 1140,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "两宋之际重要朝廷官员，曾任宰辅。",
+          "en": "Senior official at the Northern–Southern Song transition and a chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "李纲相关记述",
+          "en": "Records associated with Li Gang"
+        },
+        "entries": []
+      },
+      {
+        "id": "zong_ze",
+        "name": {
+          "zh": "宗泽",
+          "en": "Zong Ze"
+        },
+        "born": 1060,
+        "died": 1128,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "两宋之际重要官员，曾主管东京事务。",
+          "en": "Official at the Northern–Southern Song transition who held responsibility in the Eastern Capital."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宗泽相关记述",
+          "en": "Records associated with Zong Ze"
+        },
+        "entries": []
+      },
+      {
+        "id": "yue_fei",
+        "name": {
+          "zh": "岳飞",
+          "en": "Yue Fei"
+        },
+        "born": 1103,
+        "died": 1142,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋著名将领，后世忠义文化代表。",
+          "en": "Well-known Southern Song general and later symbol of loyalty."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "岳飞相关记述",
+          "en": "Records associated with Yue Fei"
+        },
+        "entries": []
+      },
+      {
+        "id": "han_shz",
+        "name": {
+          "zh": "韩世忠",
+          "en": "Han Shizhong"
+        },
+        "born": 1089,
+        "died": 1151,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋初期重要将领。",
+          "en": "Major general of the early Southern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "韩世忠相关记述",
+          "en": "Records associated with Han Shizhong"
+        },
+        "entries": []
+      },
+      {
+        "id": "liu_guangshi",
+        "name": {
+          "zh": "刘光世",
+          "en": "Liu Guangshi"
+        },
+        "born": 1089,
+        "died": 1142,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋初期重要将领。",
+          "en": "Major general of the early Southern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "刘光世相关记述",
+          "en": "Records associated with Liu Guangshi"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_jun",
+        "name": {
+          "zh": "张俊",
+          "en": "Zhang Jun"
+        },
+        "born": 1086,
+        "died": 1154,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋初年将领，与宰辅张浚并非同一人。",
+          "en": "Early Southern Song general, distinct from the minister Zhang Jun (张浚)."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "张俊相关记述",
+          "en": "Records associated with Zhang Jun"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_jun2",
+        "name": {
+          "zh": "张浚",
+          "en": "Zhang Jun"
+        },
+        "born": 1097,
+        "died": 1164,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋大臣，张栻之父。",
+          "en": "Southern Song minister and father of Zhang Shi."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "张浚相关记述",
+          "en": "Records associated with Zhang Jun"
+        },
+        "entries": []
+      },
+      {
+        "id": "yu_yunwen",
+        "name": {
+          "zh": "虞允文",
+          "en": "Yu Yunwen"
+        },
+        "born": 1110,
+        "died": 1174,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋大臣，曾任宰相。",
+          "en": "Southern Song minister who served as chancellor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷383 · 虞允文",
+          "en": "History of Song, volume 383 · Yu Yunwen"
+        },
+        "entries": []
+      },
+      {
+        "id": "wen_tx",
+        "name": {
+          "zh": "文天祥",
+          "en": "Wen Tianxiang"
+        },
+        "born": 1236,
+        "died": 1283,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋末年宰相和文学家。",
+          "en": "Late Southern Song chancellor and writer."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷418 · 文天祥",
+          "en": "History of Song, volume 418 · Wen Tianxiang"
+        },
+        "entries": []
+      },
+      {
+        "id": "lu_xiufu",
+        "name": {
+          "zh": "陆秀夫",
+          "en": "Lu Xiufu"
+        },
+        "born": 1236,
+        "died": 1279,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋末年大臣，与末帝赵昺相关。",
+          "en": "Late Southern Song minister associated with the last emperor Zhao Bing."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷451 · 陆秀夫",
+          "en": "History of Song, volume 451 · Lu Xiufu"
+        },
+        "entries": []
+      },
+      {
+        "id": "zhang_shijie",
+        "name": {
+          "zh": "张世杰",
+          "en": "Zhang Shijie"
+        },
+        "born": null,
+        "died": 1279,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋末年将领。",
+          "en": "General of the final years of the Southern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷451 · 张世杰",
+          "en": "History of Song, volume 451 · Zhang Shijie"
+        },
+        "entries": []
+      },
+      {
+        "id": "li_tingzhi",
+        "name": {
+          "zh": "李庭芝",
+          "en": "Li Tingzhi"
+        },
+        "born": 1219,
+        "died": 1276,
+        "group": "public",
+        "role": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        },
+        "description": {
+          "zh": "南宋末年地方行政及边政官员。",
+          "en": "Late Southern Song regional and frontier official."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史 卷421 · 李庭芝",
+          "en": "History of Song, volume 421 · Li Tingzhi"
+        },
+        "entries": []
+      },
+      {
+        "id": "taizu",
+        "name": {
+          "zh": "宋太祖赵匡胤",
+          "en": "Zhao Kuangyin (Taizu)"
+        },
+        "born": 927,
+        "died": 976,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "960年建立宋朝，北宋首帝。",
+          "en": "Founded the Song dynasty in 960, its first emperor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋太祖赵匡胤",
+          "en": "History of Song, imperial annals: Zhao Kuangyin (Taizu)"
+        },
+        "entries": [
+          "MX213",
+          "MX480",
+          "MX483",
+          "MX610"
+        ]
+      },
+      {
+        "id": "taizong",
+        "name": {
+          "zh": "宋太宗赵光义",
+          "en": "Zhao Guangyi (Taizong)"
+        },
+        "born": 939,
+        "died": 997,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "继兄太祖为帝，继续国家整合。",
+          "en": "Succeeded his elder brother Taizu and continued political consolidation."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋太宗赵光义",
+          "en": "History of Song, imperial annals: Zhao Guangyi (Taizong)"
+        },
+        "entries": [
+          "MX005",
+          "MX035",
+          "MX037",
+          "MX060",
+          "MX082",
+          "MX090",
+          "MX217",
+          "MX296",
+          "MX476"
+        ]
+      },
+      {
+        "id": "zhenzong",
+        "name": {
+          "zh": "宋真宗赵恒",
+          "en": "Zhao Heng (Zhenzong)"
+        },
+        "born": 968,
+        "died": 1022,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "997年至1022年在位，澶渊之盟在其朝订立。",
+          "en": "Reigned 997–1022; the Chanyuan settlement dates to his reign."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋真宗赵恒",
+          "en": "History of Song, imperial annals: Zhao Heng (Zhenzong)"
+        },
+        "entries": [
+          "MX163",
+          "MX176",
+          "MX217",
+          "MX586"
+        ]
+      },
+      {
+        "id": "renzong",
+        "name": {
+          "zh": "宋仁宗赵祯",
+          "en": "Zhao Zhen (Renzong)"
+        },
+        "born": 1010,
+        "died": 1063,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1022年至1063年在位，庆历新政发生于其朝。",
+          "en": "Reigned 1022–1063; the Qingli reforms took place during his reign."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋仁宗赵祯",
+          "en": "History of Song, imperial annals: Zhao Zhen (Renzong)"
+        },
+        "entries": [
+          "MX118",
+          "MX177",
+          "MX179",
+          "MX213",
+          "MX477",
+          "MX520"
+        ]
+      },
+      {
+        "id": "yingzong",
+        "name": {
+          "zh": "宋英宗赵曙",
+          "en": "Zhao Shu (Yingzong)"
+        },
+        "born": 1032,
+        "died": 1067,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1063年至1067年在位，承继仁宗。",
+          "en": "Reigned 1063–1067, succeeding Renzong."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋英宗赵曙",
+          "en": "History of Song, imperial annals: Zhao Shu (Yingzong)"
+        },
+        "entries": [
+          "MX382"
+        ]
+      },
+      {
+        "id": "shenzong",
+        "name": {
+          "zh": "宋神宗赵顼",
+          "en": "Zhao Xu (Shenzong)"
+        },
+        "born": 1048,
+        "died": 1085,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1067年至1085年在位，支持熙宁新政。",
+          "en": "Reigned 1067–1085; supported the Xining reforms."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋神宗赵顼",
+          "en": "History of Song, imperial annals: Zhao Xu (Shenzong)"
+        },
+        "entries": [
+          "MX518"
+        ]
+      },
+      {
+        "id": "zhezong",
+        "name": {
+          "zh": "宋哲宗赵煦",
+          "en": "Zhao Xu (Zhezong)"
+        },
+        "born": 1077,
+        "died": 1100,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1085年至1100年在位，元祐与绍圣政局均发生于其朝。",
+          "en": "Reigned 1085–1100, encompassing the Yuanyou and Shaosheng political periods."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋哲宗赵煦",
+          "en": "History of Song, imperial annals: Zhao Xu (Zhezong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "huizong",
+        "name": {
+          "zh": "宋徽宗赵佶",
+          "en": "Zhao Ji (Huizong)"
+        },
+        "born": 1082,
+        "died": 1135,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1100年至1126年在位，关注书画与宫廷艺术。",
+          "en": "Reigned 1100–1126; closely associated with calligraphy, painting and court art."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋徽宗赵佶",
+          "en": "History of Song, imperial annals: Zhao Ji (Huizong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "qinzong",
+        "name": {
+          "zh": "宋钦宗赵桓",
+          "en": "Zhao Huan (Qinzong)"
+        },
+        "born": 1100,
+        "died": 1156,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "北宋末帝，靖康年间在位。",
+          "en": "Last Northern Song emperor, reigning during the Jingkang era."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋钦宗赵桓",
+          "en": "History of Song, imperial annals: Zhao Huan (Qinzong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "gaozong",
+        "name": {
+          "zh": "宋高宗赵构",
+          "en": "Zhao Gou (Gaozong)"
+        },
+        "born": 1107,
+        "died": 1187,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1127年即位，南宋首帝。",
+          "en": "Acceded in 1127, first emperor of the Southern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋高宗赵构",
+          "en": "History of Song, imperial annals: Zhao Gou (Gaozong)"
+        },
+        "entries": [
+          "MX339",
+          "MX443"
+        ]
+      },
+      {
+        "id": "xiaozong",
+        "name": {
+          "zh": "宋孝宗赵昚",
+          "en": "Zhao Shen (Xiaozong)"
+        },
+        "born": 1127,
+        "died": 1194,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1162年至1189年在位。",
+          "en": "Reigned 1162–1189."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋孝宗赵昚",
+          "en": "History of Song, imperial annals: Zhao Shen (Xiaozong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "guangzong",
+        "name": {
+          "zh": "宋光宗赵惇",
+          "en": "Zhao Dun (Guangzong)"
+        },
+        "born": 1147,
+        "died": 1200,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1189年至1194年在位。",
+          "en": "Reigned 1189–1194."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋光宗赵惇",
+          "en": "History of Song, imperial annals: Zhao Dun (Guangzong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "ningzong",
+        "name": {
+          "zh": "宋宁宗赵扩",
+          "en": "Zhao Kuo (Ningzong)"
+        },
+        "born": 1168,
+        "died": 1224,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1194年至1224年在位。",
+          "en": "Reigned 1194–1224."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋宁宗赵扩",
+          "en": "History of Song, imperial annals: Zhao Kuo (Ningzong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "lizong",
+        "name": {
+          "zh": "宋理宗赵昀",
+          "en": "Zhao Yun (Lizong)"
+        },
+        "born": 1205,
+        "died": 1264,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1224年至1264年在位。",
+          "en": "Reigned 1224–1264."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋理宗赵昀",
+          "en": "History of Song, imperial annals: Zhao Yun (Lizong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "duzong",
+        "name": {
+          "zh": "宋度宗赵禥",
+          "en": "Zhao Qi (Duzong)"
+        },
+        "born": 1240,
+        "died": 1274,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1264年至1274年在位。",
+          "en": "Reigned 1264–1274."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋度宗赵禥",
+          "en": "History of Song, imperial annals: Zhao Qi (Duzong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "gongdi",
+        "name": {
+          "zh": "宋恭帝赵㬎",
+          "en": "Zhao Xian (Emperor Gong)"
+        },
+        "born": 1271,
+        "died": null,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1274年至1276年在位，南宋国势衰微时期的幼帝。",
+          "en": "Child emperor reigning 1274–1276 in the Southern Song's final crisis."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋恭帝赵㬎",
+          "en": "History of Song, imperial annals: Zhao Xian (Emperor Gong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "duanzong",
+        "name": {
+          "zh": "宋端宗赵昰",
+          "en": "Zhao Shi (Duanzong)"
+        },
+        "born": 1269,
+        "died": 1278,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1276年至1278年在位。",
+          "en": "Reigned 1276–1278."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋端宗赵昰",
+          "en": "History of Song, imperial annals: Zhao Shi (Duanzong)"
+        },
+        "entries": []
+      },
+      {
+        "id": "bing",
+        "name": {
+          "zh": "宋帝赵昺",
+          "en": "Zhao Bing"
+        },
+        "born": 1272,
+        "died": 1279,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "1278年至1279年在位，宋朝最后一位皇帝。",
+          "en": "Reigned 1278–1279, the last Song emperor."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "宋史·本纪 宋帝赵昺",
+          "en": "History of Song, imperial annals: Zhao Bing"
+        },
+        "entries": []
+      },
+      {
+        "id": "liu_e",
+        "name": {
+          "zh": "刘娥",
+          "en": "Empress Liu E"
+        },
+        "born": 969,
+        "died": 1033,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "真宗皇后，仁宗初年临朝。",
+          "en": "Empress of Zhenzong and regent in Renzong's early reign."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "刘娥相关记述",
+          "en": "Records associated with Empress Liu E"
+        },
+        "entries": [
+          "MX399"
+        ]
+      },
+      {
+        "id": "cao",
+        "name": {
+          "zh": "曹皇后",
+          "en": "Empress Cao"
+        },
+        "born": 1016,
+        "died": 1079,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "仁宗皇后，北宋皇室重要人物。",
+          "en": "Empress of Renzong, an important Northern Song imperial household figure."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "曹皇后相关记述",
+          "en": "Records associated with Empress Cao"
+        },
+        "entries": []
+      },
+      {
+        "id": "gao",
+        "name": {
+          "zh": "高滔滔",
+          "en": "Empress Gao"
+        },
+        "born": 1032,
+        "died": 1093,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "英宗皇后，哲宗初年临朝。",
+          "en": "Empress of Yingzong and regent in Zhezong's early reign."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "高滔滔相关记述",
+          "en": "Records associated with Empress Gao"
+        },
+        "entries": []
+      },
+      {
+        "id": "meng",
+        "name": {
+          "zh": "孟皇后",
+          "en": "Empress Meng"
+        },
+        "born": 1073,
+        "died": 1131,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "哲宗皇后，两宋之际经历皇室变迁。",
+          "en": "Empress of Zhezong whose life spanned the political transition between Northern and Southern Song."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "孟皇后相关记述",
+          "en": "Records associated with Empress Meng"
+        },
+        "entries": []
+      },
+      {
+        "id": "wu",
+        "name": {
+          "zh": "吴皇后",
+          "en": "Empress Wu"
+        },
+        "born": 1115,
+        "died": 1197,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "高宗皇后，南宋皇室重要人物。",
+          "en": "Empress of Gaozong and a prominent Southern Song imperial household figure."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "吴皇后相关记述",
+          "en": "Records associated with Empress Wu"
+        },
+        "entries": []
+      },
+      {
+        "id": "xie",
+        "name": {
+          "zh": "谢道清",
+          "en": "Empress Xie Daoqing"
+        },
+        "born": 1210,
+        "died": 1283,
+        "group": "court",
+        "role": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        },
+        "description": {
+          "zh": "理宗皇后，南宋末年参与朝廷决策。",
+          "en": "Empress of Lizong, involved in the late Southern Song court."
+        },
+        "source": "songshi",
+        "locator": {
+          "zh": "谢道清相关记述",
+          "en": "Records associated with Empress Xie Daoqing"
+        },
+        "entries": []
+      }
+    ],
+    "relations": [
+      {
+        "from": "shen",
+        "to": "bi",
+        "kind": {
+          "zh": "记述其活字",
+          "en": "Recorded movable type"
+        },
+        "source": "mengxi"
+      },
+      {
+        "from": "shen",
+        "to": "yu",
+        "kind": {
+          "zh": "记述建筑技艺",
+          "en": "Recorded building expertise"
+        },
+        "source": "mengxi"
+      },
+      {
+        "from": "shen",
+        "to": "wei_pu",
+        "kind": {
+          "zh": "推举历算人才",
+          "en": "Recommended for calendar work"
+        },
+        "source": "mengxi"
+      },
+      {
+        "from": "shen",
+        "to": "susong",
+        "kind": {
+          "zh": "同代天文与仪器研究",
+          "en": "Contemporary astronomical instrument research"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "susong",
+        "to": "han",
+        "kind": {
+          "zh": "仪象台项目协作",
+          "en": "Collaborated on the clock tower project"
+        },
+        "source": "su"
+      },
+      {
+        "from": "wang",
+        "to": "shen",
+        "kind": {
+          "zh": "熙宁政务同朝",
+          "en": "Xining-era officials of the same court"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "lv_huiqing",
+        "kind": {
+          "zh": "新政协作与后续分歧",
+          "en": "Reform collaboration and later disagreement"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "zeng_bu",
+        "kind": {
+          "zh": "新政同僚",
+          "en": "Reform associates"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "wang_pang",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "shenzong",
+        "kind": {
+          "zh": "变法君臣",
+          "en": "Reforming ruler and minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "sima",
+        "kind": {
+          "zh": "新法论争",
+          "en": "New Policies dispute"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "su_shi",
+        "kind": {
+          "zh": "政见有分歧的文学家",
+          "en": "Writers with differing political views"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang",
+        "to": "zhang_dun",
+        "kind": {
+          "zh": "新法政务承继",
+          "en": "New Policies political continuity"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "shenzong",
+        "to": "zhezong",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhang_dun",
+        "to": "zhezong",
+        "kind": {
+          "zh": "绍圣时期君臣",
+          "en": "Shaosheng ruler and minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zeng_bu",
+        "to": "huizong",
+        "kind": {
+          "zh": "曾任徽宗朝宰辅",
+          "en": "Senior minister under Huizong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "cai_jing",
+        "to": "huizong",
+        "kind": {
+          "zh": "徽宗朝君臣",
+          "en": "Ruler and senior minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "cai_que",
+        "to": "shenzong",
+        "kind": {
+          "zh": "神宗朝宰辅",
+          "en": "Senior minister under Shenzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "deng_wan",
+        "to": "wang",
+        "kind": {
+          "zh": "支持新政",
+          "en": "Supported New Policies"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "li_ding",
+        "to": "su_shi",
+        "kind": {
+          "zh": "乌台诗案审理",
+          "en": "Wutai Poetry Case"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhang_shangying",
+        "to": "huizong",
+        "kind": {
+          "zh": "徽宗朝宰辅",
+          "en": "Chancellor under Huizong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wang_shao",
+        "to": "shenzong",
+        "kind": {
+          "zh": "神宗朝地方政务",
+          "en": "Regional administration under Shenzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "fan",
+        "to": "fu_bi",
+        "kind": {
+          "zh": "庆历政务同僚",
+          "en": "Qingli-era colleagues"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "fan",
+        "to": "han_qi",
+        "kind": {
+          "zh": "庆历政务同僚",
+          "en": "Qingli-era colleagues"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "fan",
+        "to": "du_yan",
+        "kind": {
+          "zh": "庆历政务同僚",
+          "en": "Qingli-era colleagues"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "fan",
+        "to": "fan_chunren",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "fan",
+        "to": "renzong",
+        "kind": {
+          "zh": "庆历新政君臣",
+          "en": "Qingli reform ruler and minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "yan_shu",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗朝宰辅",
+          "en": "Chancellor under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "bao",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗朝任职",
+          "en": "Served under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "lv_yijian",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗朝宰辅",
+          "en": "Chancellor under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "lv_yijian",
+        "to": "lv_gongzhu",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wen_yanbo",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗朝宰辅",
+          "en": "Chancellor under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "kou_zhun",
+        "to": "zhenzong",
+        "kind": {
+          "zh": "澶渊之盟时期君臣",
+          "en": "Ruler and minister during the Chanyuan settlement"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "sima",
+        "to": "lv_gongzhu",
+        "kind": {
+          "zh": "元祐政务同僚",
+          "en": "Yuanyou colleagues"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "sima",
+        "to": "lv_dafang",
+        "kind": {
+          "zh": "元祐政务联系",
+          "en": "Yuanyou political association"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "sima",
+        "to": "liu_an",
+        "kind": {
+          "zh": "学术师友",
+          "en": "Scholarly mentorship"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "sima",
+        "to": "gao",
+        "kind": {
+          "zh": "元祐临朝与政务",
+          "en": "Yuanyou regency and ministerial government"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "liu_zhi",
+        "to": "zhezong",
+        "kind": {
+          "zh": "元祐朝任职",
+          "en": "Official in the Yuanyou era"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "cheng_hao",
+        "to": "cheng_yi",
+        "kind": {
+          "zh": "兄弟",
+          "en": "Brothers"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhou_dunyi",
+        "to": "cheng_hao",
+        "kind": {
+          "zh": "道学师承传统",
+          "en": "Traditional philosophical teacher-student connection"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhou_dunyi",
+        "to": "cheng_yi",
+        "kind": {
+          "zh": "道学师承传统",
+          "en": "Traditional philosophical teacher-student connection"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "cheng_yi",
+        "to": "yang_shi",
+        "kind": {
+          "zh": "师承",
+          "en": "Teacher and student"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhu_xi",
+        "to": "zhang_shi",
+        "kind": {
+          "zh": "讲学交游",
+          "en": "Scholarly exchange"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhu_xi",
+        "to": "lv_zuqian",
+        "kind": {
+          "zh": "学术合作",
+          "en": "Scholarly cooperation"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhu_xi",
+        "to": "lu_jiu",
+        "kind": {
+          "zh": "思想交流与分歧",
+          "en": "Philosophical exchange and disagreement"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "hu_yuan",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗时教育任职",
+          "en": "Education office under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "sun_fu",
+        "to": "shi_jie",
+        "kind": {
+          "zh": "经学传承",
+          "en": "Classical scholarship and teaching"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ouyang",
+        "to": "su_shi",
+        "kind": {
+          "zh": "科举选拔与文学交游",
+          "en": "Examination selection and literary association"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ouyang",
+        "to": "su_zhe",
+        "kind": {
+          "zh": "科举选拔",
+          "en": "Examination selection"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ouyang",
+        "to": "zeng_gong",
+        "kind": {
+          "zh": "科举选拔",
+          "en": "Examination selection"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ouyang",
+        "to": "su_xun",
+        "kind": {
+          "zh": "举荐与文学交往",
+          "en": "Literary patronage and association"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ouyang",
+        "to": "mei",
+        "kind": {
+          "zh": "诗文交游",
+          "en": "Poetic exchange"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_xun",
+        "to": "su_shi",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_xun",
+        "to": "su_zhe",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "su_zhe",
+        "kind": {
+          "zh": "兄弟",
+          "en": "Brothers"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "huang_tj",
+        "kind": {
+          "zh": "诗文交游",
+          "en": "Literary friendship"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "qin_guan",
+        "kind": {
+          "zh": "苏门交游",
+          "en": "Su literary circle"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "chao_bz",
+        "kind": {
+          "zh": "苏门交游",
+          "en": "Su literary circle"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "zhang_lei",
+        "kind": {
+          "zh": "苏门交游",
+          "en": "Su literary circle"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "su_shi",
+        "to": "wen_tong",
+        "kind": {
+          "zh": "亲友和书画交游",
+          "en": "Kin, friendship and artistic exchange"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "huang_tj",
+        "to": "chen_sd",
+        "kind": {
+          "zh": "诗文交游",
+          "en": "Poetic association"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "mi_fu",
+        "to": "mi_youren",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "metmi"
+      },
+      {
+        "from": "mi_fu",
+        "to": "su_shi",
+        "kind": {
+          "zh": "书画交游",
+          "en": "Calligraphic and artistic exchange"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "li_gonglin",
+        "to": "su_shi",
+        "kind": {
+          "zh": "士人艺术交游",
+          "en": "Literati artistic exchange"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "shen",
+        "to": "li_cheng",
+        "kind": {
+          "zh": "评论其画法",
+          "en": "Critiqued his painting"
+        },
+        "source": "mengxi"
+      },
+      {
+        "from": "shenzong",
+        "to": "guo_xi",
+        "kind": {
+          "zh": "宫廷绘画",
+          "en": "Court painting"
+        },
+        "source": "painting"
+      },
+      {
+        "from": "li_qz",
+        "to": "zhao_mc",
+        "kind": {
+          "zh": "夫妻与金石研究",
+          "en": "Marriage and epigraphic study"
+        },
+        "source": "epigraph"
+      },
+      {
+        "from": "yang_ye",
+        "to": "yang_yz",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhong_sh",
+        "to": "zhong_sd",
+        "kind": {
+          "zh": "祖孙",
+          "en": "Grandfather and grandson"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "di_qing",
+        "to": "renzong",
+        "kind": {
+          "zh": "仁宗朝任职",
+          "en": "Served under Renzong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "cao_bin",
+        "to": "taizu",
+        "kind": {
+          "zh": "宋初君臣",
+          "en": "Early Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "pan_mei",
+        "to": "taizu",
+        "kind": {
+          "zh": "宋初君臣",
+          "en": "Early Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "li_jixun",
+        "to": "taizu",
+        "kind": {
+          "zh": "宋初君臣",
+          "en": "Early Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "li_ji",
+        "to": "gaozong",
+        "kind": {
+          "zh": "南宋初君臣",
+          "en": "Early Southern Song ruler and minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zong_ze",
+        "to": "gaozong",
+        "kind": {
+          "zh": "两宋之际君臣",
+          "en": "Ruler and official at the transition"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "yue_fei",
+        "to": "gaozong",
+        "kind": {
+          "zh": "南宋初君臣",
+          "en": "Early Southern Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "han_shz",
+        "to": "gaozong",
+        "kind": {
+          "zh": "南宋初君臣",
+          "en": "Early Southern Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "liu_guangshi",
+        "to": "gaozong",
+        "kind": {
+          "zh": "南宋初君臣",
+          "en": "Early Southern Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhang_jun",
+        "to": "gaozong",
+        "kind": {
+          "zh": "南宋初君臣",
+          "en": "Early Southern Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhang_jun2",
+        "to": "zhang_shi",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "yu_yunwen",
+        "to": "xiaozong",
+        "kind": {
+          "zh": "孝宗朝宰辅",
+          "en": "Senior minister under Xiaozong"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "wen_tx",
+        "to": "bing",
+        "kind": {
+          "zh": "宋末大臣与末帝",
+          "en": "Late Song minister and last emperor"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "lu_xiufu",
+        "to": "bing",
+        "kind": {
+          "zh": "宋末君臣",
+          "en": "Late Song ruler and minister"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhang_shijie",
+        "to": "bing",
+        "kind": {
+          "zh": "宋末君臣",
+          "en": "Late Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "li_tingzhi",
+        "to": "gongdi",
+        "kind": {
+          "zh": "南宋末年君臣",
+          "en": "Late Southern Song ruler and official"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "taizu",
+        "to": "taizong",
+        "kind": {
+          "zh": "兄弟与帝位承继",
+          "en": "Brothers and imperial succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "taizong",
+        "to": "zhenzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhenzong",
+        "to": "renzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "renzong",
+        "to": "yingzong",
+        "kind": {
+          "zh": "嗣子与帝位承继",
+          "en": "Adoptive heir and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "yingzong",
+        "to": "shenzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhezong",
+        "to": "huizong",
+        "kind": {
+          "zh": "兄弟与帝位承继",
+          "en": "Brothers and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "huizong",
+        "to": "qinzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "huizong",
+        "to": "gaozong",
+        "kind": {
+          "zh": "父子",
+          "en": "Father and son"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "gaozong",
+        "to": "xiaozong",
+        "kind": {
+          "zh": "嗣子与帝位承继",
+          "en": "Adoptive heir and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "xiaozong",
+        "to": "guangzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "guangzong",
+        "to": "ningzong",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "ningzong",
+        "to": "lizong",
+        "kind": {
+          "zh": "帝位承继",
+          "en": "Imperial succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "lizong",
+        "to": "duzong",
+        "kind": {
+          "zh": "帝位承继",
+          "en": "Imperial succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "duzong",
+        "to": "gongdi",
+        "kind": {
+          "zh": "父子与帝位承继",
+          "en": "Father, son and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "gongdi",
+        "to": "duanzong",
+        "kind": {
+          "zh": "兄弟与帝位承继",
+          "en": "Brothers and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "duanzong",
+        "to": "bing",
+        "kind": {
+          "zh": "兄弟与帝位承继",
+          "en": "Brothers and succession"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhenzong",
+        "to": "liu_e",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "liu_e",
+        "to": "renzong",
+        "kind": {
+          "zh": "临朝皇太后",
+          "en": "Regent empress dowager"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "renzong",
+        "to": "cao",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "yingzong",
+        "to": "gao",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "gao",
+        "to": "zhezong",
+        "kind": {
+          "zh": "临朝太皇太后",
+          "en": "Regent grand empress dowager"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "zhezong",
+        "to": "meng",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "gaozong",
+        "to": "wu",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      },
+      {
+        "from": "lizong",
+        "to": "xie",
+        "kind": {
+          "zh": "帝后",
+          "en": "Emperor and empress"
+        },
+        "source": "songshi"
+      }
+    ],
+    "groups": [
+      {
+        "id": "science",
+        "name": {
+          "zh": "科技百工",
+          "en": "Science and crafts"
+        }
+      },
+      {
+        "id": "reform",
+        "name": {
+          "zh": "变法与治国",
+          "en": "Reform and government"
+        }
+      },
+      {
+        "id": "debate",
+        "name": {
+          "zh": "经史与政论",
+          "en": "Historical and political debate"
+        }
+      },
+      {
+        "id": "literature",
+        "name": {
+          "zh": "文坛诗画",
+          "en": "Literature and arts"
+        }
+      },
+      {
+        "id": "public",
+        "name": {
+          "zh": "地方与边政",
+          "en": "Regional and public affairs"
+        }
+      },
+      {
+        "id": "court",
+        "name": {
+          "zh": "帝王后妃",
+          "en": "Imperial household"
+        }
+      }
+    ],
+    "note": {
+      "zh": "人物按主要事迹归类，并非固定政治阵营；生卒未详者留空。边表示文字所列关系，不推断其余关系；原典链接仅为姓名或别号文字命中。",
+      "en": "People are grouped by activity, not assigned fixed political factions. Uncertain life dates are omitted. Edges denote the stated relationships, not inferred links; essay links are literal name or alias matches."
+    },
+    "sources": [
+      {
+        "id": "epigraph",
+        "title": {
+          "zh": "李清照《金石录后序》",
+          "en": "Li Qingzhao’s Afterword to Record of Metal and Stone"
+        },
+        "url": "https://zh.wikisource.org/wiki/金石錄後序_(李清照)"
+      },
+      {
+        "id": "forensics",
+        "title": {
+          "zh": "洗冤集录",
+          "en": "Collected Cases of Injustice Rectified"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E6%B4%97%E5%86%A4%E9%9B%86%E9%8C%84"
+      },
+      {
+        "id": "herbal",
+        "title": {
+          "zh": "证类本草：序",
+          "en": "Classified Materia Medica: prefaces"
+        },
+        "url": "https://zh.wikisource.org/wiki/證類本草/1"
+      },
+      {
+        "id": "math",
+        "title": {
+          "zh": "清华大学图书馆：数书九章善本",
+          "en": "Tsinghua University Library: Mathematical Treatise in Nine Chapters rare edition"
+        },
+        "url": "https://lib.tsinghua.edu.cn/info/1056/8041.htm"
+      },
+      {
+        "id": "mengxi",
+        "title": {
+          "zh": "梦溪笔谈",
+          "en": "Dream Pool Essays"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+      },
+      {
+        "id": "met",
+        "title": {
+          "zh": "大都会艺术博物馆：中国艺术人物与作品",
+          "en": "Metropolitan Museum of Art: Chinese artists and works"
+        },
+        "url": "https://www.metmuseum.org/art/collection"
+      },
+      {
+        "id": "metma",
+        "title": {
+          "zh": "大都会艺术博物馆：马远月下赏梅",
+          "en": "Met: Viewing plum blossoms by moonlight by Ma Yuan"
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/44638"
+      },
+      {
+        "id": "metmi",
+        "title": {
+          "zh": "大都会艺术博物馆：米友仁云山图",
+          "en": "Met: Cloudy Mountains by Mi Youren"
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/40007"
+      },
+      {
+        "id": "metxia",
+        "title": {
+          "zh": "大都会艺术博物馆：南宋画院作品资料",
+          "en": "Met: Southern Song Painting Academy context"
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/40091"
+      },
+      {
+        "id": "painting",
+        "title": {
+          "zh": "宣和画谱",
+          "en": "Xuanhe Painting Catalogue"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%A3%E5%92%8C%E7%95%AB%E8%AD%9C"
+      },
+      {
+        "id": "qinlife",
+        "title": {
+          "zh": "中国社会科学院学者朱一文：秦九韶生平及数学成就",
+          "en": "CASS scholar Zhu Yiwen: Qin Jiushao’s life and mathematics"
+        },
+        "url": "https://www.cssn.cn/skgz/bwyc/202401/t20240125_5730602.shtml"
+      },
+      {
+        "id": "river",
+        "title": {
+          "zh": "故宫博物院：张择端清明上河图卷",
+          "en": "Palace Museum: Zhang Zeduan, Along the River During the Qingming Festival"
+        },
+        "url": "https://www.dpm.org.cn/collection/paint/228226.html"
+      },
+      {
+        "id": "songshi",
+        "title": {
+          "zh": "宋史（元代官修，点校本目录）",
+          "en": "History of Song (Yuan official history, indexed text)"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29"
+      },
+      {
+        "id": "su",
+        "title": {
+          "zh": "四库全书总目提要卷106：新仪象法要",
+          "en": "Siku catalog, vol. 106: New Design for an Armillary and Celestial Globe"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE%E6%8F%90%E8%A6%81/%E5%8D%B7106"
+      },
+      {
+        "id": "yings",
+        "title": {
+          "zh": "营造法式",
+          "en": "Building Standards"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F"
+      },
+      {
+        "id": "yishu",
+        "title": {
+          "zh": "宋人文集与史传（宋史列传目录）",
+          "en": "Song collected writings and biographies (History of Song index)"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29"
+      },
+      {
+        "id": "zizhi",
+        "title": {
+          "zh": "资治通鉴",
+          "en": "Comprehensive Mirror for Aid in Government"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91"
+      }
+    ]
+  },
+  "timeline_data": {
+    "start": 960,
+    "end": 1279,
+    "tracks": [
+      {
+        "id": "song",
+        "name": {
+          "zh": "大宋文明",
+          "en": "Song civilisation"
+        }
+      },
+      {
+        "id": "world",
+        "name": {
+          "zh": "同期世界",
+          "en": "Contemporary world"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "t01",
+        "year": 960,
+        "track": "song",
+        "title": {
+          "zh": "宋朝建立",
+          "en": "Song founded"
+        },
+        "description": {
+          "zh": "赵匡胤建宋，定都开封。",
+          "en": "Zhao Kuangyin founded the Song with its capital at Kaifeng."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t02",
+        "year": 978,
+        "track": "song",
+        "title": {
+          "zh": "吴越纳土",
+          "en": "Wuyue incorporated"
+        },
+        "description": {
+          "zh": "吴越钱氏归宋，东南政治版图发生变化。",
+          "en": "The Qian rulers of Wuyue submitted to Song authority, changing the southeast's political map."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t03",
+        "year": 979,
+        "track": "song",
+        "title": {
+          "zh": "北汉归宋",
+          "en": "Northern Han incorporated"
+        },
+        "description": {
+          "zh": "北宋结束北汉政权，扩大北方统治区域。",
+          "en": "The Song ended the Northern Han regime, extending its authority in the north."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t32",
+        "year": 1000,
+        "track": "world",
+        "title": {
+          "zh": "比鲁尼《古代民族年代学》",
+          "en": "Al-Biruni’s Chronology of the Ancient Nations"
+        },
+        "description": {
+          "zh": "比鲁尼用阿拉伯文撰写各民族纪年研究，为不同历法与文化提供比较视角。",
+          "en": "Al-Biruni wrote an Arabic study of chronology across societies, enabling comparison of different calendars and cultures."
+        },
+        "source": "biruni"
+      },
+      {
+        "id": "t04",
+        "year": 1005,
+        "track": "song",
+        "title": {
+          "zh": "澶渊之盟",
+          "en": "Chanyuan settlement"
+        },
+        "description": {
+          "zh": "宋辽达成和议，后续长期往来有了制度框架。",
+          "en": "Song and Liao agreed a settlement that structured subsequent relations."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t05",
+        "year": 1023,
+        "track": "song",
+        "title": {
+          "zh": "官办交子务",
+          "en": "Official jiaozi administration"
+        },
+        "description": {
+          "zh": "益州地区纸币由官府管理，形成具有代表性的纸币制度。",
+          "en": "The state took charge of paper currency in the Yizhou area, creating a notable jiaozi system."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t33",
+        "year": 1025,
+        "track": "world",
+        "title": {
+          "zh": "伊本·西那《医典》",
+          "en": "Ibn Sina’s Canon of Medicine"
+        },
+        "description": {
+          "zh": "伊本·西那完成医学体系著作，后来在伊斯兰世界与欧洲医学教育中影响深远。",
+          "en": "Ibn Sina completed a systematic medical treatise that later influenced medical education in the Islamic world and Europe."
+        },
+        "source": "avicenna"
+      },
+      {
+        "id": "t06",
+        "year": 1043,
+        "track": "song",
+        "title": {
+          "zh": "庆历新政",
+          "en": "Qingli reforms"
+        },
+        "description": {
+          "zh": "范仲淹等推动吏治、教育与行政改革。",
+          "en": "Fan Zhongyan and colleagues advanced administrative and educational reforms."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t07",
+        "year": 1044,
+        "track": "song",
+        "title": {
+          "zh": "《武经总要》成书",
+          "en": "Military compendium completed"
+        },
+        "description": {
+          "zh": "北宋官修技术与制度典籍成书，见证官方知识整理。",
+          "en": "A Northern Song state compendium of technical and institutional knowledge was completed."
+        },
+        "source": "wujing"
+      },
+      {
+        "id": "t08",
+        "year": 1045,
+        "track": "song",
+        "title": {
+          "zh": "庆历年间活字",
+          "en": "Movable type in the Qingli era"
+        },
+        "description": {
+          "zh": "沈括追记庆历年间毕昇发明泥活字；此点仅标示该段时期。",
+          "en": "Shen records Bi Sheng's clay movable type in the Qingli era; this point represents that period, not an exact invention year."
+        },
+        "source": "mengxi"
+      },
+      {
+        "id": "t22",
+        "year": 1066,
+        "track": "world",
+        "title": {
+          "zh": "诺曼王朝时期英格兰",
+          "en": "Norman England"
+        },
+        "description": {
+          "zh": "英格兰王权更迭，后续土地与税收调查促成重要史料保存。",
+          "en": "A change of English kingship led to major administrative surveys preserved in historical records."
+        },
+        "source": "norman"
+      },
+      {
+        "id": "t09",
+        "year": 1069,
+        "track": "song",
+        "title": {
+          "zh": "熙宁变法",
+          "en": "Xining reforms"
+        },
+        "description": {
+          "zh": "王安石等推动财政、教育和行政等改革。",
+          "en": "Wang Anshi and colleagues advanced fiscal, educational and administrative reforms."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t10",
+        "year": 1084,
+        "track": "song",
+        "title": {
+          "zh": "《资治通鉴》奏进",
+          "en": "Comprehensive Mirror presented"
+        },
+        "description": {
+          "zh": "司马光主持编纂的长篇编年史完成。",
+          "en": "The extensive chronological history led by Sima Guang was completed."
+        },
+        "source": "zizhi"
+      },
+      {
+        "id": "t23",
+        "year": 1086,
+        "track": "world",
+        "title": {
+          "zh": "《末日审判书》",
+          "en": "Domesday Book"
+        },
+        "description": {
+          "zh": "英格兰实施土地与财产调查，留下中世纪行政档案。",
+          "en": "England surveyed land and property, leaving extensive medieval administrative documentation."
+        },
+        "source": "norman"
+      },
+      {
+        "id": "t11",
+        "year": 1088,
+        "track": "song",
+        "title": {
+          "zh": "梦溪笔谈写作时期",
+          "en": "Era of the Dream Pool Essays"
+        },
+        "description": {
+          "zh": "沈括元祐时期晚年著述，以此年份示意写作区间而非确切成书日。",
+          "en": "Shen wrote in retirement during Yuanyou; this date represents a period rather than a precise publication day."
+        },
+        "source": "mengxi"
+      },
+      {
+        "id": "t24",
+        "year": 1088,
+        "track": "world",
+        "title": {
+          "zh": "博洛尼亚大学传统创立年",
+          "en": "Conventional founding date of Bologna University"
+        },
+        "description": {
+          "zh": "博洛尼亚学术团体的传统创立年份，用于东亚与欧洲教育史对照。",
+          "en": "The university's conventional foundation year provides a comparison of Asian and European educational history."
+        },
+        "source": "bologna"
+      },
+      {
+        "id": "t12",
+        "year": 1092,
+        "track": "song",
+        "title": {
+          "zh": "苏颂仪象台工程时期",
+          "en": "Su Song's astronomical tower"
+        },
+        "description": {
+          "zh": "元祐时期兴建仪象台，在北宋机械计时与天文仪器史中重要。",
+          "en": "The Yuanyou-era instrument tower marks a significant moment in Song astronomy and mechanical timekeeping."
+        },
+        "source": "su"
+      },
+      {
+        "id": "t13",
+        "year": 1103,
+        "track": "song",
+        "title": {
+          "zh": "《营造法式》颁行",
+          "en": "Building Standards issued"
+        },
+        "description": {
+          "zh": "李诫编订的国家建筑规范刊行。",
+          "en": "The state building standards compiled by Li Jie were issued."
+        },
+        "source": "yings"
+      },
+      {
+        "id": "t25",
+        "year": 1120,
+        "track": "world",
+        "title": {
+          "zh": "吴哥寺建筑时期",
+          "en": "Angkor Wat construction era"
+        },
+        "description": {
+          "zh": "吴哥时期的高棉建筑显示大型宗教空间与水利文明，此年为12世纪阶段示意。",
+          "en": "Khmer architecture at Angkor reflects monumental sacred spaces and hydraulic civilisation; the date marks a general twelfth-century period."
+        },
+        "source": "angkor"
+      },
+      {
+        "id": "t14",
+        "year": 1127,
+        "track": "song",
+        "title": {
+          "zh": "南宋建立",
+          "en": "Southern Song established"
+        },
+        "description": {
+          "zh": "赵构即位，宋朝政治中心逐渐南移。",
+          "en": "Zhao Gou acceded and the Song political centre moved south."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t15",
+        "year": 1138,
+        "track": "song",
+        "title": {
+          "zh": "临安确立都城地位",
+          "en": "Lin'an as capital"
+        },
+        "description": {
+          "zh": "杭州成为南宋政务核心，城市格局随之发展。",
+          "en": "Hangzhou became the core of Southern Song government, shaping the city's development."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t16",
+        "year": 1147,
+        "track": "song",
+        "title": {
+          "zh": "《东京梦华录》序",
+          "en": "Preface to Dreams of Splendor"
+        },
+        "description": {
+          "zh": "孟元老以追忆方式记录北宋末年汴京生活。",
+          "en": "Meng Yuanlao recalled urban life in late Northern Song Kaifeng."
+        },
+        "source": "tokyo"
+      },
+      {
+        "id": "t26",
+        "year": 1150,
+        "track": "world",
+        "title": {
+          "zh": "沙特尔大教堂西立面时期",
+          "en": "Chartres west façade era"
+        },
+        "description": {
+          "zh": "12世纪中叶雕塑与建筑构成哥特艺术发展节点。",
+          "en": "The mid-twelfth-century façade and sculpture mark a stage of Gothic art."
+        },
+        "source": "chartres"
+      },
+      {
+        "id": "t17",
+        "year": 1162,
+        "track": "song",
+        "title": {
+          "zh": "孝宗即位",
+          "en": "Xiaozong accedes"
+        },
+        "description": {
+          "zh": "高宗禅位，孝宗承继。",
+          "en": "Gaozong abdicated and Xiaozong succeeded."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t18",
+        "year": 1194,
+        "track": "song",
+        "title": {
+          "zh": "宁宗即位",
+          "en": "Ningzong accedes"
+        },
+        "description": {
+          "zh": "光宗后宁宗即位，南宋文教仍持续发展。",
+          "en": "Ningzong succeeded Guangzong in an era of continuing cultural development."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t27",
+        "year": 1200,
+        "track": "world",
+        "title": {
+          "zh": "卡霍基亚都市文化时期",
+          "en": "Cahokia urban culture era"
+        },
+        "description": {
+          "zh": "北美卡霍基亚古城遗址见证密西西比文化的大型聚落；日期用于世纪层级对照。",
+          "en": "The Cahokia site witnesses large Mississippian settlements; the year is a century-scale reference point."
+        },
+        "source": "mounds"
+      },
+      {
+        "id": "t28",
+        "year": 1215,
+        "track": "world",
+        "title": {
+          "zh": "英格兰大宪章",
+          "en": "Magna Carta"
+        },
+        "description": {
+          "zh": "约翰王与贵族在政治争议中达成宪章，成为法律史重要文献。",
+          "en": "King John and barons agreed a charter amid political conflict, an important legal-history document."
+        },
+        "source": "magna"
+      },
+      {
+        "id": "t29",
+        "year": 1220,
+        "track": "world",
+        "title": {
+          "zh": "哈剌和林历史起点",
+          "en": "Karakorum historical foundation"
+        },
+        "description": {
+          "zh": "鄂尔浑河谷出现蒙古帝国首都相关历史节点，后续形成重要城市。",
+          "en": "A landmark in the history of the Mongol capital in the Orkhon Valley, later an important city."
+        },
+        "source": "mongol"
+      },
+      {
+        "id": "t30",
+        "year": 1240,
+        "track": "world",
+        "title": {
+          "zh": "高丽大藏经木版雕刻时期",
+          "en": "Tripitaka Koreana carving era"
+        },
+        "description": {
+          "zh": "高丽雕刻大藏经木版，约1237至1248年的大型出版文化工程。",
+          "en": "Korea carved the Tripitaka woodblocks in a major publishing undertaking, approximately 1237–1248."
+        },
+        "source": "ipa"
+      },
+      {
+        "id": "t19",
+        "year": 1247,
+        "track": "song",
+        "title": {
+          "zh": "《数书九章》《洗冤集录》",
+          "en": "Mathematics and forensic treatises"
+        },
+        "description": {
+          "zh": "秦九韶与宋慈两部著作同年成书，分别深化数学与司法检验知识。",
+          "en": "Qin Jiushao and Song Ci completed treatises in the same year, advancing mathematical and judicial knowledge."
+        },
+        "source": "math",
+        "additionalSources": [
+          "forensics"
+        ]
+      },
+      {
+        "id": "t31",
+        "year": 1250,
+        "track": "world",
+        "title": {
+          "zh": "泉州的国际商贸时代",
+          "en": "Quanzhou's international trading era"
+        },
+        "description": {
+          "zh": "泉州连接亚欧海上贸易网络；此点表达跨文化联系，不指定某一航次。",
+          "en": "Quanzhou linked Eurasian maritime networks; this marker represents exchange, not a specific voyage."
+        },
+        "source": "quanzhou"
+      },
+      {
+        "id": "t20",
+        "year": 1276,
+        "track": "song",
+        "title": {
+          "zh": "临安政局转折",
+          "en": "Transition at Lin'an"
+        },
+        "description": {
+          "zh": "元朝接管临安，南宋朝廷继续在南方辗转。",
+          "en": "Yuan authority took over Lin'an as the remaining Southern Song court moved south."
+        },
+        "source": "songshi"
+      },
+      {
+        "id": "t21",
+        "year": 1279,
+        "track": "song",
+        "title": {
+          "zh": "宋朝结束",
+          "en": "Song dynasty ends"
+        },
+        "description": {
+          "zh": "南宋末帝赵昺去世，宋代政治历史结束。",
+          "en": "The last Southern Song emperor Zhao Bing died, ending the dynasty."
+        },
+        "source": "songshi"
+      }
+    ],
+    "note": {
+      "zh": "部分事件为时期代表点，点位非精确日；双轨并列仅供同期比较，不表示直接因果或技术传播。",
+      "en": "Some markers represent periods rather than exact dates. Parallel tracks enable contemporaneous comparison, not assumed causation or transmission."
+    },
+    "sources": [
+      {
+        "id": "angkor",
+        "title": {
+          "zh": "联合国教科文组织：吴哥",
+          "en": "UNESCO: Angkor"
+        },
+        "url": "https://whc.unesco.org/en/list/668"
+      },
+      {
+        "id": "avicenna",
+        "title": {
+          "zh": "牛津大学博德利图书馆：《医典》馆藏说明",
+          "en": "Bodleian Libraries: the Canon of Medicine manuscript context"
+        },
+        "url": "https://visit.bodleian.ox.ac.uk/sites/default/files/bodwhatson/documents/media/mim-canon-medicine.pdf"
+      },
+      {
+        "id": "biruni",
+        "title": {
+          "zh": "伦敦大学学院：比鲁尼《古代民族年代学》",
+          "en": "UCL: Al-Biruni’s Chronology of the Ancient Nations"
+        },
+        "url": "https://www.ucl.ac.uk/arts-humanities/hebrew-jewish/hjs-research/research-projects-hjs/calendars-late-antiquity-and-middle-ages-standardization-and-fixation/al-birunis-chronology-ancient-nations"
+      },
+      {
+        "id": "bologna",
+        "title": {
+          "zh": "博洛尼亚大学校史",
+          "en": "University of Bologna: institutional history"
+        },
+        "url": "https://www.unibo.it/en/university/who-we-are/our-history/nine-centuries-of-history"
+      },
+      {
+        "id": "chartres",
+        "title": {
+          "zh": "联合国教科文组织：沙特尔大教堂",
+          "en": "UNESCO: Chartres Cathedral"
+        },
+        "url": "https://whc.unesco.org/en/list/81"
+      },
+      {
+        "id": "forensics",
+        "title": {
+          "zh": "洗冤集录",
+          "en": "Collected Cases of Injustice Rectified"
+        },
+        "url": "https://zh.wikisource.org/wiki/洗冤集錄"
+      },
+      {
+        "id": "ipa",
+        "title": {
+          "zh": "联合国教科文组织：特里帕塔卡大藏经木板",
+          "en": "UNESCO: Tripitaka Koreana woodblocks"
+        },
+        "url": "https://whc.unesco.org/en/list/737"
+      },
+      {
+        "id": "magna",
+        "title": {
+          "zh": "英国图书馆：1215年大宪章原件",
+          "en": "British Library: original 1215 Magna Carta"
+        },
+        "url": "https://searcharchives.bl.uk/catalog/040-001102110"
+      },
+      {
+        "id": "math",
+        "title": {
+          "zh": "清华大学图书馆：数书九章善本",
+          "en": "Tsinghua University Library: Mathematical Treatise in Nine Chapters rare edition"
+        },
+        "url": "https://lib.tsinghua.edu.cn/info/1056/8041.htm"
+      },
+      {
+        "id": "mengxi",
+        "title": {
+          "zh": "梦溪笔谈",
+          "en": "Dream Pool Essays"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+      },
+      {
+        "id": "mongol",
+        "title": {
+          "zh": "联合国教科文组织：鄂尔浑河谷文化景观",
+          "en": "UNESCO: Orkhon Valley Cultural Landscape"
+        },
+        "url": "https://whc.unesco.org/en/list/1081"
+      },
+      {
+        "id": "mounds",
+        "title": {
+          "zh": "联合国教科文组织：卡霍基亚遗址",
+          "en": "UNESCO: Cahokia Mounds State Historic Site"
+        },
+        "url": "https://whc.unesco.org/en/list/198"
+      },
+      {
+        "id": "norman",
+        "title": {
+          "zh": "英国国家档案馆：末日审判书",
+          "en": "UK National Archives: Domesday Book"
+        },
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday/"
+      },
+      {
+        "id": "quanzhou",
+        "title": {
+          "zh": "联合国教科文组织：泉州宋元世界海洋商贸中心",
+          "en": "UNESCO: Quanzhou, Emporium of the World in Song–Yuan China"
+        },
+        "url": "https://whc.unesco.org/en/list/1561"
+      },
+      {
+        "id": "songshi",
+        "title": {
+          "zh": "宋史（元代官修，点校本目录）",
+          "en": "History of Song (Yuan official history, indexed text)"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29"
+      },
+      {
+        "id": "su",
+        "title": {
+          "zh": "四库全书总目提要卷106：新仪象法要",
+          "en": "Siku catalog, vol. 106: New Design for an Armillary and Celestial Globe"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE%E6%8F%90%E8%A6%81/%E5%8D%B7106"
+      },
+      {
+        "id": "tokyo",
+        "title": {
+          "zh": "东京梦华录",
+          "en": "Dreams of Splendor of the Eastern Capital"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84"
+      },
+      {
+        "id": "wujing",
+        "title": {
+          "zh": "武经总要",
+          "en": "Collection of the Most Important Military Classics"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E7%B6%93%E7%B8%BD%E8%A6%81"
+      },
+      {
+        "id": "yings",
+        "title": {
+          "zh": "营造法式",
+          "en": "Building Standards"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F"
+      },
+      {
+        "id": "zizhi",
+        "title": {
+          "zh": "资治通鉴",
+          "en": "Comprehensive Mirror for Aid in Government"
+        },
+        "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91"
+      }
+    ]
+  }
+}

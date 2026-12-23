@@ -1,0 +1,43 @@
+import path from "node:path";
+
+// Author-facing modules have one stable source. The static publication also
+// exposes the original flat URLs for existing clients and Node test imports.
+export const layout = Object.freeze({
+  "journey.js": "journey/journey.js",
+  "journey-core.mjs": "journey/journey-core.mjs",
+  "campaign-core.mjs": "journey/campaign-core.mjs",
+  "campaign-labs.mjs": "journey/campaign-labs.mjs",
+  "experience.js": "panorama/experience.js",
+  "panorama.js": "panorama/panorama.js",
+  "lab-engine.js": "labs/lab-engine.js",
+  "labs-v4.js": "labs/labs-v4.js",
+  "labs-v4-physics.js": "labs/labs-v4-physics.js",
+  "labs-v4-canvas.js": "labs/labs-v4-canvas.js",
+  "labs-v4-audio.js": "labs/labs-v4-audio.js",
+  "share-card.mjs": "share/share-card.mjs",
+  "journey.css": "styles/journey.css",
+  "experience.css": "styles/experience.css",
+  "panorama.css": "styles/panorama.css",
+  "labs-v4.css": "styles/labs-v4.css",
+  "song-v4.css": "styles/song-v4.css",
+});
+const reverse = Object.fromEntries(
+  Object.entries(layout).map(([file, source]) => [source, file]),
+);
+export function toCanonical(file, body) {
+  const base = path.posix.dirname(layout[file]);
+  return body.replace(/(['"])(\.\/[^'"\r\n]+)\1/g, (full, q, spec) => {
+    const target = layout[spec.slice(2)];
+    if (!target) return full;
+    let relative = path.posix.relative(base, target);
+    if (!relative.startsWith(".")) relative = "./" + relative;
+    return q + relative + q;
+  });
+}
+export function toCompatibility(file, body) {
+  const base = path.posix.dirname(layout[file]);
+  return body.replace(/(['"])(\.{1,2}\/[^'"\r\n]+)\1/g, (full, q, spec) => {
+    const target = reverse[path.posix.normalize(path.posix.join(base, spec))];
+    return target ? q + "./" + target + q : full;
+  });
+}

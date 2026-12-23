@@ -1,21 +1,35 @@
+<div align="center">
+
+<img src="docs/assets/journey-seal.svg" width="84" height="84" alt="梦溪万象印章">
+
 # 梦溪万象 · DreamPool OS
 
 **一部奇书，万象大宋。**
 
-[展开长卷 →](https://gitxuexue.github.io/mengxi-os/) · [English](README.md)
+[**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [English](README.md)
 
-从主页选择「学习」或「观赏」。沿着沈括《梦溪笔谈》的八卷主线，在故事、调查、回忆、实作中求知；也可以展开宋韵长卷，自在欣赏画卷、浏览人物与器物，随时返回主页、从原进度继续学习。
+[![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
+[![正式发行](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
+[![MIT 许可](https://img.shields.io/badge/License-MIT-3b6e7c.svg)](LICENSE)
 
-| 内容 | 玩法 |
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：十二时辰圆盘、琴弦共振与凹面镜、宋画国宝细节鉴赏、大宋山河舆图" width="100%"></a>
+
+</div>
+
+## 走进大宋
+
+以沈括《梦溪笔谈》为轴，一条连续的学习之旅，七重自由观赏之境。**全本 619 条**均可阅读白话与英文解说，原典随时展开。学习途中可返回主页，赏宋画、游山河、访名士、读典籍、做实验，再从原进度续学。
+
+| 学习之旅 | 七重万象 |
 |---|---|
-| 全本 619 条 | 白话与英文解说为正文，完整古文原典随时展开 |
-| 八卷 · 66 小节 | 政事、人物、山河、百工、声律、辨证、异闻、格物 |
-| 1,937 次挑战 | 即时回忆、交错复习、章末考核与跨卷会试，答错纠正与补测 |
-| 24 个工坊 | 在唯一主线内完成有明确目标的动手实验 |
-| 观赏浏览 | 四幅宋韵长卷、四件宋画宋瓷馆藏、八大展厅、24专题和全619条自由检索，原地放大赏画 |
-| 知识行囊 | 声望、知识印章、首次答对率、检索掌握度与存档 |
+| 八卷 66 节，1,937 次检索挑战 | 27 件馆藏真迹，放大赏析与细节观察 |
+| 阅读、回忆、交错复习与跨卷会试 | 十二时辰生活志、48 处历史地理点位 |
+| 28 项互动工坊任务 | 133 位历史人物、文明编年轴与八部宋代典籍 |
+| 知识印章、掌握度与本机进度 | 自由工坊及全本 619 条检索 |
 
-[进入大宋求知之旅](https://gitxuexue.github.io/mengxi-os/)
+从纸人应弦到阳燧成像，从毕昇活字到苏颂水钟，借助可操作的工坊，将古代的观察与现代的数学、物理模型连接起来。
+
+[**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/)
 
 ## 本地运行
 
@@ -23,9 +37,10 @@
 git clone https://github.com/gitxuexue/mengxi-os.git
 cd mengxi-os
 python -m http.server 8765 --directory docs
+# http://localhost:8765/
 ```
 
-网页版无需账户、后端或模型密钥，语言与进度保存在本机。
+网页版无需账户、后台服务或模型密钥，语言与学习进度均保存在本机。
 
 ## 命令行、SDK 与 MCP
 
@@ -33,9 +48,35 @@ python -m http.server 8765 --directory docs
 pip install -e '.[mcp]'
 mengxi stats
 mengxi entry MX309 --language zh
-mengxi find "Bi Sheng" --language en
+mengxi find "活字" --language zh
 mengxi lab moon --params '{"day":7.4}'
+mengxi song-museum --language zh --limit 5
+mengxi song-hour 17 --language zh
+mengxi song-atlas qiantang --language zh
+mengxi twelve-qi 2026-12-23 --language zh
+mengxi build-index dreampool.sqlite
 mengxi-mcp
 ```
 
-[数据来源](docs/data/README.md) · [实验模型](docs/models.md)
+Python SDK、命令行与 MCP 服务统一提供原典、双语解说、科学模型和大宋文明数据。MCP 服务通过 stdio 接入，提供 16 个工具、6 项资源（含模板）与 4 个提示词。[正式发行制品](https://github.com/gitxuexue/mengxi-os/releases) · [数据来源](docs/data/README.md) · [科学模型](docs/models.md)。
+
+## 把一抹宋韵带进 GitHub
+
+每日十二气历模型与宋代风物徽章。
+
+[![十二气历](https://gitxuexue.github.io/mengxi-os/badges/today-12qi.svg)](https://gitxuexue.github.io/mengxi-os/)
+
+[![每日宋韵](https://gitxuexue.github.io/mengxi-os/badges/daily-song.svg)](https://gitxuexue.github.io/mengxi-os/)
+
+复制以下任意一行到你的 GitHub 个人主页 README：
+
+```md
+[![十二气历](https://gitxuexue.github.io/mengxi-os/badges/today-12qi.svg)](https://gitxuexue.github.io/mengxi-os/)
+[![每日宋韵](https://gitxuexue.github.io/mengxi-os/badges/daily-song.svg)](https://gitxuexue.github.io/mengxi-os/)
+```
+
+## 开发与验证
+
+构建与测试命令见 [英文 README](README.md#develop-and-test)。
+
+[参与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)

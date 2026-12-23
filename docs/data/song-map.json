@@ -1,0 +1,1480 @@
+{
+  "layers": [
+    {
+      "id": "shen",
+      "name": {
+        "zh": "沈括足迹",
+        "en": "Shen Kuo’s life"
+      },
+      "description": {
+        "zh": "按传记顺序展示生平地点；非实际道路复原。",
+        "en": "Biographical stations in sequence, not reconstructed paths."
+      }
+    },
+    {
+      "id": "industry",
+      "name": {
+        "zh": "科技工艺",
+        "en": "Science and crafts"
+      },
+      "description": {
+        "zh": "水利、陶瓷、冶炼与自然观察。",
+        "en": "Water engineering, ceramics, metallurgy and natural observation."
+      }
+    },
+    {
+      "id": "trade",
+      "name": {
+        "zh": "经济与水陆交通",
+        "en": "Economy and transport"
+      },
+      "description": {
+        "zh": "古代都市、运河与海港区域；不绘精确航线。",
+        "en": "Historic cities, canals and port regions, not precise shipping routes."
+      }
+    },
+    {
+      "id": "essays",
+      "name": {
+        "zh": "梦溪笔谈地名",
+        "en": "Dream Pool Essays places"
+      },
+      "description": {
+        "zh": "正文明确地名的文字命中；不保证每次同名指代一致。",
+        "en": "Explicit text matches; historical names may be ambiguous."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "qiantang",
+      "name": {
+        "zh": "钱塘·杭州",
+        "en": "Qiantang / Hangzhou"
+      },
+      "lat": 30.25,
+      "lon": 120.16,
+      "layers": [
+        "shen",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括家族籍贯，南宋临安都城所在地区；西湖也是长期人工维护的文化景观。",
+        "en": "Shen Kuo's family origin; later the region of Southern Song capital Lin'an and its managed West Lake landscape."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋至南宋",
+        "en": "Northern and Southern Song"
+      },
+      "entries": [
+        "MX105",
+        "MX187",
+        "MX205",
+        "MX211",
+        "MX224",
+        "MX238",
+        "MX296",
+        "MX314",
+        "MX354",
+        "MX366",
+        "MX381",
+        "MX454",
+        "MX471"
+      ]
+    },
+    {
+      "id": "shuyang",
+      "name": {
+        "zh": "沭阳",
+        "en": "Shuyang"
+      },
+      "lat": 34.12,
+      "lon": 118.8,
+      "layers": [
+        "shen"
+      ],
+      "description": {
+        "zh": "沈括早期任主簿的县邑。",
+        "en": "County where Shen served as registrar early in his career."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX073"
+      ]
+    },
+    {
+      "id": "yangzhou",
+      "name": {
+        "zh": "扬州",
+        "en": "Yangzhou"
+      },
+      "lat": 32.39,
+      "lon": 119.41,
+      "layers": [
+        "shen",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "江淮运河节点；沈括还追记唐代扬州旧城与富盛景象。",
+        "en": "A Yangzhou canal hub; Shen recalled the prosperity and old city of Tang Yangzhou."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋及以前",
+        "en": "Northern Song and earlier"
+      },
+      "entries": [
+        "MX186",
+        "MX224",
+        "MX235",
+        "MX372",
+        "MX580",
+        "MX591"
+      ]
+    },
+    {
+      "id": "kaifeng",
+      "name": {
+        "zh": "东京·汴京",
+        "en": "Kaifeng / Eastern Capital"
+      },
+      "lat": 34.8,
+      "lon": 114.31,
+      "layers": [
+        "shen",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "北宋国都，汴河舟运以及司天、翰林等官署聚集。",
+        "en": "Northern Song capital, Bian River traffic and court institutions including astronomical and literary offices."
+      },
+      "source": "tokyo1",
+      "period": {
+        "zh": "960–1127",
+        "en": "960–1127"
+      },
+      "entries": [
+        "MX024",
+        "MX026",
+        "MX036",
+        "MX039",
+        "MX056",
+        "MX070",
+        "MX081",
+        "MX102",
+        "MX135",
+        "MX160",
+        "MX186",
+        "MX191",
+        "MX212",
+        "MX217",
+        "MX219",
+        "MX223",
+        "MX237",
+        "MX272",
+        "MX289",
+        "MX294",
+        "MX320",
+        "MX345",
+        "MX346",
+        "MX356",
+        "MX382",
+        "MX389",
+        "MX397",
+        "MX406",
+        "MX409",
+        "MX463",
+        "MX483",
+        "MX540",
+        "MX578",
+        "MX600",
+        "MX605"
+      ]
+    },
+    {
+      "id": "daming",
+      "name": {
+        "zh": "大名府",
+        "en": "Daming"
+      },
+      "lat": 36.28,
+      "lon": 115.15,
+      "layers": [
+        "shen",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "北宋河北重要行政中心之一；作为沈括河北任事背景区域展示，不指认具体驻地。",
+        "en": "An important Hebei administrative centre; regional context for Shen's Hebei service, not an identified station."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX162",
+        "MX224",
+        "MX307",
+        "MX586"
+      ]
+    },
+    {
+      "id": "xuan",
+      "name": {
+        "zh": "宣州",
+        "en": "Xuanzhou / Xuancheng"
+      },
+      "lat": 30.95,
+      "lon": 118.76,
+      "layers": [
+        "shen",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括曾任宣州知州，江南文化地理的一处生平节点。",
+        "en": "Shen served as governor of Xuanzhou, a biographical station in Jiangnan."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX071",
+        "MX238",
+        "MX453"
+      ]
+    },
+    {
+      "id": "yan",
+      "name": {
+        "zh": "延州",
+        "en": "Yanzhou / Yan'an"
+      },
+      "lat": 36.6,
+      "lon": 109.49,
+      "layers": [
+        "shen",
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括在此地区任职，记述石油及其烟墨。",
+        "en": "Shen served in the area and recorded petroleum and carbon-black ink."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX019",
+        "MX052",
+        "MX053",
+        "MX087",
+        "MX091",
+        "MX192",
+        "MX224",
+        "MX231",
+        "MX362",
+        "MX376",
+        "MX423",
+        "MX424",
+        "MX567"
+      ]
+    },
+    {
+      "id": "jun",
+      "name": {
+        "zh": "筠州",
+        "en": "Junzhou / Gao'an"
+      },
+      "lat": 28.42,
+      "lon": 115.37,
+      "layers": [
+        "shen"
+      ],
+      "description": {
+        "zh": "沈括后期被贬为筠州团练副使；此处标记官职所在区域，非确认个人行程。",
+        "en": "Shen was demoted to a nominal Junzhou post; the marker indicates the office region, not a verified personal route."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": []
+    },
+    {
+      "id": "run",
+      "name": {
+        "zh": "润州·梦溪园",
+        "en": "Runzhou / Dream Brook Garden"
+      },
+      "lat": 32.2,
+      "lon": 119.46,
+      "layers": [
+        "shen",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括晚年居润州，梦溪园与《梦溪笔谈》的写作密切相关。",
+        "en": "Shen resided in Runzhou late in life; Dream Brook Garden is associated with composition of his essays."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋晚期",
+        "en": "Late Northern Song"
+      },
+      "entries": [
+        "MX099",
+        "MX202",
+        "MX215",
+        "MX224",
+        "MX342",
+        "MX347",
+        "MX349",
+        "MX352",
+        "MX474"
+      ]
+    },
+    {
+      "id": "ci",
+      "name": {
+        "zh": "磁州",
+        "en": "Cizhou / Ci County"
+      },
+      "lat": 36.36,
+      "lon": 114.37,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "磁州窑系以白地黑花等民间陶瓷著名，此点为区域中心。",
+        "en": "The Cizhou ceramics tradition is known for painted wares; regional marker."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "宋金时期",
+        "en": "Song and Jin"
+      },
+      "entries": [
+        "MX057",
+        "MX224"
+      ]
+    },
+    {
+      "id": "zhenzhou",
+      "name": {
+        "zh": "真州",
+        "en": "Zhenzhou / Yizheng"
+      },
+      "lat": 32.27,
+      "lon": 119.18,
+      "layers": [
+        "industry",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "通航水利的著名案例；沈括记述复闸技术。",
+        "en": "An important water-transport case; Shen describes a double-lock arrangement."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX214",
+        "MX222",
+        "MX348"
+      ]
+    },
+    {
+      "id": "xinzhou",
+      "name": {
+        "zh": "信州·铅山",
+        "en": "Xinzhou / Yanshan"
+      },
+      "lat": 28.32,
+      "lon": 117.71,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "铅山在宋代矿冶生产史中重要；点位是现代县城近似中心。",
+        "en": "Yanshan figures in Song mining and metallurgy; the point approximates the modern county seat."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX442",
+        "MX461",
+        "MX466"
+      ]
+    },
+    {
+      "id": "ru",
+      "name": {
+        "zh": "汝州（汝窑区域）",
+        "en": "Ruzhou / Ru ware region"
+      },
+      "lat": 34.16,
+      "lon": 112.84,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "汝瓷窑场区域；天青釉器物尤具代表性，窑址不等于现代市中心。",
+        "en": "Region associated with Ru ware celadons; marker is not a kiln excavation location."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "北宋晚期",
+        "en": "Late Northern Song"
+      },
+      "entries": [
+        "MX224",
+        "MX425"
+      ]
+    },
+    {
+      "id": "ding",
+      "name": {
+        "zh": "定州（定窑区域）",
+        "en": "Dingzhou / Ding ware region"
+      },
+      "lat": 38.52,
+      "lon": 114.99,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "定窑区域以白釉瓷著名，点位在曲阳附近。",
+        "en": "Ding ware region known for ivory-white glazed ceramics; approximate Quyang vicinity."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "北宋至金",
+        "en": "Northern Song to Jin"
+      },
+      "entries": [
+        "MX451"
+      ]
+    },
+    {
+      "id": "junware",
+      "name": {
+        "zh": "禹州（钧窑区域）",
+        "en": "Yuzhou / Jun ware region"
+      },
+      "lat": 34.16,
+      "lon": 113.47,
+      "layers": [
+        "industry"
+      ],
+      "description": {
+        "zh": "钧窑相关产区；具体器物年代有讨论，不以一朝一窑概括所有作品。",
+        "en": "Region associated with Jun wares; dating of individual objects remains debated."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "宋金至元相关传统",
+        "en": "Song–Jin and Yuan traditions"
+      },
+      "entries": []
+    },
+    {
+      "id": "jingdezhen",
+      "name": {
+        "zh": "景德镇",
+        "en": "Jingdezhen"
+      },
+      "lat": 29.29,
+      "lon": 117.2,
+      "layers": [
+        "industry",
+        "trade"
+      ],
+      "description": {
+        "zh": "宋代青白瓷重要生产地，景德年号与镇名传统有关联。",
+        "en": "An important Song production centre for qingbai porcelains, traditionally linked by name to the Jingde reign."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": []
+    },
+    {
+      "id": "jian",
+      "name": {
+        "zh": "建州·建窑",
+        "en": "Jianzhou / Jian ware region"
+      },
+      "lat": 27.35,
+      "lon": 118.1,
+      "layers": [
+        "industry",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "建盏与宋代点茶文化相连，黑釉茶盏是代表器物。",
+        "en": "Jian tea bowls relate to Song whisked-tea culture; black-glazed vessels are characteristic."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX158",
+        "MX186",
+        "MX221",
+        "MX222",
+        "MX243",
+        "MX298",
+        "MX399",
+        "MX460",
+        "MX532"
+      ]
+    },
+    {
+      "id": "longquan",
+      "name": {
+        "zh": "龙泉",
+        "en": "Longquan"
+      },
+      "lat": 28.08,
+      "lon": 119.13,
+      "layers": [
+        "industry",
+        "trade"
+      ],
+      "description": {
+        "zh": "南宋至元青瓷重要产区，产品流通于海上贸易网络。",
+        "en": "A major Southern Song and Yuan celadon region with maritime distribution."
+      },
+      "source": "porcelain",
+      "period": {
+        "zh": "南宋至元",
+        "en": "Southern Song to Yuan"
+      },
+      "entries": []
+    },
+    {
+      "id": "dehua",
+      "name": {
+        "zh": "德化",
+        "en": "Dehua"
+      },
+      "lat": 25.49,
+      "lon": 118.24,
+      "layers": [
+        "industry",
+        "trade"
+      ],
+      "description": {
+        "zh": "泉州腹地陶瓷产地；相关产品参与海洋商贸。",
+        "en": "A ceramic-producing hinterland of Quanzhou, linked to maritime trade."
+      },
+      "source": "quanzhou",
+      "period": {
+        "zh": "宋元",
+        "en": "Song–Yuan"
+      },
+      "entries": []
+    },
+    {
+      "id": "chengdu",
+      "name": {
+        "zh": "成都",
+        "en": "Chengdu"
+      },
+      "lat": 30.67,
+      "lon": 104.06,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "四川商品经济和交子纸币制度的重要中心。",
+        "en": "An important centre of Sichuan commerce and the jiaozi paper currency system."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX080",
+        "MX081",
+        "MX171",
+        "MX209",
+        "MX224",
+        "MX275",
+        "MX277",
+        "MX294",
+        "MX356",
+        "MX405",
+        "MX460",
+        "MX471",
+        "MX479",
+        "MX593",
+        "MX605",
+        "MX611",
+        "MX615"
+      ]
+    },
+    {
+      "id": "guangzhou",
+      "name": {
+        "zh": "广州",
+        "en": "Guangzhou"
+      },
+      "lat": 23.13,
+      "lon": 113.26,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "宋代重要海外贸易港及市舶管理中心。",
+        "en": "A major Song maritime trade port and customs administration centre."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX209",
+        "MX224",
+        "MX454",
+        "MX479",
+        "MX581",
+        "MX595"
+      ]
+    },
+    {
+      "id": "quanzhou",
+      "name": {
+        "zh": "泉州",
+        "en": "Quanzhou"
+      },
+      "lat": 24.9,
+      "lon": 118.59,
+      "layers": [
+        "trade",
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "宋元世界海洋商贸中心，港口、桥梁、窑场及宗教遗存见证跨地域交流。",
+        "en": "Song–Yuan maritime emporium; docks, bridges, kilns and religious sites witness intercultural exchange."
+      },
+      "source": "quanzhou",
+      "period": {
+        "zh": "宋元",
+        "en": "Song–Yuan"
+      },
+      "entries": [
+        "MX289",
+        "MX479"
+      ]
+    },
+    {
+      "id": "mingzhou",
+      "name": {
+        "zh": "明州·宁波",
+        "en": "Mingzhou / Ningbo"
+      },
+      "lat": 29.87,
+      "lon": 121.55,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "东海商业港口，与海外交流密切。",
+        "en": "An East China Sea commercial port with extensive overseas exchange."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX595"
+      ]
+    },
+    {
+      "id": "taihang",
+      "name": {
+        "zh": "太行山",
+        "en": "Taihang Mountains"
+      },
+      "lat": 36.25,
+      "lon": 113.75,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括在太行山崖记录海生贝壳痕迹；标记为山脉中段示意。",
+        "en": "Shen noted marine shells in Taihang cliffs; the marker represents the range's central section."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX424",
+        "MX433"
+      ]
+    },
+    {
+      "id": "yandang",
+      "name": {
+        "zh": "雁荡山",
+        "en": "Yandang Mountains"
+      },
+      "lat": 28.38,
+      "lon": 121.05,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "沈括依据山峰和峡谷形态讨论流水侵蚀。",
+        "en": "Shen discussed water erosion from the forms of peaks and ravines."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX357",
+        "MX436"
+      ]
+    },
+    {
+      "id": "dengzhou",
+      "name": {
+        "zh": "登州·蓬莱",
+        "en": "Dengzhou / Penglai"
+      },
+      "lat": 37.8,
+      "lon": 120.76,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "《梦溪笔谈》载登州海市现象与巨嵎山景致。",
+        "en": "The essays record mirages at sea and landscapes around Dengzhou."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX373",
+        "MX375"
+      ]
+    },
+    {
+      "id": "luoyang",
+      "name": {
+        "zh": "西京·洛阳",
+        "en": "Luoyang / Western Capital"
+      },
+      "lat": 34.62,
+      "lon": 112.45,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "北宋西京、名园与士人文化的重要城市。",
+        "en": "Northern Song Western Capital, famous for gardens and literati culture."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX224",
+        "MX307",
+        "MX424"
+      ]
+    },
+    {
+      "id": "suzhou",
+      "name": {
+        "zh": "苏州",
+        "en": "Suzhou"
+      },
+      "lat": 31.3,
+      "lon": 120.59,
+      "layers": [
+        "trade",
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "江南商业与手工业城市，毗邻水运网络。",
+        "en": "A Jiangnan city of commerce and crafts, connected to waterways."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX218",
+        "MX241",
+        "MX296",
+        "MX361",
+        "MX367",
+        "MX438",
+        "MX564"
+      ]
+    },
+    {
+      "id": "huzhou",
+      "name": {
+        "zh": "湖州",
+        "en": "Huzhou"
+      },
+      "lat": 30.89,
+      "lon": 120.08,
+      "layers": [
+        "trade",
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "太湖流域农业、丝织和文人活动区域。",
+        "en": "An agricultural, silk-producing and literary region near Lake Tai."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX420"
+      ]
+    },
+    {
+      "id": "jiaxing",
+      "name": {
+        "zh": "秀州·嘉兴",
+        "en": "Xiuzhou / Jiaxing"
+      },
+      "lat": 30.75,
+      "lon": 120.76,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "运河沿线市镇；沈括记及嘉兴僧人道亲。",
+        "en": "Canal-region settlement; Shen records the Jiaxing monk Daoqin."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX276",
+        "MX357",
+        "MX364",
+        "MX389"
+      ]
+    },
+    {
+      "id": "changzhou",
+      "name": {
+        "zh": "常州",
+        "en": "Changzhou"
+      },
+      "lat": 31.81,
+      "lon": 119.97,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "江南运河的重要连接点。",
+        "en": "An important Jiangnan canal junction."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX185",
+        "MX342",
+        "MX420"
+      ]
+    },
+    {
+      "id": "jiangning",
+      "name": {
+        "zh": "江宁府·建康",
+        "en": "Jiangning / Jiankang"
+      },
+      "lat": 32.05,
+      "lon": 118.8,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "长江南岸重要都市，王安石晚年居江宁；南宋建康地位重要。",
+        "en": "A major Yangtze city; Wang Anshi retired to Jiangning, later important as Southern Song Jiankang."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋至南宋",
+        "en": "Northern and Southern Song"
+      },
+      "entries": [
+        "MX112",
+        "MX270",
+        "MX272",
+        "MX336",
+        "MX356",
+        "MX441",
+        "MX532",
+        "MX583"
+      ]
+    },
+    {
+      "id": "hongzhou",
+      "name": {
+        "zh": "洪州·南昌",
+        "en": "Hongzhou / Nanchang"
+      },
+      "lat": 28.68,
+      "lon": 115.86,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "江西地区重要行政与水运节点。",
+        "en": "A major administrative and water-transport centre in Jiangxi."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX221",
+        "MX222",
+        "MX359",
+        "MX609"
+      ]
+    },
+    {
+      "id": "wuchang",
+      "name": {
+        "zh": "鄂州·武昌",
+        "en": "Ezhou / Wuchang"
+      },
+      "lat": 30.55,
+      "lon": 114.32,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "长江中游的重要古代城址和区域交通中心。",
+        "en": "A historic city and transport centre on the middle Yangtze."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX153",
+        "MX222",
+        "MX565"
+      ]
+    },
+    {
+      "id": "jiangling",
+      "name": {
+        "zh": "江陵府",
+        "en": "Jiangling"
+      },
+      "lat": 30.35,
+      "lon": 112.24,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "荆湖北路的重要城市，连通中游江汉地区。",
+        "en": "A major Jinghu Northern administrative city connecting the Jianghan basin."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX075",
+        "MX103",
+        "MX468"
+      ]
+    },
+    {
+      "id": "xiangyang",
+      "name": {
+        "zh": "襄阳",
+        "en": "Xiangyang"
+      },
+      "lat": 32.01,
+      "lon": 112.13,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "汉水地区的重要城市；南宋晚期成为重大政治历史事件发生地。",
+        "en": "An important Han River city and site of major late Southern Song events."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX103"
+      ]
+    },
+    {
+      "id": "taiyuan",
+      "name": {
+        "zh": "太原府",
+        "en": "Taiyuan"
+      },
+      "lat": 37.87,
+      "lon": 112.55,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "河东重镇，是理解北宋北方地理的地理参照。",
+        "en": "A major Hedong city and geographical reference for northern Song China."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX195",
+        "MX224",
+        "MX443",
+        "MX451"
+      ]
+    },
+    {
+      "id": "jingzhao",
+      "name": {
+        "zh": "京兆府·长安",
+        "en": "Jingzhao / Chang'an"
+      },
+      "lat": 34.26,
+      "lon": 108.94,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "关中重要历史都市，《梦溪笔谈》中多涉及长安往事。",
+        "en": "Major Guanzhong historical city; Shen discusses historical Chang'an."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋及以前",
+        "en": "Song and earlier"
+      },
+      "entries": [
+        "MX259",
+        "MX272",
+        "MX330",
+        "MX336",
+        "MX371",
+        "MX403",
+        "MX572"
+      ]
+    },
+    {
+      "id": "hezhong",
+      "name": {
+        "zh": "河中府",
+        "en": "Hezhong / Puzhou"
+      },
+      "lat": 34.86,
+      "lon": 110.34,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "黄河东岸重要历史渡口区域；点为蒲州近似位置。",
+        "en": "Historic Yellow River crossing region; marker approximates Puzhou."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX181",
+        "MX224",
+        "MX269",
+        "MX349"
+      ]
+    },
+    {
+      "id": "zhaozhou",
+      "name": {
+        "zh": "赵州",
+        "en": "Zhaozhou"
+      },
+      "lat": 37.76,
+      "lon": 114.77,
+      "layers": [
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "赵州桥所在地区，早于宋代建造而延续使用，体现长期工程传统。",
+        "en": "Home region of the Zhaozhou Bridge, constructed before Song and used over centuries."
+      },
+      "source": "chgis",
+      "period": {
+        "zh": "隋至宋及以后",
+        "en": "Sui to Song and later"
+      },
+      "entries": [
+        "MX224"
+      ]
+    },
+    {
+      "id": "xiangzhou",
+      "name": {
+        "zh": "相州·安阳",
+        "en": "Xiangzhou / Anyang"
+      },
+      "lat": 36.1,
+      "lon": 114.35,
+      "layers": [
+        "industry"
+      ],
+      "description": {
+        "zh": "河北南部传统行政区域，韩琦故里与士人活动背景。",
+        "en": "Historic southern Hebei administrative area, connected with Han Qi's life."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": []
+    },
+    {
+      "id": "xuzhou",
+      "name": {
+        "zh": "徐州",
+        "en": "Xuzhou"
+      },
+      "lat": 34.2,
+      "lon": 117.28,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "苏轼曾知徐州；黄河与运河区域水文多变。",
+        "en": "Su Shi served as governor of Xuzhou, in a shifting river and canal landscape."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX072"
+      ]
+    },
+    {
+      "id": "chuzhou",
+      "name": {
+        "zh": "楚州·淮安",
+        "en": "Chuzhou / Huai'an"
+      },
+      "lat": 33.55,
+      "lon": 119.15,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "淮河与运河相接地区的交通贸易中心。",
+        "en": "A transport and trading centre near the Huai River and canal system."
+      },
+      "source": "canal",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX506"
+      ]
+    },
+    {
+      "id": "yingzhou",
+      "name": {
+        "zh": "颍州",
+        "en": "Yingzhou / Fuyang"
+      },
+      "lat": 32.89,
+      "lon": 115.81,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "欧阳修晚年退居相关地区；毗邻淮河流域。",
+        "en": "Associated with Ouyang Xiu's retirement and the Huai basin."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX371"
+      ]
+    },
+    {
+      "id": "fuzhou",
+      "name": {
+        "zh": "福州",
+        "en": "Fuzhou"
+      },
+      "lat": 26.08,
+      "lon": 119.3,
+      "layers": [
+        "trade",
+        "industry",
+        "essays"
+      ],
+      "description": {
+        "zh": "福建地区重要行政、港贸与生产中心。",
+        "en": "An administrative, port-commercial and production centre in Fujian."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX167",
+        "MX195",
+        "MX209",
+        "MX475"
+      ]
+    },
+    {
+      "id": "huizhou",
+      "name": {
+        "zh": "歙州·徽州",
+        "en": "Shezhou / Huizhou"
+      },
+      "lat": 29.87,
+      "lon": 118.43,
+      "layers": [
+        "industry",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "新安一带文房制造和山地贸易区域，歙州后改徽州。",
+        "en": "Xin'an region of stationery crafts and mountain trade; Shezhou was later renamed Huizhou."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "宋",
+        "en": "Song"
+      },
+      "entries": [
+        "MX195",
+        "MX222"
+      ]
+    },
+    {
+      "id": "jingzhou",
+      "name": {
+        "zh": "荆南区域",
+        "en": "Jingnan region"
+      },
+      "lat": 29.72,
+      "lon": 112.39,
+      "layers": [
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "五代至北宋政区演变中的荆南水陆交通区域，非独立精确城址。",
+        "en": "Jingnan transport region affected by Five Dynasties and Song administrative change; not a separate exact city."
+      },
+      "source": "songshi",
+      "period": {
+        "zh": "五代至宋",
+        "en": "Five Dynasties to Song"
+      },
+      "entries": [
+        "MX222",
+        "MX224"
+      ]
+    },
+    {
+      "id": "qichun",
+      "name": {
+        "zh": "蕲州",
+        "en": "Qizhou / Qichun"
+      },
+      "lat": 30.24,
+      "lon": 115.44,
+      "layers": [
+        "industry",
+        "trade",
+        "essays"
+      ],
+      "description": {
+        "zh": "《梦溪笔谈》茶法所及蕲口区域，连入长江与茶叶经营网络。",
+        "en": "Qikou area mentioned in Shen's tea-policy discussion and linked with Yangtze trade."
+      },
+      "source": "mengxi",
+      "period": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "entries": [
+        "MX221",
+        "MX222",
+        "MX616"
+      ]
+    }
+  ],
+  "route": [
+    "qiantang",
+    "shuyang",
+    "yangzhou",
+    "kaifeng",
+    "xuan",
+    "yan",
+    "run"
+  ],
+  "note": {
+    "zh": "历史地名对应现代区域中心的近似坐标，不用于复原行政边界、窑址位置或实际行程。地名链接为古文文字匹配；同名及泛称须结合上下文。",
+    "en": "Approximate present-day regional reference points; not reconstructed boundaries, kiln excavation locations or actual routes. Literal name matches require attention to homonymy and context."
+  },
+  "sources": [
+    {
+      "id": "canal",
+      "title": {
+        "zh": "联合国教科文组织：大运河",
+        "en": "UNESCO: The Grand Canal"
+      },
+      "url": "https://whc.unesco.org/en/list/1443"
+    },
+    {
+      "id": "chgis",
+      "title": {
+        "zh": "哈佛大学中国历史地理信息系统（地名核对入口）",
+        "en": "Harvard CHGIS historical place-name reference"
+      },
+      "url": "https://chgis.fas.harvard.edu/"
+    },
+    {
+      "id": "mengxi",
+      "title": {
+        "zh": "梦溪笔谈",
+        "en": "Dream Pool Essays"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+    },
+    {
+      "id": "porcelain",
+      "title": {
+        "zh": "大都会艺术博物馆：中国宋代艺术",
+        "en": "Metropolitan Museum of Art: arts of the Song dynasty"
+      },
+      "url": "https://www.metmuseum.org/toah/hd/nsong/hd_nsong.htm"
+    },
+    {
+      "id": "quanzhou",
+      "title": {
+        "zh": "联合国教科文组织：泉州宋元世界海洋商贸中心",
+        "en": "UNESCO: Quanzhou, Emporium of the World in Song–Yuan China"
+      },
+      "url": "https://whc.unesco.org/en/list/1561"
+    },
+    {
+      "id": "songshi",
+      "title": {
+        "zh": "宋史（元代官修，点校本目录）",
+        "en": "History of Song (Yuan official history, indexed text)"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29"
+    },
+    {
+      "id": "tokyo1",
+      "title": {
+        "zh": "东京梦华录卷一：都城、河道",
+        "en": "Dreams of Splendor, vol. 1: city and waterways"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%B8%80"
+    }
+  ]
+}

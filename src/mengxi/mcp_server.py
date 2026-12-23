@@ -1,11 +1,13 @@
-"""Native read-only MCP server with 12 bounded tools; install the optional mcp extra."""
+"""Native read-only MCP server with 16 bounded tools; install the optional mcp extra."""
 from .catalog import Catalog, bound
 from .labs import compute_lab
+from .song import SongPanorama
 
 def make_server():
     from mcp.server.fastmcp import FastMCP
     mcp=FastMCP("DreamPool OS / 梦溪万象")
     c=Catalog()
+    song=SongPanorama()
     @mcp.tool()
     def search_entries(query: str, section: str="", category: str="", limit: int=12, language: str="") -> list[dict]:
         """Search original entries; optional zh/en searches accessible accounts (without section/category filters)."""
@@ -60,6 +62,32 @@ def make_server():
     def corpus_stats() -> dict:
         """Return actual corpus/profile stats and data provenance."""
         return {"stats":c.data["stats"],"provenance":c.data["provenance"]}
+    @mcp.tool()
+    def get_song_museum_treasures(category:str|None=None,query:str|None=None,language:str="zh",limit:int=12)->dict:
+        """Search public-domain Song objects by category (painting, ceramics, artifact) or name."""
+        return song.museum(category,query,language,limit)
+    @mcp.tool()
+    def get_song_daily_hour(shichen_or_hour:str|int,language:str="zh")->dict:
+        """Read themed urban life for a Chinese shichen, pinyin label or modern clock hour."""
+        return song.daily_hour(shichen_or_hour,language)
+    @mcp.tool()
+    def get_song_atlas_and_timeline(place_or_year:str|int|None=None,layer:str|None=None,language:str="zh")->dict:
+        """Read approximate historical regions, biographical route and the dual-track timeline."""
+        return song.atlas_and_timeline(place_or_year,layer,language)
+    @mcp.tool()
+    def convert_twelve_qi_calendar(iso_date:str,language:str="zh")->dict:
+        """Convert YYYY-MM-DD, or reverse qi:YYYY-MM-DD, in a mean solar-year teaching model (1901–2099)."""
+        return song.calendar(iso_date,language)
+    @mcp.resource("mengxi://song/canon/{book_id}")
+    def song_canon(book_id:str)->dict:
+        """Read Song canon book by ID, with bilingual presentation."""
+        return {"zh":song.canon(book_id,"zh"),"en":song.canon(book_id,"en")}
+    @mcp.resource("mengxi://calendar/today")
+    def song_today()->dict:
+        """Current Beijing civil date, model twelve-qi date and current shichen, bilingually."""
+        from datetime import datetime, timezone, timedelta
+        now=datetime.now(timezone(timedelta(hours=8)))
+        return {"zh":song.today("zh",now=now),"en":song.today("en",now=now)}
     @mcp.resource("mengxi://corpus/metadata")
     def metadata()->dict:return c.data["stats"]
     @mcp.resource("mengxi://corpus/provenance")

@@ -536,6 +536,63 @@
       "outputs": {
         "flow": "Volume flow"
       }
+    },
+    "weiqi": {
+      "title": "Go board: three-state combinatorics",
+      "description": "Each intersection has three states. Arbitrary-precision arithmetic illustrates the board configuration upper bound.",
+      "params": {
+        "size": "Board size"
+      },
+      "outputs": {
+        "statesLog10": "Base-10 logarithm",
+        "digits": "Decimal digits",
+        "mantissa": "Scientific notation mantissa"
+      }
+    },
+    "junliang": {
+      "title": "Travel ledger: civilian meal arithmetic",
+      "description": "Inspired by historical accounting; count shared refreshments for a small civilian academy excursion.",
+      "params": {
+        "guests": "Guests",
+        "servings": "Servings per guest",
+        "stock": "Prepared portions"
+      },
+      "outputs": {
+        "required": "Required portions",
+        "balance": "Balance",
+        "coverage": "Coverage"
+      }
+    },
+    "twelve_qi_cal": {
+      "title": "Twelve-Qi calendar: mean solar-year model",
+      "description": "Enter a Gregorian date for a mean-solar-year teaching approximation to the Twelve-Qi calendar.",
+      "params": {
+        "year": "Gregorian year",
+        "month": "Gregorian month",
+        "day": "Gregorian day"
+      },
+      "outputs": {
+        "modelYear": "Model year",
+        "month": "Model month",
+        "day": "Model day",
+        "solarLongitude": "Mean ecliptic longitude",
+        "elapsed": "Elapsed model days"
+      }
+    },
+    "water_clock": {
+      "title": "Water-powered clock: escapement rhythm",
+      "description": "An ideal fixed-volume water bucket illustrates filling, a single tick and periodic reset.",
+      "params": {
+        "volume": "Bucket volume",
+        "rate": "Filling rate",
+        "elapsed": "Simulated time"
+      },
+      "outputs": {
+        "period": "Ideal period",
+        "ticks": "Ticks",
+        "fill": "Remaining water",
+        "phase": "Bucket fill"
+      }
     }
   },
   "sections": {

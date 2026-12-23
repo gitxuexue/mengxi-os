@@ -6,14 +6,14 @@ const catalog=JSON.parse(fs.readFileSync(new URL('../docs/data/catalog.json',imp
 const E=catalog.entries,byId=new Map(E.map(e=>[e.id,e]));
 const byLab=new Map(catalog.labs.map(l=>[l.id,l]));
 function workshopIfRequired(s,e){return s.active?.stage==='experiment'?C.completeLab(s,byLab.get(e.lab),GOALS[e.lab].solution,E):s}
-assert.equal(Object.keys(GOALS).length,24);
+assert.equal(Object.keys(GOALS).length,28);
 let workshops=C.fresh();
 for(const l of catalog.labs){assert.ok(!labGoal(l,defaults(l)).pass,l.id);assert.ok(labGoal(l,GOALS[l.id].solution).pass,l.id);
  assert.throws(()=>C.completeLab(workshops,l,defaults(l),E));
  workshops=C.completeLab(workshops,l,GOALS[l.id].solution,E);
  const again=C.completeLab(workshops,l,GOALS[l.id].solution,E);assert.equal(again.coins,workshops.coins);assert.equal(again.xp,workshops.xp);
 }
-assert.equal(Object.keys(workshops.labSolved).length,24);assert.deepEqual(C.restore(workshops,E),workshops);
+assert.equal(Object.keys(workshops.labSolved).length,28);assert.deepEqual(C.restore(workshops,E),workshops);
 
 assert.equal(E.length,619);assert.equal(C.REGIONS.length,8);
 let modes={};
@@ -63,4 +63,4 @@ for(const guild of C.GUILDS){
  for(const t of catalog.trails){assert.ok(C.expeditionPlan(p,t,E));p=C.signExpedition(p,t,E);assert.ok(C.expeditionStatus(p).ready);p=C.resolveExpedition(p,'archive');}
  assert.equal(Object.keys(p.expeditionsDone).length,24);
 }
-console.log('Campaign rules: 619 unique evidence challenges',modes,'3 full-role journeys, all 8 regions, 24 thematic contracts and 24 validated workshop objectives, save restoration, economy, milestones and retry verified.');
+console.log('Campaign rules: 619 unique evidence challenges',modes,'3 full-role journeys, all 8 regions, 24 thematic contracts and 28 validated workshop objectives, save restoration, economy, milestones and retry verified.');
