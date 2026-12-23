@@ -1,0 +1,9 @@
+# 山河舆图 · Ink atlas sources
+
+The base is an original ink-wash treatment of **modern, public-domain geographic data**, not a medieval survey or territorial map. Terrain is a visual interpretation of shaded relief, not an elevation measurement. Coastlines, lakes and river centerlines are generalized at 1:50m; they are not historical shorelines or ancient river courses. No administrative boundaries are drawn. Historical place coordinates and essay links come from `data/song/song_canon.json` (compiled to `docs/data/song-map.json`); the dashed Shen Kuo connection line links recorded places, not an exact itinerary.
+
+All Natural Earth layers are public domain under its [Terms of Use](https://www.naturalearthdata.com/about/terms-of-use/). The underlying source data are [Prisma Shaded Relief 1:50m](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-prisma-shaded-relief/) v4.2.0, [Shaded Relief 1:50m](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/) v3.2.0, [Rivers and lake centerlines 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/) v5.0.0, and [Land and lakes 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) v4.0.0 and v5.0.0. The upstream archive checksums are pinned in `scripts/build_ink_atlas.py`.
+
+The view uses a regional equidistant cylindrical projection (approximate standard parallel 31°N), extent 99.8°E–126.2°E, 21.6°N–40.4°N. The 1408×1168 bitmap and the interactive 704×584 SVG both use the exact same extent. Decorative coloration does not move geographic features. To rebuild: `python -m pip install numpy pillow scipy`, then `python scripts/build_ink_atlas.py` from the repository root.
+
+现代经纬点位与原典、史料相互参照。山水水墨底图以现代地理数据为依据；海岸、河湖为小比例尺概化，非北宋历史疆界、古河道或精确旅行线路。来源与许可见上文。

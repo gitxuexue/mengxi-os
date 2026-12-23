@@ -36,9 +36,17 @@ def test_panorama_browser():
                     page.goto(base+'?view=experience&lang='+language,wait_until='domcontentloaded')
                     page.locator('.pa-museum-card').first.wait_for(timeout=20000)
                     page.locator('#pa-lab-select').wait_for()
-                    counts=[('.pa-museum-card',27),('.pa-hour-buttons button',12),('.pa-map-node',48),('.pa-person-node',133),('.pa-timeline-event',33),('.pa-book',8),('#pa-lab-select option',28),('.ex-theme',8),('.ex-topic-card',24),('.ex-object',18)]
+                    counts=[('.pa-museum-card',27),('.pa-hour-buttons button',12),('.pa-map-node',48),('.pa-timeline-event',33),('.pa-book',8),('#pa-lab-select option',28),('.ex-theme',8),('.ex-topic-card',24),('.ex-object',18)]
                     for selector,count in counts:
                         assert page.locator(selector).count()==count,(language,width,selector,page.locator(selector).count())
+                    graph=page.locator('#pa-people-graph')
+                    assert graph.get_attribute('data-mode')=='focus'
+                    assert 1<=page.locator('.pa-person-node').count()<=13
+                    page.locator('[data-pa-action="graph-depth"][data-id="all"]').click()
+                    assert page.locator('.pa-person-node').count()==133
+                    assert page.locator('.pa-graph-edges line').count()==109
+                    page.locator('[data-pa-action="graph-focus"]').click()
+                    assert graph.get_attribute('data-mode')=='focus'
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(language,width,'overflow')
                     assert '619' in page.locator('#ex-count').inner_text()
                     if width in (320,1460):

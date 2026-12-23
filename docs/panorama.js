@@ -9,8 +9,8 @@ import {
   networkCoordinates,
   camera,
   zoomAt,
-  focusCamera,
-  placeNetworkLabels,
+  focusNetwork,
+  wrapNetworkName,
   wireNetwork,
 } from "./knowledge-graph.mjs";
 
@@ -644,9 +644,12 @@ function paintHour(s, index) {
     button("hour-share", h.id, txt(s, "分享这一时辰", "Share this hour"));
 }
 
+// The Natural Earth water-ink background and points share the same projection.
+const MAP_W = 704,
+  MAP_H = 584;
 const projection = (lon, lat) => [
-  ((lon - 101) / 23) * 660 + 22,
-  ((41 - lat) / 20) * 478 + 15,
+  ((lon - 99.8) / 26.4) * MAP_W,
+  ((40.4 - lat) / 18.8) * MAP_H,
 ];
 function atlas(s) {
   const d = s.data.map;
@@ -660,37 +663,20 @@ function atlas(s) {
       d.layers
         .map(
           (l) =>
-            '<button data-pa-action="map-layer" data-id="' +
-            esc(l.id) +
-            '" aria-pressed="' +
-            s.mapLayers.has(l.id) +
-            '">' +
-            e(s, l.name) +
-            "</button>",
+            `<button data-pa-action="map-layer" data-id="${esc(l.id)}" aria-pressed="${s.mapLayers.has(l.id)}">${e(s, l.name)}</button>`,
         )
         .join("") +
-      "</div><label>" +
-      txt(s, "舆图缩放", "Map zoom") +
-      ' <input id="pa-map-zoom" type="range" min="1" max="3" step=".25" value="' +
-      s.mapZoom +
-      '"></label></div><div class="pa-map-layout"><div class="pa-map-frame"><svg viewBox="0 0 704 510" role="group" aria-label="' +
-      txt(s, "历史地理示意图", "Historical geography schematic") +
-      '" id="pa-map-svg"></svg><p class="pa-caption">' +
-      txt(
-        s,
-        "点位按现代经纬度定位；地形示意，非历代疆界。",
-        "Places use modern coordinates; terrain is schematic, not historical borders.",
-      ) +
-      '</p></div><article class="pa-detail" id="pa-map-detail"></article></div><label class="pa-map-selector">' +
-      txt(s, "选择地点", "Choose a place") +
-      '<select id="pa-map-place">' +
+      `</div><div class="pa-map-zoom-tools"><label>${txt(s, "舆图缩放", "Map zoom")} <input id="pa-map-zoom" type="range" min="1" max="3" step=".25" value="${s.mapZoom}"></label><button class="secondary" data-pa-action="map-reset">${txt(s, "全图复位", "Reset view")}</button></div></div>
+      <div class="pa-map-layout"><div class="pa-map-frame">
+      <svg viewBox="0 0 704 584" role="group" aria-label="${txt(s, "山河舆图：点击地点查看历史", "Song atlas: select a place to explore")}" id="pa-map-svg"></svg>
+      <div class="pa-map-legend"><span><i class="pa-map-key current"></i>${txt(s, "当前地点", "Selected place")}</span><span><i class="pa-map-key"></i>${txt(s, "其他地点", "Other places")}</span><span><i class="pa-map-key line"></i>${txt(s, "关联地点", "Linked places")}</span></div>
+      <p class="pa-caption">${txt(s, "点位按现代经纬度投影；海岸、山地与河湖为现代地理资料，非历史或当代疆界。朱线串联相关地点，并非精确历史行程。", "Places use modern coordinates; coastlines, relief and rivers are modern geography, not historical or current borders. Red lines link places, not exact itineraries.")}</p>
+      <p class="pa-map-source"><a href="./assets/song-atlas-sources.md" target="_blank" rel="noopener noreferrer">${txt(s, "底图：Natural Earth · 公共领域", "Basemap: Natural Earth · Public domain")}</a></p></div>
+      <div class="pa-map-info"><label class="pa-map-selector">${txt(s, "选择地点 · 共", "Choose a place · ")} ${d.places.length} ${txt(s, "处", "places")}<select id="pa-map-place">` +
       d.places
-        .map(
-          (p) =>
-            '<option value="' + esc(p.id) + '">' + e(s, p.name) + "</option>",
-        )
+        .map((p) => `<option value="${esc(p.id)}">${e(s, p.name)}</option>`)
         .join("") +
-      "</select></label>",
+      '</select></label><article class="pa-detail" id="pa-map-detail" aria-live="polite"></article></div></div>',
   );
   paintMap(s);
 }
@@ -704,108 +690,71 @@ function paintMap(s) {
     sv = $(s, "#pa-map-svg");
   s.mapPlace = p.id;
   $(s, "#pa-map-place").value = p.id;
+  $(s, "#pa-map-zoom").value = s.mapZoom;
   const [cx, cy] = projection(p.lon, p.lat),
-    w = 704 / s.mapZoom,
-    h = 510 / s.mapZoom;
-  sv.setAttribute(
-    "viewBox",
-    [
-      Math.max(0, Math.min(704 - w, cx - w / 2)),
-      Math.max(0, Math.min(510 - h, cy - h / 2)),
-      w,
-      h,
-    ].join(" "),
-  );
-  // Mountains/rivers are illustrative, not territorial borders.
+    w = MAP_W / s.mapZoom,
+    h = MAP_H / s.mapZoom,
+    vx = Math.max(0, Math.min(MAP_W - w, cx - w / 2)),
+    vy = Math.max(0, Math.min(MAP_H - h, cy - h / 2));
+  sv.setAttribute("viewBox", [vx, vy, w, h].join(" "));
   let grid = "";
-  for (let lon = 105; lon <= 120; lon += 5) {
-    const [x] = projection(lon, 41);
-    grid += '<line x1="' + x + '" y1="15" x2="' + x + '" y2="494"/>';
+  for (let lon = 100; lon <= 125; lon += 5) {
+    const [x] = projection(lon, 40.4);
+    grid += `<line x1="${x}" y1="0" x2="${x}" y2="${MAP_H}"/><text x="${x + 4}" y="${MAP_H - 7}">${lon}° E</text>`;
   }
   for (let lat = 25; lat <= 40; lat += 5) {
-    const [, y] = projection(101, lat);
-    grid += '<line x1="22" y1="' + y + '" x2="682" y2="' + y + '"/>';
+    const [, y] = projection(99.8, lat);
+    grid += `<line x1="0" y1="${y}" x2="${MAP_W}" y2="${y}"/><text x="5" y="${y - 4}">${lat}° N</text>`;
   }
+  const geographicLabels = [
+    ["黄海", "Yellow Sea", 124.1, 35.7],
+    ["东海", "East China Sea", 124, 27.7],
+    ["南海", "South China Sea", 116.6, 22.5],
+  ]
+    .map(([zh, en, lon, lat]) => {
+      const [x, y] = projection(lon, lat);
+      return `<text class="pa-map-water-label" x="${x}" y="${y}" text-anchor="middle">${txt(s, zh, en)}</text>`;
+    })
+    .join("");
   let routes = "";
   for (const route of d.routes || [{ layer: "shen", places: d.route || [] }]) {
-    const ids = route.places || route.ids || route.route || [];
     if (route.layer && !s.mapLayers.has(route.layer)) continue;
-    const pts = ids
+    const pts = (route.places || route.ids || route.route || [])
       .map((id) => places.find((x) => x.id === id))
       .filter(Boolean)
       .map((x) => projection(x.lon, x.lat).join(","))
       .join(" ");
-    if (pts) routes += '<polyline class="pa-map-route" points="' + pts + '" />';
+    if (pts) routes += `<polyline class="pa-map-route" points="${pts}"/>`;
   }
   const heat = (s.mapLayers.has("essays") ? shown : [])
     .filter((x) => (x.entries || []).length > 2)
     .map((x) => {
       const [a, b] = projection(x.lon, x.lat);
-      return (
-        '<circle class="pa-map-heat" cx="' +
-        a +
-        '" cy="' +
-        b +
-        '" r="' +
-        (7 + Math.min(15, x.entries.length)) +
-        '"/>'
-      );
+      return `<circle class="pa-map-heat" cx="${a}" cy="${b}" r="${7 + Math.min(15, x.entries.length)}"/>`;
+    })
+    .join("");
+  const nodes = [...shown.filter((x) => x.id !== p.id), p]
+    .map((x) => {
+      const [a, b] = projection(x.lon, x.lat),
+        selected = x.id === p.id,
+        right = a < vx + w * 0.59,
+        labelX = right ? 11 : -11,
+        labelY = b < vy + 25 ? 20 : -11;
+      return `<g class="pa-map-node ${selected ? "selected" : ""}" tabindex="0" role="button"
+      aria-label="${e(s, x.name)}" aria-pressed="${selected}" data-pa-action="map-select" data-id="${esc(x.id)}"
+      transform="translate(${a} ${b})"><circle class="pa-map-hit" r="${9 / s.mapZoom + 4}"/>
+      <circle class="pa-map-dot" r="${(selected ? 7 : 4.6) / Math.sqrt(s.mapZoom)}"/><title>${e(s, x.name)}</title>${selected ? `<text x="${labelX}" y="${labelY}" text-anchor="${right ? "start" : "end"}">${e(s, x.name)}</text>` : ""}</g>`;
     })
     .join("");
   sv.innerHTML =
-    '<rect width="704" height="510" fill="#efe9d4"/><g class="pa-map-grid">' +
-    grid +
-    '</g><path d="M30 315 Q100 290 153 326T270 300 415 330 570 300 690 290M30 242 Q100 186 180 210T350 240 490 228 660 208" class="pa-map-river"/><g class="pa-map-mountains">' +
-    Array.from(
-      { length: 14 },
-      (_, i) =>
-        '<path d="M' +
-        (45 + i * 23) +
-        " " +
-        (100 + (i % 3) * 31) +
-        ' l 12 -20 12 20 10 -14 12 14"/>',
-    ).join("") +
-    "</g>" +
+    `<image href="./assets/song-atlas-ink.webp" width="${MAP_W}" height="${MAP_H}" preserveAspectRatio="none" aria-hidden="true"/>
+    <g class="pa-map-grid" aria-hidden="true">${grid}</g><g aria-hidden="true">${geographicLabels}</g>
+    <g class="pa-map-compass" aria-hidden="true" transform="translate(32 36)"><path d="M0 -20 L7 6 L0 1 L-7 6 Z"/><text x="0" y="-23" text-anchor="middle">${txt(s, "北", "N")}</text></g>` +
     routes +
     heat +
-    shown
-      .map((x) => {
-        const [a, b] = projection(x.lon, x.lat);
-        return (
-          '<g class="pa-map-node ' +
-          (x.id === p.id ? "selected" : "") +
-          '" tabindex="0" role="button" aria-label="' +
-          e(s, x.name) +
-          '" data-pa-action="map-select" data-id="' +
-          esc(x.id) +
-          '" transform="translate(' +
-          a +
-          " " +
-          b +
-          ')"><circle r="' +
-          (x.id === p.id ? 7 : 4.6) +
-          '"/><title>' +
-          e(s, x.name) +
-          "</title>" +
-          (x.id === p.id
-            ? '<text x="10" y="-10">' + e(s, x.name) + "</text>"
-            : "") +
-          "</g>"
-        );
-      })
-      .join("");
+    nodes;
   $(s, "#pa-map-detail").innerHTML =
-    '<p class="ex-overline">' +
-    e(s, p.period) +
-    "</p><h3>" +
-    e(s, p.name) +
-    '</h3><p class="pa-main-text">' +
-    e(s, p.description) +
-    '</p><p class="pa-coordinate">' +
-    p.lat.toFixed(2) +
-    "° N · " +
-    p.lon.toFixed(2) +
-    "° E</p>" +
+    `<p class="ex-overline">${e(s, p.period)}</p><h3>${e(s, p.name)}</h3><p class="pa-main-text">${e(s, p.description)}</p><p class="pa-coordinate">${p.lat.toFixed(2)}° N · ${p.lon.toFixed(2)}° E</p>` +
     entryLinks(s, p.entries) +
     sourceLink(s, d, p.source);
   s.root
@@ -820,49 +769,61 @@ function people(s) {
     items = d.people;
   s.person ??= items.find((p) => p.id === "shen")?.id ?? items[0]?.id;
   s.graphDepth ??= "1";
-  s.network ??= {
-    coords: networkCoordinates(items, d.relations || [], d.groups || []),
-    view: camera(),
-  };
+  s.graphPage ??= 0;
+  s.network ??= { coords: new Map(), view: camera(), generation: 0 };
   const depths = [
-    ["1", "一阶关系", "Direct"],
-    ["2", "二阶关系", "2 levels"],
-    ["3", "三阶关系", "3 levels"],
-    ["all", "全部关联", "All related"],
+    ["1", "直接关系", "Direct connections"],
+    ["2", "二阶关系", "Second level"],
+    ["3", "三阶关系", "Third level"],
+    ["all", "全景 · 133 人", "Overview · 133"],
   ];
   panel(
     s,
     "ex-constellation",
-    `<div class="pa-person-controls"><label>${txt(s, "查找人物", "Find a person")}<input id="pa-person-search" type="search" placeholder="${txt(s, "姓名或身份…", "Name or role…")}" value="${esc(s.personQuery || "")}"></label><label>${txt(s, "选择人物", "Select person")}<select id="pa-person-select"></select></label></div>
-      <div class="pa-filter pa-person-groups"><button data-pa-action="person-group" data-id="all">${txt(s, "全部人物", "All people")}</button>${(d.groups || []).map((g, i) => `<button data-pa-action="person-group" data-id="${esc(g.id)}"><i class="pa-group-dot" style="--node-color:${GROUP_COLORS[i % GROUP_COLORS.length]}"></i>${e(s, g.name)}</button>`).join("")}</div>
-      <div class="pa-people-layout">
-        <div class="pa-graph-frame">
+    `<div class="pa-person-controls"><label>${txt(s, "查找人物", "Find a person")}<input id="pa-person-search" type="search" placeholder="${txt(s, "姓名、身份或编号…", "Name, role or ID…")}" value="${esc(s.personQuery || "")}"></label><label>${txt(s, "选择人物", "Choose any person")}<select id="pa-person-select"></select></label></div>
+      <div id="pa-person-results" class="pa-person-results" aria-label="${txt(s, "人物检索结果", "Person search results")}" hidden></div>
+      <div class="pa-filter pa-person-groups" aria-label="${txt(s, "人物分类筛选", "Filter person directory")}"><button data-pa-action="person-group" data-id="all">${txt(s, "全部人物", "All people")}</button>${(d.groups || []).map((g, i) => `<button data-pa-action="person-group" data-id="${esc(g.id)}"><i class="pa-group-dot" style="--node-color:${GROUP_COLORS[i % GROUP_COLORS.length]}"></i>${e(s, g.name)}</button>`).join("")}</div>
+      <div class="pa-people-layout"><div class="pa-graph-frame">
           <div class="pa-graph-title"><div><span class="ex-overline">${txt(s, "群星关系图", "NETWORK OF PEOPLE")}</span><strong>${items.length} ${txt(s, "位人物", "people")} · ${(d.relations || []).length} ${txt(s, "条关系", "connections")}</strong></div><output id="pa-graph-zoom-value" aria-live="off">1×</output></div>
-          <div class="pa-graph-controls" aria-label="${txt(s, "关系深度", "Connection depth")}">${depths.map(([id, zh, en]) => `<button type="button" data-pa-action="graph-depth" data-id="${id}">${txt(s, zh, en)}</button>`).join("")}</div>
+          <div class="pa-graph-controls" role="group" aria-label="${txt(s, "关系深度", "Connection depth")}">${depths.map(([id, zh, en]) => `<button type="button" data-pa-action="graph-depth" data-id="${id}">${txt(s, zh, en)}</button>`).join("")}</div>
+          <div id="pa-graph-pages" class="pa-graph-pages" hidden>
+            <button type="button" data-pa-action="graph-page" data-id="prev" aria-label="${txt(s, "上一组关系", "Previous page")}">‹ ${txt(s, "上一组", "Previous")}</button>
+            <output id="pa-graph-page-value" role="status"></output>
+            <button type="button" data-pa-action="graph-page" data-id="next" aria-label="${txt(s, "下一组关系", "Next page")}">${txt(s, "下一组", "Next")} ›</button>
+          </div>
           <div class="pa-graph-camera" aria-label="${txt(s, "图谱视角", "Graph camera")}" role="group">
             <button type="button" data-pa-action="graph-zoom" data-id="out" aria-label="${txt(s, "缩小", "Zoom out")}">−</button>
             <input type="range" id="pa-graph-zoom" min="1" max="4" step="0.05" value="1" aria-label="${txt(s, "图谱缩放", "Graph zoom")}">
             <button type="button" data-pa-action="graph-zoom" data-id="in" aria-label="${txt(s, "放大", "Zoom in")}">+</button>
-            <button type="button" data-pa-action="graph-focus">${txt(s, "聚焦选中人物", "Focus person")}</button>
-            <button type="button" data-pa-action="graph-reset">${txt(s, "复位", "Reset")}</button>
+            <button type="button" data-pa-action="graph-focus">${txt(s, "聚焦当前人物", "Focus current person")}</button>
+            <button type="button" data-pa-action="graph-reset" title="${txt(s, "恢复当前阶层的原始布局和缩放", "Restore the current level and camera")}">${txt(s, "复位图谱", "Reset layout")}</button>
+            <button type="button" data-pa-action="graph-home">${txt(s, "回到沈括", "Back to Shen Kuo")}</button>
           </div>
-          <svg viewBox="0 0 720 480" tabindex="0" role="group" aria-label="${txt(s, "宋代人物关系星图；可用方向键平移、加减键缩放、Home复位", "Song personnel network; arrow keys pan, plus or minus zoom, Home resets")}" id="pa-people-graph"></svg>
+          <svg viewBox="0 0 720 480" tabindex="0" role="group" aria-label="${txt(s, "宋代人物关系图；可用方向键平移、加减键缩放、Home恢复布局", "Song people network; arrow keys pan, plus or minus zoom, Home restores layout")}" id="pa-people-graph"></svg>
           <div class="pa-graph-summary" id="pa-graph-summary" role="status"></div>
-          <p class="pa-caption">${txt(s, "点击人物即点亮关联；拖动节点可重排，放大后拖动空白处可平移。双指缩放或 Ctrl 移动滚轮。", "Select a person to illuminate connections; drag a node to rearrange it, or pan the background after zooming. Pinch or Ctrl-scroll to zoom.")}</p>
-        </div>
-        <article class="pa-detail" id="pa-person-detail"></article>
-      </div><div class="pa-timeline" id="pa-timeline"></div>`,
+          <p class="pa-caption" id="pa-graph-instructions"></p>
+        </div><article class="pa-detail" id="pa-person-detail"></article></div><div class="pa-timeline" id="pa-timeline"></div>`,
   );
   paintPeople(s);
   timeline(s);
   s.graphCleanup?.();
-  s.graphCleanup = wireNetwork(
+  const dispose = wireNetwork(
     $(s, "#pa-people-graph"),
     s.network,
     () => paintGraphCamera(s),
     (id) => updateGraphGeometry(s, id),
     () => resetGraph(s),
   );
+  const compact = matchMedia("(max-width:620px)");
+  const onResize = () => {
+    s.network.key = null;
+    paintPeople(s);
+  };
+  compact.addEventListener("change", onResize);
+  s.graphCleanup = () => {
+    dispose();
+    compact.removeEventListener("change", onResize);
+  };
 }
 function paintGraphCamera(s) {
   const { scale, x, y } = s.network.view,
@@ -873,10 +834,19 @@ function paintGraphCamera(s) {
   $(s, "#pa-graph-zoom-value").textContent =
     scale.toFixed(2).replace(/\.?0+$/, "") + "×";
 }
+function zoomGraph(s, scale) {
+  const { width, height, view } = s.network;
+  s.network.view = zoomAt(view, scale, width / 2, height / 2, width, height);
+  paintGraphCamera(s);
+}
 function updateGraphGeometry(s, id) {
-  const [x, y] = s.network.coords.get(id);
-  const node = $(s, '.pa-person-node[data-id="' + CSS.escape(id) + '"]');
-  node?.setAttribute("transform", `translate(${x} ${y})`);
+  const position = s.network.coords.get(id);
+  if (!position) return;
+  const [x, y] = position;
+  $(s, '.pa-person-node[data-id="' + CSS.escape(id) + '"]')?.setAttribute(
+    "transform",
+    `translate(${x} ${y})`,
+  );
   for (const line of s.root.querySelectorAll(".pa-graph-edges line")) {
     const a = s.network.coords.get(line.dataset.from),
       b = s.network.coords.get(line.dataset.to);
@@ -887,36 +857,64 @@ function updateGraphGeometry(s, id) {
     line.setAttribute("y2", b[1]);
   }
 }
-function graphFocus(s) {
-  const d = s.data.people,
-    depths = relationshipDepths(d.people, d.relations || [], s.person);
-  const near = [...depths]
-    .filter(
-      ([, d]) =>
-        d <= Math.min(2, s.graphDepth === "all" ? 2 : Number(s.graphDepth)),
-    )
-    .map(([id]) => id);
-  s.network.view = focusCamera(s.network.coords, s.person, near);
-  paintGraphCamera(s);
-}
 function resetGraph(s) {
-  const d = s.data.people;
-  s.network.coords = networkCoordinates(
-    d.people,
-    d.relations || [],
-    d.groups || [],
-  );
-  s.network.view = camera();
-  s.graphFocusMode = false;
-  s.graphDepth = "1";
+  s.network.key = null;
   paintPeople(s);
+}
+function graphFocus(s) {
+  s.graphDepth = "1";
+  s.graphPage = 0;
+  resetGraph(s);
+}
+function selectGraphPerson(s, id) {
+  if (!s.data.people.people.some((person) => person.id === id)) return;
+  s.person = id;
+  s.graphDepth = "1";
+  s.graphPage = 0;
+  resetGraph(s);
+}
+function buildGraphLayout(s, d) {
+  const mobile = matchMedia("(max-width:620px)").matches;
+  const overview = s.graphDepth === "all";
+  const key = `${s.person}|${s.graphDepth}|${s.graphPage}|${mobile}`;
+  if (s.network.key === key) return s.network.layout;
+  const layout = overview
+    ? {
+        coords: networkCoordinates(d.people, d.relations || [], d.groups || []),
+        width: 720,
+        height: 480,
+        card: null,
+        visible: new Set(d.people.map((x) => x.id)),
+        depths: relationshipDepths(d.people, d.relations || [], s.person),
+        rows: [],
+      }
+    : focusNetwork(
+        d.people,
+        d.relations || [],
+        s.person,
+        s.graphDepth,
+        s.graphPage,
+        mobile,
+      );
+  if (!overview) s.graphPage = layout.page;
+  Object.assign(s.network, {
+    key: `${s.person}|${s.graphDepth}|${s.graphPage}|${mobile}`,
+    layout,
+    coords: new Map([...layout.coords].map(([id, p]) => [id, [...p]])),
+    width: layout.width,
+    height: layout.height,
+    card: layout.card,
+    view: camera(1, 0, 0, layout.width, layout.height),
+    generation: (s.network.generation || 0) + 1,
+  });
+  return layout;
 }
 function paintPeople(s) {
   const d = s.data.people,
     items = d.people,
     relations = d.relations || [];
   const p = items.find((x) => x.id === s.person) ?? items[0],
-    query = (s.personQuery || "").toLowerCase(),
+    query = (s.personQuery || "").trim().toLowerCase(),
     group = s.personGroup || "all";
   const matches = items.filter(
     (x) =>
@@ -929,6 +927,8 @@ function paintPeople(s) {
   );
   const matchIds = new Set(matches.map((x) => x.id));
   s.person = p.id;
+  s.personMatches = matches;
+  $(s, "#pa-person-search").value = s.personQuery || "";
   s.root
     .querySelectorAll('[data-pa-action="person-group"]')
     .forEach((b) =>
@@ -941,85 +941,119 @@ function paintPeople(s) {
     );
   $(s, '[data-pa-action="graph-focus"]').setAttribute(
     "aria-pressed",
-    String(!!s.graphFocusMode),
+    String(s.graphDepth !== "all"),
   );
   const select = $(s, "#pa-person-select");
   select.innerHTML =
     (matchIds.has(p.id)
       ? ""
-      : `<option value="${esc(p.id)}">${e(s, p.name)}</option>`) +
-    matches
-      .map((x) => `<option value="${esc(x.id)}">${e(s, x.name)}</option>`)
-      .join("");
+      : `<optgroup label="${txt(s, "当前人物", "Current person")}"><option value="${esc(p.id)}">${e(s, p.name)}</option></optgroup>`) +
+    `<optgroup label="${txt(s, "检索目录", "Directory")}">${matches.map((x) => `<option value="${esc(x.id)}">${e(s, x.name)}</option>`).join("")}</optgroup>`;
   select.value = p.id;
-  const depths = relationshipDepths(items, relations, p.id);
-  const limit = s.graphDepth === "all" ? Infinity : Number(s.graphDepth);
-  const isLit = (id) => depths.has(id) && depths.get(id) <= limit;
-  const coords = s.network.coords,
-    groupIndex = new Map((d.groups || []).map((g, i) => [g.id, i]));
+  const results = $(s, "#pa-person-results");
+  results.hidden = !query;
+  results.innerHTML = query
+    ? `<strong>${txt(s, `找到 ${matches.length} 位人物`, `${matches.length} people found`)}</strong>${matches
+        .slice(0, 8)
+        .map(
+          (x) =>
+            `<button type="button" data-pa-action="person-select" data-id="${esc(x.id)}">${e(s, x.name)}<small>${e(s, x.role)}</small></button>`,
+        )
+        .join(
+          "",
+        )}${matches.length > 8 ? `<span>${txt(s, "完整结果见人物下拉目录。", "All matches are in the person selector.")}</span>` : ""}`
+    : "";
+  const overview = s.graphDepth === "all",
+    layout = buildGraphLayout(s, d),
+    depths = layout.depths,
+    coords = s.network.coords,
+    width = layout.width,
+    height = layout.height;
+  const pager = $(s, "#pa-graph-pages"),
+    prev = $(s, '[data-pa-action="graph-page"][data-id="prev"]'),
+    next = $(s, '[data-pa-action="graph-page"][data-id="next"]');
+  pager.hidden = overview || !layout.total;
+  if (!overview) {
+    prev.disabled = layout.page === 0;
+    next.disabled = layout.page + 1 >= layout.pages;
+    $(s, "#pa-graph-page-value").textContent = txt(
+      s,
+      `第 ${layout.page + 1}/${layout.pages} 组 · 本阶 ${layout.selected.length}/${layout.total} 位`,
+      `Page ${layout.page + 1}/${layout.pages} · ${layout.selected.length}/${layout.total} in level`,
+    );
+  }
+  const svg = $(s, "#pa-people-graph"),
+    activeBefore =
+      document.activeElement?.closest?.(".pa-person-node")?.dataset.id;
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.style.aspectRatio = `${width} / ${height}`;
+  svg.dataset.mode = overview ? "overview" : "focus";
+  svg.dataset.page = String(layout.page ?? 0);
+  svg.dataset.levelTotal = String(layout.total ?? items.length);
+  svg.dataset.visible = String(coords.size);
+  const groupIndex = new Map((d.groups || []).map((g, i) => [g.id, i]));
+  const color = (x) =>
+    GROUP_COLORS[(groupIndex.get(x.group) ?? 0) % GROUP_COLORS.length];
   const lines = relations
     .filter((r) => coords.has(r.from) && coords.has(r.to))
     .map((r) => {
       const [a, b] = coords.get(r.from),
         [c, f] = coords.get(r.to),
-        lit = isLit(r.from) && isLit(r.to),
-        direct = r.from === p.id || r.to === p.id;
-      return `<line class="${lit ? (direct ? "selected" : "lit") : "muted"}" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a}" y1="${b}" x2="${c}" y2="${f}"><title>${e(s, r.kind)}</title></line>`;
+        direct = r.from === p.id || r.to === p.id,
+        actualPath =
+          !overview &&
+          (layout.parents.get(r.from) === r.to ||
+            layout.parents.get(r.to) === r.from);
+      return `<line class="${direct ? "selected" : actualPath ? "lit" : "muted"}" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a}" y1="${b}" x2="${c}" y2="${f}"><title>${e(s, r.kind)}</title></line>`;
     })
     .join("");
-  // Draw dim network first, then active nodes and the selected node above it.
-  const ordered = [...items].sort(
-    (a, b) =>
-      Number(isLit(a.id)) - Number(isLit(b.id)) ||
-      Number(a.id === p.id) - Number(b.id === p.id),
-  );
-  const labels = items
-    .filter(
-      (x) =>
-        x.id === p.id ||
-        depths.get(x.id) === 1 ||
-        ((s.graphFocusMode || s.network.view.scale >= 2) &&
-          isLit(x.id) &&
-          depths.get(x.id) === 2) ||
-        (query && matchIds.has(x.id)),
-    )
-    .sort(
-      (a, b) =>
-        Number(b.id === p.id) - Number(a.id === p.id) ||
-        Number(depths.get(b.id) === 1) - Number(depths.get(a.id) === 1),
-    )
-    .map((x) => ({
-      id: x.id,
-      name: loc(s, x.name),
-      fontSize: x.id === p.id ? 16 : depths.get(x.id) === 1 ? 13 : 12,
-    }));
-  const placements = placeNetworkLabels(labels, coords);
-  const svg = $(s, "#pa-people-graph");
-  const activeBefore =
-    document.activeElement?.closest?.(".pa-person-node")?.dataset.id;
-  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d9d8c4" stroke-width=".65"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#fdf9ee"/><stop offset="1" stop-color="#eceee1"/></radialGradient></defs><rect width="720" height="480" fill="url(#pa-graph-paper)"/><rect width="720" height="480" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g>${ordered
+  const guides = overview
+    ? ""
+    : layout.rows
+        .filter((row) => row.depth > 0)
+        .map(
+          (row) =>
+            `<g class="pa-focus-guide"><line x1="10" y1="${row.y - 4}" x2="${width - 10}" y2="${row.y - 4}"/><text x="${width / 2}" y="${row.y - 5}" text-anchor="middle">${txt(s, `第 ${row.depth} 阶关系`, `Level ${row.depth}`)}</text></g>`,
+        )
+        .join("");
+  const visible = overview
+    ? items
+    : [...coords.keys()].map((id) => items.find((x) => x.id === id));
+  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#dedfce" stroke-width=".65"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#eef0e4"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content">${guides}<g class="pa-graph-edges">${lines}</g>${visible
     .map((x) => {
       const [a, b] = coords.get(x.id),
         depth = depths.get(x.id),
         active = x.id === p.id,
-        lit = isLit(x.id),
-        linked = depth === 1 && lit,
+        linked = depth === 1 && !overview,
         dim =
-          !lit ||
-          (group !== "all" && group !== x.group && !active) ||
-          (query && !matchIds.has(x.id) && !active);
-      const label = placements.get(x.id);
-      const radius = active ? 9.5 : linked ? 6.5 : lit ? 5 : 4;
-      return `<g class="pa-person-node ${active ? "selected" : linked ? "linked" : lit ? "lit" : "dim"} ${dim && !active ? "faded" : ""}" style="--node-color:${GROUP_COLORS[(groupIndex.get(x.group) ?? 0) % GROUP_COLORS.length]};--light-delay:${Math.min(depth ?? 0, 6) * 75}ms" data-depth="${depth ?? "none"}" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="${active ? 0 : -1}" role="button" aria-pressed="${active}" aria-label="${e(s, x.name)} · ${e(s, x.role)}"><circle class="pa-node-hit" r="13"/>${active ? '<circle class="pa-node-ring" r="15"/>' : ""}<circle class="pa-node-core" r="${radius}"/><title>${e(s, x.name)} · ${e(s, x.role)}</title>${label ? `<text x="${label.dx}" y="${label.dy}" text-anchor="${label.anchor}">${e(s, x.name)}</text>` : ""}</g>`;
+          overview &&
+          ((group !== "all" && group !== x.group) ||
+            (query && !matchIds.has(x.id))) &&
+          !active;
+      const common = `data-depth="${depth ?? "none"}" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="${overview && !active ? -1 : 0}" role="button" aria-pressed="${active}" aria-label="${e(s, x.name)} · ${e(s, x.role)}" style="--node-color:${color(x)}"`;
+      if (overview)
+        return `<g class="pa-person-node pa-overview-node ${active ? "selected" : ""} ${dim ? "faded" : ""}" ${common}>${active ? '<circle class="pa-overview-ring" r="10"/>' : ""}<circle class="pa-node-core" r="${active ? 8 : 6.5}"/><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
+      const card = layout.card,
+        names = wrapNetworkName(loc(s, x.name), 16),
+        firstY = names.length === 1 ? -2 : -9;
+      return `<g class="pa-person-node pa-focus-node ${active ? "selected" : linked ? "linked" : "lit"}" ${common}><rect class="pa-node-core pa-focus-card" x="${-card.width / 2}" y="${-card.height / 2}" width="${card.width}" height="${card.height}" rx="7"/><rect class="pa-focus-accent" x="${-card.width / 2 + 2}" y="${-card.height / 2 + 7}" width="3" height="${card.height - 14}" rx="1.5"/><text class="pa-focus-name" x="0" text-anchor="middle">${names.map((line, i) => `<tspan x="0" y="${firstY + i * 16}">${esc(line)}</tspan>`).join("")}</text><text class="pa-focus-stage" x="0" y="${card.height / 2 - 10}" text-anchor="middle">${active ? txt(s, "当前人物", "Selected") : txt(s, `第 ${depth} 阶`, `Level ${depth}`)}</text><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
     })
     .join("")}</g>`;
   paintGraphCamera(s);
-  const count = [...depths.values()].filter(
-    (depth) => depth > 0 && depth <= limit,
-  ).length;
-  const direct = [...depths.values()].filter((depth) => depth === 1).length;
+  const direct = [...depths.values()].filter((x) => x === 1).length;
   $(s, "#pa-graph-summary").innerHTML =
-    `<strong>${e(s, p.name)}</strong><span>${txt(s, `点亮 ${count} 位 · 直接关联 ${direct} 位`, `${count} illuminated · ${direct} direct`)}</span><span>${txt(s, `筛选 ${matches.length}/${items.length}`, `${matches.length}/${items.length} match`)}</span>`;
+    `<strong>${e(s, p.name)}</strong><span>${overview ? txt(s, `全景 ${items.length} 位 · ${relations.length} 条关系`, `${items.length} people · ${relations.length} recorded edges`) : txt(s, `当前图谱 ${coords.size} 位 · 直接关系 ${direct} 位`, `${coords.size} shown · ${direct} direct connections`)}</span><span>${txt(s, `目录 ${matches.length}/${items.length}`, `${matches.length}/${items.length} directory matches`)}</span>`;
+  $(s, "#pa-graph-instructions").textContent = overview
+    ? txt(
+        s,
+        "全景保留所有人物与史料关系。点击圆点进入该人物的清晰关系图；可用上方目录查找任意人物。",
+        "Overview preserves every person and recorded relation. Select a dot to open that person's focused graph, or use the complete directory.",
+      )
+    : txt(
+        s,
+        "点击整张姓名卡即可展开该人物。深层关系按组呈现，并保留真实路径；拖动卡片重排，缩放后拖动空白处平移。复位恢复当前图谱。",
+        "Select any name card to explore that person. Deeper levels are paged with their recorded paths. Drag cards to rearrange or pan after zooming. Reset restores this graph.",
+      );
   const links = relations
     .filter((r) => r.from === p.id || r.to === p.id)
     .map((r) => ({
@@ -1029,28 +1063,20 @@ function paintPeople(s) {
     .filter((x) => x.other);
   const graphLevels = [...new Set(depths.values())]
     .sort((a, b) => a - b)
-    .filter((level) => level > 0 && level <= limit)
+    .filter((level) => level > 1)
     .map((level) => ({
       level,
       people: items.filter((x) => depths.get(x.id) === level),
     }))
     .filter((x) => x.people.length);
   $(s, "#pa-person-detail").innerHTML =
-    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p><p class="pa-main-text">${e(s, p.description)}</p>${entryLinks(s, p.entries)}${links.length ? `<div class="pa-links"><span>${txt(s, "直接关系", "Direct connections")}</span>${links.map(({ r, other }) => `<button class="ex-text-link" data-pa-action="person-select" data-id="${esc(other.id)}">${e(s, other.name)} · ${e(s, r.kind)}</button>`).join("")}</div>` : ""}${graphLevels
-      .filter((g) => g.level > 1)
-      .map(
-        (g) =>
-          `<details class="pa-graph-level"><summary>${txt(s, `${g.level} 阶关系 · ${g.people.length} 位`, `Level ${g.level} · ${g.people.length} people`)}</summary>${g.people.map((other) => `<button class="ex-text-link" data-pa-action="person-select" data-id="${esc(other.id)}">${e(s, other.name)}</button>`).join("")}</details>`,
-      )
-      .join(
-        "",
-      )}${!links.length ? `<p class="pa-caption">${txt(s, "现有史料关系图中暂无此人的直接记录。", "No direct connection for this person is recorded in the current graph.")}</p>` : ""}${sourceLink(s, d, p.source)}`;
+    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p><p class="pa-main-text">${e(s, p.description)}</p>${entryLinks(s, p.entries)}${links.length ? `<div class="pa-relationship-directory"><h4>${txt(s, `直接关系 · ${links.length} 位`, `Direct connections · ${links.length}`)}</h4>${links.map(({ r, other }) => `<button type="button" class="pa-relationship-item" data-pa-action="person-select" data-id="${esc(other.id)}"><strong>${e(s, other.name)}</strong><span>${e(s, r.kind)}</span><span aria-hidden="true">→</span></button>`).join("")}</div>` : ""}${graphLevels.length ? `<div class="pa-relationship-directory"><h4>${txt(s, "更远关联的人物目录", "More connected people")}</h4>${graphLevels.map((g) => `<details class="pa-graph-level" ${!overview && Number(s.graphDepth) === g.level ? "open" : ""}><summary>${txt(s, `第 ${g.level} 阶 · ${g.people.length} 位`, `Level ${g.level} · ${g.people.length} people`)}</summary><div class="pa-level-list">${g.people.map((other) => `<button type="button" class="ex-text-link" data-pa-action="person-select" data-id="${esc(other.id)}">${e(s, other.name)}</button>`).join("")}</div></details>`).join("")}</div>` : ""}${!links.length ? `<p class="pa-caption">${txt(s, "现有史料中暂无直接关系。可从完整人物目录继续探索。", "No direct connection is recorded here. Explore other people via the complete directory.")}</p>` : ""}${sourceLink(s, d, p.source)}`;
   if (activeBefore)
-    svg
-      .querySelector(
+    (
+      svg.querySelector(
         '.pa-person-node[data-id="' + CSS.escape(activeBefore) + '"]',
-      )
-      ?.focus({ preventScroll: true });
+      ) || svg.querySelector(".pa-person-node.selected")
+    )?.focus({ preventScroll: true });
 }
 function timeline(s) {
   const d = s.data.timeline,
@@ -1073,12 +1099,22 @@ function timeline(s) {
       const values = events.filter(
         (x) => x.year === year && x.track === track.id,
       );
-      return `<div class="pa-timeline-track-cell pa-track-${position}" ${values.length ? "" : 'data-empty="true"'}>${values.map((x) => `<button class="pa-timeline-event" data-pa-action="timeline-select" data-id="${esc(x.id)}" data-year="${year}" data-track="${esc(track.id)}"><span class="pa-event-track">${e(s, track.name)}</span><b>${e(s, x.title)}</b><span class="pa-event-arrow" aria-hidden="true">↗</span></button>`).join("")}</div>`;
+      return `<div class="pa-timeline-track-cell pa-track-${position}" ${values.length ? "" : 'data-empty="true"'}>${values.map((x) => `<button type="button" class="pa-timeline-event" data-pa-action="timeline-select" data-id="${esc(x.id)}" data-year="${year}" data-track="${esc(track.id)}" aria-controls="pa-timeline-detail" aria-pressed="false"><span class="pa-event-track">${e(s, track.name)}</span><b>${e(s, x.title)}</b><span class="pa-event-arrow" aria-hidden="true">›</span></button>`).join("")}</div>`;
     };
     return `<div class="pa-timeline-row" data-year="${year}"><div class="pa-timeline-year-mark"><span>${year}</span></div>${cards(tracks[0], "song")}${cards(tracks[1], "world")}</div>`;
   };
   $(s, "#pa-timeline").innerHTML =
-    `<div class="ex-section-heading"><span class="ex-overline">${txt(s, "960—1279 · 双轨编年", "960–1279 · TWO HISTORICAL TRACKS")}</span><h3>${txt(s, "时代坐标", "Song and world chronology")}</h3><p>${txt(s, "同一年份并列观察宋朝与同期世界，点击事件展开史料。", "Compare Song China and world events by year; select an event to read the record.")}</p></div><div class="pa-timeline-controls"><label>${txt(s, "选择分期", "Period")}<select id="pa-timeline-period">${periods.map(([key, a, b]) => `<option value="${key}" data-start="${a}" data-end="${b}">${key === "all" ? txt(s, "全部年代", "All years") : a + "–" + b}</option>`).join("")}</select></label><label class="pa-timeline-range">${txt(s, "定位年代", "Locate a year")}<input id="pa-timeline-year" type="range" min="${start}" max="${end}" value="${events.find((x) => x.id === s.event)?.year || start}"><output id="pa-timeline-year-value"></output></label><button type="button" data-pa-action="timeline-jump">${txt(s, "前往选中事件", "Jump to selected event")}</button></div><p class="pa-timeline-count" id="pa-timeline-count" role="status"></p><div class="pa-timeline-sheet"><div class="pa-timeline-head"><span class="pa-track-song">${e(s, tracks[0].name)}</span><span class="pa-timeline-head-year">${txt(s, "年份", "Year")}</span><span class="pa-track-world">${e(s, tracks[1].name)}</span></div><div id="pa-timeline-rows">${years.map(row).join("")}</div></div><article class="pa-detail pa-timeline-detail" id="pa-timeline-detail"></article>`;
+    `<div class="ex-section-heading"><span class="ex-overline">${txt(s, "960—1279 · 双轨编年", "960–1279 · TWO HISTORICAL TRACKS")}</span><h3>${txt(s, "时代坐标", "Song and world chronology")}</h3><p>${txt(s, "沿着同一条时间线，看大宋与世界的历史。选择任一史事，即可查阅详情与出处。", "Follow Song China and the world along the same timeline. Select an event to read its story and source.")}</p></div>
+    <div class="pa-timeline-controls">
+      <label>${txt(s, "选择分期", "Period")}<select id="pa-timeline-period">${periods.map(([key, a, b]) => `<option value="${key}" data-start="${a}" data-end="${b}">${key === "all" ? txt(s, "全部年代", "All years") : a + "–" + b}</option>`).join("")}</select></label>
+      <div class="pa-timeline-range"><label for="pa-timeline-year">${txt(s, "定位年代", "Locate a year")}</label><output for="pa-timeline-year" id="pa-timeline-year-value"></output><input id="pa-timeline-year" type="range" min="${start}" max="${end}" step="1" value="${events.find((x) => x.id === s.event)?.year || start}"><div class="pa-timeline-ticks" aria-hidden="true"><span>${start}</span><span>1088</span><span>${end}</span></div></div>
+      <button type="button" data-pa-action="timeline-jump">${txt(s, "定位选中史事", "Find selected event")}</button>
+    </div>
+    <div class="pa-timeline-meta"><p class="pa-timeline-count" id="pa-timeline-count" role="status"></p><span id="pa-timeline-match"></span></div>
+    <div class="pa-timeline-workspace"><div class="pa-timeline-sheet">
+      <div class="pa-timeline-head"><span class="pa-timeline-head-year">${txt(s, "年份", "Year")}</span><span class="pa-track-song">${e(s, tracks[0].name)}</span><span class="pa-track-world">${e(s, tracks[1].name)}</span></div>
+      <div id="pa-timeline-rows" tabindex="0" role="region" aria-label="${txt(s, "历史事件目录，可上下滚动", "Historical event list, scroll vertically")}">${years.map(row).join("")}</div>
+    </div><article class="pa-detail pa-timeline-detail" id="pa-timeline-detail" aria-labelledby="pa-timeline-detail-title"></article></div>`;
   $(s, "#pa-timeline-period").value = s.timelinePeriod;
   applyTimelinePeriod(s, s.timelinePeriod, false);
   paintTimeline(s, s.event);
@@ -1102,10 +1138,25 @@ function applyTimelinePeriod(s, period, updateSelection = true) {
     `展示 ${shown.length} / ${s.data.timeline.events.length} 件史事`,
     `Showing ${shown.length} of ${s.data.timeline.events.length} events`,
   );
-  if (updateSelection && shown.length && !shown.some((x) => x.id === s.event))
-    paintTimeline(s, [...shown].sort((a, b) => a.year - b.year)[0].id);
+  if (updateSelection && shown.length) {
+    const selected = shown.find((x) => x.id === s.event);
+    paintTimeline(
+      s,
+      (selected || [...shown].sort((a, b) => a.year - b.year)[0]).id,
+    );
+  }
 }
-function paintTimeline(s, id) {
+function focusTimelineRow(s) {
+  const list = $(s, "#pa-timeline-rows");
+  const row = $(s, ".pa-timeline-row.selected");
+  if (!list || !row || row.hidden) return;
+  const frame = list.getBoundingClientRect();
+  const box = row.getBoundingClientRect();
+  if (box.top < frame.top) list.scrollTop += box.top - frame.top;
+  else if (box.bottom > frame.bottom)
+    list.scrollTop += box.bottom - frame.bottom;
+}
+function paintTimeline(s, id, locateYear = null) {
   const d = s.data.timeline,
     x = d.events.find((v) => v.id === id);
   if (!x) return;
@@ -1116,8 +1167,15 @@ function paintTimeline(s, id) {
   const row = selected.closest(".pa-timeline-row");
   if (row.hidden) applyTimelinePeriod(s, "all", false);
   s.event = x.id;
-  $(s, "#pa-timeline-year").value = x.year;
-  $(s, "#pa-timeline-year-value").textContent = x.year;
+  const year = locateYear ?? x.year;
+  const yearInput = $(s, "#pa-timeline-year");
+  yearInput.value = year;
+  yearInput.setAttribute("aria-valuetext", String(year));
+  $(s, "#pa-timeline-year-value").textContent = year;
+  $(s, "#pa-timeline-match").textContent =
+    year === x.year
+      ? txt(s, "选中 " + x.year + " 年", "Selected " + x.year)
+      : txt(s, "最近史事 · " + x.year + " 年", "Nearest event · " + x.year);
   s.root
     .querySelectorAll(".pa-timeline-event")
     .forEach((b) =>
@@ -1127,8 +1185,26 @@ function paintTimeline(s, id) {
     .querySelectorAll(".pa-timeline-row")
     .forEach((r) => r.classList.toggle("selected", r === row));
   const detail = $(s, "#pa-timeline-detail");
-  detail.innerHTML = `<p class="ex-overline">${x.year} · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3>${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}`;
-  row.append(detail);
+  detail.dataset.id = x.id;
+  detail.dataset.track = x.track;
+  const period = $(s, "#pa-timeline-period").selectedOptions[0];
+  const nearby = d.events
+    .filter(
+      (v) =>
+        v.year >= Number(period.dataset.start) &&
+        v.year <= Number(period.dataset.end),
+    )
+    .sort((a, b) => a.year - b.year);
+  const index = nearby.findIndex((v) => v.id === x.id);
+  const step = (v, direction) =>
+    v
+      ? `<button type="button" class="pa-timeline-neighbor" data-pa-action="timeline-step" data-id="${esc(v.id)}" data-direction="${direction}"><span>${direction === "prev" ? txt(s, "‹ 上一事", "‹ Previous") : txt(s, "下一事 ›", "Next ›")} · ${v.year}</span><b>${e(s, v.title)}</b></button>`
+      : "";
+  const navigation =
+    step(nearby[index - 1], "prev") + step(nearby[index + 1], "next");
+  detail.innerHTML = `<p class="ex-overline"><span class="pa-timeline-detail-year">${x.year}</span> · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3 id="pa-timeline-detail-title" tabindex="-1">${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}${navigation ? `<div class="pa-timeline-neighbors" aria-label="${txt(s, "前后史事", "Adjacent events")}">${navigation}</div>` : ""}`;
+  detail.scrollTop = 0;
+  focusTimelineRow(s);
 }
 function books(s) {
   const d = s.data.books;
@@ -1366,55 +1442,60 @@ function events(s) {
       else s.mapLayers.add(id);
       return paintMap(s);
     }
-    if (a === "map-select") {
-      s.mapPlace = id;
+    if (a === "map-reset") {
+      s.mapZoom = 1;
       return paintMap(s);
     }
-    if (a === "person-select") {
-      s.person = id;
-      paintPeople(s);
-      if (s.graphFocusMode) graphFocus(s);
+    if (a === "map-select") {
+      const hadFocus = document.activeElement?.matches(
+        '#pa-map-svg [data-pa-action="map-select"]',
+      );
+      s.mapPlace = id;
+      paintMap(s);
+      if (hadFocus)
+        $(s, "#pa-map-svg .pa-map-node.selected")?.focus({
+          preventScroll: true,
+        });
       return;
     }
+    if (a === "person-select") return selectGraphPerson(s, id);
     if (a === "graph-depth") {
       s.graphDepth = id;
-      paintPeople(s);
-      if (s.graphFocusMode) graphFocus(s);
-      return;
+      s.graphPage = 0;
+      return resetGraph(s);
     }
-    if (a === "graph-zoom") {
-      s.network.view = zoomAt(
-        s.network.view,
-        s.network.view.scale * (id === "in" ? 1.3 : 1 / 1.3),
-      );
-      paintGraphCamera(s);
-      return;
+    if (a === "graph-page") {
+      s.graphPage = Math.max(0, s.graphPage + (id === "next" ? 1 : -1));
+      return resetGraph(s);
     }
-    if (a === "graph-focus") {
-      s.graphFocusMode = !s.graphFocusMode;
-      if (!s.graphFocusMode) s.network.view = camera();
-      paintPeople(s);
-      if (s.graphFocusMode) graphFocus(s);
-      return;
-    }
+    if (a === "graph-zoom")
+      return zoomGraph(s, s.network.view.scale * (id === "in" ? 1.3 : 1 / 1.3));
+    if (a === "graph-focus") return graphFocus(s);
     if (a === "graph-reset") return resetGraph(s);
+    if (a === "graph-home") {
+      s.personQuery = "";
+      s.personGroup = "all";
+      return selectGraphPerson(s, "shen");
+    }
     if (a === "timeline-jump") {
-      $(s, '.pa-timeline-event[aria-pressed="true"]')?.scrollIntoView({
-        block: "center",
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
+      focusTimelineRow(s);
+      $(s, '.pa-timeline-event[aria-pressed="true"]')?.focus({
+        preventScroll: true,
       });
       return;
     }
     if (a === "person-group") {
       s.personGroup = id;
-      const x = s.data.people.people.find(
-        (x) => id === "all" || x.group === id,
-      );
-      if (x && id !== "all") s.person = x.id;
-      paintPeople(s);
-      if (s.graphFocusMode) graphFocus(s);
+      return paintPeople(s);
+    }
+    if (a === "timeline-step") {
+      const direction =
+        ev.target.closest("[data-direction]")?.dataset.direction;
+      paintTimeline(s, id);
+      const next =
+        $(s, '.pa-timeline-neighbor[data-direction="' + direction + '"]') ||
+        $(s, "#pa-timeline-detail-title");
+      next?.focus({ preventScroll: true });
       return;
     }
     if (a === "timeline-select") return paintTimeline(s, id);
@@ -1446,12 +1527,9 @@ function events(s) {
       s.personQuery = val;
       paintPeople(s);
     } else if (el.id === "pa-person-select") {
-      s.person = val;
-      paintPeople(s);
-      if (s.graphFocusMode) graphFocus(s);
+      selectGraphPerson(s, val);
     } else if (el.id === "pa-graph-zoom") {
-      s.network.view = zoomAt(s.network.view, Number(val));
-      paintGraphCamera(s);
+      zoomGraph(s, Number(val));
     } else if (el.id === "pa-timeline-period") {
       applyTimelinePeriod(s, val);
     } else if (el.id === "pa-timeline-year") {
@@ -1459,9 +1537,7 @@ function events(s) {
         x = s.data.timeline.events.reduce((a, b) =>
           Math.abs(a.year - v) <= Math.abs(b.year - v) ? a : b,
         );
-      paintTimeline(s, x.id);
-      $(s, "#pa-timeline-year").value = v;
-      $(s, "#pa-timeline-year-value").textContent = v;
+      paintTimeline(s, x.id, v);
     } else if (el.id === "pa-lab-select") {
       s.labId = val;
       paintLab(s);
@@ -1477,6 +1553,19 @@ function events(s) {
     }
   };
   const onKey = (ev) => {
+    if (ev.target.id === "pa-person-search" && ev.key === "Enter") {
+      ev.preventDefault();
+      const query = (s.personQuery || "").trim().toLowerCase();
+      const one =
+        s.personMatches?.find((x) =>
+          [x.id, x.name?.zh, x.name?.en].some(
+            (v) => String(v || "").toLowerCase() === query,
+          ),
+        ) || (s.personMatches?.length === 1 ? s.personMatches[0] : null);
+      if (one) selectGraphPerson(s, one.id);
+      else $(s, "#pa-person-results button")?.focus();
+      return;
+    }
     const modal = $(s, "#pa-museum-modal");
     if (
       modal?.open &&

@@ -402,9 +402,11 @@ html[lang^="en"] .ex-theme h3 {
 }
 .ex-collection {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 10px;
+  max-width: 1040px;
+  margin-inline: auto;
 }
 .ex-object {
   min-width: 0;
@@ -422,13 +424,14 @@ html[lang^="en"] .ex-theme h3 {
 .ex-object > summary {
   padding: 18px;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 20px;
   width: 100%;
   color: var(--ex-ink);
   cursor: pointer;
-  min-height: 215px;
+  min-height: 0;
   margin: 0;
 }
 .ex-object > summary::-webkit-details-marker {
@@ -438,14 +441,13 @@ html[lang^="en"] .ex-theme h3 {
   background: #f0eddc;
 }
 .ex-object[open] {
-  grid-column: 1 / -1;
   border-color: #84967a;
   box-shadow: 0 5px 22px #3650400e;
 }
 .ex-object[open] > summary {
   min-height: 0;
   margin: 0;
-  padding: 20px clamp(20px, 4vw, 42px) 9px;
+  padding: 18px;
 }
 .ex-object-meta {
   display: flex;
@@ -459,14 +461,6 @@ html[lang^="en"] .ex-theme h3 {
 .ex-object-meta .ex-icon {
   width: 27px;
   height: 27px;
-}
-.ex-object-indicator {
-  display: block;
-  margin-left: auto;
-  line-height: 1;
-  font-size: 1.18rem;
-  font-weight: 400;
-  color: #9a7447;
 }
 .ex-object h3 {
   font: 700 clamp(20px, 1.8vw, 25px)/1.4 var(--serif);
@@ -486,17 +480,72 @@ html[lang^="en"] .ex-object h3 {
   overflow-wrap: break-word;
 }
 .ex-object-action {
-  margin-top: auto;
-  font-size: 0.82rem;
-  color: #964433;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: #803627;
+  border: 1px solid #bea482;
+  border-radius: 4px;
+  background: #f7edcf;
 }
 .ex-object[open] .ex-object-preview,
-.ex-object[open] .ex-object-action {
+.ex-object:not([open]) .ex-collapse-label,
+.ex-object[open] .ex-expand-label {
   display: none;
 }
-.ex-object[open] .ex-object-indicator {
-  transform: rotate(45deg);
+.ex-object-meta,
+.ex-object h3,
+.ex-object-preview {
+  grid-column: 1;
 }
+.ex-object > summary:focus-visible,
+.ex-collapse-bottom:focus-visible {
+  outline: 2px solid #8d4634;
+  outline-offset: -3px;
+}
+.ex-collapse-bottom {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  margin-top: 18px;
+  border: 1px solid #bea482;
+  border-radius: 4px;
+  color: #803627;
+  font-weight: 750;
+  background: #f7edcf;
+}
+.ex-collapse-bottom:hover,
+.ex-object > summary:hover .ex-object-action {
+  background: #eaddb9;
+}
+.ex-theme-guide {
+  padding: 17px 22px;
+  background: #f0ebd9;
+  border: 1px solid #ccbfa0;
+  border-left: 4px solid #8a6b40;
+  margin: 0 0 20px;
+}
+.ex-theme-guide h3 {
+  margin: 5px 0 8px;
+  font: 700 clamp(20px, 2.2vw, 28px)/1.4 var(--serif);
+}
+.ex-theme-guide p {
+  margin: 4px 0;
+  color: #5b624e;
+  line-height: 1.6;
+}
+.ex-theme-guide .ex-theme-examples {
+  font-size: 0.9rem;
+}
+
 .ex-object-body {
   padding: 0 clamp(20px, 4vw, 42px) clamp(23px, 3vw, 37px);
   width: 100%;
@@ -571,8 +620,7 @@ html[lang^="en"] .ex-story {
   .ex-themes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .ex-topics,
-  .ex-collection {
+  .ex-topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -700,9 +748,16 @@ html[lang^="en"] .ex-story {
   .ex-object > summary {
     min-height: 0;
     padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ex-object > summary .ex-object-action {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 4px;
   }
   .ex-object[open] > summary {
-    padding: 16px 16px 0;
+    padding: 16px;
   }
   .ex-object-body {
     padding: 0 16px 22px;

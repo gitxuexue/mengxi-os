@@ -171,16 +171,403 @@ const esc = (v) =>
   );
 const text = (s, a, b) => (s.language === "en" ? b : a);
 const art = (icon, cls = "ex-icon") =>
-  '<img class="' + cls + '" src="./assets/illustrations/' + icon +
+  '<img class="' +
+  cls +
+  '" src="./assets/illustrations/' +
+  icon +
   '.webp" alt="" width="224" height="224" loading="lazy" decoding="async">';
 const topicArt = Object.freeze({
-  capital: "court", exam: "scholar", government: "seal", law: "quill",
-  trade: "balance", print: "lab-printing", light: "lab-pinhole", sky: "armillary",
-  calendar: "hours", math: "lab-segment", river: "lab-waterlock", mountains: "landscape",
-  compass: "lab-compass", craft: "workshop", sound: "guqin", paint: "scroll",
-  poetry: "book", scholar: "scholar", humor: "lantern", mystery: "lab-moon",
-  nature: "lab-erosion", medicine: "balance", table: "vase", continuation: "canon",
+  capital: "court",
+  exam: "scholar",
+  government: "seal",
+  law: "quill",
+  trade: "balance",
+  print: "lab-printing",
+  light: "lab-pinhole",
+  sky: "armillary",
+  calendar: "hours",
+  math: "lab-segment",
+  river: "lab-waterlock",
+  mountains: "landscape",
+  compass: "lab-compass",
+  craft: "workshop",
+  sound: "guqin",
+  paint: "scroll",
+  poetry: "book",
+  scholar: "scholar",
+  humor: "lantern",
+  mystery: "lab-moon",
+  nature: "lab-erosion",
+  medicine: "balance",
+  table: "vase",
+  continuation: "canon",
 });
+// Exhibition-only editorial selections. These explicit IDs are independent
+// of the learning catalog's broad keyword-derived trails. Ranges refer to
+// contiguous chapters verified against the reading titles and source sections.
+const essayIds = (ranges) =>
+  ranges.flatMap((range) => {
+    const [start, end = start] = String(range).split("-").map(Number);
+    return Array.from(
+      { length: end - start + 1 },
+      (_, i) => "MX" + String(start + i).padStart(3, "0"),
+    );
+  });
+const exhibitionThemes = [
+  [
+    "capital",
+    "宫廷礼仪与官员衣冠",
+    "Courts, ceremony and official dress",
+    "朝会、仪仗、服饰、官署生活与宫廷宴席。",
+    "Court audiences, processions, ceremonial clothing, office life and palace banquets.",
+    ["1-24", "27-42", 464, 472, "518-527"],
+    [2, 10, 472],
+  ],
+  [
+    "exam",
+    "科举考场与士人应试",
+    "Civil service examinations",
+    "考生待遇、匿名阅卷、殿试与馆阁考试。",
+    "Candidate treatment, anonymous marking, palace examinations and examinations for library posts.",
+    [25, 26, 156, 166, 177, 416, 525],
+    [25, 26, 166],
+  ],
+  [
+    "government",
+    "大宋官署与政务",
+    "Song offices and administration",
+    "官职升降、公文往来、财政、水利、救荒与地方治理。",
+    "Appointments, government documents, public finance, waterways, famine relief and local administration.",
+    ["3-4", "12-20", "29-42", 167, "190-224", 427, 475, 477, "562-571"],
+    [12, 204, 477],
+  ],
+  [
+    "law",
+    "案牍断狱与法理",
+    "Legal cases and reasoning",
+    "判案、证词、公私罪、判词和冤情，读宋人如何议法。",
+    "Judgments, testimony, official offences, legal writings and grievances.",
+    [
+      188, 197, 199, 200, 202, 203, 210, 215, 219, 226, 274, 368, 398, 401, 413,
+      442, 470, 475, 564, 566,
+    ],
+    [197, 210, 398],
+  ],
+  [
+    "trade",
+    "钱币、茶盐与赋税",
+    "Money, tea, salt and taxation",
+    "钱币折算、盐钞、茶税、商税、粮价与朝廷账目。",
+    "Coin values, salt certificates, tea duties, commercial taxes, grain prices and public accounts.",
+    [
+      79,
+      80,
+      167,
+      "190-191",
+      193,
+      195,
+      196,
+      206,
+      209,
+      212,
+      213,
+      216,
+      218,
+      "220-224",
+      331,
+      358,
+      399,
+      444,
+      460,
+      532,
+      563,
+    ],
+    [79, 212, 220],
+  ],
+  [
+    "print",
+    "活字印刷与藏书",
+    "Movable type and book collections",
+    "毕昇活字、官家藏书、书籍流传与校勘。",
+    "Bi Sheng's movable type, imperial libraries, book circulation and textual correction.",
+    [22, 54, 194, 250, 255, 265, 276, 309, 437, 471, 489],
+    [309, 22, 489],
+  ],
+  [
+    "light",
+    "镜像、虹影与奇光",
+    "Images, rainbows and curious lights",
+    "小孔倒像、铜镜、山间彩虹、蜃景与异常光亮。",
+    "Pinhole images, bronze mirrors, mountain rainbows, mirages and unusual lights.",
+    [45, 131, 132, 329, 350, 360, 363, 367, 372, 375],
+    [45, 329, 360],
+  ],
+  [
+    "sky",
+    "日月星辰与观天仪器",
+    "Sun, Moon, stars and instruments",
+    "日月食、月相、星宿位置、浑仪及观测中的争议。",
+    "Eclipses, lunar phases, stellar positions, armillary instruments and debates about observations.",
+    [117, 118, 119, "125-132", 134, 140, "147-151", 310],
+    [128, 131, 151],
+  ],
+  [
+    "calendar",
+    "历法、节气与计时",
+    "Calendars, seasons and timekeeping",
+    "闰月、日影、水钟、历算和四季时序。",
+    "Intercalary months, shadows, water clocks, calculations and seasonal cycles.",
+    [
+      46,
+      99,
+      117,
+      118,
+      121,
+      124,
+      125,
+      127,
+      129,
+      135,
+      136,
+      140,
+      149,
+      150,
+      310,
+      "552-556",
+    ],
+    [129, 555, 556],
+  ],
+  [
+    "math",
+    "筹算、几何与度量",
+    "Calculation, geometry and measurement",
+    "古今度量衡、堆积术、圆田面积、棋局计数及天文历算。",
+    "Historical measures, stacked objects, circular field areas, counting board-game positions and calendar calculations.",
+    [
+      43,
+      69,
+      79,
+      80,
+      125,
+      129,
+      140,
+      149,
+      "301-303",
+      306,
+      308,
+      310,
+      463,
+      559,
+      560,
+      561,
+    ],
+    [302, 303, 306],
+  ],
+  [
+    "river",
+    "河渠、水利与舟行",
+    "Rivers, waterways and boats",
+    "河流旧道、治水、船闸、汴河淤积和行船见闻。",
+    "Old waterways, flood control, canal locks, silting of the Bian Canal and journeys by boat.",
+    [
+      51, 72, 164, 206, 208, 211, 214, 241, 244, 432, 434, 438, 450, 463, 467,
+      476, 477, 554, 594,
+    ],
+    [214, 434, 463],
+  ],
+  [
+    "mountains",
+    "山川地貌与矿物",
+    "Landforms and minerals",
+    "山谷奇峰、古海岸遗迹、地下石竹、盐泽与矿物。",
+    "Valleys and peaks, traces of ancient coasts, fossil bamboo, salt lakes and minerals.",
+    [
+      50, 53, 72, 82, 342, 369, 373, 376, 377, 378, 424, 425, 426, 433, 435,
+      436, 451, 461, 506, 595,
+    ],
+    [433, 436, 461],
+  ],
+  [
+    "compass",
+    "磁针、方位与地图",
+    "Magnetic needles, directions and maps",
+    "指南针的偏向、古地图、地形模型和方位测量。",
+    "Compass declination, historical maps, terrain models and orientation.",
+    [147, 235, 440, 463, 478, 585, 598],
+    [440, 478, 598],
+  ],
+  [
+    "craft",
+    "百工技艺与古代器物",
+    "Crafts and historical objects",
+    "木构、印刷、铜器、古镜、车舆及造物中的巧思。",
+    "Wooden structures, printing, bronze objects, mirrors, carriages and skilled workmanship.",
+    [
+      31,
+      57,
+      165,
+      299,
+      300,
+      309,
+      314,
+      "321-339",
+      363,
+      424,
+      428,
+      438,
+      462,
+      478,
+      "577-579",
+    ],
+    [300, 314, 329],
+  ],
+  [
+    "sound",
+    "乐律、曲调与乐器",
+    "Musical modes, melodies and instruments",
+    "古乐、鼓笛、琴、编钟、谱字、音高与共振。",
+    "Ancient music, drums and flutes, zithers, bells, notation, pitch and resonance.",
+    ["83-116", 142, 144, 280, 283, "540-551", 559],
+    [93, 109, 547],
+  ],
+  [
+    "paint",
+    "书法、丹青与赏画",
+    "Calligraphy, painting and connoisseurship",
+    "花鸟山水、人物壁画、书法笔墨与鉴赏。",
+    "Bird-and-flower painting, landscapes, figure murals, calligraphy and artistic judgment.",
+    [60, 78, "278-292", "294-298", 318, 319, "572-576", 583],
+    [279, 294, 298],
+  ],
+  [
+    "poetry",
+    "诗文、字词与典籍",
+    "Poetry, language and texts",
+    "诗句推敲、用典、声韵、文字考证与文章品评。",
+    "Poetic revision, allusions, rhyme, textual scholarship and literary criticism.",
+    [44, 48, 58, 66, 76, 81, "246-277", 405, 466, 469, "529-539", "610-619"],
+    [249, 252, 269],
+  ],
+  [
+    "scholar",
+    "名臣士人的轶事与品行",
+    "Officials, scholars and character",
+    "名臣的取舍、读书交友、士人仕途与日常小事。",
+    "Officials' choices, scholarly friendships, careers and episodes of ordinary life.",
+    [
+      "152-189",
+      396,
+      416,
+      418,
+      466,
+      471,
+      487,
+      488,
+      580,
+      609,
+      612,
+      615,
+      616,
+      618,
+      619,
+    ],
+    [152, 169, 177],
+  ],
+  [
+    "humor",
+    "妙答、误会与官场笑谈",
+    "Wit, misunderstandings and official satire",
+    "错认器物、望文生义、巧妙答话与官场讽刺。",
+    "Misidentified objects, misunderstood words, witty replies and satire of official life.",
+    [106, 238, "404-422", 449, 473, 475, 582, 584, 565],
+    [407, 421, 449],
+  ],
+  [
+    "mystery",
+    "异象、奇闻与传说",
+    "Unusual phenomena, tales and legends",
+    "雷石、怪光、蜃景、民间传言与作者的疑问。",
+    "Falling stones, strange lights, mirages, popular legends and skeptical observations.",
+    [116, "340-390", 473, 580, 581, 583, 592, 595],
+    [342, 350, 375],
+  ],
+  [
+    "nature",
+    "草木虫鱼与四时物候",
+    "Plants, animals and seasonal nature",
+    "草木辨名、鸟兽鱼虫、物候及生长习性。",
+    "Plant names, birds, mammals, fish, insects, seasonal changes and animal behavior.",
+    [
+      52,
+      58,
+      59,
+      68,
+      74,
+      111,
+      141,
+      227,
+      232,
+      237,
+      293,
+      384,
+      394,
+      400,
+      "429-431",
+      "444-448",
+      453,
+      468,
+      473,
+      495,
+      "497-505",
+      "507-517",
+      593,
+      594,
+      596,
+      597,
+      "599-608",
+    ],
+    [431, 445, 446],
+  ],
+  [
+    "medicine",
+    "古代医药与本草辨识",
+    "Historical medicine and materia medica",
+    "旧医书、病案、药材名称、采收与古代医学观点。",
+    "Historical medical books, cases, medicinal plant names, harvesting and period medical ideas.",
+    [63, 155, 163, 169, 311, "315-317", 371, 454, "490-517", "593-608"],
+    [490, 491, 495],
+  ],
+  [
+    "table",
+    "饮食、茶酒与地方物产",
+    "Food, tea, wine and regional produce",
+    "宴饮、茶叶品评、酒量、盐、鲜果与南北口味。",
+    "Banquets, tea, wine measures, salt, fruit and regional tastes.",
+    [
+      62, 160, 163, 170, 179, 209, 237, 225, 399, 444, 445, 449, 460, 465, 469,
+      472, 532, 565, 594, 599, 619,
+    ],
+    [444, 449, 460],
+  ],
+  [
+    "continuation",
+    "补笔谈与续笔谈全文",
+    "Complete supplement and continuation",
+    "正编之外的两部笔谈：补笔谈91则、续笔谈11则，按原书次序读。",
+    "All 91 supplementary and 11 continuation essays, in their original order.",
+    ["518-619"],
+    [518, 547, 609],
+  ],
+].map(([id, zh, en, descriptionZh, descriptionEn, ranges, featured]) => ({
+  id,
+  zh,
+  en,
+  descriptionZh,
+  descriptionEn,
+  entries: [...new Set(essayIds(ranges))],
+  featured: essayIds(featured),
+}));
+
 const entryTitle = (s, id) => s.readings[s.language]?.[id]?.title ?? id;
 const sectionName = (s, e) =>
   text(
@@ -194,10 +581,9 @@ const regionName = (s, id) => {
   const r = regions.find((x) => x.id === id);
   return r?.[s.language]?.[0] ?? id;
 };
-const trailName = (s, trail) =>
-  text(s, trail.name, s.locale.trails?.[trail.id]?.name || trail.id);
+const trailName = (s, trail) => text(s, trail.zh, trail.en);
 const trailDescription = (s, trail) =>
-  text(s, trail.description, s.locale.trails?.[trail.id]?.description || "");
+  text(s, trail.descriptionZh, trail.descriptionEn);
 const normalize = (x) =>
   String(x ?? "")
     .toLocaleLowerCase()
@@ -271,20 +657,22 @@ function mountLayout(s) {
       );
     })
     .join("");
-  const trails = s.catalog.trails
+  const trails = exhibitionThemes
     .map(
       (tr, i) =>
         '<button class="ex-topic-card" data-ex-action="topic" data-id="' +
         esc(tr.id) +
         '"><span class="ex-topic-index">' +
         art(topicArt[tr.id] || "book", "ex-topic-icon") +
-        "<small>" + String(i + 1).padStart(2, "0") +
+        "<small>" +
+        String(i + 1).padStart(2, "0") +
         '</small></span><span class="ex-topic-body"><strong>' +
         esc(trailName(s, tr)) +
         "</strong><small>" +
         esc(trailDescription(s, tr)) +
         '</small></span><span class="ex-topic-count">' +
         tr.entries.length +
+        t(" 篇笔谈", " essays") +
         ' <span aria-hidden="true">→</span></span></button>',
     )
     .join("");
@@ -346,7 +734,12 @@ function mountLayout(s) {
     t("二十四题 · 另眼看宋", "TWENTY-FOUR THEMATIC TRAILS") +
     "</span><h2>" +
     t("沿着兴趣，自由漫游", "Follow your curiosity") +
-    '</h2></div><div class="ex-topics">' +
+    "</h2><p>" +
+    t(
+      "每个专题包含若干独立笔谈。下面列出内容范围与篇数，点击即可查看相关笔谈，不必依次阅读。",
+      "Each theme brings together independent essays. Choose a subject to see its scope and essays; read them in any order.",
+    ) +
+    '</p></div><div class="ex-topics">' +
     trails +
     "</div></section>" +
     '<section class="ex-section ex-archive" id="ex-archive"><div class="ex-section-heading"><span class="ex-overline">' +
@@ -371,11 +764,11 @@ function mountLayout(s) {
     '</span><select id="ex-topic"><option value="">' +
     t("全部专题", "All themes") +
     "</option>" +
-    options(s.catalog.trails, (tr) => trailName(s, tr)) +
+    options(exhibitionThemes, (tr) => trailName(s, tr)) +
     "</select></label></div>" +
     '<div class="ex-result-row"><p id="ex-count" role="status" aria-live="polite"></p><button class="ex-text-link" data-ex-action="clear">' +
-    t("清除筛选", "Clear filters") +
-    '</button></div><div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
+    t("重置筛选与展开", "Reset filters and open essays") +
+    '</button></div><aside id="ex-theme-guide" class="ex-theme-guide" hidden></aside><div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
     t("关闭赏画", "Close illustration") +
     '">×</button></div><img id="ex-art-image" alt=""><div class="ex-lightbox-controls"><button class="button secondary" data-ex-action="art-prev">' +
     t("← 上一幅", "← Previous") +
@@ -430,6 +823,21 @@ function renderResults(s) {
     pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
   s.page = Math.max(1, Math.min(s.page, pages));
   const entries = matching.slice((s.page - 1) * PAGE_SIZE, s.page * PAGE_SIZE);
+  const theme = exhibitionThemes.find((tr) => tr.id === s.topic);
+  const guide = s.root.querySelector("#ex-theme-guide");
+  guide.hidden = !theme;
+  guide.innerHTML = theme
+    ? '<span class="ex-overline">' +
+      t("当前专题", "CURRENT THEME") +
+      "</span><h3>" +
+      esc(trailName(s, theme)) +
+      "</h3><p>" +
+      esc(trailDescription(s, theme)) +
+      '</p><p class="ex-theme-examples">' +
+      t("其中包括：", "Includes: ") +
+      theme.featured.map((id) => esc(entryTitle(s, id))).join(t("；", "; ")) +
+      "</p>"
+    : "";
   s.root.querySelector("#ex-count").textContent = t(
     `${matching.length} / 619 件展品 · 第 ${s.page} / ${pages} 页`,
     `${matching.length} of 619 exhibits · Page ${s.page} of ${pages}`,
@@ -451,13 +859,16 @@ function renderResults(s) {
             esc(e.id) +
             " · " +
             esc(categoryName(s, e)) +
-            '</span><span class="ex-object-indicator" aria-hidden="true">＋</span></div><h3>' +
+            "</span></div><h3>" +
             esc(reading.title) +
             '</h3><p class="ex-object-preview">' +
             esc(excerpt(reading.text, s.language === "en" ? 178 : 78)) +
             '</p><span class="ex-object-action">' +
-            t("展开观赏", "Open exhibit") +
-            ' <span aria-hidden="true">↓</span></span></summary><div class="ex-object-body"><p class="ex-story">' +
+            '<span class="ex-expand-label">' +
+            t("展开阅读 ↓", "Read essay ↓") +
+            '</span><span class="ex-collapse-label">' +
+            t("收起正文 ↑", "Collapse essay ↑") +
+            '</span></span></summary><div class="ex-object-body"><p class="ex-story">' +
             esc(reading.text) +
             '</p><p class="ex-provenance">' +
             esc(sectionName(s, e)) +
@@ -473,7 +884,11 @@ function renderResults(s) {
             t("原典出处", "Source edition") +
             " ↗</a></details>" +
             readingNote(reading, s.language) +
-            "</div></details>"
+            '<button type="button" class="ex-collapse-bottom" data-ex-action="collapse-entry" data-id="' +
+            esc(e.id) +
+            '">' +
+            t("收起正文 ↑", "Collapse essay ↑") +
+            "</button></div></details>"
           );
         })
         .join("")
@@ -507,18 +922,17 @@ function renderResults(s) {
     "</button>";
 }
 function jump(s, id) {
-  s.root
-    .querySelector("#" + id)
-    ?.scrollIntoView({
-      block: "start",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
+  s.root.querySelector("#" + id)?.scrollIntoView({
+    block: "start",
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth",
+  });
 }
 function clearFilter(s) {
   s.query = s.region = s.topic = "";
   s.page = 1;
+  s.open.clear();
 }
 function syncFilters(s) {
   s.root.querySelector("#ex-search").value = s.query;
@@ -546,7 +960,23 @@ function events(s) {
     const action = b.dataset.exAction,
       id = b.dataset.id;
     if (action === "home") return s.onHome?.();
-    if (action === "scroll") return jump(s, id);
+    if (action === "scroll") {
+      if (id === "ex-archive") {
+        clearFilter(s);
+        syncFilters(s);
+      }
+      return jump(s, id);
+    }
+    if (action === "collapse-entry") {
+      const card = b.closest(".ex-object");
+      if (!card) return;
+      card.open = false;
+      s.open.delete(id);
+      const summary = card.querySelector("summary");
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: "nearest", behavior: "instant" });
+      return;
+    }
     if (action === "art")
       return paintArt(
         s,
@@ -574,6 +1004,7 @@ function events(s) {
       const page = Number(s.root.querySelector("#ex-page").value);
       if (Number.isInteger(page) && page > 0) s.page = page;
     } else return;
+    s.open.clear();
     renderResults(s);
     jump(s, "ex-archive");
   };
@@ -581,14 +1012,17 @@ function events(s) {
     if (e.target.id === "ex-search") {
       s.query = e.target.value;
       s.page = 1;
+      s.open.clear();
       renderResults(s);
     } else if (e.target.id === "ex-region") {
       s.region = e.target.value;
       s.page = 1;
+      s.open.clear();
       renderResults(s);
     } else if (e.target.id === "ex-topic") {
       s.topic = e.target.value;
       s.page = 1;
+      s.open.clear();
       renderResults(s);
     }
   };
@@ -641,6 +1075,13 @@ export function renderExperience({
   if (!root) throw Error("Missing exhibition container");
   language = language === "en" ? "en" : "zh";
   let s = sessions.get(root);
+  // Switching language is not leaving the archive. Keep the current reading
+  // anchored while the asynchronous panorama panels regain their height.
+  const restoreArchive = Boolean(
+    s &&
+    s.language !== language &&
+    (s.query || s.region || s.topic || s.open.size || s.page > 1),
+  );
   if (!s || s.catalog !== catalog) {
     s?.remove();
     const search = new Map(
@@ -680,7 +1121,7 @@ export function renderExperience({
       onHome,
       search,
       trailMap: new Map(
-        catalog.trails.map((tr) => [tr.id, new Set(tr.entries)]),
+        exhibitionThemes.map((tr) => [tr.id, new Set(tr.entries)]),
       ),
       query: "",
       region: "",
@@ -699,7 +1140,27 @@ export function renderExperience({
     s.open.add(initialEntry);
   }
   unmountPanorama(root);
+  s.archiveScrollCleanup?.();
   mountLayout(s);
+  // Reset on leaving the archive upward, including ordinary scrolling.
+  // Explicit theme/person jumps always establish a fresh intent themselves.
+  const archive = root.querySelector("#ex-archive");
+  let wasVisible = false;
+  const checkArchive = () => {
+    if (root.hidden) return;
+    const bounds = archive.getBoundingClientRect();
+    const visible = bounds.top < window.innerHeight && bounds.bottom > 0;
+    if (wasVisible && bounds.top >= window.innerHeight) {
+      clearFilter(s);
+      syncFilters(s);
+    }
+    wasVisible = visible;
+  };
+  let cancelled = false;
+  s.archiveScrollCleanup = () => {
+    cancelled = true;
+    window.removeEventListener("scroll", checkArchive);
+  };
   const ready = mountPanorama({
     root,
     language,
@@ -707,16 +1168,26 @@ export function renderExperience({
     readings,
     locale,
   }).catch(console.error);
-  if (initialEntry && s.search.has(initialEntry))
-    ready.then(() => {
-      if (!root.hidden && s.query === initialEntry)
-        requestAnimationFrame(() => jump(s, "ex-archive"));
-    });
+  ready.then(() => {
+    if (cancelled || root.hidden || !archive.isConnected) return;
+    if ((initialEntry && s.query === initialEntry) || restoreArchive) {
+      const reading = [...root.querySelectorAll(".ex-object[open]")][0];
+      (reading || archive).scrollIntoView({
+        block: "start",
+        behavior: "instant",
+      });
+    }
+    checkArchive();
+    window.addEventListener("scroll", checkArchive, { passive: true });
+  });
 }
 export function unmountExperience(root, { reset = false } = {}) {
   if (typeof root === "string") root = document.querySelector(root);
   if (!root) return;
   unmountPanorama(root, { reset });
+  const session = sessions.get(root);
+  session?.archiveScrollCleanup?.();
+  if (session) clearFilter(session);
   if (reset) {
     sessions.get(root)?.remove();
     sessions.delete(root);

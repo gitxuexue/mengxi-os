@@ -50,3 +50,76 @@ describe("knowledge constellation model", () => {
     expect(focus.scale).toBeLessThanOrEqual(3.3);
   });
 });
+
+describe("focused graph pages and exact hit geometry", () => {
+  it("shows every selected level through deterministic pages and only true paths", async () => {
+    const { focusNetwork, boundedNode, wrapNetworkName } =
+      await import("../src/panorama/knowledge-graph.mjs");
+    const depths = relationshipDepths(people, relations, "wang");
+    for (const mobile of [false, true])
+      for (const level of [1, 2, 3]) {
+        const all = new Set();
+        const first = focusNetwork(people, relations, "wang", level, 0, mobile);
+        for (let i = 0; i < first.pages; i++) {
+          const page = focusNetwork(
+            people,
+            relations,
+            "wang",
+            level,
+            i,
+            mobile,
+          );
+          expect(page.coords.has("wang")).toBe(true);
+          expect(page).toEqual(
+            focusNetwork(people, relations, "wang", level, i, mobile),
+          );
+          for (const id of page.selected) {
+            expect(all.has(id)).toBe(false);
+            all.add(id);
+            expect(depths.get(id)).toBe(level);
+            for (let p = id; p !== "wang"; p = page.parents.get(p)) {
+              expect(page.coords.has(p)).toBe(true);
+              expect(
+                relations.some(
+                  (e) =>
+                    (e.from === p && e.to === page.parents.get(p)) ||
+                    (e.to === p && e.from === page.parents.get(p)),
+                ),
+              ).toBe(true);
+            }
+          }
+          const entries = [...page.coords];
+          for (let a = 0; a < entries.length; a++)
+            for (let b = a + 1; b < entries.length; b++) {
+              const [, p] = entries[a],
+                [, q] = entries[b];
+              expect(
+                Math.abs(p[0] - q[0]) >= page.card.width ||
+                  Math.abs(p[1] - q[1]) >= page.card.height,
+              ).toBe(true);
+            }
+          const other = entries.find(([id]) => id !== "wang")?.[1];
+          if (other)
+            expect(
+              boundedNode(
+                page.coords,
+                "wang",
+                other,
+                page.width,
+                page.height,
+                page.card,
+              ),
+            ).toBe(null);
+        }
+        expect(all).toEqual(
+          new Set([...depths].filter(([, d]) => d === level).map(([id]) => id)),
+        );
+      }
+    expect(wrapNetworkName("Zhao Xian (Emperor Gong)", 16).join(" ")).toBe(
+      "Zhao Xian (Emperor Gong)",
+    );
+    expect(
+      focusNetwork(people, relations, "lv_huiqing", 1, 0, false).coords.size,
+    ).toBe(2);
+  });
+});

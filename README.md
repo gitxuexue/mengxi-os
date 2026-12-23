@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b6e7c.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="Live demonstration: the Song twelve-hour dial, resonating strings and concave-mirror optics, a Song painting with observation points, and an interactive historical atlas" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="Live demonstration: the Song twelve-hour dial, resonating strings and concave-mirror optics, a Song painting with observation points, and an georeferenced ink-wash historical atlas" width="100%"></a>
 
 </div>
 
@@ -24,10 +24,10 @@ A guided learning adventure through Shen Kuo's *Dream Pool Essays* and a living 
 |---|---|
 | Eight chapters, 66 lessons and 1,937 retrieval challenges | Seven realms of Song civilization |
 | Read, recall, revisit and pass the final examination | 27 museum objects with zoom and observation overlays |
-| 28 interactive workshop missions | Twelve hours of daily life; 48 historical places; 133 figures with a draggable relationship graph |
-| Earn seals and track your own mastery | Eight related texts, responsive dual-track timeline, and 619 searchable essays |
+| 28 interactive workshop missions | Twelve hours of daily life; a geographic ink-wash atlas of 48 places; 133 historical figures |
+| Earn seals and track your own mastery | Eight related texts, compact dual-track chronology, 24 curated trails and 619 searchable essays |
 
-Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Explore relationships by lighting up one, two or three degrees of connections, with drag, zoom and focus controls. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
+Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Open a focused, readable relationship map of a person, expand connections by degree or explore the full network, then drag, zoom or reset. The atlas uses a public-domain modern geographic base, with historical places overlaid; the timeline and individual essays can be read without losing your place. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
 
 **[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
 
