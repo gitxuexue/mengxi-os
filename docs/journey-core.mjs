@@ -50,7 +50,14 @@ export function buildJourney(catalog,zh,en,questionBank={}){
   for(let row=0;row<longest;row++)for(const l of c.lessons){if(l.entryIds[row])add('quiz',c,last,{entryId:l.entryIds[row],mode:'exam',originLessonId:l.id});}
   add('chapter',c,last,{boundary:'chapter'});
  }
- return {chapters,entries,readings,labs,steps,order,questionBank,version:JOURNEY_VERSION};
+ // A final interleaved examination revisits ten observations per chapter
+ // after the entire chronology, not just the most recent lesson.
+ const finalSamples=chapters.map(c=>{const ids=c.lessons.flatMap(l=>l.entryIds);return Array.from({length:10},(_,i)=>ids[Math.floor((i+.5)*ids.length/10)]);});
+ const finalEntries=Array.from({length:10},(_,i)=>finalSamples.map(a=>a[i])).flat();
+ const last=chapters.at(-1),lastLesson=last.lessons.at(-1);
+ for(const entryId of finalEntries)add('quiz',last,lastLesson,{entryId,mode:'final'});
+ add('chapter',last,lastLesson,{boundary:'final'});
+ return {chapters,entries,readings,labs,steps,order,questionBank,finalEntries,version:JOURNEY_VERSION};
 }
 export function createJourney(){return {v:JOURNEY_VERSION,cursor:0,pending:[],correction:null,result:{},attempts:0,correct:0,firstAttempts:0,firstCorrect:0,read:{},labs:{},lessons:{},chapters:{}};}
 const stepKey=s=>`${s.entryId}:${s.mode}`;
@@ -121,9 +128,10 @@ export function advanceChapter(s,course){const step=nextStep(s,course);if(step.k
 const passed=(s,id,mode)=>s.result[`${id}:${mode}`]?.correct===true;
 export function getProgress(s,course){
  const total=course.order.length,read=course.order.filter(id=>s.read[id]).length,recalled=course.order.filter(id=>passed(s,id,'recall')).length,reviewed=course.order.filter(id=>passed(s,id,'recall')&&passed(s,id,'review')).length,mastered=course.order.filter(id=>['recall','review','exam'].every(m=>passed(s,id,m))).length;
+ const finalRows=course.finalEntries.map(id=>s.result[id+':final']).filter(Boolean);
  const next=nextStep(s,course),currentChapter=course.chapters.find(c=>c.id===next.chapterId),currentLesson=currentChapter?.lessons.find(l=>l.id===next.lessonId);
  const chapterStats=course.chapters.map(c=>{const ids=c.lessons.flatMap(l=>l.entryIds),records=ids.flatMap(id=>['recall','review','exam'].map(m=>s.result[`${id}:${m}`]).filter(Boolean));return {id:c.id,total:ids.length,read:ids.filter(id=>s.read[id]).length,reviewed:ids.filter(id=>passed(s,id,'recall')&&passed(s,id,'review')).length,mastered:ids.filter(id=>['recall','review','exam'].every(m=>passed(s,id,m))).length,firstPassRate:records.length?records.filter(r=>r.firstCorrect).length/records.length:0,complete:!!s.chapters[c.id]};});
- return {total,read,recalled,reviewed,mastered,masteryRate:mastered/total,chaptersCompleted:Object.keys(s.chapters).length,lessonsCompleted:Object.keys(s.lessons).length,totalLessons:course.chapters.reduce((n,c)=>n+c.lessons.length,0),labsCompleted:Object.keys(s.labs).length,correct:s.correct,attempts:s.attempts,firstPassRate:s.firstAttempts?s.firstCorrect/s.firstAttempts:0,currentChapter,currentLesson,chapterStats,complete:next.kind==='complete',step:s.cursor,stepTotal:course.steps.length};
+ return {total,read,recalled,reviewed,mastered,finalTotal:course.finalEntries.length,finalPassed:finalRows.filter(r=>r.correct).length,finalFirstPassRate:finalRows.length?finalRows.filter(r=>r.firstCorrect).length/finalRows.length:0,masteryRate:mastered/total,chaptersCompleted:Object.keys(s.chapters).length,lessonsCompleted:Object.keys(s.lessons).length,totalLessons:course.chapters.reduce((n,c)=>n+c.lessons.length,0),labsCompleted:Object.keys(s.labs).length,correct:s.correct,attempts:s.attempts,firstPassRate:s.firstAttempts?s.firstCorrect/s.firstAttempts:0,currentChapter,currentLesson,chapterStats,complete:next.kind==='complete',step:s.cursor,stepTotal:course.steps.length};
 }
 export function restoreJourney(raw,course){
  if(!raw||raw.v!==JOURNEY_VERSION||!Number.isInteger(raw.cursor)||raw.cursor<0||raw.cursor>course.steps.length)return null;

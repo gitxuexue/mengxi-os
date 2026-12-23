@@ -9,6 +9,7 @@ assert.equal(new Set(course.order).size,619);
 assert.equal(course.chapters.length,8);
 assert.equal(course.steps.filter(s=>s.kind==='lab').length,24);
 assert.equal(course.steps.filter(s=>s.kind==='learn').length,619);
+assert.equal(course.finalEntries.length,80);assert.equal(new Set(course.finalEntries).size,80);assert.equal(course.steps.filter(s=>s.mode==='final').length,80);
 for(const mode of ['recall','review','exam'])assert.equal(course.steps.filter(s=>s.kind==='quiz'&&s.mode===mode).length,619);
 for(const c of course.chapters)for(const l of c.lessons)assert.ok(l.entryIds.length>=6&&l.entryIds.length<=10);
 for(const [i,step] of course.steps.entries())if(step.kind==='lab'){
@@ -39,7 +40,7 @@ while(nextStep(s,course).kind!=='complete'){
  else assert.fail('unexpected step '+step.kind);
  if(count%79===0){const restored=restoreJourney(JSON.parse(JSON.stringify(s)),course);assert.ok(restored);assert.deepEqual(nextStep(restored,course),nextStep(s,course));assert.deepEqual(getProgress(restored,course),getProgress(s,course));s=restored;}
 }
-const p=getProgress(s,course);assert.equal(p.read,619);assert.equal(p.recalled,619);assert.equal(p.reviewed,619);assert.equal(p.mastered,619);assert.equal(p.labsCompleted,24);assert.equal(p.chaptersCompleted,8);assert.equal(p.lessonsCompleted,p.totalLessons);assert.equal(p.masteryRate,1);assert.equal(p.correct,619*3);assert.equal(p.attempts,p.correct+wrongCount);assert.equal(p.firstPassRate,(619*3-3)/(619*3));assert.ok(p.complete);assert.deepEqual(getProgress(restoreJourney(s,course),course),p);
+const p=getProgress(s,course);assert.equal(p.read,619);assert.equal(p.recalled,619);assert.equal(p.reviewed,619);assert.equal(p.mastered,619);assert.equal(p.labsCompleted,24);assert.equal(p.chaptersCompleted,8);assert.equal(p.lessonsCompleted,p.totalLessons);assert.equal(p.masteryRate,1);assert.equal(p.finalPassed,80);assert.equal(p.correct,619*3+80);assert.equal(p.attempts,p.correct+wrongCount);assert.equal(p.firstPassRate,(619*3+80-4)/(619*3+80));assert.ok(p.complete);assert.deepEqual(getProgress(restoreJourney(s,course),course),p);
 assert.equal(restoreJourney({...createJourney(),cursor:course.steps.length},course),null);
 let state=createJourney();const first=nextStep(state,course);assert.equal(first.kind,'learn');state=markRead(state,course);assert.equal(nextStep(state,course).entryId,first.entryId);
 console.log(JSON.stringify({entries:p.total,chapters:p.chaptersCompleted,lessons:p.lessonsCompleted,labs:p.labsCompleted,questions:p.correct,wrongCount,attempts:p.attempts,steps:count,firstPassRate:p.firstPassRate,mastered:p.mastered}));

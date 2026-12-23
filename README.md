@@ -23,7 +23,7 @@ Enter the world of Shen Kuo through eight chapters of a single guided knowledge 
 |---|---|
 | 619 essays | Modern Chinese and English reading accounts; classical Chinese sources on demand |
 | 8 chapters · 66 lessons | Institutions, people, landscapes, craft, music, evidence, marvels and science |
-| 1,857 challenges | Immediate recall, interleaved revision and chapter assessment with feedback and retries |
+| 1,937 challenges | Immediate recall, interleaved revision and chapter assessment, and a cross-chapter final with feedback and retries |
 | 24 workshops | Interactive calculations integrated into the journey, with achievable commission targets |
 | Knowledge seals | Journal, renown, first-pass accuracy, retrieval completion and portable saves |
 

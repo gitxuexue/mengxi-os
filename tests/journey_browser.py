@@ -116,6 +116,28 @@ with sync_playwright() as p:
     d.locator(".lesson-card").wait_for()
     assert "campaign.html" not in d.url
     assert d.locator("html").get_attribute("lang")=="en"
+    # Reconstruct a genuine near-complete save via the production state machine
+    # and exercise the final assessment and conclusion in the actual UI.
+    d.evaluate("""async () => {const J=await import('./journey-core.mjs'),L=await import('./campaign-labs.mjs');
+      const data=await Promise.all(['catalog','vernacular','english','journey-questions'].map(x=>fetch('./data/'+x+'.json').then(r=>r.json())));
+      const C=J.buildJourney(...data);let s=J.createJourney(),n;
+      while((n=J.nextStep(s,C)).kind!=='complete'){
+        if(n.kind==='chapter'&&n.boundary==='final')break;
+        if(n.kind==='learn'||n.kind==='correction')s=J.markRead(s,C);
+        else if(n.kind==='quiz')s=J.answerStep(s,C,J.getQuestion(n,C,'zh').answerId);
+        else if(n.kind==='chapter')s=J.advanceChapter(s,C);
+        else if(n.kind==='lab')s=J.completeLab(s,C,L.GOALS[n.labId].solution);
+        else throw Error('Unexpected step');
+      }
+      localStorage.setItem('mengxi-journey-v3',JSON.stringify({started:true,state:s}));
+      }""")
+    d.reload()
+    d.get_by_text("Eight chapters. One completed scroll.").wait_for()
+    assert d.locator(".review-grid").last.inner_text().find("80/80")>=0
+    d.locator('[data-action=advance]').click()
+    d.get_by_text("DreamPool · The completed scroll").wait_for()
+    assert d.locator(".lesson-card").inner_text().find("619/619")>=0
+    d.screenshot(path=str(OUT/"complete.png"),full_page=True)
     assert not errors, errors
     browser.close()
 print("12 desktop/mobile bilingual layouts; canonical route, correction, save, workshop and reload passed")
