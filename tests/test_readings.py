@@ -30,3 +30,7 @@ def test_locale_covers_catalog():
     for lid,l in c.labs.items():
         assert set(locale["labs"][lid]["params"])=={p["key"] for p in l["params"]}
         assert set(locale["labs"][lid]["outputs"])=={p["key"] for p in l["outputs"]}
+
+def test_registry_description_matches_schema_limit():
+    metadata=json.loads((ROOT/"server.json").read_text())
+    assert 1<=len(metadata["description"])<=100
