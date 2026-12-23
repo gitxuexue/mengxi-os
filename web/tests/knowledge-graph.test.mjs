@@ -1,125 +1,104 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
+  createForceNetwork,
+  graphComponents,
+  relationshipDepths,
   camera,
   zoomAt,
   focusCamera,
-  networkCoordinates,
-  relationshipDepths,
+  GRAPH_WIDTH,
+  GRAPH_HEIGHT,
 } from "../src/panorama/knowledge-graph.mjs";
 
-const { people, relations, groups } = JSON.parse(
+const { people, relations } = JSON.parse(
   readFileSync(
     new URL("../../docs/data/song-people.json", import.meta.url),
     "utf8",
   ),
 );
-describe("knowledge constellation model", () => {
-  it("reconstructs only real graph edges and distances", () => {
-    const depths = relationshipDepths(people, relations, "shen");
-    expect(depths.get("shen")).toBe(0);
-    expect(depths.get("bi")).toBe(1);
-    expect(
-      [...depths.entries()].every(
-        ([id, d]) => people.some((person) => person.id === id) && d >= 0,
-      ),
-    ).toBe(true);
-    expect(relationshipDepths(people, relations, "unknown").size).toBe(0);
-  });
-  it("positions all 133 nodes deterministically inside the logical viewport", () => {
-    const a = networkCoordinates(people, relations, groups),
-      b = networkCoordinates(people, relations, groups);
-    expect(a.size).toBe(133);
-    expect(a).toEqual(b);
-    let interior = 0;
-    for (const [x, y] of a.values()) {
-      if (x > 35 && x < 685 && y > 36 && y < 444) interior++;
-
-      expect(x >= 23 && x <= 697 && y >= 24 && y <= 456).toBe(true);
+function overlaps(graph) {
+  const nodes = [...graph.coords],
+    out = [];
+  for (let i = 0; i < nodes.length; i++)
+    for (let j = i + 1; j < nodes.length; j++) {
+      const [a, p] = nodes[i],
+        [b, q] = nodes[j],
+        m = graph.metrics.get(a),
+        n = graph.metrics.get(b);
+      if (
+        Math.abs(p[0] - q[0]) < (m.width + n.width) / 2 &&
+        Math.abs(p[1] - q[1]) < 52
+      )
+        out.push([a, b]);
     }
-    expect(interior).toBeGreaterThan(125);
-  });
-  it("clamps camera zoom and translates around the selected anchor", () => {
-    const view = zoomAt(camera(), 2, 360, 240);
-    expect(view).toEqual({ scale: 2, x: -360, y: -240 });
-    expect(camera(100, 1e6, -1e6)).toEqual({ scale: 4, x: 35, y: -1475 });
-    expect(zoomAt(view, 1)).toEqual(camera());
-    const coords = networkCoordinates(people, relations, groups),
-      focus = focusCamera(coords, "shen", ["shen", "bi"]);
-    expect(focus.scale).toBeGreaterThanOrEqual(1.45);
-    expect(focus.scale).toBeLessThanOrEqual(3.3);
-  });
-});
-
-describe("focused graph pages and exact hit geometry", () => {
-  it("shows every selected level through deterministic pages and only true paths", async () => {
-    const { focusNetwork, boundedNode, wrapNetworkName } =
-      await import("../src/panorama/knowledge-graph.mjs");
+  return out;
+}
+describe("complete D3 constellation", () => {
+  it("uses exactly the real 133 people / 109 edges, preserving isolates", () => {
+    expect(people.length).toBe(133);
+    expect(relations.length).toBe(109);
+    const components = graphComponents(people, relations).groups;
+    expect(components.flat().length).toBe(133);
+    expect(components.filter((c) => c.length === 1).length).toBe(27);
     const depths = relationshipDepths(people, relations, "wang");
-    for (const mobile of [false, true])
-      for (const level of [1, 2, 3]) {
-        const all = new Set();
-        const first = focusNetwork(people, relations, "wang", level, 0, mobile);
-        for (let i = 0; i < first.pages; i++) {
-          const page = focusNetwork(
-            people,
-            relations,
-            "wang",
-            level,
-            i,
-            mobile,
-          );
-          expect(page.coords.has("wang")).toBe(true);
-          expect(page).toEqual(
-            focusNetwork(people, relations, "wang", level, i, mobile),
-          );
-          for (const id of page.selected) {
-            expect(all.has(id)).toBe(false);
-            all.add(id);
-            expect(depths.get(id)).toBe(level);
-            for (let p = id; p !== "wang"; p = page.parents.get(p)) {
-              expect(page.coords.has(p)).toBe(true);
-              expect(
-                relations.some(
-                  (e) =>
-                    (e.from === p && e.to === page.parents.get(p)) ||
-                    (e.to === p && e.from === page.parents.get(p)),
-                ),
-              ).toBe(true);
-            }
-          }
-          const entries = [...page.coords];
-          for (let a = 0; a < entries.length; a++)
-            for (let b = a + 1; b < entries.length; b++) {
-              const [, p] = entries[a],
-                [, q] = entries[b];
-              expect(
-                Math.abs(p[0] - q[0]) >= page.card.width ||
-                  Math.abs(p[1] - q[1]) >= page.card.height,
-              ).toBe(true);
-            }
-          const other = entries.find(([id]) => id !== "wang")?.[1];
-          if (other)
-            expect(
-              boundedNode(
-                page.coords,
-                "wang",
-                other,
-                page.width,
-                page.height,
-                page.card,
-              ),
-            ).toBe(null);
-        }
-        expect(all).toEqual(
-          new Set([...depths].filter(([, d]) => d === level).map(([id]) => id)),
-        );
-      }
-    expect(wrapNetworkName("Zhao Xian (Emperor Gong)", 16).join(" ")).toBe(
-      "Zhao Xian (Emperor Gong)",
-    );
+    expect(depths.get("wang")).toBe(0);
+    expect(depths.get("lv_huiqing")).toBe(1);
     expect(
-      focusNetwork(people, relations, "lv_huiqing", 1, 0, false).coords.size,
-    ).toBe(2);
+      relationshipDepths(people, relations, "lv_huiqing").get("wang"),
+    ).toBe(1);
+  });
+  it("computes all coordinates deterministically and prevents label intersections", () => {
+    const a = createForceNetwork(people, relations),
+      b = createForceNetwork(people, relations);
+    expect(a.coords.size).toBe(133);
+    expect(a.coords).toEqual(b.coords);
+    expect(overlaps(a)).toEqual([]);
+    for (const [id, [x, y]] of a.coords) {
+      const m = a.metrics.get(id);
+      expect(
+        x >= m.width / 2 &&
+          x <= GRAPH_WIDTH - m.width / 2 &&
+          y > 0 &&
+          y < GRAPH_HEIGHT,
+      ).toBe(true);
+    }
+  });
+  it("moves real spring-connected neighbors when dragging and resets the exact snapshot", () => {
+    const graph = createForceNetwork(people, relations, () => {}, {
+      requestFrame: null,
+    });
+    const initial = new Map([...graph.coords].map(([id, p]) => [id, [...p]]));
+    const [x, y] = graph.coords.get("wang");
+    graph.startDrag("wang");
+    graph.drag("wang", x + 180, y + 100);
+    expect(graph.coords.get("wang")).not.toEqual(initial.get("wang"));
+    expect(graph.coords.get("lv_huiqing")).not.toEqual(
+      initial.get("lv_huiqing"),
+    );
+    expect(overlaps(graph)).toEqual([]);
+    graph.endDrag();
+    expect(overlaps(graph)).toEqual([]);
+    graph.reset();
+    expect(graph.coords).toEqual(initial);
+    graph.reset();
+    expect(graph.coords).toEqual(initial);
+  });
+  it("locates selected people by a camera transform only", () => {
+    const graph = createForceNetwork(people, relations),
+      initial = new Map(graph.coords);
+    const focus = focusCamera(graph.coords, "wang", 5);
+    expect(focus.scale).toBe(5);
+    expect(graph.coords).toEqual(initial);
+    expect(zoomAt(camera(), 2, GRAPH_WIDTH / 2, GRAPH_HEIGHT / 2)).toEqual({
+      scale: 2,
+      x: -GRAPH_WIDTH / 2,
+      y: -GRAPH_HEIGHT / 2,
+    });
+    expect(camera(100, 1e6, -1e6)).toEqual({
+      scale: 6,
+      x: 35,
+      y: -GRAPH_HEIGHT * 5 - 35,
+    });
   });
 });

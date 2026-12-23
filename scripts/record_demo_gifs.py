@@ -1,4 +1,4 @@
-"""Record a 15-second, four-scene README loop from the running web app.
+"""Record a 15-second, five-scene README loop from the running web app.
 
 Install Pillow and Playwright, then `python -m playwright install chromium`.
 The optional CHROMIUM_PATH names a compatible Chromium binary.
@@ -67,7 +67,7 @@ def record(out: Path, language: str) -> None:
                 scroll('#ex-hours', 30)
                 page.mouse.move(45, 95)
                 assert page.locator('#pa-hour-dial').get_attribute('aria-valuenow') == str(hour)
-                capture(4)
+                capture(3)
 
             # II. Sound and optics: pluck, detune, then move the object
             # through the concave mirror's focus. Both are real canvases.
@@ -76,12 +76,12 @@ def record(out: Path, language: str) -> None:
             scroll('#pa-lab-body', 90)
             page.locator('[data-labx-control="audio-pluck"]').click()
             page.mouse.move(45, 95)
-            capture(6)
+            capture(4)
             detune = page.locator('[data-labx-control="detune"]')
             assert detune.count() == 1, 'missing detuning control'
             detune.click()
             page.mouse.move(45, 95)
-            capture(4)
+            capture(3)
             page.locator('[data-labx-control="audio-stop"]').click()
             page.locator('#pa-lab-select').select_option('pinhole')
             page.locator('.labx[data-workshop-id="pinhole"]').wait_for()
@@ -99,17 +99,17 @@ def record(out: Path, language: str) -> None:
             page.locator('#pa-museum-modal[open]').wait_for()
             page.locator('#pa-museum-modal img').evaluate('img=>img.decode()')
             page.mouse.move(45, 95)
-            capture(4)
+            capture(3)
             page.locator('.pa-hotspot').nth(1).click()
             page.mouse.move(45, 95)
-            capture(5)
+            capture(3)
             page.locator('#pa-museum-zoom').fill('1.5')
             page.mouse.move(45, 95)
-            capture(4)
+            capture(3)
             page.locator('[data-pa-action="museum-next"]').click()
             page.locator('#pa-museum-modal img').evaluate('img=>img.decode()')
             page.mouse.move(45, 95)
-            capture(5)
+            capture(3)
             page.keyboard.press('Escape')
 
             # IV. Atlas: change the selected historical place along
@@ -119,7 +119,22 @@ def record(out: Path, language: str) -> None:
                 scroll('#ex-map', 20)
                 page.mouse.move(45, 95)
                 assert page.locator('.pa-map-node.selected').get_attribute('data-id') == place
-                capture(5 if place == 'run' else 4)
+                capture(4)
+            # V. A continuous force graph. Choose actual names, keep all
+            # recorded nodes and edges on the same sheet; change the highlight.
+            scroll('#pa-people-graph', 130)
+            for person in ('wang', 'lv_huiqing', 'shen'):
+                node = page.locator(f'.pa-person-node[data-id="{person}"] .pa-node-name')
+                node.scroll_into_view_if_needed()
+                box = node.bounding_box()
+                assert box
+                page.mouse.click(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+                assert page.locator('.pa-person-node.selected').get_attribute('data-id') == person
+                assert page.locator('.pa-person-node').count() == 133
+                assert page.locator('.pa-graph-edges line').count() == 109
+                scroll('#pa-people-graph', 130)
+                page.mouse.move(45, 95)
+                capture(5)
             assert not errors, errors
             browser.close()
     finally:
@@ -129,7 +144,7 @@ def record(out: Path, language: str) -> None:
     assert len(frames) == 73, len(frames)
     # The same frame holds for the last two ticks, making an exact 15s loop.
     frames.extend([frames[-1]] * 2)
-    # Build a shared palette from all four scenes, preserving the artifact's
+    # Build a shared palette from all five scenes, preserving the artifact's
     # pictorial colors without excessive GIF flicker or large file size.
     palette_source = Image.new('RGB', (400 * 4, 292 * 3))
     for i, index in enumerate((0, 7, 14, 20, 28, 35, 38, 43, 50, 56, 62, 70)):

@@ -7,6 +7,10 @@ import {
   nextStep,
   markRead,
   NEW_LABS,
+  JOURNEY_RELEASE,
+  STORAGE_KEY,
+  LAB_STORAGE_KEY,
+  restoreJourney,
 } from "../src/journey/journey-core.mjs";
 import { computeLab, exactWeiQi } from "../src/labs/lab-engine.js";
 
@@ -43,6 +47,25 @@ describe("canonical unbundled modules", () => {
     expect(nextStep(state, course).entryId).toBe("MX001");
     expect(nextStep(markRead(state, course), course).entryId).toBe("MX001");
     expect(NEW_LABS).toHaveLength(4);
+  });
+  it("uses the exact package version for independent learning storage", () => {
+    const version = JSON.parse(
+      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    ).version;
+    expect(JOURNEY_RELEASE).toBe(version);
+    expect(STORAGE_KEY).toBe("mengxi-journey-" + version);
+    expect(LAB_STORAGE_KEY).toBe("mengxi-lab-values-" + version);
+    const course = buildJourney(
+      catalog,
+      read("vernacular"),
+      read("english"),
+      read("journey-questions"),
+    );
+    const fresh = createJourney();
+    expect(restoreJourney(fresh, course)).toEqual(fresh);
+    expect(
+      restoreJourney({ ...fresh, release: "previous-release" }, course),
+    ).toBeNull();
   });
   it("evaluates default inputs for each of the 28 workshop definitions", () => {
     expect(catalog.labs).toHaveLength(28);

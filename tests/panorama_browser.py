@@ -40,13 +40,10 @@ def test_panorama_browser():
                     for selector,count in counts:
                         assert page.locator(selector).count()==count,(language,width,selector,page.locator(selector).count())
                     graph=page.locator('#pa-people-graph')
-                    assert graph.get_attribute('data-mode')=='focus'
-                    assert 1<=page.locator('.pa-person-node').count()<=13
-                    page.locator('[data-pa-action="graph-depth"][data-id="all"]').click()
+                    assert graph.get_attribute('data-mode')=='force'
                     assert page.locator('.pa-person-node').count()==133
+                    assert page.locator('.pa-node-name').count()==133
                     assert page.locator('.pa-graph-edges line').count()==109
-                    page.locator('[data-pa-action="graph-focus"]').click()
-                    assert graph.get_attribute('data-mode')=='focus'
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(language,width,'overflow')
                     assert '619' in page.locator('#ex-count').inner_text()
                     if width in (320,1460):

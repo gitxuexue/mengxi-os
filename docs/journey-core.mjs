@@ -1,6 +1,8 @@
 // One deterministic curriculum; no user-visible routing or browser state.
 import { GOALS, labGoal } from "./campaign-labs.mjs";
-export const JOURNEY_VERSION = 2;
+import { RELEASE } from "./journey-release.mjs";
+export const JOURNEY_VERSION = 3;
+export const JOURNEY_RELEASE = RELEASE;
 export const NEW_LABS = Object.freeze([
   "weiqi",
   "junliang",
@@ -14,8 +16,8 @@ export const QUESTION_TYPES = Object.freeze([
   "literati_wit",
   "workshop_mission",
 ]);
-export const STORAGE_KEY = "mengxi-journey-v4";
-export const LEGACY_STORAGE_KEY = "mengxi-journey-v3";
+export const STORAGE_KEY = "mengxi-journey-" + RELEASE;
+export const LAB_STORAGE_KEY = "mengxi-lab-values-" + RELEASE;
 const copy = (s) => JSON.parse(JSON.stringify(s));
 const pair = (zh, en) => ({ zh, en });
 const LANG = ["zh", "en"];
@@ -273,9 +275,9 @@ export function buildJourney(catalog, zh, en, questionBank = {}) {
 export function createJourney() {
   return {
     v: JOURNEY_VERSION,
+    release: RELEASE,
     cursor: 0,
     pending: [],
-    catchup: [],
     correction: null,
     result: {},
     attempts: 0,
@@ -303,10 +305,6 @@ export function nextStep(s, course) {
       attempt: (s.result[stepKey(p)]?.attempts ?? 1) - 1,
       stepIndex: s.correction,
     };
-  }
-  if (s.catchup.length) {
-    const i = s.catchup[0];
-    return { ...course.steps[i], catchup: true, stepIndex: i };
   }
   if (!base) return { kind: "complete" };
   if (base.kind === "chapter" && s.pending.length) {
@@ -419,8 +417,7 @@ export function completeLab(s, course, params) {
   if (!labGoal(lab, params).pass) throw Error("Workshop objective not met");
   const n = copy(s);
   n.labs[step.labId] = true;
-  if (step.catchup) n.catchup.shift();
-  else n.cursor++;
+  n.cursor++;
   return n;
 }
 export function advanceChapter(s, course) {
@@ -602,61 +599,21 @@ export function getProgress(s, course) {
     currentLesson,
     chapterStats,
     complete: next.kind === "complete",
-    step: s.cursor - s.catchup.length,
+    step: s.cursor,
     stepTotal: course.steps.length,
-    catchup: s.catchup.length,
   };
   progress.achievements = getAchievements(progress);
   return progress;
 }
-// V3 stored positions as numeric indexes. Map the *same* stable steps to
-// V4 indexes; inserted labs already behind the old cursor become mandatory
-// catch-up missions before the old journey resumes. No knowledge answers,
-// first-attempt statistics, correction queues, seals or final results are reset.
-export function migrateV3(raw, course) {
-  const oldSteps = course.steps.filter(
-    (s) => !(s.kind === "lab" && NEW_LABS.includes(s.labId)),
-  );
-  if (
-    raw?.v !== 1 ||
-    !Number.isInteger(raw.cursor) ||
-    raw.cursor < 0 ||
-    raw.cursor > oldSteps.length
-  )
-    return null;
-  const legacy = restoreCurrent(
-    { ...raw, v: JOURNEY_VERSION, catchup: [] },
-    { ...course, steps: oldSteps },
-  );
-  if (!legacy) return null;
-  const indexes = new Map(course.steps.map((s, i) => [s, i])),
-    map = (i) => indexes.get(oldSteps[i]);
-  const cursor =
-    raw.cursor === oldSteps.length ? course.steps.length : map(raw.cursor);
-  return restoreCurrent(
-    {
-      ...legacy,
-      cursor,
-      pending: legacy.pending.map(map),
-      correction: legacy.correction === null ? null : map(legacy.correction),
-      catchup: course.steps
-        .map((step, i) => ({ step, i }))
-        .filter(
-          ({ step, i }) =>
-            i < cursor && step.kind === "lab" && NEW_LABS.includes(step.labId),
-        )
-        .map(({ i }) => i),
-    },
-    course,
-  );
-}
+// Development builds are independent. Restore only this exact release.
 export function restoreJourney(raw, course) {
-  return raw?.v === 1 ? migrateV3(raw, course) : restoreCurrent(raw, course);
+  return restoreCurrent(raw, course);
 }
 function restoreCurrent(raw, course) {
   if (
     !raw ||
     raw.v !== JOURNEY_VERSION ||
+    raw.release !== RELEASE ||
     !Number.isInteger(raw.cursor) ||
     raw.cursor < 0 ||
     raw.cursor > course.steps.length
@@ -666,22 +623,6 @@ function restoreCurrent(raw, course) {
   // same sequential prefix; incorrect answers may only be queued for remediation.
   const s = createJourney();
   s.cursor = raw.cursor;
-  const catchup = Array.isArray(raw.catchup) ? raw.catchup : [];
-  if (
-    new Set(catchup).size !== catchup.length ||
-    catchup.some(
-      (i) =>
-        !Number.isInteger(i) ||
-        i < 0 ||
-        i >= s.cursor ||
-        course.steps[i]?.kind !== "lab" ||
-        !NEW_LABS.includes(course.steps[i].labId) ||
-        raw.labs?.[course.steps[i].labId],
-    )
-  )
-    return null;
-  s.catchup = catchup.slice();
-
   const pending = Array.isArray(raw.pending) ? raw.pending : [];
   if (
     new Set(pending).size !== pending.length ||
@@ -707,7 +648,7 @@ function restoreCurrent(raw, course) {
     const st = course.steps[i];
     if (st.kind === "learn" && raw.read?.[st.entryId] !== true) return null;
     if (st.kind === "learn") s.read[st.entryId] = true;
-    if (st.kind === "lab" && !s.catchup.includes(i)) {
+    if (st.kind === "lab") {
       if (raw.labs?.[st.labId] !== true) return null;
       s.labs[st.labId] = true;
     }

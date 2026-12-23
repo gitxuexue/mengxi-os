@@ -66,6 +66,11 @@ export default defineConfig({
               attrs: { rel: "stylesheet", href: "./song-v4.css" },
               injectTo: "head",
             },
+            {
+              tag: "link",
+              attrs: { rel: "stylesheet", href: "./song-scroll.css" },
+              injectTo: "head",
+            },
           ];
         },
       },

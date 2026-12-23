@@ -8,7 +8,7 @@ import { exportSongCard } from "../share/share-card.mjs";
 
 const $ = (s) => document.querySelector(s),
   key = J.STORAGE_KEY,
-  legacyKey = J.LEGACY_STORAGE_KEY,
+  labKey = J.LAB_STORAGE_KEY,
   langKey = "mengxi-language";
 const esc = (x) =>
   String(x ?? "").replace(
@@ -102,9 +102,13 @@ const icons = {
 };
 // The illustrations are local Song-style artwork; text remains the accessible label.
 const img = (id, cls = "icon") =>
-  '<img class="' + cls + '" src="./assets/illustrations/' + id +
+  '<img class="' +
+  cls +
+  '" src="./assets/illustrations/' +
+  id +
   '.webp" alt="" width="224" height="224" decoding="async"' +
-  (id === "brand" ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+  (id === "brand" ? ' fetchpriority="high"' : ' loading="lazy"') +
+  ">";
 const b = (a, label, cls = "primary", attributes = "") =>
   '<button class="button ' +
   cls +
@@ -266,8 +270,12 @@ function hero() {
   if (course && state) priorRead = progress().read;
   else {
     try {
-      const old = JSON.parse(read(key) || read(legacyKey) || "null");
-      if (old?.started && old?.state?.read) {
+      const old = JSON.parse(read(key) || "null");
+      if (
+        old?.started &&
+        old.state?.release === J.JOURNEY_RELEASE &&
+        old?.state?.read
+      ) {
         started = true;
         priorRead = Math.min(
           619,
@@ -303,6 +311,11 @@ function hero() {
       t("观赏 · 漫游大宋 →", "Explore · Tour Song China →"),
       "secondary",
       'id="home-explore"',
+    ) +
+    b(
+      "reset-learning",
+      t("重置学习进度", "Start over"),
+      "secondary progress-reset",
     ) +
     '</div><div class="hero-meta"><span>' +
     img("book") +
@@ -468,6 +481,11 @@ function aside(s, p) {
     '</b></span></div><div class="lesson-actions">' +
     b("export", t("导出存档", "Export save"), "secondary") +
     b("import", t("载入存档", "Import save"), "secondary") +
+    b(
+      "reset-learning",
+      t("重置学习进度", "Start over"),
+      "secondary progress-reset",
+    ) +
     shareButton() +
     '<input type="file" accept=".json,application/json" id="import-file" hidden></div></details>' +
     achievements(p) +
@@ -685,9 +703,7 @@ function workshop(s) {
     loc = locale.labs?.[l.id];
   return (
     '<div class="lesson-meta"><span>' +
-    (s.catchup
-      ? t("百工 · 新卷补修", "WORKSHOP · NEW CHAPTER MISSION")
-      : t("百工 · 实作订单", "WORKSHOP · COMMISSION")) +
+    t("百工 · 实作订单", "WORKSHOP · COMMISSION") +
     "</span><span>" +
     esc(s.labId) +
     "</span></div><h2>" +
@@ -870,7 +886,7 @@ function chapter(s, p) {
     '<div class="lesson-meta">' +
     t("卷尾 · 里程碑", "MILESTONE") +
     "</div>" +
-    img(whole ? (icons[ch.id] || "seal") : "book", "reward-icon") +
+    img(whole ? icons[ch.id] || "seal" : "book", "reward-icon") +
     "<h2>" +
     esc(localized(whole ? ch.title : l?.title || ch.title)) +
     " · " +
@@ -1006,7 +1022,13 @@ function render() {
     p.mastered +
     "/619 " +
     t("已掌握", "mastered") +
-    '</b></div></div><article class="lesson-card" id="lesson" tabindex="-1">' +
+    "</b></div>" +
+    b(
+      "reset-learning",
+      t("重置学习进度", "Start over"),
+      "secondary progress-reset",
+    ) +
+    '</div><article class="lesson-card" id="lesson" tabindex="-1">' +
     (s.kind === "learn" && ch.lessons[0].entryIds[0] === s.entryId
       ? '<div class="story-intro">' +
         img(icons[ch.id] || "map") +
@@ -1031,13 +1053,12 @@ function render() {
 function exportSave() {
   const a = document.createElement("a");
   const url = URL.createObjectURL(
-    new Blob(
-      [JSON.stringify({ format: "mengxi-journey-v4", state }, null, 2)],
-      { type: "application/json" },
-    ),
+    new Blob([JSON.stringify({ format: key, state }, null, 2)], {
+      type: "application/json",
+    }),
   );
   a.href = url;
-  a.download = "dream-pool-journal.json";
+  a.download = "dream-pool-journal-" + J.JOURNEY_RELEASE + ".json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -1047,15 +1068,76 @@ async function importSave(e) {
   try {
     if (f.size > 5e6) throw Error();
     const raw = JSON.parse(await f.text());
-    if (!["mengxi-journey-v3", "mengxi-journey-v4"].includes(raw.format))
-      throw Error();
+    if (raw.format !== key) throw Error();
     const next = J.restoreJourney(raw.state, course);
     if (!next) throw Error();
     update(next);
     notice(t("存档载入成功。", "Journal restored."));
   } catch {
-    notice(t("存档格式无法识别。", "Unrecognized journal format."));
+    notice(
+      t(
+        "无法载入，请使用本版本导出的存档。",
+        "Use a journal exported from this version.",
+      ),
+    );
   }
+}
+function requestLearningReset(trigger) {
+  const existing = document.querySelector("#progress-reset-dialog");
+  if (existing?.open) return;
+  existing?.remove();
+  const dialog = document.createElement("dialog");
+  dialog.id = "progress-reset-dialog";
+  dialog.className = "progress-reset-dialog";
+  dialog.setAttribute("aria-labelledby", "progress-reset-title");
+  dialog.innerHTML =
+    '<form method="dialog"><h2 id="progress-reset-title">' +
+    t("从头学习？", "Start the journey again?") +
+    "</h2><p>" +
+    t(
+      "清除本版本在此浏览器中的阅读、答题、印章与工坊进度。语言偏好不变。",
+      "Clear this edition’s reading, answers, seals and workshop progress in this browser. Your language preference stays the same.",
+    ) +
+    '</p><div class="progress-reset-actions"><button class="button secondary" value="cancel" autofocus>' +
+    t("取消", "Cancel") +
+    '</button><button class="button primary progress-reset-confirm" value="reset">' +
+    t("确认重置，从头学习", "Reset and start again") +
+    "</button></div></form>";
+  document.body.append(dialog);
+  dialog.addEventListener(
+    "close",
+    () => {
+      const confirmed = dialog.returnValue === "reset";
+      dialog.remove();
+      if (!confirmed) {
+        trigger?.focus({ preventScroll: true });
+        return;
+      }
+      try {
+        localStorage.removeItem(key);
+        localStorage.removeItem(labKey);
+      } catch {
+        notice(
+          t(
+            "浏览器无法清除进度，请检查存储权限。",
+            "Could not clear progress. Check browser storage permissions.",
+          ),
+        );
+        return;
+      }
+      state = J.createJourney();
+      started = false;
+      labValues = {};
+      feedback = null;
+      selectedChoice = null;
+      journalOpen = false;
+      achievementOpen = false;
+      go("learn");
+      notice(t("学习进度已重置。", "Your journey has been reset."));
+    },
+    { once: true },
+  );
+  dialog.showModal();
 }
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-action]");
@@ -1065,6 +1147,7 @@ document.addEventListener("click", (e) => {
   if (a === "home") return go("home");
   if (a === "start") return go("learn");
   if (a === "experience") return go("experience");
+  if (a === "reset-learning") return requestLearningReset(el);
   if (!course || !started || view !== "learn") return;
   const s = step();
   try {
@@ -1095,7 +1178,7 @@ document.addEventListener("click", (e) => {
         update(J.completeLab(state, course, labValues[s.labId]));
     } else if (a === "lab-reset") {
       labValues[s.labId] = defaults(course.labs[s.labId]);
-      write("mengxi-lab-values", JSON.stringify(labValues));
+      write(labKey, JSON.stringify(labValues));
       render();
     } else if (a === "export") exportSave();
     else if (a === "import") $("#import-file").click();
@@ -1115,7 +1198,7 @@ document.addEventListener("input", (e) => {
     '[data-param="' + el.dataset.param + '"]',
   ))
     if (other !== el) other.value = el.value;
-  write("mengxi-lab-values", JSON.stringify(labValues));
+  write(labKey, JSON.stringify(labValues));
   refreshLab(s);
 });
 async function loadCourse() {
@@ -1141,20 +1224,16 @@ async function loadCourse() {
     locale = data[3];
     course = J.buildJourney(catalog, readings.zh, readings.en, data[4]);
     started = false;
-    for (const storageKey of [key, legacyKey]) {
-      if (state) break;
-      try {
-        const raw = JSON.parse(read(storageKey) || "null");
-        if (raw?.state) {
-          state = J.restoreJourney(raw.state, course);
-          started = !!raw.started && !!state;
-          if (state && storageKey === legacyKey) persist();
-        }
-      } catch {}
-    }
+    try {
+      const raw = JSON.parse(read(key) || "null");
+      if (raw?.state) {
+        state = J.restoreJourney(raw.state, course);
+        started = !!raw.started && !!state;
+      }
+    } catch {}
     state ??= J.createJourney();
     try {
-      const raw = JSON.parse(read("mengxi-lab-values") || "{}");
+      const raw = JSON.parse(read(labKey) || "{}");
       for (const [id, vals] of Object.entries(raw)) {
         const lab = course.labs[id];
         if (lab && vals && typeof vals === "object") {

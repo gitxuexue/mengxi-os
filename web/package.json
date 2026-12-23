@@ -1,6 +1,6 @@
 {
   "name": "dreampool-web",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,11 @@
     "format": "prettier --write src"
   },
   "devDependencies": {
+    "prettier": "3.10.3",
     "vite": "8.4.5",
-    "vitest": "5.1.2",
-    "prettier": "3.10.3"
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "d3-force": "3.0.0"
   }
 }

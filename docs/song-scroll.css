@@ -1,0 +1,1447 @@
+/* Song album binding: one shared visual language, loaded after the functional
+   styles. Paper, silk, mineral greens and cinnabar; no new UI dependencies. */
+:root {
+  --ink: #213b32;
+  --ink-dark: #182c25;
+  --muted: #4d5d50;
+  --paper: #f2eee3;
+  --paper-light: #fffdf6;
+  --gold: #805a2a;
+  --line: #c8bba1;
+  --red: #983a2d;
+  --red-dark: #702c24;
+  --jade: #365a47;
+  --scroll-silk: #e8deca;
+  --scroll-tea: #ece9dc;
+  --scroll-celadon: #e0e7d7;
+  --scroll-celadon-ink: #284b3a;
+  --scroll-brass: #a17d4c;
+  --scroll-width: 1512px;
+  --scroll-gutter: clamp(24px, 4.6vw, 76px);
+  --scroll-header-space: 96px;
+  --shadow: 0 10px 26px #352c2010;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 13%, #eee4d25e 0, transparent 40rem),
+    radial-gradient(ellipse at 91% 35%, #dfe7d24d 0, transparent 46rem),
+    var(--paper);
+}
+body::before {
+  opacity: 0.36;
+}
+:focus-visible {
+  outline: 3px solid #376d58;
+  outline-offset: 3px;
+}
+button,
+a,
+summary,
+input,
+select {
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* A silk-covered spine, repeated only in the masthead and the main album. */
+.masthead {
+  max-width: none;
+  min-height: 78px;
+  padding: 10px max(var(--scroll-gutter), calc((100% - 1360px) / 2));
+  gap: 18px;
+  background: linear-gradient(180deg, #fffdf6fa, #f4eee0fa);
+  border-top: 3px solid #365a47;
+  border-bottom: 1px solid #bdad8f;
+  box-shadow: 0 3px 16px #392f1810;
+}
+.brand[data-action="home"] {
+  color: var(--ink-dark);
+  gap: 10px;
+}
+.brand strong {
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+.brand small {
+  color: #566557;
+  letter-spacing: 0.12em;
+  font-weight: 650;
+}
+.brand img.brand-mark {
+  width: 53px;
+  height: 53px;
+}
+.header-actions {
+  gap: 15px;
+}
+.global-nav {
+  gap: 6px;
+}
+.header-actions .nav-tool {
+  border-radius: 2px;
+  font-size: 0.92rem;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-bottom: 2px solid transparent;
+}
+.header-actions .nav-tool.active {
+  color: #fffdf5;
+  background: #355746;
+  border-color: #355746;
+  border-bottom-color: #9f4734;
+  box-shadow: inset 0 0 0 1px #fcf4d528;
+}
+.header-actions .nav-tool:not(.active):hover {
+  background: #e4e9da;
+  border-color: #c8d1bf;
+}
+.header-actions > button.secondary {
+  color: #6c4528;
+  background: #f9f5e9;
+  border: 1px solid #bba785;
+  padding: 8px 13px;
+  min-height: 44px;
+}
+
+/* Both entrances are album covers with a real image behind a readable paper
+   panel. The image stays deliberately exposed on the right, or above on phones. */
+.hero,
+.ex-hero {
+  width: auto;
+  max-width: var(--scroll-width);
+  margin: clamp(16px, 2.5vw, 38px) auto 0;
+  margin-inline: max(20px, calc((100% - var(--scroll-width)) / 2));
+  min-height: clamp(560px, 70vh, 760px);
+  border: 1px solid #a69372;
+  border-block: 5px solid #b5a17e;
+  box-shadow:
+    0 12px 28px #483b271a,
+    inset 0 0 0 1px #fff5e0;
+  background-color: #e8dcc0;
+  background-position: right center;
+  position: relative;
+  isolation: isolate;
+}
+.hero::before,
+.ex-hero::before {
+  background: linear-gradient(
+    90deg,
+    #fff9eb 0%,
+    #fff9ebfe 27%,
+    #fff9ebf8 38%,
+    #fff9ebe6 46%,
+    #f8efd9ad 54%,
+    #eee1c31f 67%,
+    transparent 83%
+  );
+}
+.hero::after,
+.ex-hero::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  border: 1px solid #a8936b9c;
+  box-shadow: 0 0 0 1px #fff9e43b;
+  pointer-events: none;
+}
+.hero-copy,
+.ex-hero-content {
+  width: min(52%, 640px);
+  max-width: 640px;
+  margin: 0 0 0 clamp(36px, 5.5vw, 82px);
+  padding: 50px 0 60px;
+}
+.hero .eyebrow,
+.ex-hero .ex-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #734827;
+  font-size: 0.81rem;
+  letter-spacing: 0.16em;
+  border-top: 1px solid #b89e73;
+  border-bottom: 1px solid #b89e73;
+  padding: 7px 10px 6px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  background: #f5e8ca70;
+}
+.hero .eyebrow::before,
+.ex-hero .ex-overline::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  flex: none;
+  border: 1px solid #8e3b2b;
+  background: #983c2c;
+  box-shadow: inset 0 0 0 1px #eed7b9;
+  transform: rotate(45deg);
+  margin: 0 3px 0 1px;
+}
+.hero h1,
+.ex-hero h1 {
+  color: #203d31;
+  font-size: clamp(46px, 6vw, 91px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.12;
+  margin: 6px 0 17px;
+  text-wrap: balance;
+}
+.ex-hero h1 {
+  font-size: clamp(43px, 4.8vw, 76px);
+  letter-spacing: 0.035em;
+}
+html[lang^="en"] .hero h1,
+html[lang^="en"] .ex-hero h1 {
+  font-size: clamp(44px, 5.3vw, 84px);
+  letter-spacing: -0.045em;
+  font-family: Georgia, var(--serif);
+}
+html[lang^="en"] .ex-hero h1 {
+  font-size: clamp(39px, 4.6vw, 68px);
+}
+.hero h2 {
+  font-size: clamp(24px, 2.85vw, 38px);
+  color: #3d5945;
+  margin: 0 0 20px;
+  line-height: 1.44;
+  letter-spacing: 0.04em;
+}
+html[lang^="en"] .hero h2 {
+  font-size: clamp(23px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+}
+.hero .lead,
+.ex-hero .ex-lead {
+  font-size: clamp(16px, 1.34vw, 19px);
+  line-height: 1.9;
+  color: #253e31;
+  max-width: 50ch;
+  margin-bottom: 26px;
+}
+.hero-actions,
+.ex-hero-actions {
+  gap: 12px;
+  align-items: stretch;
+}
+.hero-meta,
+.ex-hero-count {
+  margin-block: 22px 0;
+  padding-top: 16px;
+  color: #554a32;
+  border-top: 1px solid #aa936a;
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+.hero-meta span {
+  gap: 7px;
+}
+.ex-hero-count b {
+  color: #8a392c;
+}
+.ex-home {
+  color: #64492e;
+  margin: 0 0 22px;
+  padding: 5px 0;
+}
+.ex-hero-caption {
+  z-index: 3;
+  right: 18px;
+  bottom: 19px;
+  color: #5c452a;
+}
+
+/* Red seal action, quiet jade alternative. An inset border nods to seal carving. */
+.button,
+.primary,
+.secondary,
+.lesson-actions button,
+.hero-actions button,
+.hero-actions a,
+.ex-collapse-bottom {
+  border-radius: 3px;
+  border-color: #81927c;
+  color: #244232;
+  background: linear-gradient(180deg, #fffdf6, #f2eedf);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.button.primary,
+.primary,
+.lesson-actions .next,
+.hero-actions button:first-child,
+.hero-actions a:first-child {
+  color: #fff8ed;
+  background: linear-gradient(155deg, #a74632, #843226);
+  border: 1px solid #793327;
+  box-shadow:
+    inset 0 0 0 2px #f9dba629,
+    0 3px 7px #6d2c2522;
+}
+.button.primary:hover,
+.primary:hover,
+.lesson-actions .next:hover,
+.hero-actions button:first-child:hover,
+.hero-actions a:first-child:hover {
+  background: #762d24;
+  border-color: #762d24;
+}
+.button:not(.primary):hover,
+.secondary:hover,
+.lesson-actions button:not(.primary):hover {
+  background: #e3e9d9;
+}
+.hero-actions .secondary {
+  background: #fffaf0eb;
+  border-color: #75876d;
+}
+.ex-text-link {
+  color: #84372a;
+  min-height: 40px;
+  font-weight: 700;
+}
+.ex-text-link:hover {
+  color: #65281e;
+}
+
+/* Shared long-scroll section rhythm and chapter labels. */
+.experience {
+  --ex-line: #c8bba1;
+  --ex-ink: #263d30;
+  --ex-soft: #fdf9ed;
+  --ex-gold: #76542b;
+  --pa-paper: #fffaf0;
+  --pa-ink: #243d31;
+  --pa-line: #c8bba1;
+  --pa-gold: #7c592d;
+  --pa-red: #983a2d;
+  --pa-jade: #365a47;
+  --pa-sky: #466d74;
+}
+.ex-section {
+  max-width: var(--scroll-width);
+  padding-inline: var(--scroll-gutter);
+  padding-block: clamp(42px, 5.8vw, 84px);
+  scroll-margin-top: var(--scroll-header-space);
+}
+.ex-section + .ex-section {
+  border-top: 1px solid #cab998;
+  box-shadow: inset 0 2px #fff9eb;
+}
+.ex-section-heading {
+  position: relative;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid #9a4732;
+  margin-bottom: clamp(23px, 3vw, 38px);
+  max-width: 900px;
+}
+.ex-section-heading::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #9a4732;
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -3px;
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 1px #d8b590;
+}
+.ex-section-heading .ex-overline,
+.chapter-heading .eyebrow,
+.journey-aside .chapter-strip > .eyebrow {
+  color: #73502b;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+.ex-section-heading h2 {
+  font-size: clamp(31px, 3.7vw, 50px);
+  color: #244132;
+  margin: 7px 0 10px;
+  line-height: 1.26;
+}
+.ex-section-heading p {
+  color: #4e5d4d;
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+.pa-nav.ex-section {
+  padding-block: 24px 35px;
+  margin-block: 10px 0;
+  gap: 10px;
+}
+.pa-nav-card {
+  justify-content: flex-start;
+  background: linear-gradient(135deg, #fffdf4, #ebe6d5);
+  border: 1px solid #bcae90;
+  border-radius: 3px;
+  min-height: 84px;
+  padding: 11px 10px;
+  box-shadow: inset 0 -3px #e1d3b6;
+  color: #244232;
+}
+.pa-nav-card:nth-child(even) {
+  background: linear-gradient(135deg, #f7f8ee, #e1e7d8);
+  box-shadow: inset 0 -3px #c7d1bc;
+}
+.pa-nav-card small {
+  color: #81572e;
+  font-family: Georgia, serif;
+  letter-spacing: 0.08em;
+}
+.pa-nav-card strong {
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 750;
+}
+.pa-nav-card:hover {
+  background: #e3ebdb;
+  border-color: #68826c;
+}
+
+/* Album leaves: elegant mats, simple margins and a common colour language. */
+.ex-highlight,
+.ex-theme,
+.ex-topic-card,
+.pa-museum-card,
+.pa-book,
+.pa-dial-wrap,
+.pa-detail,
+.pa-lab-controls {
+  border-color: #bfb095;
+  border-radius: 3px;
+  background: var(--paper-light);
+  box-shadow: 0 4px 12px #4739210a;
+}
+.ex-highlight,
+.pa-museum-card {
+  padding: 7px;
+}
+.ex-highlight-figure,
+.pa-museum-card .ex-art-button {
+  border: 1px solid #c7b89c;
+  background: linear-gradient(145deg, #e7dbc2, #e0e7d9);
+  box-shadow: inset 0 0 0 3px #f0e6d3;
+}
+.ex-highlight-copy {
+  padding: 16px 14px 14px;
+}
+.ex-highlight-copy .ex-overline,
+.pa-museum-card .ex-museum-copy small {
+  color: #7d542d;
+  font-weight: 700;
+}
+.ex-highlight h3,
+.pa-museum-card .ex-museum-copy h3,
+.ex-theme h3,
+.pa-detail h3 {
+  color: #244132;
+}
+.ex-highlight p,
+.pa-museum-card .ex-museum-copy p,
+.ex-theme p {
+  color: #4e5b4b;
+}
+.ex-theme {
+  padding: 22px;
+  background: linear-gradient(140deg, #fffdf5 40%, #ebe2ca);
+  border-top: 4px solid #9d7950;
+}
+.ex-theme:nth-child(even) {
+  background: linear-gradient(140deg, #fbfcf1 40%, #dfe8d7);
+  border-color: #b2c0a9;
+  border-top-color: #69856c;
+}
+.ex-theme-top > span {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #b99870;
+  border-radius: 50%;
+  color: #7b4a2b;
+  font-weight: 700;
+  background: #fffaf0a0;
+}
+.ex-theme-feature {
+  border-top-color: #bbac905f;
+}
+.ex-theme-feature small {
+  color: #75532b;
+}
+.ex-theme-feature strong {
+  color: #314b37;
+}
+.ex-theme .ex-text-link {
+  margin-top: 8px;
+}
+
+/* The two dozen editorial themes read as titled index slips, not scattered UI tiles. */
+.ex-topics {
+  gap: 12px;
+}
+.experience .ex-topic-card {
+  grid-template-columns: 50px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  min-height: 130px;
+  gap: 5px 13px;
+  padding: 16px;
+  border-inline-start: 3px solid #b0936a;
+  text-align: left;
+  background: linear-gradient(140deg, #fffdf5, #f2eddf);
+}
+.experience .ex-topic-card:nth-child(even) {
+  border-inline-start-color: #76917b;
+  background: linear-gradient(140deg, #f9fbf1, #e8eddf);
+}
+.experience .ex-topic-card:hover {
+  background: #e2eadb;
+  border-color: #70886f;
+}
+.ex-topic-index {
+  grid-row: 1 / span 2;
+  color: #75522d;
+}
+.ex-topic-body {
+  gap: 6px;
+}
+.ex-topic-body strong {
+  font-size: clamp(17px, 1.45vw, 20px);
+  color: #244232;
+}
+.ex-topic-body small {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #53604e;
+}
+.experience .ex-topic-count {
+  grid-column: 2;
+  color: #85382b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-top: 1px solid #cbbb9d73;
+  padding-top: 6px;
+  width: 100%;
+  white-space: normal;
+}
+.ex-theme-guide {
+  border: 1px solid #b7c0ab;
+  border-inline-start: 4px solid #5a795c;
+  background: linear-gradient(110deg, #eff3e6, #fbf8ee);
+}
+.ex-theme-guide p {
+  color: #40513f;
+}
+.ex-filters {
+  background: #e7e1d1;
+  border: 1px solid #bdb08f;
+  border-top: 3px solid #799078;
+  border-radius: 3px;
+}
+.ex-filters label > span,
+.ex-result-row {
+  color: #554c35;
+}
+.ex-filters input,
+.ex-filters select,
+.pa-lab-select select,
+.pa-timeline-controls select {
+  border-color: #adac91;
+  color: #223d30;
+  background: #fffdf5;
+  min-height: 44px;
+}
+.ex-result-row {
+  margin-block: 12px 15px;
+}
+.ex-collection {
+  max-width: 1040px;
+  gap: 12px;
+}
+.ex-object {
+  border-color: #bcaf92;
+  border-radius: 3px;
+  background: #fffdf5;
+  box-shadow: 0 4px 13px #4136220a;
+}
+.ex-object + .ex-object {
+  border-top-color: #bcaf92;
+}
+.ex-object > summary {
+  padding: 20px 24px;
+}
+.ex-object[open] {
+  border-color: #6b886e;
+}
+.ex-object[open] > summary {
+  padding: 20px 24px;
+  background: linear-gradient(120deg, #edf1e4, #faf9ef);
+  border-bottom: 1px solid #c6cfb7;
+  margin: 0;
+}
+.ex-object > summary:hover {
+  background: #f1f2e7;
+}
+.ex-object-meta {
+  color: #6a5637;
+  font-weight: 650;
+}
+.ex-object h3 {
+  color: #203d30;
+}
+.ex-object-preview {
+  color: #4b5948;
+  margin-bottom: 3px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.ex-object-action,
+.ex-collapse-bottom {
+  color: #39553e;
+  background: #e9eedf;
+  border-color: #8fa086;
+  font-weight: 750;
+  min-height: 44px;
+}
+.ex-object > summary:hover .ex-object-action,
+.ex-collapse-bottom:hover {
+  background: #dce8d5;
+}
+.ex-object-body {
+  padding: 20px clamp(20px, 4vw, 52px) 28px;
+}
+.ex-story {
+  color: #223a2d;
+  margin: 4px 0 22px;
+  max-width: 68ch;
+}
+.ex-provenance {
+  color: #6c5739;
+  font-size: 0.84rem;
+}
+.ex-original,
+details.reading-note {
+  border: 1px solid #c9baa0;
+  background: #f5f0e2;
+  margin: 12px 0;
+  border-radius: 3px;
+  padding: 12px 15px;
+}
+.ex-original > summary,
+details.reading-note summary {
+  color: #37563c;
+}
+.ex-object-body details + details,
+.lesson-card details + details {
+  border-top: 1px solid #c9baa0;
+  margin-top: 12px;
+}
+
+/* The guided reading room is bound like a single leaf, not a floating app card. */
+.journey-shell {
+  max-width: var(--scroll-width);
+  gap: clamp(20px, 3.5vw, 48px);
+  padding: clamp(28px, 4.4vw, 60px) var(--scroll-gutter);
+}
+.journey-aside {
+  top: calc(var(--scroll-header-space) + 12px);
+}
+.journey-aside .chapter-strip > h2 {
+  color: #244132;
+  font-size: 25px;
+}
+.player-rank {
+  background: linear-gradient(120deg, #dfe8d7, #f0ebd9);
+  border: 1px solid #aab89d;
+  border-inline-start: 3px solid #66866a;
+  border-radius: 3px;
+}
+.player-rank small {
+  color: #455e47;
+}
+.chapter-list {
+  gap: 9px;
+}
+.chapter-list .chapter-item {
+  padding: 10px 12px;
+  background: #faf7ed;
+  color: #415441;
+  border-color: #c9ba9e;
+  border-radius: 3px;
+}
+.chapter-list .chapter-item.active {
+  background: linear-gradient(100deg, #dce8d3, #f0f0df);
+  color: #264937;
+  border-color: #728c6b;
+  border-inline-start: 4px solid #59785a;
+  box-shadow: 0 2px 6px #37513710;
+}
+.chapter-list .chapter-item.locked {
+  opacity: 1;
+  color: #657163;
+  background: #f5f0e5;
+}
+.chapter-list .chapter-item > span:last-child {
+  color: #627354;
+}
+.chapter-list .chapter-item.active > span:last-child {
+  color: #903e2c;
+}
+.chapter-heading {
+  padding: 0 0 4px;
+  scroll-margin-top: var(--scroll-header-space);
+}
+.progress-caption {
+  color: #445648;
+  font-size: 0.92rem;
+}
+.progress-caption b {
+  color: #365c47;
+}
+.progress-track[role="progressbar"] {
+  border-radius: 2px;
+  background: #ddd3be;
+}
+.progress-track[role="progressbar"] > span {
+  background: linear-gradient(90deg, #91a87b, #365e48);
+}
+.lesson-card,
+.journal,
+.review-card,
+.checkpoint {
+  background: #fffdf5;
+  border: 1px solid #c3b294;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 22px #382d1712,
+    inset 0 0 0 4px #f7f1e3;
+}
+.lesson-card::before {
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #8c3c2d 0 11%,
+    #a68a58 11% 17%,
+    #607a5e 17% 100%
+  );
+  border-radius: 3px 3px 0 0;
+}
+.story-intro {
+  padding: 16px 18px;
+  background: linear-gradient(100deg, #e3ead9, #f0ecd9);
+  border: 1px solid #bec7ac;
+  border-inline-start: 4px solid #6a865f;
+  color: #2e4d39;
+  margin-bottom: 24px;
+}
+.story-intro p {
+  line-height: 1.85;
+  color: #294535;
+}
+.lesson-meta {
+  color: #795132;
+  font-size: 0.86rem;
+}
+.lesson-meta > span {
+  border: 1px solid #ccb997;
+  background: #f4ecd6;
+  padding: 4px 9px;
+  border-radius: 2px;
+}
+.lesson-card h2 {
+  color: #234032;
+  line-height: 1.32;
+  margin: 15px 0 24px;
+  font-size: clamp(29px, 3.4vw, 44px);
+  text-wrap: pretty;
+}
+.reading-story p,
+.ex-story {
+  color: #20372b;
+  line-height: 2;
+  letter-spacing: 0.018em;
+}
+html[lang^="zh"] .reading-story p,
+html[lang^="zh"] .ex-story {
+  text-indent: 2em;
+}
+html[lang^="en"] .reading-story p,
+html[lang^="en"] .ex-story {
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+.lesson-card .original,
+.lesson-card details.reading-note,
+.journey-aside .journal details {
+  background: #f4f0e3;
+  border: 1px solid #cdbda0;
+  margin: 12px 0;
+  border-radius: 3px;
+  padding: 14px 16px;
+}
+.lesson-card .original > summary,
+.journey-aside summary {
+  color: #3c563e;
+}
+.lesson-card .original a,
+.pa-source,
+.pa-caption {
+  color: #6b522e;
+}
+.lesson-actions {
+  border-top-color: #cdbd9f;
+  gap: 10px;
+}
+.options button,
+.option {
+  background: #fbf8ed;
+  border-color: #c5b79a;
+  border-radius: 3px;
+  color: #334938;
+}
+.options button:hover:not(:disabled),
+.option:hover:not(:disabled) {
+  background: #e6eddd;
+}
+.options [aria-pressed="true"],
+.options .selected {
+  border-color: #69896a;
+  background: #e3ecd9;
+}
+.options .correct {
+  color: #204d2c;
+  background: #e0eddb;
+  border-color: #6d9567;
+}
+.options .incorrect {
+  color: #7d2f24;
+  background: #f4ded4;
+  border-color: #ae6954;
+}
+.option-letter {
+  color: #76522c;
+  background: #f1e8d0;
+  border-color: #c0a884;
+}
+.achievement-board {
+  background: #f8f3e7;
+  border: 1px solid #cabc9f;
+  border-radius: 3px;
+  margin-top: 15px;
+}
+.achievement-card {
+  background: #f5f1e6;
+  border-color: #cfbea0;
+}
+.achievement-card.earned {
+  background: #e7ecdd;
+  border-color: #93ac8d;
+}
+
+/* Common surroundings of historical maps, people, instrument and chronology
+   remain paper leaves, without overriding their interactive geometry. */
+.pa-detail {
+  padding: clamp(18px, 2.8vw, 36px);
+}
+.pa-detail .ex-overline {
+  color: #765431;
+}
+.pa-main-text {
+  color: #2b4032;
+}
+.pa-callout {
+  background: #e6ecdd;
+  border-inline-start-color: #6a865f;
+  color: #304b36;
+}
+.pa-coordinate {
+  color: #475b49;
+}
+.pa-filter button,
+.pa-hour-buttons button,
+.pa-hotspot-list button {
+  border-color: #b6b295;
+  background: #faf7ec;
+  color: #36513f;
+}
+.pa-filter button[aria-pressed="true"],
+.pa-hour-buttons button[aria-pressed="true"],
+.pa-hotspot-list button[aria-pressed="true"] {
+  background: #e0ebd8;
+  border-color: #698c6c;
+  color: #244832;
+}
+.pa-filter button small {
+  color: #6d5434;
+}
+.pa-book {
+  border-top: 3px solid #8c6f45;
+}
+.pa-book-front {
+  color: #294a36;
+}
+.pa-books-grid .pa-book:nth-child(even) {
+  border-top-color: #6e8b70;
+}
+.pa-modal-heading h2,
+.ex-lightbox-heading h2 {
+  color: #294633;
+}
+.pa-museum-modal,
+.ex-lightbox {
+  background: #fffaf0;
+  border-color: #a59172;
+  box-shadow:
+    0 0 0 5px #e5d6b471,
+    0 18px 66px #1e332a5c;
+}
+.pa-timeline-controls {
+  color: #40523f;
+}
+.pa-timeline-controls output {
+  color: #315741;
+}
+.pa-timeline-ticks {
+  color: #665131;
+}
+
+.footer {
+  max-width: var(--scroll-width);
+  margin-top: 26px;
+  border-top: 1px solid #b4a383;
+  color: #4b5c49;
+  font-size: 0.85rem;
+  padding: 22px var(--scroll-gutter) 30px;
+}
+.footer a {
+  color: #6d492c;
+}
+@media (max-width: 1100px) {
+  .hero,
+  .ex-hero {
+    min-height: 540px;
+  }
+  .hero-copy,
+  .ex-hero-content {
+    width: 57%;
+  }
+  .pa-nav.ex-section {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --scroll-gutter: 19px;
+    --scroll-header-space: 122px;
+  }
+  .masthead {
+    padding: 8px 15px;
+    gap: 6px;
+  }
+  .brand img.brand-mark {
+    width: 39px;
+    height: 39px;
+  }
+  .brand strong {
+    font-size: 21px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .global-nav {
+    gap: 2px;
+  }
+  .header-actions .nav-tool {
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  .header-actions > button.secondary {
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  .hero,
+  .ex-hero {
+    display: block;
+    min-height: 0;
+    margin: 12px 10px 0;
+    border-block-width: 4px;
+    background-position: 60% top;
+    background-size: auto clamp(230px, 57vw, 400px);
+    background-repeat: no-repeat;
+    background-color: #fff9eb;
+  }
+  .hero::before,
+  .ex-hero::before {
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      #fff9eb00 clamp(75px, 20vw, 180px),
+      #fff9ebb0 clamp(168px, 45vw, 310px),
+      #fff9eb clamp(235px, 60vw, 405px),
+      #fff9eb 100%
+    );
+  }
+  .hero::after,
+  .ex-hero::after {
+    inset: 6px;
+  }
+  .hero-copy,
+  .ex-hero-content {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: clamp(185px, 49vw, 335px) 20px 28px;
+  }
+  .hero .eyebrow,
+  .ex-hero .ex-overline {
+    font-size: 0.7rem;
+    padding: 5px 7px;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .hero h1,
+  html[lang^="en"] .hero h1,
+  .ex-hero h1,
+  html[lang^="en"] .ex-hero h1 {
+    font-size: clamp(39px, 9vw, 65px);
+    line-height: 1.14;
+    margin: 5px 0 15px;
+  }
+  .hero h2,
+  html[lang^="en"] .hero h2 {
+    font-size: clamp(22px, 5.1vw, 29px);
+    margin-bottom: 12px;
+  }
+  .hero .lead,
+  .ex-hero .ex-lead {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+  .hero-actions,
+  .ex-hero-actions {
+    gap: 8px;
+    margin-block: 19px;
+  }
+  .hero-actions button,
+  .ex-hero-actions button {
+    padding: 11px 12px;
+    min-height: 48px;
+  }
+  .hero-meta,
+  .ex-hero-count {
+    margin-top: 15px;
+    padding-top: 12px;
+    font-size: 0.81rem;
+  }
+  .hero-meta .icon {
+    width: 24px;
+    height: 24px;
+  }
+  .hero-meta {
+    gap: 7px 11px;
+  }
+  .ex-home {
+    margin: 0 0 10px;
+    padding: 3px 0;
+  }
+  .ex-hero-caption {
+    top: 11px;
+    bottom: auto;
+    right: 12px;
+  }
+  .ex-section {
+    padding-block: 40px;
+  }
+  .ex-section-heading {
+    padding-inline-start: 12px;
+    margin-bottom: 23px;
+  }
+  .ex-section-heading h2 {
+    font-size: clamp(28px, 7vw, 40px);
+  }
+  .ex-section-heading p {
+    font-size: 0.96rem;
+  }
+  .pa-nav.ex-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 20px 30px;
+    gap: 8px;
+  }
+  .pa-nav-card {
+    min-height: 63px;
+    justify-content: flex-start;
+    padding: 10px 8px;
+  }
+  .experience .pa-nav-card .ex-icon {
+    width: 39px;
+    height: 39px;
+  }
+  .pa-nav-card strong {
+    font-size: 0.88rem;
+  }
+  .ex-highlight {
+    padding: 5px;
+  }
+  .ex-highlight-copy {
+    padding: 12px;
+  }
+  .ex-theme {
+    padding: 14px 12px;
+  }
+  .ex-theme-top > span {
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+  }
+  .ex-theme h3 {
+    font-size: 20px;
+  }
+  .experience .ex-theme-top .ex-icon {
+    width: 52px;
+    height: 52px;
+  }
+  .experience .ex-topic-card {
+    min-height: 112px;
+    padding: 12px 10px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 5px 8px;
+  }
+  .ex-topic-body strong {
+    font-size: 1rem;
+  }
+  .ex-topic-body small {
+    font-size: 0.82rem;
+  }
+  .experience .ex-topic-count {
+    font-size: 0.78rem;
+  }
+  .ex-object > summary,
+  .ex-object[open] > summary {
+    padding: 16px;
+  }
+  .ex-object-body {
+    padding: 16px 17px 22px;
+  }
+  .ex-story {
+    font-size: 18px;
+  }
+  .ex-original,
+  details.reading-note {
+    padding: 12px;
+  }
+  .journey-shell {
+    padding-inline: 12px;
+    padding-top: 23px;
+  }
+  .journey-aside {
+    top: auto;
+  }
+  .lesson-card,
+  .journal,
+  .checkpoint {
+    padding: 22px 18px;
+  }
+  .story-intro {
+    padding: 12px;
+    gap: 10px;
+  }
+  .story-intro p {
+    line-height: 1.72;
+    font-size: 0.95rem;
+  }
+  .story-intro .icon {
+    width: 41px;
+    height: 41px;
+  }
+  .lesson-card h2 {
+    font-size: clamp(26px, 6.7vw, 34px);
+    margin-block: 15px 20px;
+  }
+  .reading-story p {
+    font-size: 18px;
+    line-height: 1.93;
+  }
+  html[lang^="en"] .reading-story p {
+    line-height: 1.75;
+  }
+  .lesson-meta {
+    font-size: 0.78rem;
+  }
+  .lesson-card .original,
+  .lesson-card details.reading-note {
+    padding: 12px;
+  }
+  .footer {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 410px) {
+  :root {
+    --scroll-gutter: 15px;
+    --scroll-header-space: 126px;
+  }
+  .hero-copy,
+  .ex-hero-content {
+    padding-inline: 19px;
+  }
+  .header-actions .nav-tool {
+    padding-inline: 9px;
+  }
+  .hero-meta .icon {
+    width: 21px;
+    height: 21px;
+  }
+  .hero-meta {
+    gap: 6px 9px;
+    font-size: 0.78rem;
+  }
+  .ex-topics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .experience .ex-topic-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+    min-height: 0;
+  }
+  .experience .ex-topic-count {
+    grid-column: 2;
+  }
+  .ex-topic-index {
+    flex-direction: column;
+  }
+  .ex-topic-body strong {
+    font-size: 1.03rem;
+  }
+  .ex-theme {
+    padding: 12px 10px;
+  }
+  .ex-theme h3 {
+    font-size: 18px;
+  }
+  .ex-theme p {
+    font-size: 0.84rem;
+  }
+  .lesson-card {
+    padding-inline: 17px;
+  }
+  .reading-story p {
+    line-height: 1.9;
+  }
+}
+@media (max-width: 345px) {
+  .masthead {
+    padding-inline: 11px;
+  }
+  .header-actions .nav-tool {
+    padding-inline: 8px;
+  }
+  .header-actions > button.secondary {
+    padding-inline: 9px;
+  }
+  .hero-copy,
+  .ex-hero-content {
+    padding-inline: 13px;
+  }
+  .hero h1,
+  html[lang^="en"] .hero h1,
+  .ex-hero h1,
+  html[lang^="en"] .ex-hero h1 {
+    font-size: 38px;
+    letter-spacing: 0;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journey-shell {
+    padding-inline: 8px;
+  }
+  .lesson-card {
+    padding-inline: 10px;
+  }
+  .lesson-meta {
+    gap: 5px;
+  }
+  .ex-themes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* English text uses natural Latin glyph metrics rather than CJK apostrophes. */
+html[lang^="en"] {
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[lang^="en"] .hero h2 {
+  max-width: 26ch;
+}
+.ex-home {
+  display: block;
+  width: fit-content;
+  min-height: 36px;
+}
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 550px;
+}
+.hero-actions > button:not([data-action="reset-learning"]) {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 17px;
+}
+/* A reset is visible, but deliberately subordinate to learning and exploring. */
+.hero-actions [data-action="reset-learning"],
+.chapter-heading [data-action="reset-learning"],
+.journey-aside [data-action="reset-learning"] {
+  background: transparent;
+  border: 1px solid #c2aa8c;
+  color: #844032;
+  font-size: 0.84rem;
+  font-weight: 650;
+  min-height: 44px;
+  width: fit-content;
+  padding: 8px 13px;
+  box-shadow: none;
+}
+.hero-actions [data-action="reset-learning"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.hero-actions [data-action="reset-learning"]:hover,
+.chapter-heading [data-action="reset-learning"]:hover,
+.journey-aside [data-action="reset-learning"]:hover {
+  background: #f3e0d5;
+  border-color: #aa735f;
+  color: #752f24;
+}
+.chapter-heading [data-action="reset-learning"] {
+  min-height: 40px;
+  margin-top: 3px;
+}
+.progress-reset-dialog {
+  width: min(480px, calc(100% - 30px));
+  max-width: calc(100% - 30px);
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+  border: 1px solid #9a815c;
+  border-top: 4px solid #983a2d;
+  border-radius: 3px;
+  padding: clamp(20px, 4vw, 35px);
+  color: var(--ink);
+  background: #fffaf0;
+  box-shadow:
+    inset 0 0 0 4px #efe4cf,
+    0 20px 55px #182d2454;
+}
+.progress-reset-dialog::backdrop {
+  background: #20362ec7;
+  backdrop-filter: blur(2px);
+}
+.progress-reset-dialog h2 {
+  margin: 0 0 12px;
+  color: #284436;
+  font: 750 clamp(23px, 3.1vw, 30px)/1.35 var(--serif);
+}
+.progress-reset-dialog p {
+  color: #455741;
+  line-height: 1.8;
+}
+.progress-reset-dialog .lesson-actions,
+.progress-reset-dialog .progress-reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.progress-reset-dialog .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.progress-reset-dialog .progress-reset-confirm {
+  color: #fffaf0;
+  background: #913a2e;
+  border-color: #913a2e;
+}
+.progress-reset-dialog .progress-reset-confirm:hover {
+  background: #742a20;
+}
+@media (max-width: 760px) {
+  .hero-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-actions > button:not([data-action="reset-learning"]) {
+    min-height: 48px;
+  }
+  .hero-actions [data-action="reset-learning"] {
+    min-height: 42px;
+  }
+  .ex-home {
+    min-height: 35px;
+  }
+  .progress-reset-dialog .lesson-actions,
+  .progress-reset-dialog .progress-reset-actions {
+    justify-content: stretch;
+  }
+  .progress-reset-dialog .button {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+}
+@media (max-width: 410px) {
+  .progress-reset-dialog .progress-reset-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progress-reset-dialog .button {
+    width: 100%;
+    padding: 10px 13px;
+  }
+}
+
+/* The section heading lands close to, but never beneath, the sticky masthead. */
+html {
+  scroll-padding-top: 0;
+}
+.ex-section {
+  scroll-margin-top: calc(
+    var(--scroll-header-space) - clamp(24px, 3.7vw, 50px)
+  );
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero::before,
+  .ex-hero::before {
+    background: linear-gradient(
+      90deg,
+      #fff9eb 0%,
+      #fff9ebfe 35%,
+      #fff9ebf8 46%,
+      #fff9ebea 58%,
+      #fff9ebc4 64%,
+      #f8efd94d 74%,
+      transparent 90%
+    );
+  }
+}

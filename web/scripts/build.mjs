@@ -8,11 +8,64 @@ const web = fileURLToPath(new URL("..", import.meta.url));
 const source = path.join(web, "src");
 const docs = path.join(web, "..", "docs");
 const compiled = path.join(web, ".build");
+// Every development release has its own local progress namespace.
+const { version } = JSON.parse(
+  await readFile(path.join(web, "package.json"), "utf8"),
+);
+if (!/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version))
+  throw Error("Invalid release version");
+await writeFile(
+  path.join(source, "journey", "journey-release.mjs"),
+  "// Generated from web/package.json by npm run build.\nexport const RELEASE = " +
+    JSON.stringify(version) +
+    ";\n",
+);
 await build({ configFile: path.join(web, "vite.config.ts") });
 const generated = path.join(docs, "assets", "v4");
 await rm(generated, { recursive: true, force: true });
 await mkdir(generated, { recursive: true });
 await cp(path.join(compiled, "assets", "v4"), generated, { recursive: true });
+// Publish the pinned force engine as an independent local ESM module for
+// the historical unbundled graph path. The main application bundles it too.
+await build({
+  configFile: false,
+  root: web,
+  publicDir: false,
+  build: {
+    target: "es2022",
+    outDir: generated,
+    emptyOutDir: false,
+    minify: true,
+    lib: {
+      entry: fileURLToPath(import.meta.resolve("d3-force")),
+      formats: ["es"],
+      fileName: () => "d3-force.mjs",
+    },
+  },
+});
+const forcePackages = ["d3-force", "d3-dispatch", "d3-quadtree", "d3-timer"];
+let forceNotices = "D3 force engine — bundled third-party license notices\n\n";
+for (const name of forcePackages) {
+  const base = path.join(web, "node_modules", name);
+  const info = JSON.parse(
+    await readFile(path.join(base, "package.json"), "utf8"),
+  );
+  forceNotices +=
+    name +
+    " " +
+    info.version +
+    " (" +
+    info.license +
+    ")\n" +
+    "=".repeat(52) +
+    "\n" +
+    (await readFile(path.join(base, "LICENSE"), "utf8")).trimEnd() +
+    "\n\n";
+}
+await writeFile(
+  path.join(docs, "assets", "d3-force-notices.txt"),
+  forceNotices.trimEnd() + "\n",
+);
 await copyFile(
   path.join(compiled, "index.html"),
   path.join(docs, "index.html"),

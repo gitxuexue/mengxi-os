@@ -1,4 +1,4 @@
-"""Rebuild the atlas's public-domain Natural Earth geographic base.
+"""Rebuild the public-domain Natural Earth reference for the ink atlas.
 
 Requires numpy, Pillow and scipy. Downloads only pinned upstream data. No
 administrative boundaries or asserted medieval coastlines are rendered.
@@ -116,7 +116,8 @@ def main():
             rd.line([xy(*x) for x in p],fill=(62,108,97,165 if rank<=3 else 100),
                     width=3 if rank<=3 else 2,joint='curve')
     im = Image.alpha_composite(im.convert('RGBA'),river_layer).convert('RGB')
-    out = ROOT/'docs/assets/song-atlas-ink.webp'
+    out = ROOT/'data/art/song-atlas-geography-reference.webp'
+    out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out,format='WEBP',quality=84,method=6)
     print(out,im.size,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
 

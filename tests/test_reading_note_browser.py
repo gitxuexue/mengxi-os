@@ -7,6 +7,7 @@ from pathlib import Path
 import threading
 
 ROOT = Path(__file__).resolve().parents[1]
+SAVE_KEY = "mengxi-journey-" + json.loads((ROOT/"web/package.json").read_text())["version"]
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -74,11 +75,11 @@ def test_optional_notes_do_not_change_learning():
                 note = page.locator(".lesson-card details.reading-note")
                 assert note.count() == 1 and note.get_attribute("open") is None
                 assert note.locator("p").is_hidden()
-                state = page.evaluate("localStorage.getItem('mengxi-journey-v4')")
+                state = page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY)
                 note.locator("summary").click()
                 assert note.locator("p").is_visible()
                 assert note.locator("p").inner_text() == entry["modernNote"]
-                assert page.evaluate("localStorage.getItem('mengxi-journey-v4')") == state
+                assert page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY) == state
                 page.reload()
                 note.locator("summary").wait_for()
                 assert note.get_attribute("open") is None
@@ -90,7 +91,7 @@ def test_optional_notes_do_not_change_learning():
                 assert note.get_attribute("open") is None and note.locator("p").is_hidden()
                 note.locator("summary").click()
                 assert note.locator("p").inner_text() == entry["modernNote"]
-                assert page.evaluate("localStorage.getItem('mengxi-journey-v4')") == state
+                assert page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY) == state
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, (language, errors)
                 page.close()

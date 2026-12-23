@@ -68,41 +68,48 @@ def graph_depths(root):
     return depths
 
 
-def assert_graph_cards_do_not_overlap(page):
+def assert_all_graph_labels(page):
     result=page.locator("#pa-people-graph").evaluate("""svg=>{
-      const cards=[...svg.querySelectorAll('.pa-focus-node')].map(n=>({id:n.dataset.id,rect:n.querySelector('.pa-focus-card').getBoundingClientRect(),name:n.querySelector('.pa-focus-name').getBoundingClientRect()}));
-      const collisions=[],outside=[];
-      for(let i=0;i<cards.length;i++){
-        const a=cards[i];
-        if(a.name.left<a.rect.left-1||a.name.right>a.rect.right+1||a.name.top<a.rect.top-1||a.name.bottom>a.rect.bottom+1)outside.push(a.id);
-        for(let j=i+1;j<cards.length;j++){
-          const b=cards[j];
-          if(a.rect.left<b.rect.right-1&&a.rect.right>b.rect.left+1&&a.rect.top<b.rect.bottom-1&&a.rect.bottom>b.rect.top+1)collisions.push([a.id,b.id]);
-        }
+      const nodes=[...svg.querySelectorAll('.pa-force-node')].map(n=>{
+        const m=n.transform.baseVal.getItem(0).matrix,b=n.querySelector('.pa-node-name').getBBox();
+        return {id:n.dataset.id,x:m.e+b.x,y:m.f+b.y,w:b.width,h:b.height};
+      });
+      const collisions=[];
+      for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i],b=nodes[j];
+        if(a.x<b.x+b.w-.5&&a.x+a.w>b.x+.5&&a.y<b.y+b.h-.5&&a.y+a.h>b.y+.5)collisions.push([a.id,b.id]);
       }
-      return {collisions,outside,count:cards.length};
+      const edges=[...svg.querySelectorAll('.pa-graph-edges line')].map(e=>[e.dataset.from,e.dataset.to]);
+      return {count:nodes.length,collisions,edges};
     }""")
-    assert result["count"]>0 and not result["collisions"] and not result["outside"],result
+    assert result["count"]==133,result
+    assert not result["collisions"],result["collisions"]
+    assert set(map(tuple,result["edges"]))=={(e["from"],e["to"]) for e in PEOPLE["relations"]}
 
 
 def graph_signature(page):
     return page.locator("#pa-people-graph").evaluate("""svg=>({
-      box:svg.getAttribute('viewBox'),mode:svg.dataset.mode,page:svg.dataset.page,
+      box:svg.getAttribute('viewBox'),mode:svg.dataset.mode,
       camera:svg.querySelector('#pa-graph-content').getAttribute('transform'),
       nodes:[...svg.querySelectorAll('.pa-person-node')].map(n=>[n.dataset.id,n.getAttribute('transform')])
     })""")
 
 
-def click_graph_name(page,person):
-    node=page.locator(f'.pa-focus-node[data-id="{person}"]')
-    node.locator(".pa-focus-card").scroll_into_view_if_needed()
+def name_center(page,person):
+    node=page.locator(f'.pa-force-node[data-id="{person}"]')
     page.locator("#pa-people-graph").evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
-    box=node.locator(".pa-focus-name").bounding_box()
+    box=node.locator(".pa-node-name").bounding_box()
     assert box
     cx,cy=box["x"]+box["width"]/2,box["y"]+box["height"]/2
     found=page.evaluate("([x,y])=>document.elementFromPoint(x,y)?.closest('.pa-person-node')?.dataset.id",[cx,cy])
     assert found==person,(person,found,box)
-    page.mouse.click(cx,cy)
+    return cx,cy
+
+
+def click_graph_name(page,person,touch=False):
+    x,y=name_center(page,person)
+    if touch:page.touchscreen.tap(x,y)
+    else:page.mouse.click(x,y)
     assert page.locator(".pa-person-node.selected").get_attribute("data-id")==person
 
 
@@ -125,53 +132,43 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             page.locator("#pa-lab-select").wait_for()
             page.locator(".pa-timeline-event").first.wait_for()
             svg=page.locator("#pa-people-graph")
-            assert svg.get_attribute("data-mode")=="focus"
-            assert 1<=page.locator(".pa-person-node").count()<=13
+            assert svg.get_attribute("data-mode")=="force"
             assert page.locator("#pa-person-select option").count()==133
-            assert_graph_cards_do_not_overlap(page)
-            page.locator('[data-pa-action="graph-depth"][data-id="all"]').click()
-            assert page.locator(".pa-person-node").count()==len(PEOPLE["people"])==133
-            assert page.locator(".pa-graph-edges line").count()==len(PEOPLE["relations"])
-            assert svg.get_attribute("data-mode")=="overview"
-            page.locator("#pa-person-select").select_option("wang")
-            assert svg.get_attribute("data-mode")=="focus"
-            assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="wang"
-            assert_graph_cards_do_not_overlap(page)
-            wang=graph_signature(page)
-            # Regression from the user's screenshot: click the actual visible
-            # text glyphs, not a synthetic selector event or detached hit area.
+            assert_all_graph_labels(page)
+            baseline=graph_signature(page)
+            svg.evaluate("(svg)=>window.__sameGraphNode=svg.querySelector('[data-id=\"wang\"]')")
+            # The actual visible text in the user's Wang/Lv example must select
+            # its own ID while retaining every position, camera and SVG node.
             for _ in range(2):
-                click_graph_name(page,"lv_huiqing")
-                assert page.locator(".pa-person-node").count()==2
-                assert page.locator(".pa-relationship-item").count()==1
                 click_graph_name(page,"wang")
-                assert graph_signature(page)==wang
+                assert graph_signature(page)==baseline
+                assert page.locator(".pa-relationship-item").count()==9
+                click_graph_name(page,"lv_huiqing")
+                assert page.locator(".pa-relationship-item").count()==1
+                assert graph_signature(page)==baseline
+            assert svg.evaluate("(svg)=>window.__sameGraphNode===svg.querySelector('[data-id=\"wang\"]')")
+            click_graph_name(page,"wang")
             depths=graph_depths("wang")
             for level in (1,2,3):
                 page.locator(f'[data-pa-action="graph-depth"][data-id="{level}"]').click()
-                targets={eid for eid,d in depths.items() if d==level}
-                assert int(svg.get_attribute("data-level-total"))==len(targets)
-                visible=set(page.locator(f'.pa-person-node[data-depth="{level}"]').evaluate_all("els=>els.map(e=>e.dataset.id)"))
-                assert visible<=targets and visible
-                assert_graph_cards_do_not_overlap(page)
-                if width in (390,1280):
-                    all_targets=set(visible)
-                    next_=page.locator('[data-pa-action="graph-page"][data-id="next"]')
-                    while next_.is_enabled():
-                        next_.click()
-                        current=set(page.locator(f'.pa-person-node[data-depth="{level}"]').evaluate_all("els=>els.map(e=>e.dataset.id)"))
-                        assert not (current&all_targets)
-                        all_targets|=current
-                        assert_graph_cards_do_not_overlap(page)
-                    assert all_targets==targets,(level,all_targets,targets)
-                assert_width(page)
+                active=set(page.locator(".pa-person-node.selected,.pa-person-node.linked,.pa-person-node.lit").evaluate_all("els=>els.map(e=>e.dataset.id)"))
+                assert active=={eid for eid,d in depths.items() if d<=level},(level,active)
+                assert graph_signature(page)==baseline
+                assert_all_graph_labels(page)
+            page.locator('[data-pa-action="graph-depth"][data-id="all"]').click()
+            assert page.locator(".pa-person-node").count()==133
+            assert page.locator(".pa-person-node.selected,.pa-person-node.linked,.pa-person-node.lit").count()==len(depths)
+            assert graph_signature(page)==baseline
             search=page.locator("#pa-person-search")
             search.fill(next(x["name"][lang] for x in PEOPLE["people"] if x["id"]=="lv_huiqing"))
             search.press("Enter")
             assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="lv_huiqing"
-            page.locator('[data-pa-action="graph-home"]').click()
-            assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="shen"
-            assert page.locator("#pa-graph-zoom").input_value()=="1"
+            focused=graph_signature(page)
+            assert focused["nodes"]==baseline["nodes"]
+            assert focused["camera"]!=baseline["camera"]
+            page.locator('[data-pa-action="graph-fit"]').click()
+            assert graph_signature(page)==baseline
+            search.fill("")
             assert page.locator("#pa-person-select option").count()==133
             assert_width(page)
             # Filter/cross-track chronology with no off-screen card; the year input clears the filter when necessary.
@@ -188,19 +185,17 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             assert page.locator(".pa-timeline-event[aria-pressed=true]").get_attribute("data-year")=="1279"
             assert_width(page)
             if width in (390,1280):
-                page.locator("#pa-person-select").select_option("wang")
-                svg=page.locator("#pa-people-graph")
-                svg.evaluate("(element)=>element.scrollIntoView({block:'center',behavior:'instant'})")
-                selected=page.locator(".pa-person-node.selected")
+                click_graph_name(page,"wang")
                 baseline=graph_signature(page)
-                for _ in range(3):
-                    before=selected.get_attribute("transform")
-                    box=selected.locator(".pa-node-core").bounding_box()
-                    assert box
-                    cx,cy=box["x"]+box["width"]/2,box["y"]+box["height"]/2
-                    page.mouse.move(cx,cy);page.mouse.down();page.mouse.move(cx+18,cy+8,steps=5);page.mouse.up()
-                    assert selected.get_attribute("transform")!=before,(width,lang,before,selected.get_attribute("transform"))
-                    assert_graph_cards_do_not_overlap(page)
+                for _ in range(2):
+                    before=page.locator('.pa-person-node[data-id="lv_huiqing"]').get_attribute("transform")
+                    x,y=name_center(page,"wang")
+                    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+28,y+15,steps=7);page.mouse.up()
+                    # A true D3 spring moves a linked neighbour, not just the grabbed dot.
+                    assert page.locator('.pa-person-node[data-id="lv_huiqing"]').get_attribute("transform")!=before
+                    page.wait_for_timeout(450)
+                    assert graph_signature(page)!=baseline
+                    assert_all_graph_labels(page)
                     page.locator("#pa-graph-zoom").fill("2")
                     old=page.locator("#pa-graph-content").get_attribute("transform")
                     svg.focus();svg.press("ArrowRight")
@@ -208,9 +203,6 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
                     svg.press("Home")
                     assert page.locator("#pa-graph-zoom").input_value()=="1"
                     assert graph_signature(page)==baseline
-                click_graph_name(page,"lv_huiqing")
-                click_graph_name(page,"wang")
-                assert graph_signature(page)==baseline
                 page.locator(".pa-graph-frame").screenshot(path=str(tmp_path/f"graph-{width}-{lang}.png"))
                 page.locator("#pa-timeline-period").select_option("middle")
                 page.locator("#pa-timeline").screenshot(path=str(tmp_path/f"timeline-{width}-{lang}.png"))
@@ -250,33 +242,31 @@ def test_graph_native_touch_hits_visible_name_and_reset(base,lang):
         browser=launch(p)
         page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
         page.goto(base+"?view=experience&lang="+lang)
-        svg=page.locator("#pa-people-graph")
-        svg.wait_for()
-        page.locator("#pa-person-select").select_option("wang")
+        svg=page.locator("#pa-people-graph");svg.wait_for()
         baseline=graph_signature(page)
-        client=page.context.new_cdp_session(page)
-        def center(person):
-            svg.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
-            box=page.locator(f".pa-focus-node[data-id='{person}'] .pa-focus-name").bounding_box()
-            assert box
-            x,y=box["x"]+box["width"]/2,box["y"]+box["height"]/2
-            assert page.evaluate("([x,y])=>document.elementFromPoint(x,y)?.closest('.pa-focus-node')?.dataset.id",[x,y])==person
-            return x,y
-        def tap(person):
-            x,y=center(person);page.touchscreen.tap(x,y)
-            assert page.locator(".pa-focus-node.selected").get_attribute("data-id")==person
-        # Native touch drag, then immediately tap a different real name. A
-        # stale post-drag suppression must not consume this deliberate tap.
-        x,y=center("wang")
+        click_graph_name(page,"wang",True)
+        click_graph_name(page,"lv_huiqing",True)
+        assert graph_signature(page)==baseline
+        click_graph_name(page,"wang",True)
+        assert graph_signature(page)==baseline
+        search=page.locator("#pa-person-search")
+        search.fill(next(x["name"][lang] for x in PEOPLE["people"] if x["id"]=="lv_huiqing"))
+        search.press("Enter")
+        assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="lv_huiqing"
+        assert graph_signature(page)["nodes"]==baseline["nodes"]
+        # The selected label is readable and tappable after camera-only location.
+        assert page.locator('.pa-force-node[data-id="lv_huiqing"] .pa-node-name').bounding_box()["height"]>=10
+        click_graph_name(page,"lv_huiqing",True)
+        page.locator('[data-pa-action="graph-fit"]').tap()
+        assert graph_signature(page)==baseline
+        # Native touch drag with actual spring movement and collision-safe settle.
+        x,y=name_center(page,"wang");client=page.context.new_cdp_session(page)
         client.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y,"id":1}]})
-        for d in (8,16,22):
-            client.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x+d,"y":y+5,"id":1}]})
+        for d in (8,16,22):client.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x+d,"y":y+5,"id":1}]})
         client.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
         assert graph_signature(page)!=baseline
-        assert_graph_cards_do_not_overlap(page)
-        tap("lv_huiqing")
-        tap("wang")
-        assert graph_signature(page)==baseline
+        page.wait_for_timeout(450)
+        assert_all_graph_labels(page)
         page.locator('[data-pa-action="graph-reset"]').tap()
         assert graph_signature(page)==baseline
         assert_width(page)

@@ -1,11 +1,13 @@
 """Landing page is responsive without loading the corpus or question bank."""
 import functools
+import json
 import http.server
 import os
 from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+SAVE_KEY = "mengxi-journey-" + json.loads((ROOT/"web/package.json").read_text())["version"]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
@@ -23,14 +25,14 @@ def test_home_loads_content_only_on_entering_a_mode():
             page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='networkidle')
             assert page.locator('#home-learn').is_visible() and page.locator('#home-explore').is_visible()
             assert not any('/data/' in url for url in requests)
-            assert not page.evaluate('localStorage.getItem("mengxi-journey-v4")')
+            assert not page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY)
             page.locator('[data-action=language]').click()
             assert page.locator('html').get_attribute('lang')=='en'
             assert not any('/data/' in url for url in requests)
             page.locator('#home-learn').click()
             page.locator('.reading-story').wait_for()
             assert any('/data/journey-questions.json' in url for url in requests)
-            assert page.evaluate('localStorage.getItem("mengxi-journey-v4")')
+            assert page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY)
             browser.close()
     finally:
         server.shutdown()

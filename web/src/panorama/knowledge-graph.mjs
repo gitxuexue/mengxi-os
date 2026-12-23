@@ -1,6 +1,14 @@
-/** Deterministic, offline relationship graph geometry and interactive SVG camera. */
-export const GRAPH_WIDTH = 720;
-export const GRAPH_HEIGHT = 480;
+/** Complete, offline D3 force graph and interactive SVG camera. */
+import {
+  forceSimulation,
+  forceLink,
+  forceManyBody,
+  forceCollide,
+  forceX,
+  forceY,
+} from "d3-force";
+export const GRAPH_WIDTH = 1750;
+export const GRAPH_HEIGHT = 1350;
 export const GROUP_COLORS = [
   "#397b67",
   "#a56830",
@@ -39,300 +47,448 @@ export function relationshipDepths(people, relations, root) {
   return relationshipTree(people, relations, root).depths;
 }
 
-/**
- * A readable relationship slice, not a dense force graph. Each target is
- * accompanied by its actual shortest-path ancestors. Pagination changes the
- * target tier without losing access to the full relation directory.
- */
-export function focusNetwork(
-  people,
-  relations,
-  root,
-  level = 1,
-  page = 0,
-  mobile = false,
-) {
-  const { depths, parents } = relationshipTree(people, relations, root);
-  const depth = clamp(Number(level) || 1, 1, 3);
-  const targets = [...depths].filter(([, d]) => d === depth).map(([id]) => id);
-  const pageSize = mobile ? (depth === 1 ? 6 : 4) : depth === 1 ? 12 : 8;
-  const pages = Math.max(1, Math.ceil(targets.length / pageSize));
-  const current = clamp(Math.floor(Number(page) || 0), 0, pages - 1);
-  const visible = new Set(depths.has(root) ? [root] : []);
-  const selected = targets.slice(current * pageSize, (current + 1) * pageSize);
-  for (const id of selected) {
-    let path = id;
-    while (path != null && !visible.has(path)) {
-      visible.add(path);
-      path = parents.get(path);
+/** Stable complete graph geometry: D3 springs, charge, collision and local labels. */
+export function graphComponents(people, relations) {
+  const adjacency = new Map(people.map((p) => [p.id, []]));
+  for (const r of relations) {
+    if (adjacency.has(r.from) && adjacency.has(r.to)) {
+      adjacency.get(r.from).push(r.to);
+      adjacency.get(r.to).push(r.from);
     }
   }
-  const width = mobile ? 360 : 720,
-    columns = mobile ? 2 : 4;
-  const card = { width: mobile ? 154 : 150, height: mobile ? 68 : 66 };
-  const coords = new Map(),
-    rows = [];
-  let y = card.height / 2 + 15,
-    lastY = y;
-  for (let d = 0; d <= depth; d++) {
-    const ids = [...depths]
-      .filter(([id, n]) => n === d && visible.has(id))
-      .map(([id]) => id);
-    if (!ids.length) continue;
-    const rowCount = Math.ceil(ids.length / columns);
-    rows.push({ depth: d, y: y - card.height / 2 - 7 });
-    for (let row = 0; row < rowCount; row++) {
-      const slice = ids.slice(row * columns, (row + 1) * columns);
-      lastY = y + row * (card.height + 20);
-      for (let j = 0; j < slice.length; j++)
-        coords.set(slice[j], [
-          width / 2 + (j - (slice.length - 1) / 2) * (width / columns),
-          lastY,
-        ]);
-    }
-    y = lastY + card.height + 42;
+  const visited = new Set(),
+    groups = [];
+  for (const { id } of people) {
+    if (visited.has(id)) continue;
+    visited.add(id);
+    const queue = [id];
+    for (let i = 0; i < queue.length; i++)
+      for (const n of adjacency.get(queue[i]))
+        if (!visited.has(n)) {
+          visited.add(n);
+          queue.push(n);
+        }
+    groups.push(queue);
   }
-  const height = Math.max(mobile ? 205 : 230, lastY + card.height / 2 + 22);
+  return { adjacency, groups: groups.sort((a, b) => b.length - a.length) };
+}
+const FONT_SIZE = 16;
+export function labelWidth(name) {
+  return [...String(name || "")].reduce(
+    (sum, c) =>
+      sum +
+      (/[^\x00-\x7F]/u.test(c)
+        ? FONT_SIZE
+        : /[MW@]/u.test(c)
+          ? FONT_SIZE * 0.92
+          : /[ilI1.,' ()]/u.test(c)
+            ? FONT_SIZE * 0.38
+            : FONT_SIZE * 0.67),
+    0,
+  );
+}
+export function networkMetrics(people, relations) {
+  const degree = new Map(people.map((p) => [p.id, 0]));
+  for (const e of relations)
+    if (degree.has(e.from) && degree.has(e.to)) {
+      degree.set(e.from, degree.get(e.from) + 1);
+      degree.set(e.to, degree.get(e.to) + 1);
+    }
+  return new Map(
+    people.map((p) => {
+      const count = degree.get(p.id),
+        r = 6.5 + Math.min(6, Math.sqrt(count) * 1.55);
+      const textWidth = Math.max(
+        labelWidth(p.name?.zh),
+        labelWidth(p.name?.en),
+      );
+      return [
+        p.id,
+        {
+          radius: r,
+          textWidth,
+          width: Math.max(36, textWidth + 16),
+          height: 52,
+          degree: count,
+          labelY: 30,
+        },
+      ];
+    }),
+  );
+}
+function boundedPosition(node, x, y, width, height) {
+  return [
+    clamp(x, node.metric.width / 2 + 6, width - node.metric.width / 2 - 6),
+    clamp(y, 18, height - 39),
+  ];
+}
+function clampNode(node, width, height) {
+  const [x, y] = boundedPosition(node, node.x, node.y, width, height);
+  if (x !== node.x) node.vx = 0;
+  if (y !== node.y) node.vy = 0;
+  node.x = x;
+  node.y = y;
+}
+function overlap(a, b, ax = a.x, ay = a.y, bx = b.x, by = b.y) {
+  const dx = ax - bx,
+    dy = ay - by;
   return {
-    depth,
-    page: current,
-    pages,
-    total: targets.length,
-    pageSize,
-    selected,
-    visible,
-    coords,
-    width,
-    height,
-    card,
-    rows,
-    depths,
-    parents,
+    dx,
+    dy,
+    x: (a.metric.width + b.metric.width) / 2 + 5 - Math.abs(dx),
+    y: (a.metric.height + b.metric.height) / 2 + 4 - Math.abs(dy),
   };
 }
-
-/** Exact, in-view card/dot movement; dragging cannot overlap another target. */
-export function boundedNode(
-  coords,
-  id,
-  point,
-  width,
-  height,
-  card = null,
-  radius = 8,
+/** Label-aware rectangular collision. Circle radii alone cannot protect names. */
+function rectangularCollision() {
+  let nodes = [];
+  function force() {
+    for (let i = 0; i < nodes.length; i++)
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i],
+          b = nodes[j],
+          o = overlap(a, b, a.x + a.vx, a.y + a.vy, b.x + b.vx, b.y + b.vy);
+        if (o.x <= 0 || o.y <= 0) continue;
+        const ap = a.fx != null,
+          bp = b.fx != null;
+        if (ap && bp) continue;
+        const sx = o.dx === 0 ? (i < j ? -1 : 1) : Math.sign(o.dx),
+          sy = o.dy === 0 ? (i < j ? -1 : 1) : Math.sign(o.dy);
+        if (o.x < o.y) {
+          if (!ap) a.vx += sx * o.x * (bp ? 0.72 : 0.38);
+          if (!bp) b.vx -= sx * o.x * (ap ? 0.72 : 0.38);
+        } else {
+          if (!ap) a.vy += sy * o.y * (bp ? 0.72 : 0.38);
+          if (!bp) b.vy -= sy * o.y * (ap ? 0.72 : 0.38);
+        }
+      }
+  }
+  force.initialize = (values) => {
+    nodes = values;
+  };
+  return force;
+}
+/** Finish small residual collisions in a deterministic bounded projection. */
+export function separateLabels(
+  nodes,
+  width = GRAPH_WIDTH,
+  height = GRAPH_HEIGHT,
+  passes = 60,
 ) {
-  const halfX = card ? card.width / 2 : radius,
-    halfY = card ? card.height / 2 : radius;
-  const x = clamp(point[0], halfX + 5, width - halfX - 5);
-  const y = clamp(point[1], halfY + 5, height - halfY - 5);
-  for (const [other, [a, b]] of coords) {
-    if (other === id) continue;
-    if (
-      card
-        ? Math.abs(a - x) < card.width + 5 && Math.abs(b - y) < card.height + 5
-        : Math.hypot(a - x, b - y) < radius * 2 + 2
-    )
-      return null;
+  for (let pass = 0; pass < passes; pass++) {
+    let changes = 0;
+    for (let i = 0; i < nodes.length; i++)
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i],
+          b = nodes[j],
+          o = overlap(a, b);
+        if (o.x <= 0.025 || o.y <= 0.025) continue;
+        const ap = a.fx != null,
+          bp = b.fx != null;
+        if (ap && bp) continue;
+        const sx = o.dx === 0 ? -1 : Math.sign(o.dx),
+          sy = o.dy === 0 ? -1 : Math.sign(o.dy);
+        if (o.x < o.y) {
+          if (!ap) a.x += sx * (o.x + 0.08) * (bp ? 1 : 0.5);
+          if (!bp) b.x -= sx * (o.x + 0.08) * (ap ? 1 : 0.5);
+        } else {
+          if (!ap) a.y += sy * (o.y + 0.08) * (bp ? 1 : 0.5);
+          if (!bp) b.y -= sy * (o.y + 0.08) * (ap ? 1 : 0.5);
+        }
+        clampNode(a, width, height);
+        clampNode(b, width, height);
+        changes++;
+      }
+    if (!changes) break;
   }
-  return [x, y];
 }
-
-/** Names wrap inside the visible hit card (not a detached hover label). */
-export function wrapNetworkName(name, limit = 18) {
-  const lines = [];
-  let line = "",
-    units = 0;
-  for (const token of String(name).split(/(?<=\s)|(?=\s)/u)) {
-    if (!token.trim()) {
-      if (line) {
-        line += " ";
-        units += 0.7;
-      }
-      continue;
-    }
-    const len = [...token].reduce(
-      (a, c) => a + (/[^\x00-\x7F]/.test(c) ? 1.6 : 1),
-      0,
-    );
-    if (line && units + len > limit) {
-      lines.push(line.trim());
-      line = "";
-      units = 0;
-    }
-    if (len <= limit) {
-      line += token;
-      units += len;
-      continue;
-    }
-    for (const ch of token) {
-      const n = /[^\x00-\x7F]/.test(ch) ? 1.6 : 1;
-      if (units + n > limit) {
-        lines.push(line.trim());
-        line = "";
-        units = 0;
-      }
-      line += ch;
-      units += n;
-    }
-  }
-  if (line.trim()) lines.push(line.trim());
-  return lines.length ? lines : [""];
-}
-
-/** Soft cluster anchors keep each discipline legible without inventing edges. */
-export function networkCoordinates(items, relations, groups) {
-  const n = items.length,
-    indices = new Map(items.map((p, i) => [p.id, i]));
-  const buckets = new Map(
-    groups.map((g) => [g.id, items.filter((p) => p.group === g.id)]),
+/** Resolve residual congestion without hiding a label or inventing an edge. */
+export function repairLabels(
+  nodes,
+  width = GRAPH_WIDTH,
+  height = GRAPH_HEIGHT,
+) {
+  const ordered = [...nodes].sort(
+    (a, b) => Number(b.fx != null) - Number(a.fx != null),
   );
-  const slots = [
-    [351, 235],
-    [531, 108],
-    [579, 324],
-    [344, 386],
-    [141, 327],
-    [151, 106],
-  ];
-  const anchors = new Map(
-    groups.map((g, i) => [g.id, slots[i % slots.length]]),
-  );
-  const home = items.map((p) => {
-    const bucket = buckets.get(p.group) || items,
-      m = Math.max(1, bucket.length),
-      j = Math.max(
-        0,
-        bucket.findIndex((v) => v.id === p.id),
-      );
-    const [cx, cy] = anchors.get(p.group) || [360, 240];
-    const a = j * 2.39996323,
-      r = Math.sqrt((j + 0.5) / m);
-    return [cx + 83 * r * Math.cos(a), cy + 64 * r * Math.sin(a)];
-  });
-  let nodes = home.map((point) => [...point]);
-  const edges = relations
-    .map(({ from, to }) => [indices.get(from), indices.get(to)])
-    .filter((x) => x.every(Number.isInteger));
-  for (let step = 0; step < 115; step++) {
-    const force = Array.from({ length: n }, () => [0, 0]);
-    for (let i = 0; i < n; i++)
-      for (let j = i + 1; j < n; j++) {
-        const dx = nodes[i][0] - nodes[j][0],
-          dy = nodes[i][1] - nodes[j][1],
-          dist = Math.max(1, Math.hypot(dx, dy));
-        // Local collision repulsion only: a global repulsive field would pack
-        // the graph against the frame instead of maintaining readable clusters.
-        if (dist >= 23) continue;
-        const f = ((23 - dist) * 0.19) / dist;
-        force[i][0] += dx * f;
-        force[i][1] += dy * f;
-        force[j][0] -= dx * f;
-        force[j][1] -= dy * f;
-      }
-    for (const [i, j] of edges) {
-      const dx = nodes[i][0] - nodes[j][0],
-        dy = nodes[i][1] - nodes[j][1],
-        dist = Math.max(1, Math.hypot(dx, dy));
-      const same = items[i].group === items[j].group;
-      const ideal = same ? 45 : 170;
-      const f = ((dist - ideal) * (same ? 0.014 : 0.002)) / dist;
-      force[i][0] -= dx * f;
-      force[i][1] -= dy * f;
-      force[j][0] += dx * f;
-      force[j][1] += dy * f;
-    }
-    const cooling = 3.5 * (1 - step / 135);
-    nodes = nodes.map(([x, y], i) => {
-      const [cx, cy] = home[i];
-      return [
-        clamp(
-          x + clamp(force[i][0] + (cx - x) * 0.07, -cooling, cooling),
-          23,
-          697,
-        ),
-        clamp(
-          y + clamp(force[i][1] + (cy - y) * 0.07, -cooling, cooling),
-          24,
-          456,
-        ),
-      ];
+  const placed = [];
+  const fits = (node, x, y) =>
+    placed.every((other) => {
+      const o = overlap(node, other, x, y);
+      return o.x <= 0.05 || o.y <= 0.05;
     });
-  }
-  return new Map(items.map((p, i) => [p.id, nodes[i]]));
-}
-
-/** Greedy, bounded caption placement. Every selected/direct caption has priority. */
-export function placeNetworkLabels(candidates, coords) {
-  const occupied = [],
-    result = new Map();
-  const collide = (a, b) =>
-    a.x < b.x + b.w + 3 &&
-    a.x + a.w + 3 > b.x &&
-    a.y < b.y + b.h + 2 &&
-    a.y + a.h + 2 > b.y;
-  for (const candidate of candidates) {
-    const point = coords.get(candidate.id);
-    if (!point) continue;
-    const [x, y] = point,
-      fs = candidate.fontSize || 12,
-      text = String(candidate.name);
-    const w = [...text].reduce(
-        (size, c) => size + (/[^\x00-\x7F]/.test(c) ? fs : fs * 0.61),
-        1,
-      ),
-      h = fs + 5;
-    const offsets = [
-      [15, -10, "start"],
-      [-15, -10, "end"],
-      [15, 16, "start"],
-      [-15, 16, "end"],
-      [0, -19, "middle"],
-      [0, 29, "middle"],
-      [22, -22, "start"],
-      [-22, -22, "end"],
-      [22, 30, "start"],
-      [-22, 30, "end"],
-      [0, -35, "middle"],
-      [0, 44, "middle"],
-    ];
+  for (const node of ordered) {
+    if (fits(node, node.x, node.y)) {
+      placed.push(node);
+      continue;
+    }
+    const [startX, startY] = [node.x, node.y];
     let chosen = null;
-    for (const [dx, dy, anchor] of offsets) {
-      const left =
-        x + dx - (anchor === "end" ? w : anchor === "middle" ? w / 2 : 0);
-      const box = { x: left, y: y + dy - fs, w, h };
-      if (
-        left < 6 ||
-        left + w > GRAPH_WIDTH - 6 ||
-        box.y < 5 ||
-        box.y + h > GRAPH_HEIGHT - 5 ||
-        occupied.some((b) => collide(box, b))
-      )
-        continue;
-      if (
-        candidates.some((c) => {
-          if (c.id === candidate.id) return false;
-          const p = coords.get(c.id);
-          return (
-            p &&
-            p[0] > box.x - 4 &&
-            p[0] < box.x + box.w + 4 &&
-            p[1] > box.y - 3 &&
-            p[1] < box.y + box.h + 3
+    for (let r = 8; r <= Math.hypot(width, height) && !chosen; r += 8) {
+      const count = Math.max(12, Math.ceil((2 * Math.PI * r) / 16));
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * 2 * Math.PI,
+          [x, y] = boundedPosition(
+            node,
+            startX + Math.cos(a) * r,
+            startY + Math.sin(a) * r,
+            width,
+            height,
           );
-        })
-      )
-        continue;
-      chosen = { dx, dy, anchor, box };
-      break;
+        if (fits(node, x, y)) {
+          chosen = [x, y];
+          break;
+        }
+      }
     }
-    // Lower priority names remain available through native titles and the
-    // complete person picker rather than overwhelming the view with collisions.
     if (chosen) {
-      result.set(candidate.id, chosen);
-      occupied.push(chosen.box);
+      [node.x, node.y] = chosen;
+      node.vx = 0;
+      node.vy = 0;
+    }
+    placed.push(node);
+  }
+}
+function deterministicRandom(seed = 0x461238bd) {
+  let state = seed >>> 0;
+  return () =>
+    (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
+}
+function initialNodes(people, relations, width, height) {
+  const { groups } = graphComponents(people, relations),
+    metrics = networkMetrics(people, relations);
+  const connected = groups.filter((c) => c.length > 1),
+    isolates = groups.filter((c) => c.length === 1).flat();
+  const anchors = [
+    [0.5, 0.43],
+    [0.12, 0.25],
+    [0.86, 0.24],
+    [0.14, 0.7],
+    [0.86, 0.72],
+    [0.32, 0.79],
+    [0.66, 0.79],
+  ];
+  const result = new Map();
+  connected.forEach((ids, i) => {
+    const anchor = anchors[i % anchors.length],
+      cx = anchor[0] * width,
+      cy = anchor[1] * height;
+    ids.forEach((id, j) => {
+      const angle = j * 2.399963229728653,
+        scale = Math.sqrt((j + 0.5) / ids.length),
+        large = i === 0;
+      const rx = large ? width * 0.31 : 78,
+        ry = large ? height * 0.28 : 54;
+      result.set(id, {
+        id,
+        metric: metrics.get(id),
+        aX: cx,
+        aY: cy,
+        anchorStrength: large ? 0.019 : 0.05,
+        x: cx + Math.cos(angle) * rx * scale,
+        y: cy + Math.sin(angle) * ry * scale,
+        vx: 0,
+        vy: 0,
+        isolated: false,
+      });
+    });
+  });
+  // No synthetic relationships: isolates occupy a calm perimeter band.
+  const topCount = Math.ceil(isolates.length / 2);
+  isolates.forEach((id, i) => {
+    const top = i < topCount,
+      index = top ? i : i - topCount,
+      count = top ? topCount : isolates.length - topCount;
+    const cx = ((index + 0.5) * width) / count,
+      cy = top ? 54 : height - 65;
+    result.set(id, {
+      id,
+      metric: metrics.get(id),
+      aX: cx,
+      aY: cy,
+      anchorStrength: 0.11,
+      x: cx,
+      y: cy,
+      vx: 0,
+      vy: 0,
+      isolated: true,
+    });
+  });
+  const nodes = people.map((p) => result.get(p.id));
+  nodes.forEach((n) => clampNode(n, width, height));
+  return nodes;
+}
+function simulationFor(nodes, relations) {
+  const links = relations.map((r) => ({ source: r.from, target: r.to }));
+  return forceSimulation(nodes)
+    .stop()
+    .randomSource(deterministicRandom())
+    .alphaMin(0.001)
+    .velocityDecay(0.42)
+    .force(
+      "links",
+      forceLink(links)
+        .id((n) => n.id)
+        .distance(
+          (l) => 115 + (l.source.metric.width + l.target.metric.width) * 0.12,
+        )
+        .strength(
+          (l) =>
+            0.13 /
+            Math.sqrt(
+              Math.max(
+                1,
+                Math.min(l.source.metric.degree, l.target.metric.degree),
+              ),
+            ),
+        ),
+    )
+    .force(
+      "charge",
+      forceManyBody()
+        .strength((n) => (n.isolated ? -35 : -185))
+        .distanceMin(12)
+        .distanceMax(260),
+    )
+    .force(
+      "circle",
+      forceCollide((n) => n.metric.radius + 7)
+        .strength(0.85)
+        .iterations(2),
+    )
+    .force("labels", rectangularCollision())
+    .force(
+      "anchor-x",
+      forceX((n) => n.aX).strength((n) => n.anchorStrength),
+    )
+    .force(
+      "anchor-y",
+      forceY((n) => n.aY).strength((n) => n.anchorStrength),
+    );
+}
+export function createForceNetwork(
+  people,
+  relations,
+  onChange = () => {},
+  options = {},
+) {
+  const width = options.width || GRAPH_WIDTH,
+    height = options.height || GRAPH_HEIGHT;
+  const nodes = initialNodes(people, relations, width, height);
+  const simulation = simulationFor(nodes, relations);
+  for (let i = 0; i < 370; i++) {
+    simulation.tick();
+    for (const n of nodes) clampNode(n, width, height);
+  }
+  separateLabels(nodes, width, height, 160);
+  repairLabels(nodes, width, height);
+  const initial = new Map(nodes.map((n) => [n.id, [n.x, n.y]]));
+  const coords = new Map(),
+    metrics = new Map(nodes.map((n) => [n.id, n.metric])),
+    index = new Map(nodes.map((n) => [n.id, n]));
+  let pinned = null,
+    frame = null,
+    ticks = 0;
+  const request =
+    options.requestFrame ?? globalThis.requestAnimationFrame?.bind(globalThis);
+  const cancel =
+    options.cancelFrame ?? globalThis.cancelAnimationFrame?.bind(globalThis);
+  function publish(notify = true) {
+    for (const n of nodes) coords.set(n.id, [n.x, n.y]);
+    if (notify) onChange(coords);
+  }
+  function stopMotion() {
+    if (frame != null && cancel) cancel(frame);
+    frame = null;
+    simulation.stop();
+    if (pinned) {
+      pinned.fx = null;
+      pinned.fy = null;
+      pinned = null;
+    }
+    for (const n of nodes) {
+      n.vx = 0;
+      n.vy = 0;
     }
   }
-  return result;
+  function step(count = 3, passes = 20) {
+    for (let i = 0; i < count; i++) {
+      simulation.tick();
+      for (const n of nodes) clampNode(n, width, height);
+    }
+    separateLabels(nodes, width, height, passes);
+    repairLabels(nodes, width, height);
+    publish();
+  }
+  function startDrag(id) {
+    stopMotion();
+    pinned = index.get(id) || null;
+    if (pinned) {
+      pinned.fx = pinned.x;
+      pinned.fy = pinned.y;
+      simulation.alpha(0.58);
+    }
+  }
+  function drag(id, x, y) {
+    if (!pinned || pinned.id !== id) return;
+    [pinned.fx, pinned.fy] = boundedPosition(pinned, x, y, width, height);
+    pinned.x = pinned.fx;
+    pinned.y = pinned.fy;
+    simulation.alpha(0.52);
+    step(3, 30);
+  }
+  function endDrag() {
+    if (!pinned) return;
+    simulation.alpha(0.25);
+    ticks = 0;
+    const animate = () => {
+      step(2, 40);
+      ticks++;
+      if (ticks < 15 && request) {
+        frame = request(animate);
+      } else {
+        stopMotion();
+        separateLabels(nodes, width, height, 140);
+        repairLabels(nodes, width, height);
+        publish();
+      }
+    };
+    if (request) frame = request(animate);
+    else {
+      step(24, 60);
+      stopMotion();
+      publish();
+    }
+  }
+  function reset() {
+    stopMotion();
+    for (const n of nodes) {
+      [n.x, n.y] = initial.get(n.id);
+      n.vx = 0;
+      n.vy = 0;
+      n.fx = null;
+      n.fy = null;
+    }
+    simulation.alpha(0).stop();
+    publish();
+  }
+  publish(false);
+  return {
+    width,
+    height,
+    coords,
+    metrics,
+    initial,
+    startDrag,
+    drag,
+    endDrag,
+    stopMotion,
+    reset,
+    components: graphComponents(people, relations).groups.length,
+  };
+}
+export function networkCoordinates(people, relations) {
+  return createForceNetwork(people, relations).coords;
 }
 
 export function camera(
@@ -342,7 +498,7 @@ export function camera(
   width = GRAPH_WIDTH,
   height = GRAPH_HEIGHT,
 ) {
-  const z = clamp(Number(scale) || 1, 1, 4);
+  const z = clamp(Number(scale) || 1, 1, 6);
   const pad = z === 1 ? 0 : 35;
   return {
     scale: z,
@@ -358,7 +514,7 @@ export function zoomAt(
   width = GRAPH_WIDTH,
   height = GRAPH_HEIGHT,
 ) {
-  const z = clamp(Number(nextScale) || 1, 1, 4),
+  const z = clamp(Number(nextScale) || 1, 1, 6),
     ratio = z / view.scale;
   return camera(
     z,
@@ -368,24 +524,21 @@ export function zoomAt(
     height,
   );
 }
-export function focusCamera(coords, selected, neighborhood) {
-  const origin = coords.get(selected);
-  if (!origin) return camera();
-  const points = [...neighborhood].map((id) => coords.get(id)).filter(Boolean);
-  // Keep the selected person centered while fitting the immediate neighborhood.
-  const extentX = Math.max(
-    75,
-    ...points.map((p) => Math.abs(p[0] - origin[0])),
-  );
-  const extentY = Math.max(
-    55,
-    ...points.map((p) => Math.abs(p[1] - origin[1])),
-  );
-  const z = clamp(Math.min(310 / extentX, 200 / extentY), 1.45, 3.3);
+export function focusCamera(
+  coords,
+  selected,
+  scale = 2.6,
+  width = GRAPH_WIDTH,
+  height = GRAPH_HEIGHT,
+) {
+  const p = coords.get(selected);
+  if (!p) return camera(1, 0, 0, width, height);
   return camera(
-    z,
-    GRAPH_WIDTH / 2 - origin[0] * z,
-    GRAPH_HEIGHT / 2 - origin[1] * z,
+    scale,
+    width / 2 - p[0] * scale,
+    height / 2 - p[1] * scale,
+    width,
+    height,
   );
 }
 
@@ -418,6 +571,7 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
   const clear = () => {
     const ids = [...pointers.keys()];
     pointers.clear();
+    state.model?.stopMotion();
     drag = null;
     suppressClick = false;
     svg.classList.remove("is-dragging");
@@ -441,10 +595,14 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
     sync();
     if (ev.button !== 0 || ev.target.closest("a,button,input")) return;
     // A fresh deliberate click must never inherit a preceding drag's suppression.
-    if (!pointers.size) suppressClick = false;
+    if (!pointers.size) {
+      suppressClick = false;
+      state.model?.stopMotion();
+    }
     const point = local(ev.clientX, ev.clientY);
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (pointers.size === 2) {
+      state.model?.stopMotion();
       const [a, b] = [...pointers.values()];
       drag = {
         kind: "pinch",
@@ -497,6 +655,7 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
     if (!drag.moved) {
       drag.moved = true;
       capture(ev.pointerId);
+      if (drag.kind === "node") state.model?.startDrag(drag.id);
       svg.classList.add("is-dragging");
     }
     const p = local(ev.clientX, ev.clientY),
@@ -505,19 +664,11 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
       [w, h] = dimensions();
     if (drag.kind === "node") {
       const [x, y] = drag.position;
-      const point = boundedNode(
-        state.coords,
+      state.model?.drag(
         drag.id,
-        [x + dx / state.view.scale, y + dy / state.view.scale],
-        w,
-        h,
-        state.card,
-        8,
+        x + dx / state.view.scale,
+        y + dy / state.view.scale,
       );
-      if (point) {
-        state.coords.set(drag.id, point);
-        onGeometry(drag.id);
-      }
     } else
       apply(camera(drag.view.scale, drag.view.x + dx, drag.view.y + dy, w, h));
     ev.preventDefault();
@@ -525,7 +676,10 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
   const up = (ev) => {
     sync();
     pointers.delete(ev.pointerId);
-    if (drag?.moved) suppressClick = true;
+    if (drag?.moved) {
+      suppressClick = true;
+      if (drag.kind === "node") state.model?.endDrag();
+    }
     if (!pointers.size || drag?.kind === "pinch") {
       drag = null;
       svg.classList.remove("is-dragging");
@@ -537,7 +691,7 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
       up(ev);
   };
   const lost = (ev) => {
-    if (pointers.has(ev.pointerId)) up(ev);
+    if (ev.target === svg && pointers.has(ev.pointerId)) up(ev);
   };
   const click = (ev) => {
     sync();

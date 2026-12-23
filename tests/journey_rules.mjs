@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildJourney,createJourney,nextStep,markRead,answerStep,advanceChapter,getQuestion,getProgress,getRequiredLab,completeLab,restoreJourney,JOURNEY_VERSION,NEW_LABS,QUESTION_TYPES} from '../docs/journey-core.mjs';
+import {buildJourney,createJourney,nextStep,markRead,answerStep,advanceChapter,getQuestion,getProgress,getRequiredLab,completeLab,restoreJourney,JOURNEY_RELEASE,QUESTION_TYPES} from '../docs/journey-core.mjs';
 import {GOALS,labGoal} from '../docs/campaign-labs.mjs';
 const load=n=>JSON.parse(readFileSync(new URL('../docs/data/'+n+'.json',import.meta.url),'utf8'));
 const catalog=load('catalog'),zh=load('vernacular'),en=load('english'),bank=load('journey-questions');
@@ -61,44 +61,10 @@ assert.equal(restoreJourney({...createJourney(),cursor:course.steps.length},cour
 let state=createJourney();const first=nextStep(state,course);assert.equal(first.kind,'learn');state=markRead(state,course);assert.equal(nextStep(state,course).entryId,first.entryId);
 console.log(JSON.stringify({entries:p.total,chapters:p.chaptersCompleted,lessons:p.lessonsCompleted,labs:p.labsCompleted,questions:p.correct,wrongCount,attempts:p.attempts,steps:count,firstPassRate:p.firstPassRate,mastered:p.mastered}));
 
-// Reconstruct genuine V3 prefixes using its old 24-lab step plan. Numeric
-// cursor, pending indices and correction must migrate even across all four
-// inserted lab anchors (and a fully completed old save).
-const legacyCatalog={...catalog,labs:catalog.labs.filter(l=>!NEW_LABS.includes(l.id))};
-const legacy=buildJourney(legacyCatalog,zh,en,bank);
-assert.equal(legacy.steps.length,course.steps.length-4);
-const oldSnapshots=[];
-function oldSnapshot(label,old){oldSnapshots.push({label,raw:{...JSON.parse(JSON.stringify(old)),v:1}});}
-let old=createJourney(),oldN=0;
-while(nextStep(old,legacy).kind!=='complete'){
- const n=nextStep(old,legacy);oldN++;
- if(oldN===1||oldN===300||oldN===1700)oldSnapshot('prefix-'+oldN,old);
- if(n.kind==='learn'||n.kind==='correction'){old=markRead(old,legacy);if(old.correction===null&&old.pending.length===1&&oldN<10)oldSnapshot('pending',old);}
- else if(n.kind==='quiz'){
-  const q=getQuestion(n,legacy,'zh');
-  if(oldN===2){old=answerStep(old,legacy,q.options.find(o=>o.id!==q.answerId).id);oldSnapshot('correction',old);}
-  else old=answerStep(old,legacy,q.answerId);
- }else if(n.kind==='lab')old=completeLab(old,legacy,GOALS[n.labId].solution);
- else old=advanceChapter(old,legacy);
-}
-oldSnapshot('fully-complete',old);
-const checks=[];
-for(const {label,raw} of oldSnapshots){
- const u=restoreJourney(raw,course);assert.ok(u,label);assert.equal(u.v,JOURNEY_VERSION);const oldP=getProgress({...raw,catchup:[]},legacy),p=getProgress(u,course);
- for(const k of ['read','recalled','reviewed','mastered','masteryRate','chaptersCompleted','lessonsCompleted','correct','attempts','firstPassRate','finalPassed','finalFirstPassRate','labsCompleted'])assert.equal(p[k],oldP[k],label+':'+k);
- assert.deepEqual(u.result,raw.result);assert.deepEqual(u.read,raw.read);assert.deepEqual(u.labs,raw.labs);
- assert.equal(u.pending.length,raw.pending.length);
- if(raw.correction!==null){assert.equal(nextStep(u,course).kind,'correction');assert.equal(nextStep(u,course).entryId,legacy.steps[raw.correction].entryId);}
- const r=restoreJourney(u,course);assert.ok(r,label+' v4 restore');assert.deepEqual(getProgress(r,course),p);
- let resumed=u;if(label==='fully-complete'){
-   assert.equal(p.catchup,4);assert.equal(p.complete,false);
-   while(nextStep(resumed,course).kind==='lab'){
-     const lab=getRequiredLab(resumed,course);assert.ok(NEW_LABS.includes(lab.id));assert.throws(()=>advanceChapter(resumed,course));
-     resumed=completeLab(resumed,course,GOALS[lab.id].solution);
-     assert.ok(restoreJourney(resumed,course));
-   }
-   assert.equal(getProgress(resumed,course).labsCompleted,28);assert.equal(getProgress(resumed,course).correct,raw.correct);assert.equal(getProgress(resumed,course).complete,true);assert.ok(getProgress(resumed,course).achievements.every(a=>a.earned));
- }
- checks.push({label,catchup:p.catchup,resumes:nextStep(u,course).kind});
-}
-console.log(JSON.stringify({migration:checks,mechanisms:[...mechanisms],badges:p.achievements.length,questions:Object.keys(bank).length}));
+// Every testing release starts fresh. Reject any previous edition even if its
+// shape happens to match the current state machine.
+assert.equal(restoreJourney({...createJourney(),release:"4.2.0"},course),null);
+assert.equal(restoreJourney({...createJourney(),v:1},course),null);
+assert.equal(restoreJourney({...createJourney(),release:undefined},course),null);
+assert.equal(createJourney().release,JOURNEY_RELEASE);
+console.log(JSON.stringify({release:JOURNEY_RELEASE,mechanisms:[...mechanisms],badges:p.achievements.length,questions:Object.keys(bank).length}));

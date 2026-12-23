@@ -4,6 +4,7 @@ import path from "node:path";
 // exposes the original flat URLs for existing clients and Node test imports.
 export const layout = Object.freeze({
   "journey.js": "journey/journey.js",
+  "journey-release.mjs": "journey/journey-release.mjs",
   "reading-note.js": "journey/reading-note.js",
   "journey-core.mjs": "journey/journey-core.mjs",
   "campaign-core.mjs": "journey/campaign-core.mjs",
@@ -22,11 +23,17 @@ export const layout = Object.freeze({
   "panorama.css": "styles/panorama.css",
   "labs-v4.css": "styles/labs-v4.css",
   "song-v4.css": "styles/song-v4.css",
+  "song-scroll.css": "styles/song-scroll.css",
 });
 const reverse = Object.fromEntries(
   Object.entries(layout).map(([file, source]) => [source, file]),
 );
 export function toCanonical(file, body) {
+  if (file === "knowledge-graph.mjs")
+    body = body.replace(
+      /(['"])\.\/assets\/v4\/d3-force\.mjs\1/g,
+      (_, q) => q + "d3-force" + q,
+    );
   const base = path.posix.dirname(layout[file]);
   return body.replace(/(['"])(\.\/[^'"\r\n]+)\1/g, (full, q, spec) => {
     const target = layout[spec.slice(2)];
@@ -37,6 +44,11 @@ export function toCanonical(file, body) {
   });
 }
 export function toCompatibility(file, body) {
+  if (file === "knowledge-graph.mjs")
+    body = body.replace(
+      /(['"])d3-force\1/g,
+      (_, q) => q + "./assets/v4/d3-force.mjs" + q,
+    );
   const base = path.posix.dirname(layout[file]);
   return body.replace(/(['"])(\.{1,2}\/[^'"\r\n]+)\1/g, (full, q, spec) => {
     const target = reverse[path.posix.normalize(path.posix.join(base, spec))];
