@@ -236,8 +236,8 @@ function header() {
   document.documentElement.lang = t("zh-Hans", "en");
   $("#skip").textContent = t("跳到正文", "Skip to content");
   document.title = t(
-    "梦溪万象 · 大宋长卷",
-    "DreamPool OS · Song Dynasty Scroll",
+    "梦溪万象 · 沈括《梦溪笔谈》",
+    "DreamPool OS · Shen Kuo’s Dream Pool Essays",
   );
   const nav = (role, label) =>
     b(
@@ -338,8 +338,8 @@ function hero() {
     t("一部奇书，万象大宋。", "One extraordinary book. A whole world.") +
     '</h2><p class="lead">' +
     t(
-      "从汴京市井到星辰山河，走进沈括生活的大宋。读原典、观风华、动手求知，也在那些真性情的人生里，读懂一个时代。",
-      "Enter Shen Kuo’s world: the streets of Bianjing, rivers and stars. Read the classics, explore a living civilisation, learn by doing, and discover the lives behind the age.",
+      "从《梦溪笔谈》走进沈括生活的大宋：市井、山河、星辰。读原典、观风华、动手求知，也在宋人的故事里读懂一个时代。",
+      "Step into Song China through Shen Kuo’s Dream Pool Essays: the streets of Bianjing, rivers and stars. Read the classics, explore, and learn by doing.",
     ) +
     '</p><div class="hero-actions">' +
     b("start", progressLabel + " →", "primary", 'id="home-learn"') +

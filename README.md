@@ -4,7 +4,7 @@
 
 # DreamPool OS · 梦溪万象
 
-**Explore Song China through an extraordinary book, hands-on science and the lives of its people.**
+**Explore Song China through Shen Kuo’s *Dream Pool Essays* (Mengxi Bitan, 梦溪笔谈 / 夢溪筆談), hands-on science and the lives of its people.**
 
 [**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/en/) · [简体中文](README_ZH.md)
 
@@ -69,7 +69,7 @@ Start the stdio MCP service with `mengxi-mcp`. Or embed a piece of this world in
 
 ## Four ways into Song China
 
-Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived. Read all **619 entries** in conversational modern Chinese or English. Classical originals and optional present-day notes sit in separate, collapsed panels, leaving the stories to speak for themselves. The fourth gallery, **Chronicles**, tells the lives of Song figures in original modern prose, separately from Shen Kuo’s book.
+Known also as *Brush Talks from Dream Brook*, Shen Kuo’s (沈括) *Dream Pool Essays* opens a window onto the Northern Song dynasty. DreamPool OS is a bilingual digital edition of this Chinese classic and an interactive museum of Chinese history, science and culture. Read all **619 entries** in conversational modern Chinese or English. Classical originals and optional present-day notes sit in separate, collapsed panels, leaving the stories to speak for themselves. The fourth gallery, **Chronicles**, tells the lives of Song figures in original modern prose, separately from Shen Kuo’s book.
 
 | Learning | Song China | Essays | Chronicles |
 |---|---|---|---|

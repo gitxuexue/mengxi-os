@@ -4,7 +4,7 @@
 
 # 梦溪万象 · DreamPool OS
 
-**一部奇书，万象大宋。读古书，观风物，亲手格物，再听一段宋人的往事。**
+**一部《梦溪笔谈》，万象大宋。读沈括的古书，观风物，亲手格物，再听一段宋人的往事。**
 
 [**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [梦溪别录](https://gitxuexue.github.io/mengxi-os/chronicles/) · [English](README.md)
 
@@ -40,6 +40,8 @@ uvx --from "mengxi-os[mcp] @ https://github.com/gitxuexue/mengxi-os/releases/dow
 ```
 
 安装包来自 GitHub 正式发行，而非 PyPI；无需配置模型 API 密钥。
+
+梦溪万象以北宋沈括的《梦溪笔谈》（繁体《夢溪筆談》，英文 *Dream Pool Essays*，拼音 Mengxi Bitan）为起点，把古籍阅读、宋代历史、科学实验和人物知识图谱连成一座中英双语的数字博物馆。
 
 ## 试一试沈括笔下的三个奇思妙想
 
