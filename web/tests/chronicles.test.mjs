@@ -213,12 +213,12 @@ describe("Chronicles view contract", () => {
     );
     expect(root.innerHTML).not.toContain('class="chr-card');
     expect(root.innerHTML).not.toContain("chr-notes-count");
-    expect(root.innerHTML).toContain("Save excerpt");
+    expect(root.innerHTML).not.toContain("Save excerpt");
     expect(root.innerHTML).toContain("Selected passages");
     expect(
-      root.innerHTML.match(/<blockquote id="chr-excerpt-text-/g),
+      root.innerHTML.match(/<li class="chr-quote-item"><blockquote lang=/g),
     ).toHaveLength(3);
-    expect(root.innerHTML).toContain('data-chr-quote-index="2"');
+    expect(root.innerHTML).not.toMatch(/data-chr-quote-index|chr-export-status|chr-quote-actions|chr-quote-heading/);
     expect(root.innerHTML).toContain("第二则 &lt;语句&gt;");
     expect(root.innerHTML).not.toContain("data-chr-quote-next");
     const click = root.addEventListener.mock.calls.find(

@@ -275,6 +275,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             # The four source excerpts are visible together, in the warm accent.
             scroll('.chr-quote-panel', 115)
             assert page.locator('.chr-quote-panel blockquote').count() == 4
+            assert page.locator('.chr-quote-panel button, .chr-quote-panel output, .chr-quote-panel h2').count() == 0
             assert page.locator('.chr-quote-panel blockquote').first.evaluate("el=>getComputedStyle(el).color") == 'rgb(168, 75, 8)'
             assert not references.locator('.chr-note').first.is_visible()
             page.mouse.move(45, 95)

@@ -1,6 +1,3 @@
-import { wrapText } from "../share/share-card.mjs";
-import { VISUAL_PALETTE as P } from "../share/visual-palette.mjs";
-
 const mounts = new WeakMap();
 // Reading marks live only in this tab's JS memory. They are deliberately
 // unrelated to the Learning館's persisted progress and do not survive reload.
@@ -205,7 +202,6 @@ function bind(state, retry) {
       ev.preventDefault();
       options.onReturn();
     } else if (action === "rss") copyRSS(state, node);
-    else if (action === "quote") exportQuote(state, node);
   };
   root.addEventListener("click", state.listener);
   state.change = (ev) => {
@@ -680,13 +676,11 @@ function renderReader(state) {
   ${art(a, lang, "chr-reader-art")}
   <div class="chr-reader-layout${sections.length ? " has-chapters" : ""}">${chapterDirectory(sections, lang)}<div class="chr-reader-column">${lang === "en" && !translated ? '<p class="chr-language-note" lang="en">This essay has not yet been translated. The complete original Chinese text follows.</p>' : ""}
   <article class="chr-prose" lang="${bodyLang}">${blocks.map(blockMarkup).join("")}</article></div></div>
-  ${quotes.length ? `<section class="chr-quote-panel" aria-labelledby="chr-quote-heading"><h2 id="chr-quote-heading">${label(lang, "书摘 · 金句", "Selected passages")}</h2><ol class="chr-excerpt-list">${quotes.map((quote, i) => `<li class="chr-quote-item"><blockquote id="chr-excerpt-text-${i}" lang="${bodyLang}">${esc(quote)}</blockquote><div class="chr-quote-actions"><button type="button" class="chr-quote-link" data-chr-action="quote" data-chr-quote-index="${i}" aria-label="${esc(label(lang, "保存第 " + (i + 1) + " 则书摘 PNG", "Save excerpt " + (i + 1) + " as PNG"))}" aria-describedby="chr-excerpt-text-${i}">${label(lang, "保存书摘", "Save excerpt")}</button></div></li>`).join("")}</ol><output role="status" class="chr-export-status"></output></section>` : ""}
+  ${quotes.length ? `<section class="chr-quote-panel" aria-label="${label(lang, "金句", "Selected passages")}"><ol class="chr-excerpt-list">${quotes.map((quote) => `<li class="chr-quote-item"><blockquote lang="${bodyLang}">${esc(quote)}</blockquote></li>`).join("")}</ol></section>` : ""}
   ${notes.length || contrasts.length ? `<section class="chr-reader-references" aria-label="${label(lang, "延伸阅读与史料线索", "Further reading and sources")}"><details class="chr-all-notes"><summary><span>${label(lang, "延伸阅读与史料线索", "Further reading and sources")}</span></summary>${contrasts.length ? `<div class="chr-pair"><h2>${label(lang, "人物对照连读", "Read in counterpoint")}</h2><ul>${contrasts.map((x) => `<li><a href="${href(x.slug)}" data-chr-nav="${esc(x.slug)}">${title(x, lang)}</a></li>`).join("")}</ul></div>` : ""}${notes.length ? `<ol>${notes.map((n, i) => annotation(n, lang, i)).join("")}</ol>` : ""}</details></section>` : ""}
   <footer class="chr-reader-footer"><a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "返回梦溪别录目录", "Back to Chronicles index")}</a></footer></section>`,
   );
   setupChapterReading(state, sections, blocks, bodyLang);
-  state.quoteLanguage = quoteLanguage;
-  state.quotes = quotes;
 }
 export async function renderChronicles(options) {
   const { root, slug } = options;
@@ -727,165 +721,4 @@ export async function renderChroniclesLatest(options) {
   } catch {
     /* A feed failure must not obscure the rest of the home page. */
   }
-}
-
-async function exportQuote(state, node) {
-  if (node.disabled) return;
-  const status = state.root.querySelector(".chr-export-status"),
-    lang = state.language;
-  const idx = Number(node.dataset.chrQuoteIndex),
-    quote = state.quotes?.[idx];
-  if (!Number.isInteger(idx) || idx < 0 || !quote) return;
-  node.disabled = true;
-  try {
-    const canvas = await createChroniclesCard({
-      article: state.article,
-      quote,
-      language: state.quoteLanguage || lang,
-    });
-    const blob = await new Promise((resolve) =>
-      canvas.toBlob(resolve, "image/png"),
-    );
-    if (!blob) throw Error("PNG unavailable");
-    if (!current(state)) return;
-    const url = URL.createObjectURL(blob),
-      a = document.createElement("a");
-    a.href = url;
-    a.download =
-      "dream-pool-" + state.article.slug + "-quote-" + (idx + 1) + ".png";
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    if (status)
-      status.textContent = label(
-        lang,
-        "书摘卡片已生成。",
-        "Quotation card ready.",
-      );
-  } catch {
-    if (current(state) && status)
-      status.textContent = label(
-        lang,
-        "暂时无法生成 PNG，请重试。",
-        "Unable to generate the PNG. Please try again.",
-      );
-  } finally {
-    if (current(state)) node.disabled = false;
-  }
-}
-
-export async function createChroniclesCard({
-  article: a,
-  quote,
-  language: lang = "zh",
-}) {
-  if (document.fonts?.ready) await document.fonts.ready;
-  if (lang === "zh" && document.fonts?.load) {
-    await document.fonts
-      .load(
-        '700 40px "Noto Serif SC Variable"',
-        String(quote) +
-          local(a, "title", lang) +
-          local(a.cover, "credit", lang) +
-          "梦溪万象梦溪别录原作书摘",
-      )
-      .catch(() => {});
-  }
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1440;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw Error("Canvas unavailable");
-  const SERIF =
-      lang === "zh"
-        ? '"Noto Serif SC Variable","Songti SC","Noto Serif CJK SC","STSong",Georgia,serif'
-        : 'Georgia,"Noto Serif SC Variable",serif',
-    SANS =
-      lang === "zh"
-        ? '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Serif SC Variable",system-ui,sans-serif'
-        : 'system-ui,"Noto Serif SC Variable",sans-serif';
-  const rect = (x, y, w, h, c) => {
-    ctx.fillStyle = c;
-    ctx.fillRect(x, y, w, h);
-  };
-  rect(0, 0, 1080, 1440, P.white);
-  rect(0, 0, 1080, 16, P.red);
-  ctx.strokeStyle = P.line;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(35, 35, 1010, 1370);
-  let image;
-  try {
-    image = await new Promise((resolve, reject) => {
-      const i = new Image();
-      i.onload = () => resolve(i);
-      i.onerror = reject;
-      i.src = coverSource(a.cover);
-    });
-  } catch {}
-  if (image) {
-    const f = Math.max(980 / image.width, 250 / image.height),
-      w = 980 / f,
-      h = 250 / f;
-    ctx.drawImage(
-      image,
-      (image.width - w) / 2,
-      (image.height - h) / 2,
-      w,
-      h,
-      50,
-      165,
-      980,
-      250,
-    );
-  } else rect(50, 165, 980, 250, P.blueSoft);
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = P.lapis;
-  ctx.font = "bold 27px " + SANS;
-  ctx.fillText(
-    label(lang, "梦溪万象 · 梦溪别录", "DREAMPOOL OS · CHRONICLES"),
-    76,
-    110,
-  );
-  const credit = local(a.cover, "credit", lang);
-  ctx.font = "500 18px " + SANS;
-  ctx.fillStyle = P.muted;
-  if (credit)
-    wrapText(credit, 940, (t) => ctx.measureText(t).width, 2).forEach(
-      (line, i) => ctx.fillText(line, 70, 441 + i * 24),
-    );
-  // A generous and fixed quotation area preserves the title and footer even
-  // for long Chinese or English selections.
-  const quoteInk =
-    getComputedStyle(document.documentElement)
-      .getPropertyValue("--accent-quote")
-      .trim() || P.gold;
-  ctx.fillStyle = quoteInk;
-  ctx.font = "700 90px " + SERIF;
-  ctx.fillText("“", 75, 545);
-  let lines, size;
-  for (size = 62; size >= 24; size -= 2) {
-    ctx.font = "700 " + size + "px " + SERIF;
-    lines = wrapText(quote, 890, (t) => ctx.measureText(t).width, 100);
-    if (lines.length * size * 1.45 <= 475) break;
-  }
-  const step = size * 1.45,
-    start = 785 - ((lines.length - 1) * step) / 2;
-  ctx.fillStyle = quoteInk;
-  ctx.font = "700 " + size + "px " + SERIF;
-  lines.forEach((line, i) => ctx.fillText(line, 95, start + i * step));
-  rect(95, 1085, 85, 4, quoteInk);
-  ctx.font = "600 33px " + SERIF;
-  ctx.fillStyle = P.ink;
-  wrapText(
-    local(a, "title", lang),
-    890,
-    (t) => ctx.measureText(t).width,
-    3,
-  ).forEach((line, i) => ctx.fillText(line, 95, 1140 + i * 46));
-  ctx.font = "500 24px " + SANS;
-  ctx.fillStyle = P.muted;
-  ctx.fillText(label(lang, "原作书摘", "Excerpt from the essay"), 95, 1340);
-  ctx.fillText("gitxuexue.github.io/mengxi-os", 95, 1374);
-  return canvas;
 }

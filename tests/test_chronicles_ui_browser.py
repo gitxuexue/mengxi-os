@@ -1,8 +1,6 @@
-"""End-to-end publication UI, free exploration and real quotation PNG export."""
-from io import BytesIO
+"""End-to-end publication UI, free exploration and quiet, text-only quotations."""
 from pathlib import Path
 import json
-from PIL import Image
 import pytest
 from playwright.sync_api import expect, sync_playwright
 from test_graph_timeline_browser import base, launch, assert_width
@@ -10,11 +8,11 @@ from test_graph_timeline_browser import base, launch, assert_width
 ROOT=Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize("lang,width,height", [("zh",1366,768),("en",390,844)])
-def test_chronicles_publication_reader_and_export(base, lang,width,height):
+def test_chronicles_publication_reader_and_quotes(base, lang,width,height):
     articles=json.loads((ROOT/"docs/data/chronicles-index.json").read_text())["articles"]
     with sync_playwright() as pw:
         browser=launch(pw)
-        context=browser.new_context(viewport={"width":width,"height":height},accept_downloads=True)
+        context=browser.new_context(viewport={"width":width,"height":height})
         page=context.new_page()
         context.grant_permissions(["clipboard-read","clipboard-write"])
         requests,errors=[],[]
@@ -68,13 +66,12 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         expect(quotes).to_have_count(len(expected_quotes))
         assert quotes.all_text_contents()==expected_quotes
         assert quotes.evaluate_all("ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1 && getComputedStyle(n).webkitLineClamp==='none' && n.parentElement.scrollHeight<=n.parentElement.clientHeight+1)")
-        expect(page.locator("#chr-quote-heading")).to_be_visible()
+        assert page.locator(".chr-quote-panel h2,.chr-quote-panel button,.chr-quote-panel a,.chr-quote-panel output").count()==0
+        assert page.locator(".chr-quote-panel").inner_text().splitlines()==expected_quotes
         assert page.locator("[data-chr-quote-next],.chr-notes-count").count()==0
         assert page.locator(".chr-prose .chr-excerpt-list").count()==0
         color=quotes.first.evaluate("n=>getComputedStyle(n).color")
         assert color=="rgb(168, 75, 8)"
-        for button in page.locator(".chr-quote-item [data-chr-action='quote']").all():
-            assert "chr-excerpt-text-" in button.get_attribute("aria-describedby")
         assert sum("/data/chronicles/shen-kuo-1096.json" in u for u in requests)==1
         assert not any("/data/chronicles/" in u and "shen-kuo-1096.json" not in u for u in requests)
         assert page.locator(".chr-prose a,.chr-prose details,.chr-prose [data-chr-destination],.chr-prose .chr-note,.chr-margin,.chr-live-note").count()==0
@@ -90,14 +87,6 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         expect(page.locator(".chr-all-notes .chr-pair a").first).to_be_visible()
         page.locator(".chr-all-notes summary").click()
         assert_width(page)
-        with page.expect_download() as export:
-            page.locator("[data-chr-action='quote'][data-chr-quote-index='1']").click()
-        download=export.value
-        assert download.suggested_filename.endswith("-quote-2.png")
-        image=Image.open(BytesIO(Path(download.path()).read_bytes()))
-        assert image.format=="PNG" and image.size==(1080,1440)
-        assert len(image.getcolors(1080*1440))>200
-        assert any(c==(168,75,8) for _,c in image.convert("RGB").getcolors(1080*1440))
         assert page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([key])=>key.startsWith("mengxi-journey-")))""")==marker
         assert not errors,errors
         context.close()

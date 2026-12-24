@@ -348,16 +348,14 @@
     opacity: 0.7;
     cursor: wait;
   }
-  .chr-copy-status,
-  .chr-export-status {
+  .chr-copy-status {
     display: block;
     font-size: 0.85rem;
     color: var(--accent-celadon-hover);
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .chr-copy-status:empty,
-  .chr-export-status:empty {
+  .chr-copy-status:empty {
     display: none;
   }
   .chr-reader {
@@ -538,16 +536,10 @@
     padding-top: 1.35rem;
     border-top: 1px solid var(--border-hairline);
   }
-  .chr-quote-panel h2 {
-    margin: 0 0 1rem;
-    font: 650 0.94rem/1.55 var(--chr-ui, var(--font-sans));
-    color: var(--ink-body);
-    letter-spacing: 0.04em;
-  }
   .chr-excerpt-list {
     list-style: none;
     display: grid;
-    gap: 1.1rem;
+    gap: 1.35rem;
     padding: 0;
     margin: 0;
   }
@@ -567,33 +559,6 @@
   .chr-quote-panel blockquote[lang="en"] {
     font-family: Georgia, "Noto Serif SC Variable", serif;
     font-weight: 600;
-  }
-  .chr-quote-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.3rem;
-    min-width: 0;
-    margin: 0;
-  }
-  .chr-quote-actions .chr-quote-link {
-    appearance: none;
-    border: none;
-    background: none;
-    color: var(--ink-muted);
-    font: 500 0.78rem/1.4 var(--chr-ui, var(--font-sans));
-    padding: 0.55rem 0;
-    min-height: 40px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-  .chr-quote-actions .chr-quote-link:hover {
-    color: var(--accent-quote, var(--accent-ochre));
-  }
-  .chr-quote-actions .chr-quote-link:disabled {
-    opacity: 0.7;
-    cursor: wait;
   }
   .chr-pair {
     margin: 0.85rem 0;
@@ -811,7 +776,6 @@
   .chr-reader-nav,
   .chr-byline,
   .chr-chapters,
-  .chr-quote-actions,
   .chr-all-notes summary,
   .chr-reader-footer {
     font-family: var(--chr-ui);
