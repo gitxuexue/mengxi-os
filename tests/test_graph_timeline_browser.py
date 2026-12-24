@@ -1,4 +1,5 @@
 """Real browser coverage of responsive chronology, spatial graph navigation, and normal-page width."""
+from ci_profiles import widths
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -127,7 +128,7 @@ def click_graph_name(page,person,touch=False):
 def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
     with sync_playwright() as p:
         browser=launch(p)
-        for width in (320,390,768,1280,1920):
+        for width in widths((320,390,768,1280,1920), (390,1280)):
             page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))

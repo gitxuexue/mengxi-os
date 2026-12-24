@@ -1,4 +1,5 @@
 """Real Chromium acceptance of the single guided journey and responsive layout."""
+from ci_profiles import widths
 import json, os, pathlib
 from playwright.sync_api import sync_playwright
 
@@ -7,6 +8,7 @@ BASE = os.getenv("BASE_URL", "http://127.0.0.1:8765/")
 OUT = pathlib.Path(os.getenv("ARTIFACT_DIR", "/tmp/dreampool-smoke"))
 OUT.mkdir(parents=True, exist_ok=True)
 errors = []
+layout_widths = widths((320, 390, 768, 1024, 1460, 1920), (390,1460))
 with sync_playwright() as p:
     cfg = {"headless": True, "args": ["--no-sandbox"]}
     if os.getenv("CHROMIUM_PATH"):
@@ -14,7 +16,7 @@ with sync_playwright() as p:
     elif pathlib.Path("/usr/lib/chromium/chromium").exists():
         cfg["executable_path"] = "/usr/bin/chromium"
     browser = p.chromium.launch(**cfg)
-    for width in (320, 390, 768, 1024, 1460, 1920):
+    for width in layout_widths:
         for lang in ("zh", "en"):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -216,4 +218,4 @@ with sync_playwright() as p:
     d.screenshot(path=str(OUT/"complete.png"),full_page=True)
     assert not errors, errors
     browser.close()
-print("12 bilingual responsive layouts across independent learning, Song China and essay modes; browsing, return, exact learning resume, correction, save, workshop and completion passed")
+print(f"{len(layout_widths)*2} bilingual responsive layouts across independent learning, Song China and essay modes; browsing, return, exact learning resume, correction, save, workshop and completion passed")

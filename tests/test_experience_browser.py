@@ -1,4 +1,5 @@
 """Exhibition theme scope, reader stability and archive re-entry on the real site."""
+from ci_profiles import widths
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -27,7 +28,7 @@ def test_experience_theme_reader():
                 options["executable_path"] = os.environ["CHROMIUM_PATH"]
             browser = p.chromium.launch(**options)
             for language in ("zh", "en"):
-                for width in (320, 390, 768, 1280, 1920):
+                for width in widths((320, 390, 768, 1280, 1920), (390,1280)):
                     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))

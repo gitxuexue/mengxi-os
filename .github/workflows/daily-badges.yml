@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -19,10 +20,27 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Refuse to deploy a main SHA without successful validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head="$(git rev-parse HEAD)"
+          test "$head" = "$GITHUB_SHA"
+          # Do not run a helper from the potentially unverified checkout.
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci-pages.yml/runs" \
+            -f head_sha="$head" -f branch=main -f event=push -f status=success |
+            jq -e --arg sha "$head" --arg repo "$GITHUB_REPOSITORY" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .status == "completed" and .conclusion == "success" and .head_repository.full_name == $repo and .path == ".github/workflows/ci-pages.yml")'
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python scripts/generate_daily_badges.py
+      - name: Rebuild the verified editorial source and daily calendar
+        run: |
+          python scripts/build_chronicles.py
+          python scripts/build_chronicles.py --check
+          python scripts/generate_daily_badges.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

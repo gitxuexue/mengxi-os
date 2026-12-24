@@ -1,0 +1,65 @@
+name: Deep regression (no deployment)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * 0' # weekly, Monday 02:30 Beijing
+permissions:
+  contents: read
+concurrency:
+  group: dreampool-deep-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: pip install -e '.[mcp,test]'
+      - name: Validate generated source
+        run: |
+          python scripts/build_readings.py --check
+          python scripts/build_catalog.py
+          python scripts/build_song_panorama.py --check
+          python scripts/build_song_quick_quiz.py --check
+          python scripts/build_chronicles.py
+          python scripts/build_chronicles.py --check
+          python scripts/build_sqlite_index.py "$RUNNER_TEMP/dreampool.sqlite"
+      - name: Rebuild frontend and run all Vitest
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Verify reproducible static output
+        run: |
+          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
+          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
+      - run: node tests/campaign_rules.mjs
+      - run: node tests/journey_rules.mjs
+      - run: python -m playwright install --with-deps chromium
+      - name: Full SDK, MCP, physics, browser and multi-viewport regression
+        run: pytest -q --durations=20 tests tests/panorama_browser.py
+      - name: Complete guided-learning browser matrix
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/museum-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            curl --fail --silent http://127.0.0.1:8765/ >/dev/null && break
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/ >/dev/null
+          python tests/journey_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-browser-evidence
+          path: /tmp/dreampool-smoke
+          if-no-files-found: ignore

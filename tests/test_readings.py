@@ -53,3 +53,19 @@ def test_modern_note_is_separate_from_body_search(language,term):
     assert term in reading["modernNote"]
     assert term not in reading["text"]
     assert "MX490" not in {x["id"] for x in c.search_reading(term,language)}
+
+
+def test_historical_reading_notes_are_editorial_not_blanket_disclaimers():
+    """Anecdotes, period law and folklore need no generic modern instructions;
+    concrete material hazards and scientific facts remain separately available."""
+    zh,en=load_readings("zh"),load_readings("en")
+    for eid in ("MX169","MX197","MX199","MX200","MX313","MX581","MX616"):
+        assert "modernNote" not in zh[eid] and "modernNote" not in en[eid]
+    assert "有毒" in zh["MX316"]["modernNote"]
+    assert "toxic" in en["MX316"]["modernNote"]
+    assert "河豚毒素" in zh["MX599"]["modernNote"]
+    assert "tetrodotoxin" in en["MX599"]["modernNote"]
+    assert "可靠证据" in zh["MX599"]["modernNote"]
+    assert "reliable evidence" in en["MX599"]["modernNote"]
+    assert "就医" not in zh["MX599"]["modernNote"]
+    assert "seek" not in en["MX599"]["modernNote"].lower()

@@ -1,4 +1,5 @@
 """Verify the published Song album design using the actual browser entry point."""
+from ci_profiles import widths
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -41,7 +42,7 @@ def test_song_album_design():
                 launch["executable_path"] = os.environ["CHROMIUM_PATH"]
             browser = p.chromium.launch(**launch)
             for lang in ("zh", "en"):
-                for width in (320, 390, 768, 1280, 1920):
+                for width in widths((320, 390, 768, 1280, 1920), (390,1280)):
                     case = f"{lang}-{width}"
                     page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
                     errors = []

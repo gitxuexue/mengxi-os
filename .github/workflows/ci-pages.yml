@@ -11,6 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   classify:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.route.outputs.mode }}
@@ -29,6 +32,7 @@ jobs:
           REF: ${{ github.ref }}
           BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
           HEAD: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Run the comparison policy from the trusted base, so an edit to
           # the classifier itself cannot silently choose the fast route.
@@ -42,6 +46,15 @@ jobs:
             git show "$BASE:scripts/classify_changes.py" > "$RUNNER_TEMP/classify_changes.py"
             mode="$(python "$RUNNER_TEMP/classify_changes.py" --event "$EVENT" --ref "$REF" --base "$BASE" --head "$HEAD" --root "$GITHUB_WORKSPACE")"
             [[ "$mode" == "chronicles" || "$mode" == "full" ]] || mode=full
+          fi
+          # A publication-only diff is safe only over a base that actually
+          # passed the main deployment workflow. In particular a failed code
+          # push followed by a manuscript must not publish unverified code.
+          if [[ "$mode" == "chronicles" ]]; then
+            if ! git merge-base --is-ancestor "$BASE" "$HEAD" 2>/dev/null ||
+               ! python scripts/check_verified_main.py "$GITHUB_REPOSITORY" "$BASE"; then
+              mode=full
+            fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Selected gate: $mode"
@@ -107,9 +120,11 @@ jobs:
       - run: node tests/campaign_rules.mjs
       - run: node tests/journey_rules.mjs
       - run: python -m playwright install --with-deps chromium
-      - name: Run SDK, MCP, data, cross-runtime physics and browser tests
-        run: pytest -q tests tests/panorama_browser.py
+      - name: Run core data contracts, SDK, all-lab boundaries and bilingual browser smoke
+        run: pytest --core -q --durations=10 tests tests/panorama_browser.py
       - name: Test the real guided-learning entry point
+        env:
+          MENGXI_TEST_PROFILE: core
         run: |
           python -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/museum-http.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
@@ -119,8 +134,29 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8765/ >/dev/null
           python tests/journey_browser.py
-      - run: python -m build
-      - run: pip install --force-reinstall --no-deps dist/*.whl && cd /tmp && mengxi stats
+      - name: Verify isolated release wheel
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python -m build
+          python -m venv "$RUNNER_TEMP/release-check"
+          "$RUNNER_TEMP/release-check/bin/pip" install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/release-check/bin/mengxi" stats
+          "$RUNNER_TEMP/release-check/bin/python" -c 'import mengxi, os; assert len(mengxi.Catalog().entries) == 619; assert os.environ["GITHUB_REF_NAME"] == "v" + mengxi.__version__'
+      - name: Assemble the exact verified tag artifacts
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python scripts/export_dataset.py "$RUNNER_TEMP/dreampool-export"
+          cp "$RUNNER_TEMP/dreampool-export/"*.zip dist/
+          (cd dist && sha256sum *.whl *.tar.gz *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Upload verified release files
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: browser-evidence
@@ -132,7 +168,7 @@ jobs:
           path: docs
   pages:
     if: >-
-      always() && github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os' &&
+      always() && !cancelled() && needs.classify.result == 'success' && github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os' &&
       ((needs.classify.outputs.mode == 'chronicles' && needs.verify_chronicles.result == 'success') ||
        (needs.classify.outputs.mode == 'full' && needs.verify.result == 'success'))
     needs: [classify, verify, verify_chronicles]
@@ -157,19 +193,14 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.12'
-      - run: pip install -e . build
-      - name: Package release and dataset
+          name: verified-release-files
+          path: dist
+      - name: Publish the exact tested wheel, source distribution and dataset
         run: |
-          test "$GITHUB_REF_NAME" = "v$(python -c 'import mengxi; print(mengxi.__version__)')"
-          python -m build
-          python scripts/export_dataset.py /tmp/dreampool-export
-          cp /tmp/dreampool-export/*.zip dist/
-          (cd dist && sha256sum *.whl *.tar.gz *.zip > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/*.zip dist/SHA256SUMS --verify-tag --title "DreamPool OS $GITHUB_REF_NAME" --generate-notes
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/*.zip dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "DreamPool OS $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
   registry:

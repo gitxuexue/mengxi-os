@@ -65,7 +65,7 @@ const content = {
       description_zh: "不是 HTML <strong>",
     },
   ],
-  highlight_quotes: [{ zh: "书摘" }],
+  highlight_quotes: [{ zh: "书摘" }, { zh: "第二则 <语句>" }, { zh: "第三则" }],
 };
 const makeRoot = () => ({
   innerHTML: "",
@@ -214,6 +214,13 @@ describe("Chronicles view contract", () => {
     expect(root.innerHTML).not.toContain('class="chr-card');
     expect(root.innerHTML).not.toContain("chr-notes-count");
     expect(root.innerHTML).toContain("Save excerpt");
+    expect(root.innerHTML).toContain("Selected passages");
+    expect(
+      root.innerHTML.match(/<blockquote id="chr-excerpt-text-/g),
+    ).toHaveLength(3);
+    expect(root.innerHTML).toContain('data-chr-quote-index="2"');
+    expect(root.innerHTML).toContain("第二则 &lt;语句&gt;");
+    expect(root.innerHTML).not.toContain("data-chr-quote-next");
     const click = root.addEventListener.mock.calls.find(
       ([x]) => x === "click",
     )[1];

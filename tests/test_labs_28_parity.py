@@ -121,3 +121,27 @@ def test_exact_integer_and_approx_calendar():
     assert twelve_qi_date(2000,2,3)["modelYear"]==1999
     assert twelve_qi_date(2026,6,21)["solarLongitude"]==pytest.approx(90,abs=3)
     with pytest.raises(ValueError):twelve_qi_date(2025,2,29)
+
+
+def test_all_lab_boundary_contracts_batched():
+    """Keep every lab's basic parity and invalid input in the fast gate with one Node startup."""
+    valid = []
+    invalid = []
+    for lab in LABS:
+        for key in ("default", "min", "max"):
+            valid.append({"lab":lab,"params":{p["key"]:p[key] for p in lab["params"]}})
+        m=lab["params"][0]
+        invalid.extend({"lab":lab,"params":p} for p in (
+            {"unsupported":1},{m["key"]:m["max"]+max(1,m["step"])},
+            {m["key"]:m["min"]-max(1,m["step"])},{m["key"]:True}))
+    results=js(valid+invalid)
+    assert len(results)==len(valid)+len(invalid)
+    for case, result in zip(valid, results):
+        expected=compute_lab(case["lab"],case["params"])
+        actual=result["value"]
+        assert set(expected)==set(actual)=={o["key"] for o in case["lab"]["outputs"]}
+        assert all(math.isfinite(x) and math.isclose(x,actual[k],rel_tol=1e-9,abs_tol=1e-9) for k,x in expected.items())
+    for case, result in zip(invalid, results[len(valid):]):
+        with pytest.raises(ValueError):
+            compute_lab(case["lab"],case["params"])
+        assert result=={"error":True}

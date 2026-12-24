@@ -45,8 +45,9 @@ def test_each_author_source_and_translation_match_published_shard():
             assert idx["title_en"]!=idx["title_zh"]
         assert all(isinstance(a["anchor"], int) and 0<=a["anchor"]<len(article["blocks_zh"]) for a in article["annotations"])
         for quote in idx["highlight_quotes"]:
-            assert quote["zh"] in [b["text"] for b in article["blocks_zh"]]
-            assert quote["en"] in [b["text"] for b in article["blocks_en"]]
+            matches=[i for i,(z,e) in enumerate(zip(article["blocks_zh"],article["blocks_en"]))
+                     if z["type"]=="paragraph" and quote["zh"] in z["text"] and quote["en"] in e["text"]]
+            assert len(matches)==1
 
 def test_mirrors_reverse_map_actual_ids_and_context_notes():
     cms.build(check=True)
@@ -56,7 +57,7 @@ def test_mirrors_reverse_map_actual_ids_and_context_notes():
     assert [r["slug"] for r in data["articles"] if r["featured"]] == ["shen-kuo-1096"]
     # Budget the first publication without preventing 20+ future articles.
     initial = {"shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff","mi-fu-madness","li-qingzhao-courtyard"}
-    assert len(cms.json_bytes({"schema_version":1,"articles":[r for r in data["articles"] if r["slug"] in initial]})) < 15_000
+    assert len(cms.json_bytes({"schema_version":1,"articles":[r for r in data["articles"] if r["slug"] in initial]})) < 18_000
     assert all("blocks_zh" not in r and "blocks_en" not in r for r in data["articles"])
     by=get(ROOT/"docs/data/chronicles-by-figure.json")
     assert "shen-kuo-1096" in by["shen"]
@@ -294,3 +295,38 @@ def test_future_article_emphasis_publishes_without_english_file(sandbox,explicit
     assert row["blocks_zh"]==row["blocks_en"]
     selected=[utf16_slice(b["text"],a) for b in row["blocks_zh"] for a in b.get("emphasis",[])]
     assert selected==[mark]
+
+
+def test_initial_essays_have_four_distinct_exact_bilingual_quotes():
+    initial={"shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff","mi-fu-madness","li-qingzhao-courtyard"}
+    for slug in initial:
+        row=get(ROOT/"docs/data/chronicles"/f"{slug}.json")
+        assert len(row["highlight_quotes"])==4
+        assert len({q["zh"] for q in row["highlight_quotes"]})==4
+        assert len({q["en"] for q in row["highlight_quotes"]})==4
+        for q in row["highlight_quotes"]:
+            i=cms.quote_match(row["blocks_zh"],q["zh"],"Chinese")
+            j=cms.quote_match(row["blocks_en"],q["en"],"English")
+            assert i==j
+
+
+@pytest.mark.parametrize("defect",["five-quotes","truncated-zh","truncated-en","different-paragraph",
+                                  "duplicate","unsafe-quote","missing-language","stitched"])
+def test_quotes_reject_incomplete_duplicate_and_mismatched_passages(sandbox,defect):
+    cms.build(sandbox)
+    prior=(sandbox/"docs/data/chronicles-index.json").read_bytes()
+    p=sandbox/"data/chronicles/01-shen-kuo-1096.md"
+    meta,body=cms.split_frontmatter(p.read_bytes())
+    q=meta["highlight_quotes"]
+    pair=next(x for x in q if isinstance(x,dict))
+    if defect=="five-quotes":q.append(q[0])
+    elif defect=="truncated-zh":pair["zh"]=pair["zh"][1:]
+    elif defect=="truncated-en":pair["en"]=pair["en"][:-1]
+    elif defect=="different-paragraph":pair["en"]="For things do not lie."
+    elif defect=="duplicate":q[1]=q[0]
+    elif defect=="unsafe-quote":pair["zh"]="<script>alert(1)</script>"
+    elif defect=="missing-language":del pair["en"]
+    elif defect=="stitched":pair["zh"]="因为万物从不撒谎。"+pair["zh"]
+    write_source(p,meta,body)
+    with pytest.raises(ValueError):cms.build(sandbox)
+    assert (sandbox/"docs/data/chronicles-index.json").read_bytes()==prior

@@ -54,7 +54,7 @@ Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived
 | Eight chapters, 66 lessons, 1,937 recall challenges and 28 hands-on workshops | 27 museum objects, ceramics, the twelve hours and arts of daily life | 619 entries, eight reading galleries and 24 curated trails | Five long-form portraits: Shen Kuo, Wang Anshi, Zhang Dun, Mi Fu and Li Qingzhao |
 | Read, recall and revisit; earn seals and track progress | Ink-wash atlas, 133 historical figures, 109 documented relationships and parallel Song/world chronology | Search the classical text and bilingual interpretations | Optional end notes, paired reading and RSS subscription |
 
-White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles begins with its permanent opening portrait of Shen Kuo, *In the Company of All Things*, while the three newest articles appear separately. Essays use a locally hosted Noto Serif SC variable reading face, restrained emphasis, and an unobtrusive chapter directory with session-only viewed markers. The continuous prose contains no inline annotations or links. Open the related sources, people and dates at the end if you wish to explore further; the figure graph also offers a route back to each portrait.
+White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles begins with its permanent opening portrait of Shen Kuo, *In the Company of All Things*, while the three newest articles appear separately. Essays use a locally hosted Noto Serif SC variable reading face, restrained emphasis, and an unobtrusive chapter directory with session-only viewed markers. The continuous prose contains no inline annotations or links. A handful of authentic excerpts close the essay in a warm orange typographic treatment. Open the related sources, people and dates at the end if you wish to explore further; the figure graph also offers a route back to each portrait.
 
 Only the Learning gallery tracks formal learning progress. Explore the other three galleries at your own pace.
 
@@ -108,7 +108,7 @@ Chronicles is a file-based collection: add a pair of Chinese and English Markdow
 
 [Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [RSS feed](https://gitxuexue.github.io/mengxi-os/rss.xml)
 
-Content-only Markdown changes, with optional generated Chronicles mirrors, take a fast publishing gate: compile and validate Chronicles and deploy the verified static output without rebuilding the JS application, running the full browser matrix or creating a software release. Code, theme, assets or other changes automatically use full CI.
+Content-only Markdown changes, with optional generated Chronicles mirrors, take a fast publishing gate: compile and validate Chronicles and deploy the verified static output without rebuilding the JS application, running the full browser matrix or creating a software release. Code, theme, assets or other changes automatically use the core engineering gate. Expanded browser matrices and repeated stress scenarios run in the separate deep regression workflow.
 
 ## Develop and test
 
@@ -126,6 +126,8 @@ node tests/campaign_rules.mjs
 node tests/journey_rules.mjs
 cd web && npm ci && npm run build && npm test && cd ..
 python -m playwright install chromium
+pytest --core -q tests tests/panorama_browser.py
+# Run the full extended regression when needed:
 pytest -q tests tests/panorama_browser.py
 ```
 

@@ -666,9 +666,11 @@ function renderReader(state) {
     .filter(Boolean)
     .slice(0, 2);
   const notes = Array.isArray(a.annotations) ? a.annotations : [];
+  const quoteLanguage = translated ? "en" : "zh";
   const quotes = (a.highlight_quotes || [])
-    .map((q) => quoteText(q, lang))
-    .filter(Boolean);
+    .map((q) => quoteText(q, quoteLanguage))
+    .filter((q) => typeof q === "string" && q.trim())
+    .slice(0, 4);
   setHTML(
     state,
     `<section class="chr-shell chr-reader"><nav class="chr-reader-nav" aria-label="${label(lang, "返回与导航", "Return and navigation")}">
@@ -678,20 +680,12 @@ function renderReader(state) {
   ${art(a, lang, "chr-reader-art")}
   <div class="chr-reader-layout${sections.length ? " has-chapters" : ""}">${chapterDirectory(sections, lang)}<div class="chr-reader-column">${lang === "en" && !translated ? '<p class="chr-language-note" lang="en">This essay has not yet been translated. The complete original Chinese text follows.</p>' : ""}
   <article class="chr-prose" lang="${bodyLang}">${blocks.map(blockMarkup).join("")}</article></div></div>
-  ${quotes.length ? `<section class="chr-quote-panel" aria-label="${label(lang, "书摘", "Excerpt")}"><blockquote aria-live="polite">${esc(quotes[0])}</blockquote><div class="chr-quote-actions">${quotes.length > 1 ? `<button type="button" class="chr-quote-link" data-chr-quote-next>${label(lang, "换一句", "Another passage")}</button>` : ""}<button type="button" class="chr-quote-link" data-chr-action="quote">${label(lang, "保存书摘", "Save excerpt")}</button></div><output role="status" class="chr-export-status"></output></section>` : ""}
+  ${quotes.length ? `<section class="chr-quote-panel" aria-labelledby="chr-quote-heading"><h2 id="chr-quote-heading">${label(lang, "书摘 · 金句", "Selected passages")}</h2><ol class="chr-excerpt-list">${quotes.map((quote, i) => `<li class="chr-quote-item"><blockquote id="chr-excerpt-text-${i}" lang="${bodyLang}">${esc(quote)}</blockquote><div class="chr-quote-actions"><button type="button" class="chr-quote-link" data-chr-action="quote" data-chr-quote-index="${i}" aria-label="${esc(label(lang, "保存第 " + (i + 1) + " 则书摘 PNG", "Save excerpt " + (i + 1) + " as PNG"))}" aria-describedby="chr-excerpt-text-${i}">${label(lang, "保存书摘", "Save excerpt")}</button></div></li>`).join("")}</ol><output role="status" class="chr-export-status"></output></section>` : ""}
   ${notes.length || contrasts.length ? `<section class="chr-reader-references" aria-label="${label(lang, "延伸阅读与史料线索", "Further reading and sources")}"><details class="chr-all-notes"><summary><span>${label(lang, "延伸阅读与史料线索", "Further reading and sources")}</span></summary>${contrasts.length ? `<div class="chr-pair"><h2>${label(lang, "人物对照连读", "Read in counterpoint")}</h2><ul>${contrasts.map((x) => `<li><a href="${href(x.slug)}" data-chr-nav="${esc(x.slug)}">${title(x, lang)}</a></li>`).join("")}</ul></div>` : ""}${notes.length ? `<ol>${notes.map((n, i) => annotation(n, lang, i)).join("")}</ol>` : ""}</details></section>` : ""}
   <footer class="chr-reader-footer"><a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "返回梦溪别录目录", "Back to Chronicles index")}</a></footer></section>`,
   );
   setupChapterReading(state, sections, blocks, bodyLang);
-  state.quoteIndex = 0;
-  state.root
-    .querySelector("[data-chr-quote-next]")
-    ?.addEventListener("click", () => {
-      if (!current(state)) return;
-      state.quoteIndex = (state.quoteIndex + 1) % quotes.length;
-      state.root.querySelector(".chr-quote-panel blockquote").textContent =
-        quotes[state.quoteIndex];
-    });
+  state.quoteLanguage = quoteLanguage;
   state.quotes = quotes;
 }
 export async function renderChronicles(options) {
@@ -739,15 +733,15 @@ async function exportQuote(state, node) {
   if (node.disabled) return;
   const status = state.root.querySelector(".chr-export-status"),
     lang = state.language;
-  const idx = state.quoteIndex || 0,
+  const idx = Number(node.dataset.chrQuoteIndex),
     quote = state.quotes?.[idx];
-  if (!quote) return;
+  if (!Number.isInteger(idx) || idx < 0 || !quote) return;
   node.disabled = true;
   try {
     const canvas = await createChroniclesCard({
       article: state.article,
       quote,
-      language: lang,
+      language: state.quoteLanguage || lang,
     });
     const blob = await new Promise((resolve) =>
       canvas.toBlob(resolve, "image/png"),
@@ -791,7 +785,10 @@ export async function createChroniclesCard({
     await document.fonts
       .load(
         '700 40px "Noto Serif SC Variable"',
-        String(quote) + local(a, "title", lang),
+        String(quote) +
+          local(a, "title", lang) +
+          local(a.cover, "credit", lang) +
+          "梦溪万象梦溪别录原作书摘",
       )
       .catch(() => {});
   }
@@ -805,7 +802,9 @@ export async function createChroniclesCard({
         ? '"Noto Serif SC Variable","Songti SC","Noto Serif CJK SC","STSong",Georgia,serif'
         : 'Georgia,"Noto Serif SC Variable",serif',
     SANS =
-      'system-ui,"Microsoft YaHei","PingFang SC","Noto Serif SC Variable",sans-serif';
+      lang === "zh"
+        ? '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Serif SC Variable",system-ui,sans-serif'
+        : 'system-ui,"Noto Serif SC Variable",sans-serif';
   const rect = (x, y, w, h, c) => {
     ctx.fillStyle = c;
     ctx.fillRect(x, y, w, h);
@@ -857,7 +856,11 @@ export async function createChroniclesCard({
     );
   // A generous and fixed quotation area preserves the title and footer even
   // for long Chinese or English selections.
-  ctx.fillStyle = P.red;
+  const quoteInk =
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--accent-quote")
+      .trim() || P.gold;
+  ctx.fillStyle = quoteInk;
   ctx.font = "700 90px " + SERIF;
   ctx.fillText("“", 75, 545);
   let lines, size;
@@ -868,10 +871,10 @@ export async function createChroniclesCard({
   }
   const step = size * 1.45,
     start = 785 - ((lines.length - 1) * step) / 2;
-  ctx.fillStyle = P.ink;
+  ctx.fillStyle = quoteInk;
   ctx.font = "700 " + size + "px " + SERIF;
   lines.forEach((line, i) => ctx.fillText(line, 95, start + i * step));
-  rect(95, 1085, 85, 4, P.red);
+  rect(95, 1085, 85, 4, quoteInk);
   ctx.font = "600 33px " + SERIF;
   ctx.fillStyle = P.ink;
   wrapText(

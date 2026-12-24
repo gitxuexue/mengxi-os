@@ -1,6 +1,7 @@
 """Real browser acceptance of the two-language seven realms.
 Run directly (or through pytest) with CHROMIUM_PATH pointing to Chromium.
 """
+from ci_profiles import widths
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -29,7 +30,7 @@ def test_panorama_browser():
                 opts['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = p.chromium.launch(**opts)
             for language in ('zh','en'):
-                for width in (320,390,768,1024,1460,1920):
+                for width in widths((320,390,768,1024,1460,1920), (320,1460)):
                     page=browser.new_page(viewport={'width':width,'height':900},accept_downloads=True)
                     errors=[]
                     page.on('pageerror',lambda err:errors.append(str(err)))

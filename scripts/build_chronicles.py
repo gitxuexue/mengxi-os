@@ -189,6 +189,56 @@ def editorial_emphasis(markers, blocks, blocks_en, translated):
         add_emphasis(blocks[i],z)
 
 
+def quote_match(blocks, phrase, language):
+    """Locate a unique complete sentence (or contiguous complete sentences)."""
+    text(phrase, f"{language} highlight quote")
+    require(phrase == phrase.strip() and "\n" not in phrase, "quote must be single-line exact text")
+    punctuation = "。？！" if language == "Chinese" else ".!?"
+    matches = []
+    for index, block in enumerate(blocks):
+        if block["type"] != "paragraph":
+            continue
+        value = block["text"]
+        start = value.find(phrase)
+        while start >= 0:
+            end = start + len(phrase)
+            matches.append((index, start, end, value))
+            start = value.find(phrase, start+1)
+    require(len(matches) == 1, f"{language} quote must match exactly one body passage")
+    index, start, end, value = matches[0]
+    before = value[:start].rstrip().rstrip('”’"\'')
+    last = phrase.rstrip('”’"\'')
+    require((start == 0 or (before and before[-1] in punctuation)) and last and last[-1] in punctuation
+            and (end == len(value) or language == "Chinese" or value[end].isspace()),
+            f"{language} quote must contain complete sentences")
+    return index
+
+
+def compile_quotes(quotes, blocks, blocks_en, translated):
+    """Legacy strings select entire paragraphs; bilingual objects select exact sentences."""
+    require(isinstance(quotes, list) and 0 < len(quotes) <= 4, "one to four exact source quotes required")
+    rows = []
+    for quote in quotes:
+        if isinstance(quote, str):
+            text(quote, "highlight quote")
+            matches = [i for i,b in enumerate(blocks) if b["type"] == "paragraph" and b["text"] == quote]
+            require(len(matches) == 1, "quote must match exactly one complete source paragraph")
+            row = {"zh": quote, "en": blocks_en[matches[0]]["text"]}
+        else:
+            require(isinstance(quote, dict) and (set(quote)=={"zh","en"} or (not translated and set(quote)=={"zh"})),
+                    "sentence quote must supply exact bilingual text when translated")
+            i = quote_match(blocks, quote["zh"], "Chinese")
+            if translated:
+                j = quote_match(blocks_en, quote["en"], "English")
+                require(i == j, "quote sentences must correspond to the same bilingual paragraph")
+            elif "en" in quote:
+                text(quote["en"], "unpublished English highlight quote")
+            row = {"zh": quote["zh"], "en": quote["en"] if translated else quote["zh"]}
+        require(all(old["zh"] != row["zh"] and old["en"] != row["en"] for old in rows), "duplicate highlight quote")
+        rows.append(row)
+    return rows
+
+
 def parse_markdown(raw):
     """Plain text block AST; title is an exact separate H1. No HTML interpretation."""
     markdown = raw.decode("utf-8")
@@ -304,14 +354,7 @@ def compile_article(path, root, people, timeline, entries):
     # An absent English translation aliases the Chinese AST intentionally; do
     # not add editorial ranges twice. Source Markdown bytes remain authoritative.
     editorial_emphasis(meta.get("emphasis", []), blocks, blocks_en, translated)
-    quotes = unique_strings(meta["highlight_quotes"], "highlight_quotes")
-    require(0 < len(quotes) <= 3, "one to three exact source quotes required")
-    quote_rows = []
-    for quote in quotes:
-        require(isinstance(quote, str) and quote.strip(), "empty quote")
-        matches = [i for i,b in enumerate(blocks) if b["type"] == "paragraph" and b["text"] == quote]
-        require(len(matches) == 1, "quote must match exactly one complete source paragraph")
-        quote_rows.append({"zh": quote, "en": blocks_en[matches[0]]["text"]})
+    quote_rows = compile_quotes(meta["highlight_quotes"], blocks, blocks_en, translated)
 
     annotations = []
     require(isinstance(meta["annotations"], list), "annotations must be a list")

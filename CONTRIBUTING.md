@@ -25,7 +25,7 @@ Adding an ordinary article requires a pair of Markdown files, not a new componen
    python scripts/build_chronicles.py --check
    ```
 
-5. Open a focused pull request. Preview the article in both languages, test its links and confirm that its historical figure backlink works. The publishing pipeline validates the metadata and generates the article index, individual reading data and RSS feed. A Markdown-only contribution is sufficient if you reuse existing artwork: CI uses the fast editorial gate: compile and test the Chronicles data and deploy the verified Pages artifact after merge, with no frontend rebuild or software release. Any code, asset or other non-editorial change automatically takes the full verification path. If you build locally, you may also commit the regenerated artifacts; never edit them manually.
+5. Open a focused pull request. Preview the article in both languages, test its links and confirm that its historical figure backlink works. The publishing pipeline validates the metadata and generates the article index, individual reading data and RSS feed. A Markdown-only contribution is sufficient if you reuse existing artwork: CI uses the fast editorial gate: compile and test the Chronicles data and deploy the verified Pages artifact after merge, with no frontend rebuild or software release. Any code, asset or other non-editorial change automatically takes the core engineering verification path; the extended regression suite runs separately. If you build locally, you may also commit the regenerated artifacts; never edit them manually.
 
 ### Article metadata
 
@@ -39,7 +39,7 @@ The Chinese source starts with a YAML frontmatter block between two `---` lines.
 | `figure_id`, `year_anchor` | Existing historical figure ID and a Song-era year (960–1279) |
 | `title_zh`, `subtitle_zh`, `subtitle_en` | Chinese title matching the source H1 and bilingual subtitle; English title comes from the translated H1 |
 | `contrast_slugs`, `related_entries` | Up to two distinct existing Chronicles slugs (not the current article); the MX identifiers must match the entry annotations |
-| `highlight_quotes` | One to three exact, complete source paragraphs suitable for excerpt cards |
+| `highlight_quotes` | One to four exact excerpts; use a Chinese string for a complete source paragraph, or a `{"zh":"complete source sentence(s)","en":"matching complete translated sentence(s)"}` object for uniquely matched sentences in the same bilingual paragraph. For untranslated manuscripts provide only `zh`. Keep the selection compact. |
 | `emphasis` (optional) | Array of `{"zh":"exact source phrase","en":"exact translated phrase"}` values. Each must match uniquely in the identical bilingual text block, without overlapping another emphasized span; omit `en` only when there is no translation. Use a few short phrases, not whole pages. Ordinary `**bold**` markup is supported too. |
 | `cover` | Object with `src`, `alt_zh`, `alt_en`, `credit_zh`, `credit_en`, `source_url`; identify the source and usage rights |
 | `annotations` | Array of objects with `kind`, `target`, `anchor_text`, `label_zh`, `label_en`, `description_zh`, `description_en` |
@@ -76,7 +76,7 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 
    浏览 [http://localhost:8765/#/chronicles](http://localhost:8765/#/chronicles)，分别查看中英文纯净正文、文末默认收起的关联线索、对照连读和图谱反向入口。
 
-5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走全量验收。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
+5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走工程核心门禁，扩展深度回归独立运行。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
 
 ### 发稿元数据
 
@@ -90,7 +90,7 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 | `figure_id`、`year_anchor` | 宋人星图中的已有 ID、宋代年份（960—1279） |
 | `title_zh`、`subtitle_zh`、`subtitle_en` | 与原稿一级标题一致的中文标题及双语副题；英文标题取自译文的一级标题 |
 | `contrast_slugs`、`related_entries` | 最多两篇已刊文章的 slug（不含本篇）；MX 编号数组须与原典关联线索一致 |
-| `highlight_quotes` | 一至三段与原稿逐字一致的完整书摘段落 |
+| `highlight_quotes` | 一至四则精确书摘；可用中文完整段落字符串，或 `{"zh":"完整原句","en":"对应完整译句"}` 对象选择同一双语段落中唯一、逐字对应的完整句子；未译稿件只填 `zh`。少量精选择句即可。 |
 | `emphasis`（可选） | `{"zh":"原文短语","en":"译文短语"}` 对象数组，两语须在相同文本块内各自唯一匹配，不能重叠；未有翻译的原稿可省略 `en`。少量精准强调即可；也可直接使用 Markdown 的成对 `**加粗**`。 |
 | `cover` | 包含 `src`、`alt_zh`、`alt_en`、`credit_zh`、`credit_en`、`source_url` 的封面对象，标明图像出处及使用权 |
 | `annotations` | 文末关联线索对象数组，字段为 `kind`、`target`、`anchor_text`、`label_zh`、`label_en`、`description_zh`、`description_en` |
@@ -106,3 +106,13 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 ## Verify a change
 
 Run the [documented build and test commands](README.md#develop-and-test) before requesting review. Submit a focused change with exact source anchors, worked examples and any relevant browser test evidence. We welcome contributions in medieval Chinese literature, history, digital humanities, accessible design and mathematical modeling.
+
+### Verification profiles / 测试分层
+
+* **Editorial / 快速刊载**: manuscript-only Chronicles changes use the trusted-base classifier and full editorial source/schema, malformed-content, source-anchor and output checks. The exact comparison base must have passed the main deployment workflow; absent/failed/unverifiable bases, mixed code/asset changes and tags take engineering verification. The deployed artifact is produced by that verified workflow, never blindly from the current branch.
+* **Engineering / 日常工程**: `pytest --core -q tests tests/panorama_browser.py` runs every data/build/security contract, all 28 labs' default/min/max and invalid-input parity (batched into one Node process), representative seeded physics cases, real MCP stdio discovery and calls, and independent browser features in both languages on mobile and desktop. Repeated size/font matrices are reduced, not disabled; new unclassified tests run in core automatically. All Vitest, rule checks and reproducible static-build checks still run. The guided-learning script uses `MENGXI_TEST_PROFILE=core python tests/journey_browser.py` against a local static HTTP server; it preserves the full journey and uses fewer repeated viewport combinations.
+* **Release / 正式版本**: a version tag always performs engineering verification, builds and installs its wheel in an isolated environment with no dependencies, verifies version and 619 entries, then publishes release artifacts and the official Registry metadata. A failed gate cannot deploy or release.
+* **Deep / 完整深检**: run `pytest -q --durations=20 tests tests/panorama_browser.py` (default, no flag) and `python tests/journey_browser.py` against the local static server to retain every viewport, font, full seeded Python/JS parity, invalid-input stress case and exhaustive MCP surface test. GitHub Actions → **Deep regression (no deployment)** → **Run workflow** starts it manually; weekly Monday 02:30 Beijing runs it automatically. It has read-only repository permissions and never deploys or publishes.
+* **Daily badges / 每日宋历**: only refresh from an exact main SHA whose main validation/deploy workflow already succeeded. Recompile Chronicles from that commit before refreshing the badges, so a failed engineering push or previously uncommitted publication mirror cannot overwrite the live museum.
+
+The core profile is explicitly selected in CI; the ordinary local test command remains the complete suite. Selection policy lives in `tests/ci_profiles.py`, is itself unit-tested, and must keep unique feature, bilingual, and safety coverage when the suite changes.

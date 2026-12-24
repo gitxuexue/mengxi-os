@@ -61,14 +61,20 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         assert page.locator("#chr-local-serif").count()==1
         if lang=="zh":
             assert page.evaluate("""async()=>{const loaded=await document.fonts.load('450 18px "Noto Serif SC Variable"','沈括青瓷');return loaded.length>0 && loaded.every(f=>f.status==="loaded")}""")
-        assert page.locator(".chr-quote-panel blockquote").count()==1
-        quote=page.locator(".chr-quote-panel blockquote")
-        initial_quote=quote.inner_text()
-        page.locator("[data-chr-quote-next]").click()
-        assert quote.inner_text()!=initial_quote
-        page.locator("[data-chr-quote-next]").click()
-        assert quote.inner_text()==initial_quote
-        assert page.locator(".chr-quote-panel h2,.chr-notes-count").count()==0
+        manuscript=json.loads((ROOT/"docs/data/chronicles/shen-kuo-1096.json").read_text())
+        expected_quotes=[q[lang] for q in manuscript["highlight_quotes"]][:4]
+        assert 2<=len(expected_quotes)<=4
+        quotes=page.locator(".chr-quote-panel blockquote")
+        expect(quotes).to_have_count(len(expected_quotes))
+        assert quotes.all_text_contents()==expected_quotes
+        assert quotes.evaluate_all("ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1 && getComputedStyle(n).webkitLineClamp==='none' && n.parentElement.scrollHeight<=n.parentElement.clientHeight+1)")
+        expect(page.locator("#chr-quote-heading")).to_be_visible()
+        assert page.locator("[data-chr-quote-next],.chr-notes-count").count()==0
+        assert page.locator(".chr-prose .chr-excerpt-list").count()==0
+        color=quotes.first.evaluate("n=>getComputedStyle(n).color")
+        assert color=="rgb(168, 75, 8)"
+        for button in page.locator(".chr-quote-item [data-chr-action='quote']").all():
+            assert "chr-excerpt-text-" in button.get_attribute("aria-describedby")
         assert sum("/data/chronicles/shen-kuo-1096.json" in u for u in requests)==1
         assert not any("/data/chronicles/" in u and "shen-kuo-1096.json" not in u for u in requests)
         assert page.locator(".chr-prose a,.chr-prose details,.chr-prose [data-chr-destination],.chr-prose .chr-note,.chr-margin,.chr-live-note").count()==0
@@ -85,12 +91,13 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         page.locator(".chr-all-notes summary").click()
         assert_width(page)
         with page.expect_download() as export:
-            page.locator("[data-chr-action='quote']").click()
+            page.locator("[data-chr-action='quote'][data-chr-quote-index='1']").click()
         download=export.value
-        assert download.suggested_filename.endswith(".png")
+        assert download.suggested_filename.endswith("-quote-2.png")
         image=Image.open(BytesIO(Path(download.path()).read_bytes()))
         assert image.format=="PNG" and image.size==(1080,1440)
         assert len(image.getcolors(1080*1440))>200
+        assert any(c==(168,75,8) for _,c in image.convert("RGB").getcolors(1080*1440))
         assert page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([key])=>key.startsWith("mengxi-journey-")))""")==marker
         assert not errors,errors
         context.close()

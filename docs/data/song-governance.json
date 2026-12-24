@@ -138,8 +138,8 @@
             "en": "Secretariat–Chancellery"
           },
           "description": {
-            "zh": "宰相与参知政事议定庶政，掌行政中枢；不是现代三权分立意义上的独立权力。",
-            "en": "Chief ministers and their deputies deliberated on civil administration. This was the centre of executive affairs, not a modern separation of powers."
+            "zh": "宰相与参知政事在政事堂议定庶政，承奉皇帝旨意，主持朝廷的行政事务。",
+            "en": "Chief ministers and their deputies met to deliberate on civil affairs, conducting the court’s administration under the emperor."
           },
           "source": "off161",
           "locator": {
@@ -271,8 +271,8 @@
             "en": "Hanlin Academician"
           },
           "description": {
-            "zh": "使辽归来，沈括受拜翰林学士，同时权三司使。翰林学士是近侍词臣，参与撰拟诏令等文书，并非宰相。",
-            "en": "On his return from a diplomatic mission, Shen was appointed Hanlin academician and acting Finance Commissioner. Hanlin academicians served close to the emperor and prepared documents; this did not make him a chief minister."
+            "zh": "使辽归来，沈括受拜翰林学士，同时权三司使。翰林学士是皇帝身边的词臣，参与撰拟诏令等文书。",
+            "en": "On returning from his diplomatic mission, Shen became a Hanlin academician and acting Finance Commissioner. Hanlin academicians served close to the emperor, drafting edicts and other documents."
           },
           "source": "shen",
           "locator": {
@@ -314,8 +314,8 @@
             "en": "Fuyan Commissioner & Yanzhou prefect"
           },
           "description": {
-            "zh": "沈括调任延州后，在鄜延经略使任上记述新建的五司厅，专门分辨一州与区域官署的不同职责。此职并非中央枢密院的一个科室。",
-            "en": "During his service in Fuyan and Yanzhou, Shen described a new hall for five regional commissions, distinguishing the responsibilities of the prefecture from those of the broader region. These were regional offices, not departments within the central Privy Council."
+            "zh": "沈括调任延州后，在鄜延经略使任上记下新建的五司厅，仔细分辨一州的事务与鄜延一路官署的职责。",
+            "en": "During his service in Fuyan and Yanzhou, Shen described a new hall for five regional offices and distinguished the work of the prefecture from that of the wider region."
           },
           "source": "mengxi",
           "locator": {

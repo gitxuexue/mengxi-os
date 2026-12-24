@@ -41,7 +41,7 @@ def visible_return(page, id):
 
 
 def position(page, link):
-    link.scroll_into_view_if_needed()
+    link.evaluate("el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
     page.wait_for_timeout(80)
     return link.bounding_box()["y"]
 

@@ -1,5 +1,6 @@
 """Render and decode the new painted assets through the real static entry point."""
 from __future__ import annotations
+from ci_profiles import widths
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -40,7 +41,7 @@ def test_song_illustrations(tmp_path):
                 opts["executable_path"] = "/usr/bin/chromium"
             browser = p.chromium.launch(**opts)
             for language in ("zh", "en"):
-                for width in (320, 390, 768, 1460):
+                for width in widths((320, 390, 768, 1460), (390,1460)):
                     page = browser.new_page(viewport={"width": width, "height": 970}, reduced_motion="reduce")
                     errors = []
                     page.on("pageerror", lambda e: errors.append(str(e)))

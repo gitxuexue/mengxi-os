@@ -179,7 +179,6 @@
     flex-wrap: wrap;
   }
   .chr-sort select,
-  .chr-quote-actions select,
   .chr-copy-status input {
     border: 1px solid var(--border-control);
     background: var(--bg-canvas);
@@ -535,38 +534,66 @@
   .chr-quote-panel {
     width: 100%;
     max-width: 680px;
-    margin: 2rem auto 0;
+    margin: 2.2rem auto 0;
+    padding-top: 1.35rem;
     border-top: 1px solid var(--border-hairline);
-    padding-top: 1.5rem;
+  }
+  .chr-quote-panel h2 {
+    margin: 0 0 1rem;
+    font: 650 0.94rem/1.55 var(--chr-ui, var(--font-sans));
+    color: var(--ink-body);
+    letter-spacing: 0.04em;
+  }
+  .chr-excerpt-list {
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+    padding: 0;
+    margin: 0;
+  }
+  .chr-quote-item {
+    border-inline-start: 2px solid var(--accent-quote, var(--accent-ochre));
+    padding: 0.15rem 0 0.05rem 1rem;
+    min-width: 0;
   }
   .chr-quote-panel blockquote {
-    margin: 0 0 0.8rem;
-    border-inline-start: 2px solid var(--border-control);
-    padding-inline-start: 1rem;
-    color: var(--ink-body);
-    font: 500 1.08rem/1.7 var(--font-sans);
+    margin: 0;
+    color: var(--accent-quote, var(--accent-ochre));
+    overflow-wrap: anywhere;
+    font: 650 clamp(1.04rem, 1.6vw, 1.17rem)/1.82
+      var(--chr-serif, var(--font-serif));
+    white-space: pre-wrap;
+  }
+  .chr-quote-panel blockquote[lang="en"] {
+    font-family: Georgia, "Noto Serif SC Variable", serif;
+    font-weight: 600;
   }
   .chr-quote-actions {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.25rem;
+    justify-content: flex-end;
+    gap: 0.3rem;
     min-width: 0;
+    margin: 0;
   }
   .chr-quote-actions .chr-quote-link {
     appearance: none;
     border: none;
     background: none;
     color: var(--ink-muted);
-    font: 500 0.82rem/1.4 var(--font-sans);
-    padding: 0.65rem 0;
+    font: 500 0.78rem/1.4 var(--chr-ui, var(--font-sans));
+    padding: 0.55rem 0;
     min-height: 40px;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
   }
   .chr-quote-actions .chr-quote-link:hover {
-    color: var(--accent-lapis);
+    color: var(--accent-quote, var(--accent-ochre));
+  }
+  .chr-quote-actions .chr-quote-link:disabled {
+    opacity: 0.7;
+    cursor: wait;
   }
   .chr-pair {
     margin: 0.85rem 0;
