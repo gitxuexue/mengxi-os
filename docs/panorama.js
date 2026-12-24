@@ -1135,7 +1135,9 @@ function wireGraphEdges(s) {
     ];
   let active = null,
     mode = "",
-    pointerType = "mouse";
+    tap = null,
+    touchClick = null;
+  const contacts = new Set();
   const hide = () => {
     active?.parentElement.classList.remove("pa-edge-active");
     active?.setAttribute("aria-expanded", "false");
@@ -1200,11 +1202,17 @@ function wireGraphEdges(s) {
     tip.style.left = `${left}px`;
     tip.style.top = `${top}px`;
   };
-  const edge = (ev) =>
-    ev.target.closest(".pa-edge.is-interactive .pa-edge-hit");
+  const edgeSelector = ".pa-edge.is-interactive .pa-edge-hit";
+  const edge = (ev) => ev.target.closest(edgeSelector);
+  const touchLike = (ev) =>
+    ev.pointerType === "touch" || ev.pointerType === "pen";
+  // Browsers may snap a touch's event target and subsequent compatibility
+  // click to a nearby node (even when its original coordinates hit an edge).
+  // Use the original coordinates so a highlighted line can be tapped exactly.
+  const atPoint = (ev) => document.elementFromPoint(ev.clientX, ev.clientY);
   const hover = (ev) => {
     if (
-      ev.pointerType === "touch" ||
+      touchLike(ev) ||
       ev.buttons ||
       svg.classList.contains("is-dragging")
     )
@@ -1217,16 +1225,76 @@ function wireGraphEdges(s) {
     if (mode === "hover" && edge(ev) === active) hide();
   };
   const down = (ev) => {
-    pointerType = ev.pointerType;
-    if (mode !== "tap" || !edge(ev)) hide();
+    if (!touchLike(ev)) {
+      touchClick = null;
+      hide();
+      return;
+    }
+    contacts.add(ev.pointerId);
+    const hit = atPoint(ev);
+    const target = hit?.closest(edgeSelector);
+    const person = hit?.closest(".pa-person-node");
+    // Handle real edge and node taps on pointerup. Blank touches close the
+    // tooltip without letting a later snapped compatibility click select a node.
+    touchClick = { consumed: !!(target || person) };
+    tap =
+      ev.isPrimary && contacts.size === 1 && (target || person)
+        ? { target, person, id: ev.pointerId, x: ev.clientX, y: ev.clientY }
+        : null;
+    if (contacts.size > 1 || mode !== "tap" || !target) hide();
+  };
+  const tapMove = (ev) => {
+    if (
+      tap?.id === ev.pointerId &&
+      Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) >= 5
+    ) {
+      tap = null;
+      hide();
+    }
+  };
+  const up = (ev) => {
+    if (!touchLike(ev)) return;
+    contacts.delete(ev.pointerId);
+    if (tap?.id !== ev.pointerId) return;
+    const { target, person, x, y } = tap;
+    tap = null;
+    if (contacts.size || Math.hypot(ev.clientX - x, ev.clientY - y) >= 5)
+      return;
+    const hit = atPoint(ev);
+    // Node selection also uses the actual geometry rather than the browser's
+    // adjusted click, without introducing a second selection path or relayout.
+    if (person) {
+      if (hit?.closest(".pa-person-node") === person)
+        selectGraphPerson(s, person.dataset.id);
+      return;
+    }
+    if (hit?.closest(edgeSelector) !== target) return;
+    // Commit the tap on the real pointerup, not the sometimes-retargeted
+    // compatibility click. The same line toggles, a different one replaces it.
+    if (active === target && mode === "tap") hide();
+    else show(target, "tap", ev.clientX, ev.clientY);
+  };
+  const cancelTap = (ev) => {
+    contacts.delete(ev.pointerId);
+    if (tap?.id === ev.pointerId) tap = null;
+    hide();
+  };
+  const clearTouchClick = () => {
+    touchClick = null;
+  };
+  const consumeTouchClick = (ev) => {
+    if (!touchClick) return;
+    const { consumed } = touchClick;
+    touchClick = null;
+    if (consumed || edge(ev) || ev.target.closest(".pa-person-node")) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
   };
   const click = (ev) => {
     if (ev.defaultPrevented) return hide();
     const target = edge(ev);
-    if (target && (pointerType === "touch" || pointerType === "pen")) {
-      if (active === target && mode === "tap") hide();
-      else show(target, "tap", ev.clientX, ev.clientY);
-    } else if (!target) hide();
+    if (!target) hide();
     else show(target, "hover", ev.clientX, ev.clientY);
   };
   const focus = (ev) => {
@@ -1235,7 +1303,8 @@ function wireGraphEdges(s) {
     targets().forEach((item) =>
       item.setAttribute("tabindex", item === target ? "0" : "-1"),
     );
-    if (target.matches(":focus-visible")) show(target, "keyboard");
+    if (!touchClick && target.matches(":focus-visible"))
+      show(target, "keyboard");
   };
   const blur = () => {
     if (mode === "keyboard") hide();
@@ -1270,6 +1339,7 @@ function wireGraphEdges(s) {
   };
   const listeners = [
     ["pointermove", hover],
+    ["pointermove", tapMove],
     ["pointermove", dragHide],
     ["pointerout", leave],
     [
@@ -1279,18 +1349,24 @@ function wireGraphEdges(s) {
       },
     ],
     ["pointerdown", down],
+    ["pointerup", up],
+    ["pointercancel", cancelTap],
     ["click", click],
     ["focusin", focus],
     ["focusout", blur],
   ];
   listeners.forEach(([type, fn]) => svg.addEventListener(type, fn));
+  svg.addEventListener("click", consumeTouchClick, true);
   svg.addEventListener("keydown", key, true);
   document.addEventListener("pointerdown", outside, true);
+  document.addEventListener("keydown", clearTouchClick, true);
   return () => {
     hide();
     listeners.forEach(([type, fn]) => svg.removeEventListener(type, fn));
+    svg.removeEventListener("click", consumeTouchClick, true);
     svg.removeEventListener("keydown", key, true);
     document.removeEventListener("pointerdown", outside, true);
+    document.removeEventListener("keydown", clearTouchClick, true);
     if (s.hideGraphEdge === hide) s.hideGraphEdge = null;
   };
 }

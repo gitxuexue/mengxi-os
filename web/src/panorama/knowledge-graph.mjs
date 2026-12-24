@@ -615,7 +615,13 @@ export function wireNetwork(svg, state, onCamera, onGeometry, onReset) {
       ev.preventDefault();
       return;
     }
-    const id = ev.target.closest(".pa-person-node")?.dataset.id;
+    // Native touch targeting can be adjusted to a nearby label. Decide
+    // node drag versus graph pan from the physical pointer coordinate.
+    const hit =
+      ev.pointerType === "touch" || ev.pointerType === "pen"
+        ? document.elementFromPoint(ev.clientX, ev.clientY)
+        : ev.target;
+    const id = hit?.closest(".pa-person-node")?.dataset.id;
     drag = {
       kind: id ? "node" : "pan",
       id,

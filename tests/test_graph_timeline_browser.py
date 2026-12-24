@@ -348,7 +348,7 @@ def assert_edge_tooltip(page, index, lang):
     people={person["id"]:person for person in PEOPLE["people"]}
     source=next(x for x in PEOPLE["sources"] if x["id"]==r["source"])
     tip=page.locator("#pa-edge-tooltip")
-    assert tip.is_visible()
+    tip.wait_for(state="visible")
     assert people[r["from"]]["name"][lang] in tip.inner_text()
     assert people[r["to"]]["name"][lang] in tip.inner_text()
     assert r["kind"][lang] in tip.inner_text()
@@ -400,11 +400,35 @@ def test_edge_relationship_tooltip(base,lang,touch):
         assert hit is not None, "No visible edge hit-test succeeded"
         if touch:
             page.touchscreen.tap(*point)
+            assert_edge_tooltip(page,hit,lang)
+            # First native tap opens, a second closes, and a third reopens.
+            # A compatibility click retargeted to a nearby node must not
+            # toggle the first tap twice or silently switch the selected person.
+            page.touchscreen.tap(*point)
+            tip.wait_for(state="hidden")
+            assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="wang"
+            assert not page.locator(".pa-edge-active").count()
+            page.touchscreen.tap(*point)
         else:
             page.mouse.move(*point)
         assert_edge_tooltip(page,hit,lang)
         assert graph_signature(page)==baseline
         assert page.locator("#pa-person-detail").inner_text()==sidebar
+        if touch:
+            # A drag beginning on the same actual line is a pan, not an
+            # accidental node drag caused by the browser's touch adjustment.
+            # At the fitted 1x camera that pan clamps to the original view.
+            client=page.context.new_cdp_session(page)
+            x,y=point
+            client.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y,"id":1}]})
+            for dx in (8,16,22):
+                client.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x+dx,"y":y+5,"id":1}]})
+            client.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+            tip.wait_for(state="hidden")
+            assert graph_signature(page)==baseline
+            assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="wang"
+            page.touchscreen.tap(*point)
+            assert_edge_tooltip(page,hit,lang)
         # The dim edge never intercepts pointer/touch, including the relation
         # featured in the user's screenshot. If a mobile point overlaps another
         # active edge, choose another faded line whose paint has a free point.
@@ -416,8 +440,9 @@ def test_edge_relationship_tooltip(base,lang,touch):
             page.touchscreen.tap(*muted_point)
         else:
             page.mouse.move(*muted_point)
-        assert not tip.is_visible()
+        tip.wait_for(state="hidden")
         assert not page.locator(".pa-edge-active").count()
+        assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="wang"
         assert graph_signature(page)==baseline
         # Raise the same edge into the selected two-level neighborhood. Its
         # relationship must now become accessible and reversible with the layer.

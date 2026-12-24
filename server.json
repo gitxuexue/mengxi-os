@@ -7,12 +7,12 @@
     "url": "https://github.com/gitxuexue/mengxi-os",
     "source": "github"
   },
-  "version": "4.5.0",
-  "websiteUrl": "https://github.com/gitxuexue/mengxi-os/tree/v4.5.0#cli-sdk-and-mcp",
+  "version": "4.5.1",
+  "websiteUrl": "https://github.com/gitxuexue/mengxi-os/tree/v4.5.1#cli-sdk-and-mcp",
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "distribution": "manual",
-      "installation": "https://github.com/gitxuexue/mengxi-os/releases/tag/v4.5.0",
+      "installation": "https://github.com/gitxuexue/mengxi-os/releases/tag/v4.5.1",
       "note": "Install the GitHub release wheel or source with the optional mcp extra. No PyPI package or hosted remote is advertised."
     }
   }
