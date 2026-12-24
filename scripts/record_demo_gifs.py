@@ -1,7 +1,9 @@
-"""Record a 15-second, five-scene README loop from the running web app.
+"""Record a silent 15-second README loop from real browser interactions.
 
 Install Pillow and Playwright, then `python -m playwright install chromium`.
-The optional CHROMIUM_PATH names a compatible Chromium binary.
+CHROMIUM_PATH may point to a compatible Chromium binary. No audio is recorded
+or triggered. The app's controls, screenshots and published art supply all
+frames; there are no synthetic UI slides or overlays.
 """
 from __future__ import annotations
 
@@ -18,7 +20,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZE = (1200, 875)
-FRAME_MS = 200
+FRAME_MS = 100
+TICKS = 15_000 // FRAME_MS
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -26,9 +29,9 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def record(out: Path, language: str) -> None:
+def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
     server = ThreadingHTTPServer(
-        ('127.0.0.1', 0), partial(Quiet, directory=str(ROOT / 'docs'))
+        ('127.0.0.1', 0), partial(Quiet, directory=str(docs))
     )
     Thread(target=server.serve_forever, daemon=True).start()
     frames: list[Image.Image] = []
@@ -41,11 +44,9 @@ def record(out: Path, language: str) -> None:
             browser = p.chromium.launch(**cfg)
             page = browser.new_page(viewport={'width': 1440, 'height': 1050})
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.goto(
-                f'http://127.0.0.1:{server.server_port}/?view=experience&lang={language}',
-                wait_until='networkidle'
-            )
-            page.locator('#pa-hour-dial').wait_for(timeout=30000)
+            page.goto(f'http://127.0.0.1:{server.server_port}/?lang={language}',
+                      wait_until='networkidle')
+            page.locator('#home-explore').wait_for(timeout=30000)
             page.evaluate('document.fonts.ready')
 
             def scroll(selector: str, offset: int) -> None:
@@ -54,37 +55,64 @@ def record(out: Path, language: str) -> None:
                     offset
                 )
 
-            def capture(count: int, pause: int = 100) -> None:
-                for _ in range(count):
-                    page.wait_for_timeout(pause)
-                    with Image.open(BytesIO(page.screenshot())) as shot:
-                        frames.append(shot.convert('RGB').resize(SIZE, Image.Resampling.LANCZOS))
+            def shot() -> Image.Image:
+                # Use the real app viewport, not a stitched screenshot.
+                with Image.open(BytesIO(page.screenshot())) as image:
+                    return image.convert('RGB').resize(SIZE, Image.Resampling.LANCZOS)
 
-            # I. A day in Song China: the genuine hour control updates
-            # the clock, daylight, linked entries and historical scene.
-            for hour in (3, 5, 7, 9, 11):
+            def hold(count: int, pause: int = 200) -> None:
+                """Give a stable interaction enough screen time to be read."""
+                page.wait_for_timeout(pause)
+                frames.extend([shot()] * count)
+
+            def capture(count: int) -> None:
+                """Retain the actual intermediate frames of moving content."""
+                for _ in range(count):
+                    page.wait_for_timeout(FRAME_MS)
+                    frames.append(shot())
+
+            # I. The new home: all primary routes fit into the real viewport.
+            for selector in ('#home-learn', '#home-explore', '#home-essays'):
+                assert page.locator(selector).is_visible(), selector
+                bounds = page.locator(selector).bounding_box()
+                assert bounds and bounds['y'] + bounds['height'] <= 1050, bounds
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.mouse.move(45, 95)
+            hold(20)
+
+            # II. The genuine twelve-hour dial (four distinct times of day).
+            page.locator('#home-explore').click()
+            page.locator('#pa-hour-dial').wait_for(timeout=30000)
+            for hour in (1, 4, 7, 10):
                 page.locator('#pa-hour-range').fill(str(hour))
                 scroll('#ex-hours', 30)
                 page.mouse.move(45, 95)
                 assert page.locator('#pa-hour-dial').get_attribute('aria-valuenow') == str(hour)
-                capture(3)
+                hold(7)
 
-            # II. Sound and optics: pluck, detune, then move the object
-            # through the concave mirror's focus. Both are real canvases.
+            # III. Physics workshops: detune the visual string response
+            # without activating synthesized sound, then move an object
+            # through the real concave-mirror model's focal distance.
             page.locator('.global-nav [data-action=essays]').click()
             page.locator('#pa-lab-select').wait_for()
             page.locator('#pa-lab-select').select_option('string')
             page.locator('.labx[data-workshop-id="string"]').wait_for()
             scroll('#pa-lab-body', 90)
-            page.locator('[data-labx-control="audio-pluck"]').click()
-            page.mouse.move(45, 95)
-            capture(4)
             detune = page.locator('[data-labx-control="detune"]')
-            assert detune.count() == 1, 'missing detuning control'
-            detune.click()
+            assert detune.count() == 1
             page.mouse.move(45, 95)
-            capture(3)
-            page.locator('[data-labx-control="audio-stop"]').click()
+            hold(6)
+            detune.click()
+            assert detune.get_attribute('aria-pressed') == 'true'
+            scroll('#pa-lab-body', 90)
+            page.mouse.move(45, 95)
+            hold(6)
+            detune.click()
+            assert detune.get_attribute('aria-pressed') == 'false'
+            scroll('#pa-lab-body', 90)
+            page.mouse.move(45, 95)
+            hold(6)
+
             page.locator('#pa-lab-select').select_option('pinhole')
             page.locator('.labx[data-workshop-id="pinhole"]').wait_for()
             page.locator('[data-labx-control="mirror"]').click()
@@ -93,84 +121,105 @@ def record(out: Path, language: str) -> None:
                 scroll('#pa-lab-body', 90)
                 assert page.locator('[data-labx-control="mirror"]').get_attribute('aria-pressed') == 'true'
                 page.mouse.move(45, 95)
-                capture(2)
+                hold(6)
 
-            # III. Museum: open original art; switch observation points,
-            # zoom and turn to the next genuine collection object.
+            # IV. Three ceramic traditions from the real exhibit. Selecting
+            # an actual exhibit tab (rather than rebuilding display cards)
+            # exercises bilingual labels, linked objects and glaze clues.
             page.locator('.global-nav [data-action=experience]').click()
-            page.locator('.pa-museum-card').first.wait_for()
-            page.locator('.pa-museum-card .ex-art-button').first.click()
-            page.locator('#pa-museum-modal[open]').wait_for()
-            page.locator('#pa-museum-modal img').evaluate('img=>img.decode()')
-            page.mouse.move(45, 95)
-            capture(3)
-            page.locator('.pa-hotspot').nth(1).click()
-            page.mouse.move(45, 95)
-            capture(3)
-            page.locator('#pa-museum-zoom').fill('1.5')
-            page.mouse.move(45, 95)
-            capture(3)
-            page.locator('[data-pa-action="museum-next"]').click()
-            page.locator('#pa-museum-modal img').evaluate('img=>img.decode()')
-            page.mouse.move(45, 95)
-            capture(3)
-            page.keyboard.press('Escape')
-
-            # IV. Atlas: change the selected historical place along
-            # Shen Kuo's route and inspect the linked essay facts.
-            for place in ('qiantang', 'kaifeng', 'yan', 'run'):
-                page.locator('#pa-map-place').select_option(place)
-                scroll('#ex-map', 20)
+            page.locator('#ex-ceramics').wait_for(timeout=30000)
+            for kiln in ('ru', 'ding', 'jian'):
+                page.locator(f'[data-pa-action="gallery-kiln"][data-id="{kiln}"]').click()
+                page.locator(f'#pa-kiln-detail[data-id="{kiln}"]').wait_for()
+                scroll('#ex-ceramics', 30)
+                # Lazy-loading exhibit photos must be ready for capture.
+                page.locator('#pa-kiln-detail').evaluate("""async el=>{
+                  await Promise.all([...el.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+                }""")
+                # Lazy sections can expand as their images decode. Re-align
+                # after each render, so the heading and selected artifact
+                # remain together even when earlier gallery cards settle.
+                for _ in range(4):
+                    scroll('#ex-ceramics', 30)
+                    page.wait_for_timeout(200)
+                    heading = page.locator('#ex-ceramics .ex-section-heading').bounding_box()
+                    masthead = page.locator('#masthead').bounding_box()
+                    if heading and masthead and masthead['height'] - 1 <= heading['y'] <= masthead['height'] + 100:
+                        break
+                else:
+                    raise AssertionError(('ceramics viewport alignment', kiln, heading))
                 page.mouse.move(45, 95)
-                assert page.locator('.pa-map-node.selected').get_attribute('data-id') == place
-                capture(4)
-            # V. A continuous force graph. Choose actual names, keep all
-            # recorded nodes and edges on the same sheet; change the highlight.
-            scroll('#pa-people-graph', 130)
+                hold(8, 100)
+
+            # V. The complete, continuous force network. Click named nodes,
+            # retain every person/relationship, and show a real edge tooltip.
+            page.locator('#pa-people-graph').wait_for()
+            scroll('#pa-people-graph', 195)
             for person in ('wang', 'lv_huiqing', 'shen'):
                 node = page.locator(f'.pa-person-node[data-id="{person}"] .pa-node-name')
                 node.scroll_into_view_if_needed()
                 box = node.bounding_box()
                 assert box
-                page.mouse.click(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+                page.mouse.click(box['x'] + box['width']/2, box['y'] + box['height']/2)
                 assert page.locator('.pa-person-node.selected').get_attribute('data-id') == person
                 assert page.locator('.pa-person-node').count() == 133
                 assert page.locator('.pa-graph-edges line').count() == 109
-                scroll('#pa-people-graph', 130)
-                page.mouse.move(45, 95)
-                if person == "shen":
-                    # Find a genuinely hit-testable part of a painted
-                    # relationship rather than showing an artificial caption.
-                    point = page.locator("#pa-people-graph").evaluate("""svg=>{
-                      for(const hit of svg.querySelectorAll('.pa-edge-hit')){
-                        const len=hit.getTotalLength(),m=hit.getScreenCTM();
-                        for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88]){
-                          const p=hit.getPointAtLength(len*t).matrixTransform(m);
-                          if(document.elementFromPoint(p.x,p.y)===hit)return [p.x,p.y];
-                        }
-                      }
-                      return null;
-                    }""")
-                    assert point
-                    page.mouse.move(*point)
-                    page.locator("#pa-edge-tooltip").wait_for()
-                capture(5)
+                scroll('#pa-people-graph', 195)
+                if person == 'shen':
+                    # Show the force simulation itself: real pointer-drag,
+                    # release and observe connected nodes move.
+                    node = page.locator('.pa-person-node[data-id="shen"] .pa-node-name')
+                    box = node.bounding_box()
+                    assert box
+                    x, y = box['x'] + box['width']/2, box['y'] + box['height']/2
+                    page.mouse.move(x, y)
+                    page.mouse.down()
+                    page.mouse.move(x+28, y+15, steps=7)
+                    capture(3)
+                    page.mouse.up()
+                    page.mouse.move(45, 95)
+                    capture(7)
+                else:
+                    page.mouse.move(45, 95)
+                    capture(10)
+
+            point = page.locator('#pa-people-graph').evaluate("""svg=>{
+              for(const hit of svg.querySelectorAll('.pa-edge-hit')){
+                const len=hit.getTotalLength(),m=hit.getScreenCTM();
+                for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88]){
+                  const p=hit.getPointAtLength(len*t).matrixTransform(m);
+                  if(document.elementFromPoint(p.x,p.y)===hit)return [p.x,p.y];
+                }
+              }
+              return null;
+            }""")
+            assert point, 'no hit-testable highlighted relationship'
+            page.mouse.move(*point)
+            page.locator('#pa-edge-tooltip').wait_for()
+            hold(6)
             assert not errors, errors
             browser.close()
     finally:
         server.shutdown()
         server.server_close()
 
-    assert len(frames) == 73, len(frames)
-    # The same frame holds for the last two ticks, making an exact 15s loop.
-    frames.extend([frames[-1]] * 2)
-    # Build a shared palette from all five scenes, preserving the artifact's
-    # pictorial colors without excessive GIF flicker or large file size.
-    palette_source = Image.new('RGB', (400 * 4, 292 * 3))
-    for i, index in enumerate((0, 7, 14, 20, 28, 35, 38, 43, 50, 56, 62, 70)):
-        palette_source.paste(frames[index].resize((400, 292)), ((i % 4) * 400, (i // 4) * 292))
+    assert len(frames) == TICKS, len(frames)
+    # Shared palette from all six actual surfaces, preserving pictorial
+    # colors. Repeated hold frames share references and are quantized once;
+    # GIF encoding can coalesce them into a single longer frame.
+    sample_size = (300, 219)
+    indexes = range(0, TICKS, 10)
+    palette_source = Image.new('RGB', (sample_size[0]*5, sample_size[1]*3))
+    for i, index in enumerate(indexes):
+        palette_source.paste(frames[index].resize(sample_size),
+                             ((i % 5)*sample_size[0], (i // 5)*sample_size[1]))
     palette = palette_source.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
-    indexed = [frame.quantize(palette=palette, dither=Image.Dither.FLOYDSTEINBERG) for frame in frames]
+    cache: dict[int, Image.Image] = {}
+    indexed = []
+    for frame in frames:
+        if id(frame) not in cache:
+            cache[id(frame)] = frame.quantize(palette=palette, dither=Image.Dither.FLOYDSTEINBERG)
+        indexed.append(cache[id(frame)])
     out.parent.mkdir(parents=True, exist_ok=True)
     indexed[0].save(out, save_all=True, append_images=indexed[1:], optimize=True,
                     duration=FRAME_MS, loop=0, disposal=1)
@@ -179,13 +228,16 @@ def record(out: Path, language: str) -> None:
         for index in range(gif.n_frames):
             gif.seek(index)
             duration += gif.info['duration']
-        assert duration == 15_000
+        assert duration == 15_000, duration
+        assert gif.n_frames >= 16, gif.n_frames
         print(f'{out}: {gif.size}, {gif.n_frames} distinct frames, {duration / 1000:.1f} seconds, {out.stat().st_size:,} bytes')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/assets/song-v4-demo.gif')
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--language', choices=('en', 'zh'), default='en')
+    parser.add_argument('--docs', type=Path, default=ROOT / 'docs')
     args = parser.parse_args()
-    record(args.output, args.language)
+    default_name = 'song-v4-demo-zh.gif' if args.language == 'zh' else 'song-v4-demo.gif'
+    record(args.output or ROOT / 'docs/assets' / default_name, args.language, args.docs)

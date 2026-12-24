@@ -23,6 +23,9 @@ ASSETS = {
     "people": "song-people.json",
     "timeline": "song-timeline.json",
     "books": "song-books.json",
+    "ceramics": "song-ceramics.json",
+    "lifestyle": "song-lifestyle.json",
+    "governance": "song-governance.json",
 }
 BEIJING = timezone(timedelta(hours=8))
 _MONTH_ZH = ["孟春", "仲春", "季春", "孟夏", "仲夏", "季夏", "孟秋", "仲秋", "季秋", "孟冬", "仲冬", "季冬"]
@@ -180,6 +183,59 @@ class SongPanorama:
         if row is None:
             raise ValueError("unknown Song canon book")
         return _localise({**row, "sources": [s for s in data["sources"] if s["id"] == row["source"]]}, language)
+
+    def _exhibition(self, asset: str, query: str | None, section: str | None,
+                    language: str, limit: int) -> dict:
+        """Return a bounded local selection of authored, source-linked exhibition items.
+
+        Filters match either original language regardless of response language.
+        The source registry remains available for the exhibit's contextual introduction.
+        """
+        _language(language)
+        bound(limit)
+        needle = _query(query, "query")
+        section_key = _query(section, "section")
+        data = _raw(asset)
+        sections = data["sections"]
+        if section_key:
+            sections = [
+                row for row in sections if section_key in (
+                    row["id"].casefold(),
+                    row["title"]["zh"].casefold(),
+                    row["title"]["en"].casefold(),
+                )
+            ]
+            if not sections:
+                raise ValueError("unknown exhibition section")
+        selected = []
+        total = returned = 0
+        for group in sections:
+            rows = [
+                item for item in group["items"]
+                if not needle or _has(item, needle)
+            ]
+            total += len(rows)
+            rows = rows[:limit - returned]
+            if rows:
+                selected.append({**group, "items": rows})
+                returned += len(rows)
+        return _localise({**data, "sections": selected,
+                          "total": total, "returned": returned}, language)
+
+    def ceramics(self, query: str | None = None, section: str | None = None,
+                 language: str = "zh", limit: int = 30) -> dict:
+        """Explore six Song ceramic kiln traditions with linked sources and artifacts."""
+        return self._exhibition("ceramics", query, section, language, limit)
+
+    def lifestyle(self, query: str | None = None, section: str | None = None,
+                  language: str = "zh", limit: int = 30) -> dict:
+        """Explore the arts, tea preparation and food traditions of Song China."""
+        return self._exhibition("lifestyle", query, section, language, limit)
+
+    def governance(self, query: str | None = None, section: str | None = None,
+                   language: str = "zh", limit: int = 30) -> dict:
+        """Explore historical examinations, central institutions and Shen Kuo's offices."""
+        return self._exhibition("governance", query, section, language, limit)
 
     def calendar(self, iso_date: str, language: str = "zh") -> dict:
         """Gregorian YYYY-MM-DD or model date qi:YYYY-MM-DD, within 1901–2099.

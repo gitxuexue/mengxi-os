@@ -34,7 +34,7 @@ def test_panorama_contents_ribbon(base, lang, width):
 
         assert page.locator("#ex-archive").count()==0
         assert page.locator("#ex-labs").count()==0
-        for id in ["ex-museum","ex-hours","ex-map","ex-constellation","pa-timeline","ex-books"]:
+        for id in ["ex-quick-quiz","ex-museum","ex-ceramics","ex-hours","ex-lifestyle","ex-map","ex-constellation","pa-timeline","ex-governance","ex-books"]:
             visit(id)
         nav.locator(".pa-scroll-top").click()
         page.wait_for_timeout(150)

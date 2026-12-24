@@ -3,6 +3,7 @@ import { cp, mkdir, rm, copyFile, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { layout, toCompatibility } from "./layout.mjs";
+import { buildQuestionShards } from "./question-shards.mjs";
 
 const web = fileURLToPath(new URL("..", import.meta.url));
 const source = path.join(web, "src");
@@ -20,6 +21,7 @@ await writeFile(
     JSON.stringify(version) +
     ";\n",
 );
+await buildQuestionShards(path.join(docs, "data"));
 await build({ configFile: path.join(web, "vite.config.ts") });
 const generated = path.join(docs, "assets", "v4");
 await rm(generated, { recursive: true, force: true });
@@ -70,6 +72,18 @@ await copyFile(
   path.join(compiled, "index.html"),
   path.join(docs, "index.html"),
 );
+// V5 has a single token-driven stylesheet system. Do not leave obsolete
+// generated overlays in a reused static publication directory.
+for (const retiredStyle of [
+  "journey.css",
+  "experience.css",
+  "panorama.css",
+  "song-v4.css",
+  "song-scroll.css",
+  "labs-v4.css",
+]) {
+  await rm(path.join(docs, retiredStyle), { force: true });
+}
 if (!process.argv.includes("--bundle-only")) {
   for (const [filename, module] of Object.entries(layout)) {
     const body = await readFile(path.join(source, module), "utf8");

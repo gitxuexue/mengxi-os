@@ -1,4 +1,4 @@
-"""Native read-only MCP server with 16 bounded tools; install the optional mcp extra."""
+"""Native read-only MCP server with 19 bounded tools; install the optional mcp extra."""
 from .catalog import Catalog, bound
 from .labs import compute_lab
 from .song import SongPanorama
@@ -78,6 +78,18 @@ def make_server():
     def convert_twelve_qi_calendar(iso_date:str,language:str="zh")->dict:
         """Convert YYYY-MM-DD, or reverse qi:YYYY-MM-DD, in a mean solar-year teaching model (1901–2099)."""
         return song.calendar(iso_date,language)
+    @mcp.tool()
+    def get_song_ceramics(query:str|None=None,section:str|None=None,language:str="zh",limit:int=30)->dict:
+        """Read up to 30 source-linked ceramic exhibition records. Search names/terms in either language; section accepts ID or exact title."""
+        return song.ceramics(query,section,language,limit)
+    @mcp.tool()
+    def get_song_lifestyle(query:str|None=None,section:str|None=None,language:str="zh",limit:int=30)->dict:
+        """Read up to 30 source-linked records about Song tea, arts and foods. Section accepts ID or exact title; bilingual search."""
+        return song.lifestyle(query,section,language,limit)
+    @mcp.tool()
+    def get_song_governance(query:str|None=None,section:str|None=None,language:str="zh",limit:int=30)->dict:
+        """Read up to 30 source-linked historical records on examinations, central offices and Shen Kuo's career. Bilingual search; section accepts ID/title."""
+        return song.governance(query,section,language,limit)
     @mcp.resource("mengxi://song/canon/{book_id}")
     def song_canon(book_id:str)->dict:
         """Read Song canon book by ID, with bilingual presentation."""

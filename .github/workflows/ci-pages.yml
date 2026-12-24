@@ -26,6 +26,7 @@ jobs:
           python scripts/build_readings.py --check
           python scripts/build_catalog.py
           python scripts/build_song_panorama.py --check
+          python scripts/build_song_quick_quiz.py --check
           git diff --exit-code -- docs/data/catalog.json
           python scripts/build_sqlite_index.py "$RUNNER_TEMP/dreampool.sqlite"
       - name: Rebuild static frontend from canonical source

@@ -603,24 +603,33 @@ function mountLayout(s) {
   const t = (a, b) => text(s, a, b);
   s.root.classList.add("experience");
   s.root.dataset.mode = s.mode;
-  const openLayout = '<div class="ex-scroll-layout">' + panoramaNavigation(s.language, s.mode) + '<div class="ex-scroll-content">';
+  const openLayout =
+    '<div class="ex-scroll-layout">' +
+    panoramaNavigation(s.language, s.mode) +
+    '<div class="ex-scroll-content">';
   if (s.mode === "song") {
-    s.root.innerHTML = openLayout +
+    s.root.innerHTML =
+      openLayout +
       '<section class="ex-hero" id="ex-top"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
       t("返回梦溪万象", "Return to DreamPool") +
       '</button><p class="ex-overline">' +
       t("大宋 · 960—1279", "SONG DYNASTY · 960–1279") +
-      '</p><h1>' +
+      "</p><h1>" +
       t("大宋风华", "The Splendour of Song China") +
       '</h1><p class="ex-lead">' +
-      t("从宋瓷宋画到市井晨昏，循沈括的足迹走过山河州郡，认识彼此交织的人物，再把目光投向同时代的世界与传世典籍。", "From Song ceramics and paintings to the rhythms of daily life, follow Shen Kuo through cities and landscapes, meet the people of his age, and explore its great books and wider world.") +
+      t(
+        "从宋瓷宋画到市井晨昏，循沈括的足迹走过山河州郡，认识彼此交织的人物，再把目光投向同时代的世界与传世典籍。",
+        "From Song ceramics and paintings to the rhythms of daily life, follow Shen Kuo through cities and landscapes, meet the people of his age, and explore its great books and wider world.",
+      ) +
       '</p><div class="ex-hero-actions"><button class="button primary" data-ex-action="scroll" data-id="ex-museum">' +
       t("徐徐展卷 ↓", "Unroll the scroll ↓") +
       '</button><button class="button secondary" data-ex-action="mode" data-id="essays">' +
       t("读《梦溪笔谈》 →", "Read Dream Pool Essays →") +
       '</button></div></div><span class="ex-hero-caption">' +
       t("宋韵插画", "Song-inspired illustration") +
-      '</span></section>' + panoramaShell(s.language, s.mode) + '</div></div>';
+      "</span></section>" +
+      panoramaShell(s.language, s.mode) +
+      "</div></div>";
     return;
   }
   const exhibitHighlights = highlights
@@ -633,7 +642,7 @@ function mountLayout(s) {
         esc(t("赏画：", "Enlarge illustration: ") + copy[0]) +
         '"><img src="./assets/experience-' +
         image +
-        '.webp" alt="" loading="lazy"><span class="ex-art-expand" aria-hidden="true">⤢</span></button><figcaption>' +
+        '.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><span class="ex-art-expand" aria-hidden="true">⤢</span></button><figcaption>' +
         t("宋韵插画", "Song-inspired illustration") +
         '</figcaption></figure><div class="ex-highlight-copy"><span class="ex-overline">' +
         no +
@@ -706,7 +715,8 @@ function mountLayout(s) {
           '<option value="' + esc(v.id) + '">' + esc(label(v)) + "</option>",
       )
       .join("");
-  s.root.innerHTML = openLayout +
+  s.root.innerHTML =
+    openLayout +
     '<section class="ex-hero" id="ex-top"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
     t("返回梦溪万象", "Return to DreamPool") +
     '</button><p class="ex-overline">' +
@@ -1183,13 +1193,17 @@ export function renderExperience({
   unmountPanorama(root);
   s.archiveScrollCleanup?.();
   mountLayout(s);
-  const navCleanup = bindPanoramaNavigation(root, (id) => {
-    if (id === "ex-archive") {
-      clearFilter(s);
-      syncFilters(s);
-    }
-    jump(s, id);
-  }, mode);
+  const navCleanup = bindPanoramaNavigation(
+    root,
+    (id) => {
+      if (id === "ex-archive") {
+        clearFilter(s);
+        syncFilters(s);
+      }
+      jump(s, id);
+    },
+    mode,
+  );
   // Reset on leaving the archive upward, including ordinary scrolling.
   // Explicit theme/person jumps always establish a fresh intent themselves.
   const archive = root.querySelector("#ex-archive");

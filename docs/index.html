@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf8f5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="梦溪万象 · DreamPool OS — Walk into Song China: 619 bilingual essays, guided learning, 28 interactive workshops and separate Song China and Dream Pool Essays galleries."
@@ -23,13 +23,39 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>梦溪万象 · DreamPool OS</title>
+    <script>
+      // Reserve the intended route before the asynchronous application mounts.
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const view = /^#(?:entry\/|explore)/.test(location.hash)
+          ? "essays"
+          : ["learn", "experience", "essays"].includes(params.get("view"))
+            ? params.get("view")
+            : "home";
+        let lang = params.get("lang");
+        try { lang ||= localStorage.getItem("mengxi-language"); } catch {}
+        document.documentElement.lang = (lang || "").replaceAll('"', "") === "en" ? "en" : "zh-Hans";
+        const preload = (href, as) => {
+          const link = document.createElement("link");
+          link.rel = "preload"; link.href = href; link.as = as;
+          if (as === "fetch") link.crossOrigin = "anonymous";
+          if (as === "image") link.fetchPriority = "high";
+          document.head.append(link);
+        };
+        if (view === "home") preload("./assets/song-world-hero.webp", "image");
+        else if (view !== "learn") preload("./assets/song-world.webp", "image");
+        if (view !== "home") {
+          document.documentElement.dataset.routeBoot = "content";
+          for (const name of ["catalog", "vernacular", "english", "locale-en"])
+            preload("./data/" + name + ".json", "fetch");
+        }
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/v4/app.js"></script>
     <link rel="icon" href="./assets/illustrations/brand-favicon.png" type="image/png">
-    <link rel="preload" href="./assets/song-world-hero.webp" as="image" fetchpriority="high">
-    <link rel="stylesheet" href="./journey.css">
-    <link rel="stylesheet" href="./experience.css">
-    <link rel="stylesheet" href="./song-v4.css">
-    <link rel="stylesheet" href="./song-scroll.css">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./components.css">
   </head>
   <body>
     <a class="skip" href="#main" id="skip">跳到正文</a>
@@ -43,6 +69,10 @@
           <p>正在展开大宋长卷…</p>
         </div>
       </section>
+      <div id="route-boot" role="status" aria-busy="true">
+        <p id="route-boot-zh">正在展开大宋长卷…</p>
+        <p id="route-boot-en">Opening the Song scroll…</p>
+      </div>
       <div id="journey" hidden></div>
       <section id="experience" hidden aria-label="大宋风华"></section>
       <noscript><p>请启用 JavaScript / Please enable JavaScript.</p></noscript>

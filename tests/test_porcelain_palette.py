@@ -1,4 +1,4 @@
-"""Guard the requested light ink / porcelain / cinnabar interface.
+"""Guard the porcelain / ink / cinnabar / lapis interface.
 Original artwork and physical simulation colors are deliberately not constrained.
 """
 from colorsys import rgb_to_hls
@@ -36,16 +36,25 @@ def test_interface_has_no_green_or_purple_color_palette():
 
 
 def test_primary_reading_and_navigation_contrast():
-    # Normal-text contrast for the canonical light/ink palette and key controls.
+    tokens = (ROOT / "web/src/styles/tokens.css").read_text()
+    palette = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9a-fA-F]{6})\b", tokens))
+    assert palette["--bg-canvas"].lower() == "#ffffff"
+    for fg in ("--ink-strong", "--ink-body"):
+        for bg in ("--bg-canvas", "--bg-subtle"):
+            assert contrast(palette[fg], palette[bg]) >= 7
     for fg, bg in [
-        ("#292724", "#f8f5ef"),
-        ("#625b54", "#fffdf9"),
-        ("#8f352a", "#faeee7"),
-        ("#423b36", "#fffdfa"),
-        ("#fff8ed", "#a74632"),
-        ("#843b2d", "#f7e9e0"),
+        ("--ink-muted", "--bg-canvas"),
+        ("--accent-cinnabar", "--bg-canvas"),
+        ("--accent-cinnabar-hover", "--accent-cinnabar-soft"),
+        ("--accent-lapis", "--bg-canvas"),
+        ("--accent-lapis", "--accent-lapis-soft"),
+        ("--accent-gold", "--bg-canvas"),
+        ("--accent-gold", "--accent-gold-soft"),
     ]:
-        assert contrast(fg, bg) >= 4.5, (fg, bg, contrast(fg, bg))
+        assert contrast(palette[fg], palette[bg]) >= 4.5, (fg, bg, contrast(palette[fg], palette[bg]))
+    styles = list((ROOT / "web/src/styles").glob("*.css"))
+    assert {path.name for path in styles} == {"tokens.css", "base.css", "components.css"}
+    assert all("!important" not in path.read_text() and "feTurbulence" not in path.read_text() for path in styles)
 
 
 def test_cover_destinations_fit_short_desktop():
@@ -60,7 +69,7 @@ def test_cover_destinations_fit_short_desktop():
         def log_message(self, *args):
             pass
 
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT / "docs")))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(os.environ.get("STYLE_TEST_DOCS", ROOT / "docs"))))
     Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as p:
@@ -78,7 +87,7 @@ def test_cover_destinations_fit_short_desktop():
                         "nodes=>nodes.every(n=>n.getBoundingClientRect().bottom<=innerHeight)"
                     ), (width, height, lang)
                     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
-                    assert page.locator(".masthead").evaluate("n=>getComputedStyle(n).backgroundColor") == "rgb(255, 253, 250)"
+                    assert page.locator(".masthead").evaluate("n=>getComputedStyle(n).backgroundColor") == "rgb(255, 255, 255)"
                     page.close()
             browser.close()
     finally:

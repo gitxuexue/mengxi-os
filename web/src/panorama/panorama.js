@@ -1,4 +1,9 @@
-/* Seven independent, browse-only Song civilization exhibitions. */
+/* Independent, browse-only Song civilization exhibitions. */
+import {
+  quickQuizShell,
+  mountQuickQuiz,
+  unmountQuickQuiz,
+} from "./song-quick-quiz.mjs";
 import { computeLab, renderViz } from "../labs/lab-engine.js";
 import { defaults } from "../journey/campaign-labs.mjs";
 import { exportSongCard } from "../share/share-card.mjs";
@@ -15,6 +20,9 @@ import {
 } from "./knowledge-graph.mjs";
 
 const mounts = new WeakMap();
+// Cross-route workshop intent survives the deliberate panorama reset and is
+// consumed at the next mount, separately from persistent or in-memory progress.
+const workshopIntents = new WeakMap();
 const cache = {};
 const names = [
   ["ex-museum", "国宝长廊", "Museum treasures", "vase"],
@@ -53,7 +61,17 @@ const icon = (id) =>
   '.webp" width="224" height="224" loading="lazy" decoding="async">';
 const $ = (s, q) => s.root.querySelector(q);
 const name = (s, id) => s.readings[s.language]?.[id]?.title || id;
-const dataFiles = ["museum", "hours", "map", "people", "timeline", "books"];
+const dataFiles = [
+  "museum",
+  "hours",
+  "map",
+  "people",
+  "timeline",
+  "books",
+  "ceramics",
+  "lifestyle",
+  "governance",
+];
 function getData(key) {
   return (cache[key] ??= fetch("./data/song-" + key + ".json")
     .then((r) => {
@@ -66,9 +84,21 @@ function getData(key) {
     }));
 }
 
+const galleries = [
+  ["ex-ceramics", "宋瓷鉴赏台", "Song ceramics"],
+  ["ex-lifestyle", "风雅生活志", "Arts of daily life"],
+  ["ex-governance", "科举与官制", "Examinations & offices"],
+];
 const songSections = [
-  ...names.slice(0, 4).map(([id, zh, en]) => [id, zh, en]),
+  ["ex-quick-quiz", "大宋通才快测", "Song quick quiz"],
+  names[0].slice(0, 3),
+  galleries[0],
+  names[1].slice(0, 3),
+  galleries[1],
+  names[2].slice(0, 3),
+  names[3].slice(0, 3),
   ["pa-timeline", "时代坐标", "Chronology"],
+  galleries[2],
   ["ex-books", "典籍馆", "Great works"],
 ];
 const essaySections = [
@@ -78,7 +108,8 @@ const essaySections = [
   ["ex-topics", "专题漫游", "Themes"],
   ["ex-archive", "全本纵览", "All essays"],
 ];
-const navSections = mode => mode === "essays" ? essaySections : songSections;
+const navSections = (mode) =>
+  mode === "essays" ? essaySections : songSections;
 export function panoramaNavigation(language, mode) {
   const s = { language };
   const sections = navSections(mode);
@@ -112,7 +143,10 @@ export function bindPanoramaNavigation(root, jump, mode) {
       const section = root.querySelector("#" + id);
       if (section?.getBoundingClientRect().top <= cutoff) current = id;
     }
-    if (document.documentElement.scrollHeight - (window.scrollY + innerHeight) < 4)
+    if (
+      document.documentElement.scrollHeight - (window.scrollY + innerHeight) <
+      4
+    )
       current = sections.at(-1)[0];
     select.value = current;
     links.forEach((b) =>
@@ -145,7 +179,13 @@ export function bindPanoramaNavigation(root, jump, mode) {
 function heading(s, index, subZh, subEn, mode) {
   return (
     '<div class="ex-section-heading"><span class="ex-overline">' +
-    (mode === "essays" ? txt(s, "亲手格物", "HANDS-ON EXPLORATION") : txt(s, "第" + ["一", "二", "三", "四", "五"][index - 1] + "重境", "REALM " + String(index).padStart(2, "0"))) +
+    (mode === "essays"
+      ? txt(s, "亲手格物", "HANDS-ON EXPLORATION")
+      : txt(
+          s,
+          "第" + ["一", "二", "三", "四", "五"][index - 1] + "重境",
+          "REALM " + String(index).padStart(2, "0"),
+        )) +
     "</span><h2>" +
     txt(s, names[index - 1][1], names[index - 1][2]) +
     "</h2><p>" +
@@ -181,22 +221,70 @@ export function panoramaShell(language, mode) {
       "Select and explore practical experiments without unlocking or scoring anything.",
     ],
   ];
-  return names
-    .slice(0, 6)
-    .map(
-      ([id], i) =>
-        '<section class="ex-section pa-realm" id="' +
-        id +
-        '">' +
-        heading(s, i + 1, ...desc[i], mode) +
-        '<div class="pa-content" data-pa-realm="' +
-        id +
-        '"><p role="status">' +
-        txt(s, "正在展卷…", "Unrolling…") +
-        "</p></div></section>",
-    )
-    .filter((_, i) => mode === "essays" ? i === 5 : i < 5)
-    .join("");
+  const realm = (i) => {
+    const [id] = names[i];
+    return (
+      '<section class="ex-section pa-realm" id="' +
+      id +
+      '">' +
+      heading(s, i + 1, ...desc[i], mode) +
+      loadingPanel(s, id) +
+      "</section>"
+    );
+  };
+  const gallery = (i) => {
+    const [id, zh, en] = galleries[i];
+    const subtitles = [
+      [
+        "把六种窑口放在眼前，辨釉色、看器形，再寻真迹。",
+        "Compare six kiln traditions, their glazing and surviving works.",
+      ],
+      [
+        "点茶、焚香、书画、瓶花，再翻一翻宋人的食单。",
+        "Enjoy tea, incense, paintings, flowers and a Song menu.",
+      ],
+      [
+        "从选士到理政，沿沈括的仕途认识北宋官署。",
+        "From examinations to administration, follow Shen Kuo through the Song institutions.",
+      ],
+    ];
+    return (
+      '<section class="ex-section pa-realm" id="' +
+      id +
+      '">' +
+      '<div class="ex-section-heading"><span class="ex-overline">' +
+      txt(s, "风华特展", "SPECIAL EXHIBITION") +
+      "</span><h2>" +
+      txt(s, zh, en) +
+      "</h2><p>" +
+      txt(s, ...subtitles[i]) +
+      "</p></div>" +
+      loadingPanel(s, id) +
+      "</section>"
+    );
+  };
+  if (mode === "essays") return realm(5);
+  return [
+    quickQuizShell(language),
+    realm(0),
+    gallery(0),
+    realm(1),
+    gallery(1),
+    realm(2),
+    realm(3),
+    gallery(2),
+    realm(4),
+  ].join("");
+}
+
+function loadingPanel(s, id) {
+  return (
+    '<div class="pa-content" data-pa-realm="' +
+    id +
+    '"><p role="status">' +
+    txt(s, "正在展卷…", "Unrolling…") +
+    "</p></div>"
+  );
 }
 
 function entryLinks(s, ids, { showAll = false } = {}) {
@@ -306,7 +394,7 @@ function museum(s) {
             esc(m.image) +
             '" alt="' +
             e(s, m.title) +
-            '" loading="lazy" width="' +
+            '" loading="lazy" decoding="async" width="' +
             m.width +
             '" height="' +
             m.height +
@@ -1088,7 +1176,7 @@ function renderForceGraph(s) {
       return `<g class="pa-edge"><line aria-hidden="true" class="muted" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><path class="pa-edge-hit" data-edge="${i}" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" role="button" tabindex="-1" aria-hidden="true" aria-label="${e(s, from.name)} · ${e(s, to.name)} · ${e(s, r.kind)} · ${e(s, source?.title)}" aria-expanded="false"/></g>`;
     })
     .join("");
-  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#e9e2d6" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f4efe5"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
+  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#E6E3DC" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7F5F0"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
     .map((x) => {
       const [a, b] = coords.get(x.id),
         metric = model.metrics.get(x.id),
@@ -1211,11 +1299,7 @@ function wireGraphEdges(s) {
   // Use the original coordinates so a highlighted line can be tapped exactly.
   const atPoint = (ev) => document.elementFromPoint(ev.clientX, ev.clientY);
   const hover = (ev) => {
-    if (
-      touchLike(ev) ||
-      ev.buttons ||
-      svg.classList.contains("is-dragging")
-    )
+    if (touchLike(ev) || ev.buttons || svg.classList.contains("is-dragging"))
       return;
     const target = edge(ev);
     if (target) show(target, "hover", ev.clientX, ev.clientY);
@@ -1322,7 +1406,8 @@ function wireGraphEdges(s) {
       const direction = ["ArrowLeft", "ArrowUp"].includes(ev.key) ? -1 : 1;
       const eligible = targets();
       eligible[
-        (eligible.indexOf(target) + direction + eligible.length) % eligible.length
+        (eligible.indexOf(target) + direction + eligible.length) %
+          eligible.length
       ]?.focus({ preventScroll: true });
     } else if (ev.key === "Enter" || ev.key === " ") {
       ev.preventDefault();
@@ -1573,7 +1658,8 @@ function revealTimelineDetail(s) {
   // When the actual content area is too narrow for two panes, follow the
   // reader to the article. Wide layouts leave the page and selection steady.
   if (
-    detail.getBoundingClientRect().top > sheet.getBoundingClientRect().top + 10
+    detail.getBoundingClientRect().top >
+    sheet.getBoundingClientRect().top + 10
   ) {
     detail.scrollIntoView({ block: "start", behavior: "instant" });
     $(s, "#pa-timeline-detail-title")?.focus({ preventScroll: true });
@@ -1669,6 +1755,297 @@ function books(s) {
         .join("") +
       "</div>",
   );
+}
+
+function gallerySource(s, d, row) {
+  return (
+    '<p class="pa-gallery-source">' +
+    txt(s, "出处：", "Source: ") +
+    sourceLink(s, d, row.source) +
+    " · " +
+    e(s, row.locator) +
+    (row.additionalSources?.length
+      ? " · " +
+        txt(s, "工艺资料：", "Technique references: ") +
+        row.additionalSources.map((id) => sourceLink(s, d, id)).join(" · ")
+      : "") +
+    "</p>"
+  );
+}
+function galleryConnections(s, row) {
+  const museum = (row.museumIds || [])
+    .map((id) => s.data.museum?.treasures?.find((x) => x.id === id))
+    .filter(Boolean);
+  const place = s.data.map?.places?.find((p) => p.id === row.placeId);
+  return (
+    (museum.length || place
+      ? '<div class="pa-gallery-connections">' +
+        museum
+          .map(
+            (m) =>
+              '<button type="button" class="button secondary" data-pa-action="gallery-museum" data-id="' +
+              esc(m.id) +
+              '">' +
+              txt(s, "赏真迹：", "View object: ") +
+              e(s, m.title) +
+              " →</button>",
+          )
+          .join("") +
+        (place
+          ? '<button type="button" class="button secondary" data-pa-action="gallery-map" data-id="' +
+            esc(place.id) +
+            '">' +
+            txt(s, "访舆图：", "Find on atlas: ") +
+            e(s, place.name) +
+            " →</button>"
+          : "") +
+        "</div>"
+      : "") + entryLinks(s, row.essayIds, { showAll: true })
+  );
+}
+function galleryImage(s, row, compact = false) {
+  const m = s.data.museum?.treasures?.find((x) =>
+    row.museumIds?.includes(x.id),
+  );
+  const ref = row.referenceImage;
+  if (!m && !ref) return "";
+  const path = m?.image || ref.path;
+  const alt = m
+    ? loc(s, m.title)
+    : txt(
+        s,
+        "哥窑开片笔洗（元代，对照器）",
+        "Ge brush washer (Yuan dynasty, comparative object)",
+      );
+  const credit = m
+    ? (s.language === "en" ? m.museum : m.museum_zh) +
+      " · " +
+      loc(s, m.date) +
+      " · " +
+      m.accession
+    : loc(s, ref.credit);
+  return (
+    '<figure class="pa-gallery-object' +
+    (compact ? " compact" : "") +
+    '"><img src="./' +
+    esc(path) +
+    '" alt="' +
+    esc(alt) +
+    '" width="' +
+    Number(m?.width || ref.width) +
+    '" height="' +
+    Number(m?.height || ref.height) +
+    '" loading="lazy" decoding="async"><figcaption>' +
+    esc(credit) +
+    "</figcaption></figure>"
+  );
+}
+function kilnSwatches(s, row) {
+  // Glaze swatches are artwork sample colours, not interactive theme colours.
+  return (
+    '<span class="pa-kiln-swatches" aria-hidden="true">' +
+    row.colors
+      .filter((x) => /^#[\da-f]{6}$/i.test(x))
+      .map((c) => '<i style="background-color:' + c + '"></i>')
+      .join("") +
+    "</span>"
+  );
+}
+function ceramics(s) {
+  const d = s.data.ceramics,
+    rows = d.sections[0].items;
+  s.galleryKiln = rows.some((r) => r.id === s.galleryKiln)
+    ? s.galleryKiln
+    : rows[0].id;
+  panel(
+    s,
+    "ex-ceramics",
+    '<p class="pa-gallery-intro">' +
+      e(s, d.intro) +
+      '</p><div class="pa-kiln-picker" aria-label="' +
+      txt(s, "选择名窑", "Choose a kiln tradition") +
+      '">' +
+      rows
+        .map(
+          (row) =>
+            '<button type="button" data-pa-action="gallery-kiln" data-id="' +
+            esc(row.id) +
+            '" aria-controls="pa-kiln-detail" aria-pressed="' +
+            (row.id === s.galleryKiln) +
+            '">' +
+            kilnSwatches(s, row) +
+            "<strong>" +
+            e(s, row.title) +
+            "</strong></button>",
+        )
+        .join("") +
+      '</div><article class="pa-gallery-detail pa-kiln-detail" id="pa-kiln-detail" aria-live="polite"></article>',
+  );
+  paintKiln(s);
+}
+function paintKiln(s) {
+  const d = s.data.ceramics;
+  const row = d.sections[0].items.find((r) => r.id === s.galleryKiln);
+  const detail = $(s, "#pa-kiln-detail");
+  if (!row || !detail) return;
+  detail.dataset.id = row.id;
+  detail.innerHTML =
+    galleryImage(s, row) +
+    '<div class="pa-gallery-copy"><p class="ex-overline">' +
+    txt(s, "窑口赏析", "KILN NOTES") +
+    "</p><h3>" +
+    e(s, row.title) +
+    "</h3><p>" +
+    e(s, row.description) +
+    '</p><dl class="pa-kiln-features">' +
+    [
+      ["glaze", "观釉", "Glaze"],
+      ["body", "看胎与器形", "Body & form"],
+      ["technique", "工艺", "Technique"],
+    ]
+      .map(
+        ([key, zh, en]) =>
+          "<div><dt>" +
+          txt(s, zh, en) +
+          "</dt><dd>" +
+          e(s, row[key]) +
+          "</dd></div>",
+      )
+      .join("") +
+    "</dl>" +
+    galleryConnections(s, row) +
+    gallerySource(s, d, row) +
+    "</div>";
+  s.root
+    .querySelectorAll('[data-pa-action="gallery-kiln"]')
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.id === row.id)),
+    );
+}
+function galleryChoice(s, section, row) {
+  return (
+    '<div class="pa-gallery-copy">' +
+    (row.kind ? '<p class="ex-overline">' + e(s, row.kind) + "</p>" : "") +
+    "<h4>" +
+    e(s, row.title) +
+    "</h4><p>" +
+    e(s, row.description) +
+    "</p></div>"
+  );
+}
+function galleryGroup(s, d, group, kind) {
+  s.galleryChoices ??= {};
+  let row =
+    group.items.find((x) => x.id === s.galleryChoices[group.id]) ||
+    group.items[0];
+  s.galleryChoices[group.id] = row.id;
+  const id = esc(group.id),
+    isSequence = kind === "sequence";
+  return (
+    '<section class="pa-gallery-group pa-gallery-' +
+    kind +
+    '" aria-labelledby="pa-group-heading-' +
+    id +
+    '">' +
+    '<h3 id="pa-group-heading-' +
+    id +
+    '">' +
+    e(s, group.title) +
+    '</h3><div class="pa-gallery-picker" aria-label="' +
+    e(s, group.title) +
+    '">' +
+    group.items
+      .map(
+        (item, i) =>
+          (kind === "institutions" && item.id === "salt"
+            ? '<span class="pa-govern-branch-label">' +
+              txt(s, "↓ 三司所辖", "↓ Finance Commission divisions") +
+              "</span>"
+            : "") +
+          '<button type="button" data-pa-action="gallery-choice" data-group="' +
+          id +
+          '" data-id="' +
+          esc(item.id) +
+          '" aria-controls="pa-group-' +
+          id +
+          '" aria-pressed="' +
+          (item.id === row.id) +
+          '">' +
+          (isSequence
+            ? '<span class="pa-gallery-number">' +
+              String(i + 1).padStart(2, "0") +
+              "</span>"
+            : "") +
+          "<strong>" +
+          e(s, item.title) +
+          "</strong>" +
+          (item.kind ? "<small>" + e(s, item.kind) + "</small>" : "") +
+          "</button>",
+      )
+      .join("") +
+    '</div><article class="pa-gallery-choice" id="pa-group-' +
+    id +
+    '" aria-live="polite"></article></section>'
+  );
+}
+function paintGalleryChoice(s, dataset, section) {
+  const d = s.data[dataset],
+    group = d.sections.find((x) => x.id === section);
+  const row = group.items.find((x) => x.id === s.galleryChoices[section]);
+  const detail = $(s, "#pa-group-" + section);
+  if (!detail || !row) return;
+  detail.dataset.id = row.id;
+  detail.innerHTML =
+    galleryImage(s, row, true) +
+    "<div>" +
+    galleryChoice(s, section, row) +
+    galleryConnections(s, row) +
+    gallerySource(s, d, row) +
+    "</div>";
+  // Retain focus on the button; the live region announces the newly selected source.
+  s.root
+    .querySelectorAll(
+      '[data-pa-action="gallery-choice"][data-group="' + section + '"]',
+    )
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.id === row.id)),
+    );
+}
+function lifestyle(s) {
+  const d = s.data.lifestyle;
+  const kinds = ["arts", "sequence", "sequence", "foods"];
+  panel(
+    s,
+    "ex-lifestyle",
+    '<p class="pa-gallery-intro">' +
+      e(s, d.intro) +
+      "</p>" +
+      d.sections
+        .map((group, i) => galleryGroup(s, d, group, kinds[i]))
+        .join(""),
+  );
+  d.sections.forEach((group) => paintGalleryChoice(s, "lifestyle", group.id));
+}
+function governance(s) {
+  const d = s.data.governance;
+  panel(
+    s,
+    "ex-governance",
+    '<p class="pa-gallery-intro">' +
+      e(s, d.intro) +
+      "</p>" +
+      d.sections
+        .map((group, i) =>
+          galleryGroup(
+            s,
+            d,
+            group,
+            ["sequence", "institutions", "sequence"][i],
+          ),
+        )
+        .join(""),
+  );
+  d.sections.forEach((group) => paintGalleryChoice(s, "governance", group.id));
 }
 
 function labs(s) {
@@ -1813,6 +2190,31 @@ function events(s) {
     if (!b) return;
     const a = b.dataset.paAction,
       id = b.dataset.id;
+    if (a === "gallery-kiln") {
+      s.galleryKiln = id;
+      paintKiln(s);
+      return;
+    }
+    if (a === "gallery-choice") {
+      const section = b.dataset.group;
+      const dataset = b.closest("#ex-lifestyle") ? "lifestyle" : "governance";
+      const d = s.data[dataset];
+      const group = d?.sections.find((x) => x.id === section);
+      if (!group?.items.some((x) => x.id === id)) return;
+      s.galleryChoices ??= {};
+      s.galleryChoices[section] = id;
+      paintGalleryChoice(s, dataset, section);
+      return;
+    }
+    if (a === "gallery-museum") return openMuseum(s, id, b);
+    if (a === "gallery-map" && s.data.map && $(s, "#pa-map-svg")) {
+      s.mapPlace = id;
+      paintMap(s);
+      const select = $(s, "#pa-map-place");
+      $(s, "#ex-map").scrollIntoView({ block: "start" });
+      select?.focus({ preventScroll: true });
+      return;
+    }
     if (a === "museum-filter") return updateMuseumFilter(s, id);
     if (a === "museum-open") return openMuseum(s, id, b);
     if (a === "museum-close") return $(s, "#pa-museum-modal").close();
@@ -1837,11 +2239,15 @@ function events(s) {
       return;
     }
     if (a === "museum-lab") {
-      $(s, "#pa-museum-modal").close();
-      s.labId = id;
-      $(s, "#pa-lab-select").value = id;
-      paintLab(s);
-      $(s, "#ex-labs").scrollIntoView({ block: "start" });
+      if (!s.catalog.labs?.some((lab) => lab.id === id)) return;
+      $(s, "#pa-museum-modal")?.close();
+      // The workshop belongs to the Essays route. Consume this intent once
+      // when that route mounts; never write it to learning progress.
+      const route = $(s, '[data-ex-action="mode"][data-id="essays"]');
+      if (route) {
+        workshopIntents.set(s.root, id);
+        route.click();
+      }
       return;
     }
     if (a === "museum-share") {
@@ -2027,10 +2433,26 @@ export async function mountPanorama({
     Object.assign(s, { language, catalog, readings, locale });
   }
   const epoch = ++s.epoch;
+  if (mode === "song" && !root.hidden) mountQuickQuiz(root, language);
   if (mode === "essays") {
-    if (s.epoch === epoch && !root.hidden) labs(s);
+    if (s.epoch === epoch && !root.hidden) {
+      const pending = workshopIntents.get(root);
+      workshopIntents.delete(root);
+      if (pending) s.labId = pending;
+      labs(s);
+      if (pending)
+        requestAnimationFrame(() => {
+          if (s.epoch !== epoch || root.hidden) return;
+          $(s, "#ex-labs")?.scrollIntoView({
+            block: "start",
+            behavior: "instant",
+          });
+          $(s, "#pa-lab-select")?.focus({ preventScroll: true });
+        });
+    }
     return;
   }
+  workshopIntents.delete(root);
   const pairs = await Promise.allSettled(
     dataFiles.map(async (key) => [key, await getData(key)]),
   );
@@ -2044,6 +2466,9 @@ export async function mountPanorama({
     ["map", atlas, "ex-map"],
     ["people", people, "ex-constellation"],
     ["books", books, "ex-books"],
+    ["ceramics", ceramics, "ex-ceramics"],
+    ["lifestyle", lifestyle, "ex-lifestyle"],
+    ["governance", governance, "ex-governance"],
   ]) {
     if (s.data[key] && (key !== "people" || s.data.timeline)) fn(s);
     else
@@ -2057,6 +2482,7 @@ export async function mountPanorama({
   }
 }
 export function unmountPanorama(root, { reset = false } = {}) {
+  unmountQuickQuiz(root);
   const s = mounts.get(root);
   if (!s) return;
   s.epoch++;

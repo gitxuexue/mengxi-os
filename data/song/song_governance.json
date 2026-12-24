@@ -1,0 +1,333 @@
+{
+  "title": {
+    "zh": "科举与官制",
+    "en": "Examinations & offices"
+  },
+  "intro": {
+    "zh": "读梦溪时遇到陌生官名，不妨先看北宋进士科的一般路径和元丰改制前的主要机构，再循沈括的几段任职理解其中的人和事。制度随年代改变，不同官职也可兼任。",
+    "en": "When an unfamiliar title appears in the essays, explore the usual Northern Song examination route and offices before the Yuanfeng reform, then follow selected appointments of Shen Kuo. Institutions changed over time, and appointments could overlap."
+  },
+  "sources": [
+    {
+      "id": "exam",
+      "title": {
+        "zh": "《宋史》选举志一",
+        "en": "History of Song, examinations I"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7155"
+    },
+    {
+      "id": "off161",
+      "title": {
+        "zh": "《宋史》职官志一",
+        "en": "History of Song, offices I"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7161"
+    },
+    {
+      "id": "off162",
+      "title": {
+        "zh": "《宋史》职官志二",
+        "en": "History of Song, offices II"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7162"
+    },
+    {
+      "id": "shen",
+      "title": {
+        "zh": "《宋史》沈括传",
+        "en": "History of Song, biography of Shen Kuo"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7331"
+    },
+    {
+      "id": "mengxi",
+      "title": {
+        "zh": "沈括《梦溪笔谈》卷一",
+        "en": "Shen Kuo, Dream Pool Essays, vol. 1"
+      },
+      "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87/%E5%8D%B701"
+    }
+  ],
+  "sections": [
+    {
+      "id": "exams",
+      "title": {
+        "zh": "从州郡到殿廷",
+        "en": "From prefecture to palace"
+      },
+      "items": [
+        {
+          "id": "local",
+          "title": {
+            "zh": "解试",
+            "en": "Local qualifying examination"
+          },
+          "description": {
+            "zh": "州府等地初选举子，合格者具名解送京师，再参加礼部主持的考试。",
+            "en": "Local jurisdictions selected candidates and forwarded the qualified names to the capital for the Ministry of Rites examination."
+          },
+          "source": "exam",
+          "locator": {
+            "zh": "卷155 · 科目",
+            "en": "Vol. 155: Examination subjects"
+          }
+        },
+        {
+          "id": "ministry",
+          "title": {
+            "zh": "省试（礼部试）",
+            "en": "Ministry examination"
+          },
+          "description": {
+            "zh": "来自各地的举子集中应试，经考官评阅后进入下一关。宋代不同时期科目和取士办法会变。",
+            "en": "Candidates from across the realm gathered for examination by officials. Subjects and selection rules changed during the dynasty."
+          },
+          "source": "exam",
+          "locator": {
+            "zh": "卷155 · 科目",
+            "en": "Vol. 155: Examination subjects"
+          }
+        },
+        {
+          "id": "palace",
+          "title": {
+            "zh": "殿试",
+            "en": "Palace examination"
+          },
+          "description": {
+            "zh": "太祖时逐渐确立由皇帝主持的殿试。殿廷定等，民间习称首名状元；榜眼、探花的称谓和用法也经历了沿革。",
+            "en": "The palace examination took shape under Taizu and was presided over by the emperor. Results were ranked; first place became known as zhuangyuan, while the familiar second and third titles evolved over time."
+          },
+          "source": "exam",
+          "locator": {
+            "zh": "卷155 · 科目",
+            "en": "Vol. 155: Examination subjects"
+          },
+          "placeId": "kaifeng"
+        }
+      ]
+    },
+    {
+      "id": "institutions",
+      "title": {
+        "zh": "二府三司",
+        "en": "Two Bureaus and Finance Commission"
+      },
+      "items": [
+        {
+          "id": "emperor",
+          "title": {
+            "zh": "皇帝",
+            "en": "Emperor"
+          },
+          "description": {
+            "zh": "北宋皇帝裁决要政，政务由宰执、枢密等奏议办理。这里展出元丰改官制以前的主要官署。",
+            "en": "The emperor decided major affairs, receiving deliberations from the chief ministers and the Privy Council. The chart focuses on offices before the Yuanfeng reform."
+          },
+          "source": "off161",
+          "locator": {
+            "zh": "卷161 · 职官",
+            "en": "Vol. 161: Official institutions"
+          }
+        },
+        {
+          "id": "court",
+          "title": {
+            "zh": "中书门下（政事堂）",
+            "en": "Secretariat–Chancellery"
+          },
+          "description": {
+            "zh": "宰相与参知政事议定庶政，掌行政中枢；不是现代三权分立意义上的独立权力。",
+            "en": "Chief ministers and their deputies deliberated on civil administration. This was the centre of executive affairs, not a modern separation of powers."
+          },
+          "source": "off161",
+          "locator": {
+            "zh": "卷161 · 中书门下",
+            "en": "Vol. 161: Secretariat–Chancellery"
+          },
+          "essayIds": [
+            "MX003"
+          ]
+        },
+        {
+          "id": "privy",
+          "title": {
+            "zh": "枢密院",
+            "en": "Privy Council"
+          },
+          "description": {
+            "zh": "枢密院与中书分掌重要政务，宋人称为二府；职任以军政为主，重大事项仍须奉旨。",
+            "en": "The Privy Council and the Secretariat–Chancellery were known as the Two Bureaus. The Council mainly oversaw military administration; major matters remained subject to imperial approval."
+          },
+          "source": "off162",
+          "locator": {
+            "zh": "卷162 · 枢密院",
+            "en": "Vol. 162: Privy Council"
+          }
+        },
+        {
+          "id": "finance",
+          "title": {
+            "zh": "三司",
+            "en": "State Finance Commission"
+          },
+          "description": {
+            "zh": "三司综理全国财赋与会计，分盐铁、度支、户部三部。元丰改制后，相关职能移归新官制中的诸司。",
+            "en": "The Finance Commission oversaw revenue and accounting through the Salt and Iron, Expenditure, and Revenue divisions. The Yuanfeng reforms redistributed its duties."
+          },
+          "source": "off162",
+          "locator": {
+            "zh": "卷162 · 三司使",
+            "en": "Vol. 162: Finance Commissioner"
+          },
+          "essayIds": [
+            "MX190",
+            "MX220",
+            "MX383"
+          ]
+        },
+        {
+          "id": "salt",
+          "title": {
+            "zh": "盐铁司",
+            "en": "Salt and Iron"
+          },
+          "description": {
+            "zh": "盐铁事务是三司所属财用的一支，兼理专卖与相关税利。",
+            "en": "This branch dealt with monopolies and related revenue."
+          },
+          "source": "off162",
+          "locator": {
+            "zh": "卷162 · 三司使",
+            "en": "Vol. 162: Finance Commissioner"
+          }
+        },
+        {
+          "id": "spending",
+          "title": {
+            "zh": "度支司",
+            "en": "Expenditure"
+          },
+          "description": {
+            "zh": "度支一支掌财赋支计等事，汇计给费。",
+            "en": "This branch handled state fiscal allocations and expenditure."
+          },
+          "source": "off162",
+          "locator": {
+            "zh": "卷162 · 三司使",
+            "en": "Vol. 162: Finance Commissioner"
+          }
+        },
+        {
+          "id": "revenue",
+          "title": {
+            "zh": "户部司",
+            "en": "Revenue"
+          },
+          "description": {
+            "zh": "户部一支主管有关户口、田赋等收入事务。这里的三司户部不同于元丰改制后六部中的户部。",
+            "en": "This branch dealt with revenue associated with households and land. It should not be confused with the post-reform Ministry of Revenue."
+          },
+          "source": "off162",
+          "locator": {
+            "zh": "卷162 · 三司使",
+            "en": "Vol. 162: Finance Commissioner"
+          }
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "title": {
+        "zh": "沈括的官场足迹",
+        "en": "Shen Kuo's appointments"
+      },
+      "items": [
+        {
+          "id": "astronomy",
+          "title": {
+            "zh": "提举司天监",
+            "en": "Superintendent of the Astronomical Bureau"
+          },
+          "description": {
+            "zh": "沈括整顿司天监，推进天文仪器和历法工作，征召卫朴造历。这个官职使许多格物见闻有了公务背景。",
+            "en": "Shen Kuo reorganised the Astronomical Bureau, supervised instruments and calendrical work, and enlisted Wei Pu. The office helps explain the professional setting of many of his observations."
+          },
+          "source": "shen",
+          "locator": {
+            "zh": "卷331 · 沈遘从弟括",
+            "en": "Vol. 331: Shen Kuo"
+          },
+          "placeId": "kaifeng",
+          "essayIds": [
+            "MX131"
+          ]
+        },
+        {
+          "id": "hanlin",
+          "title": {
+            "zh": "翰林学士",
+            "en": "Hanlin Academician"
+          },
+          "description": {
+            "zh": "使辽归来，沈括受拜翰林学士，同时权三司使。翰林学士是近侍词臣，参与撰拟诏令等文书，并非宰相。",
+            "en": "On his return from a diplomatic mission, Shen was appointed Hanlin academician and acting Finance Commissioner. Hanlin academicians served close to the emperor and prepared documents; this did not make him a chief minister."
+          },
+          "source": "shen",
+          "locator": {
+            "zh": "卷331 · 沈遘从弟括",
+            "en": "Vol. 331: Shen Kuo"
+          },
+          "placeId": "kaifeng",
+          "essayIds": [
+            "MX003",
+            "MX004"
+          ]
+        },
+        {
+          "id": "acting-finance",
+          "title": {
+            "zh": "权三司使",
+            "en": "Acting Finance Commissioner"
+          },
+          "description": {
+            "zh": "沈括曾暂掌三司，接触国家的税赋、会计和相关制度；“权”字表示暂时代理。",
+            "en": "Shen temporarily administered the Finance Commission, dealing with revenue, accounting and institutions. The prefix quan indicates an acting appointment."
+          },
+          "source": "shen",
+          "locator": {
+            "zh": "卷331 · 沈遘从弟括",
+            "en": "Vol. 331: Shen Kuo"
+          },
+          "placeId": "kaifeng",
+          "essayIds": [
+            "MX190",
+            "MX221",
+            "MX222"
+          ]
+        },
+        {
+          "id": "yanzhou",
+          "title": {
+            "zh": "鄜延经略使、知延州",
+            "en": "Fuyan Commissioner & Yanzhou prefect"
+          },
+          "description": {
+            "zh": "沈括调任延州后，在鄜延经略使任上记述新建的五司厅，专门分辨一州与区域官署的不同职责。此职并非中央枢密院的一个科室。",
+            "en": "During his service in Fuyan and Yanzhou, Shen described a new hall for five regional commissions, distinguishing the responsibilities of the prefecture from those of the broader region. These were regional offices, not departments within the central Privy Council."
+          },
+          "source": "mengxi",
+          "locator": {
+            "zh": "卷一 · 故事 · 五司厅（MX019）",
+            "en": "Vol. 1: Institutions — Hall of Five Commissions (MX019)"
+          },
+          "placeId": "yan",
+          "essayIds": [
+            "MX019"
+          ]
+        }
+      ]
+    }
+  ]
+}

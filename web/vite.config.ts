@@ -43,32 +43,17 @@ export default defineConfig({
             },
             {
               tag: "link",
-              attrs: {
-                rel: "preload",
-                href: "./assets/song-world-hero.webp",
-                as: "image",
-                fetchpriority: "high",
-              },
+              attrs: { rel: "stylesheet", href: "./tokens.css" },
               injectTo: "head",
             },
             {
               tag: "link",
-              attrs: { rel: "stylesheet", href: "./journey.css" },
+              attrs: { rel: "stylesheet", href: "./base.css" },
               injectTo: "head",
             },
             {
               tag: "link",
-              attrs: { rel: "stylesheet", href: "./experience.css" },
-              injectTo: "head",
-            },
-            {
-              tag: "link",
-              attrs: { rel: "stylesheet", href: "./song-v4.css" },
-              injectTo: "head",
-            },
-            {
-              tag: "link",
-              attrs: { rel: "stylesheet", href: "./song-scroll.css" },
+              attrs: { rel: "stylesheet", href: "./components.css" },
               injectTo: "head",
             },
           ];

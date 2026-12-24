@@ -1,0 +1,658 @@
+{
+  "title": {
+    "zh": "风雅生活志",
+    "en": "Arts of daily life"
+  },
+  "intro": {
+    "zh": "从北宋的茶录走到南宋临安的宴席与市井。读古书里的茶、香、花与一碗热羹，听见不同时代的宋人日常。",
+    "en": "From Northern Song tea manuals to Southern Song banquets and markets: tea, fragrance, flowers and bowls of soup reveal different moments of Song life."
+  },
+  "sources": [
+    {
+      "id": "mengl",
+      "title": {
+        "zh": "吴自牧《梦粱录》",
+        "en": "Wu Zimu, Dream of the Millet"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E7%B2%B1%E9%8C%84/%E5%8D%B719"
+    },
+    {
+      "id": "chalu",
+      "title": {
+        "zh": "蔡襄《茶录》",
+        "en": "Cai Xiang, Record of Tea"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E8%8C%B6%E9%8C%84"
+    },
+    {
+      "id": "daguan",
+      "title": {
+        "zh": "宋徽宗《大观茶论》",
+        "en": "Huizong, Treatise on Tea"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A7%E8%A7%80%E8%8C%B6%E8%AB%96"
+    },
+    {
+      "id": "shan",
+      "title": {
+        "zh": "林洪《山家清供》",
+        "en": "Lin Hong, Mountain Hermitage Recipes"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E5%B1%B1%E5%AE%B6%E6%B8%85%E4%BE%9B"
+    },
+    {
+      "id": "dong2",
+      "title": {
+        "zh": "孟元老《东京梦华录》卷二",
+        "en": "Meng Yuanlao, Dreams of Splendor, vol. 2"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "dong4",
+      "title": {
+        "zh": "孟元老《东京梦华录》卷四",
+        "en": "Meng Yuanlao, Dreams of Splendor, vol. 4"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E5%9B%9B"
+    },
+    {
+      "id": "wulin",
+      "title": {
+        "zh": "周密《武林旧事》卷六",
+        "en": "Zhou Mi, Former Affairs of Wulin, vol. 6"
+      },
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E6%9E%97%E8%88%8A%E4%BA%8B/%E5%8D%B7%E5%85%AD"
+    }
+  ],
+  "sections": [
+    {
+      "id": "arts",
+      "title": {
+        "zh": "四般闲事",
+        "en": "Four cultivated pursuits"
+      },
+      "items": [
+        {
+          "id": "tea",
+          "title": {
+            "zh": "点茶",
+            "en": "Whisked tea"
+          },
+          "description": {
+            "zh": "茶汤的好坏，不光看茶叶，还得看水、茶盏和筅法。宋人斗茶时，白色茶沫贴住盏壁、迟迟不散，就格外出色。",
+            "en": "Tea quality depends on the leaves, water, bowl and whisk. In contests, pale foam that clung to the bowl for a long time was particularly admired."
+          },
+          "source": "chalu",
+          "locator": {
+            "zh": "上篇 · 点茶；下篇 · 茶盏",
+            "en": "Part I: whisked tea; Part II: tea bowls"
+          },
+          "museumIds": [
+            "met-42455"
+          ],
+          "essayIds": [
+            "MX444",
+            "MX460",
+            "MX532"
+          ]
+        },
+        {
+          "id": "incense",
+          "title": {
+            "zh": "焚香",
+            "en": "Incense"
+          },
+          "description": {
+            "zh": "宴席还未开始，香药局便负责香料、香炉和香球。请客时一炉清香，背后也有熟手准备。",
+            "en": "Before a banquet began, incense specialists prepared aromatics, burners and scent balls. The fragrance guests enjoyed depended on practiced hands."
+          },
+          "source": "mengl",
+          "locator": {
+            "zh": "卷十九 · 四司六局",
+            "en": "Vol. 19: Four Offices and Six Bureaus"
+          },
+          "essayIds": [
+            "MX394",
+            "MX491",
+            "MX509",
+            "MX510"
+          ]
+        },
+        {
+          "id": "painting",
+          "title": {
+            "zh": "挂画",
+            "en": "Displaying paintings"
+          },
+          "description": {
+            "zh": "雅集和宴会不只摆酒菜，也要布置屏风和书画。从一幅山水到精细的花鸟，不同的画面会改变一席气象。",
+            "en": "At a gathering or banquet, hosts arranged screens and paintings as well as food and drink. A landscape or delicate bird-and-flower image could transform the room."
+          },
+          "source": "mengl",
+          "locator": {
+            "zh": "卷十九 · 四司六局 · 帐设司",
+            "en": "Vol. 19: Four Offices and Six Bureaus — furnishings"
+          },
+          "museumIds": [
+            "met-39936",
+            "met-40007"
+          ],
+          "essayIds": [
+            "MX294"
+          ]
+        },
+        {
+          "id": "flowers",
+          "title": {
+            "zh": "插花",
+            "en": "Arranging flowers"
+          },
+          "description": {
+            "zh": "《梦粱录》把插花与点茶、焚香、挂画并称闲事。厅上摆花既可迎宾，也让四时风物走进室内。",
+            "en": "Dream of the Millet names flowers alongside tea, incense and paintings as cultivated pursuits. Seasonal arrangements brought the outdoors into halls where guests gathered."
+          },
+          "source": "mengl",
+          "locator": {
+            "zh": "卷十九 · 四司六局",
+            "en": "Vol. 19: Four Offices and Six Bureaus"
+          },
+          "museumIds": [
+            "met-40133"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea-prep",
+      "title": {
+        "zh": "从茶饼到茶沫",
+        "en": "From tea cake to foam"
+      },
+      "items": [
+        {
+          "id": "roast",
+          "title": {
+            "zh": "炙茶",
+            "en": "Refresh the tea"
+          },
+          "description": {
+            "zh": "蔡襄说，陈年饼茶可先去表面陈膏，再微火炙干；新茶则不一定要炙。",
+            "en": "Cai Xiang recommends removing the stale surface of an aged cake and warming it gently; fresh tea need not undergo this treatment."
+          },
+          "source": "chalu",
+          "locator": {
+            "zh": "上篇 · 炙茶",
+            "en": "Part I: warming tea"
+          }
+        },
+        {
+          "id": "grind",
+          "title": {
+            "zh": "碾茶",
+            "en": "Grind"
+          },
+          "description": {
+            "zh": "茶饼掰碎后碾成末。碾时宜快，别让茶末在器中放得太久。",
+            "en": "Break the compressed cake and grind it into powder. Work briskly rather than leaving the ground tea in the mill for long."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "罗碾",
+            "en": "Grinding and sifting"
+          }
+        },
+        {
+          "id": "sift",
+          "title": {
+            "zh": "罗茶",
+            "en": "Sift"
+          },
+          "description": {
+            "zh": "筛得细、分布得匀，茶末入水后才更容易起沫。",
+            "en": "A fine even sift helps the powder disperse and foam when water is added."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "罗碾",
+            "en": "Grinding and sifting"
+          }
+        },
+        {
+          "id": "heat",
+          "title": {
+            "zh": "候汤",
+            "en": "Heat the water"
+          },
+          "description": {
+            "zh": "观察壶中小泡的变化，是宋人判断汤候的办法。",
+            "en": "Watch the changing bubbles in the kettle: a Song way of judging the water."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "水",
+            "en": "Water"
+          }
+        },
+        {
+          "id": "warm",
+          "title": {
+            "zh": "熁盏",
+            "en": "Warm the bowl"
+          },
+          "description": {
+            "zh": "温热的茶盏能让茶沫保持得更久。",
+            "en": "A warmed bowl helps the foam last longer."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "盏",
+            "en": "Bowls"
+          }
+        },
+        {
+          "id": "paste",
+          "title": {
+            "zh": "调膏",
+            "en": "Make a paste"
+          },
+          "description": {
+            "zh": "先用少量汤把茶末调匀，成柔滑的膏状。",
+            "en": "Mix a little hot water into the fine powder to form a smooth paste."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点",
+            "en": "Whisking"
+          }
+        },
+        {
+          "id": "whisk",
+          "title": {
+            "zh": "击拂",
+            "en": "Whisk"
+          },
+          "description": {
+            "zh": "渐次加汤，运转茶筅。宋徽宗详细记录了七汤的手法，下一栏可逐次观赏。",
+            "en": "Add water gradually and move the whisk. Huizong describes seven successive pours; explore them in the next panel."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点",
+            "en": "Whisking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tea-pours",
+      "title": {
+        "zh": "七汤击拂",
+        "en": "Seven pours"
+      },
+      "items": [
+        {
+          "id": "pour1",
+          "title": {
+            "zh": "一汤",
+            "en": "First pour"
+          },
+          "description": {
+            "zh": "沿盏畔徐徐注汤，轻手重筅，先使茶膏起发。",
+            "en": "Pour near the rim and whisk to establish a fine foundation of foam."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 一汤",
+            "en": "Whisking: first pour"
+          }
+        },
+        {
+          "id": "pour2",
+          "title": {
+            "zh": "二汤",
+            "en": "Second pour"
+          },
+          "description": {
+            "zh": "沿茶面周匝加汤，击动茶筅，看色泽慢慢显露。",
+            "en": "Add water in a circle and whisk until the tea's colour begins to emerge."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 二汤",
+            "en": "Whisking: second pour"
+          }
+        },
+        {
+          "id": "pour3",
+          "title": {
+            "zh": "三汤",
+            "en": "Third pour"
+          },
+          "description": {
+            "zh": "汤量稍增，动作贵在轻匀，茶面开始出现细密小泡。",
+            "en": "Use a little more water and an even light motion as fine bubbles develop."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 三汤",
+            "en": "Whisking: third pour"
+          }
+        },
+        {
+          "id": "pour4",
+          "title": {
+            "zh": "四汤",
+            "en": "Fourth pour"
+          },
+          "description": {
+            "zh": "稍节水量，转筅放宽而不求快，沫面愈加绵密。",
+            "en": "Hold back the water and broaden, rather than accelerate, the whisking motion."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 四汤",
+            "en": "Whisking: fourth pour"
+          }
+        },
+        {
+          "id": "pour5",
+          "title": {
+            "zh": "五汤",
+            "en": "Fifth pour"
+          },
+          "description": {
+            "zh": "若茶沫尚未充分起来，便适当击拂；太盛便轻拂收敛。",
+            "en": "Develop the foam if it is still thin, or gently restrain it if it is too abundant."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 五汤",
+            "en": "Whisking: fifth pour"
+          }
+        },
+        {
+          "id": "pour6",
+          "title": {
+            "zh": "六汤",
+            "en": "Sixth pour"
+          },
+          "description": {
+            "zh": "观察已经结成的乳沫，用缓慢的茶筅动作略作整理。",
+            "en": "Observe the established foam and adjust it with measured whisk strokes."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 六汤",
+            "en": "Whisking: sixth pour"
+          }
+        },
+        {
+          "id": "pour7",
+          "title": {
+            "zh": "七汤",
+            "en": "Seventh pour"
+          },
+          "description": {
+            "zh": "看轻清与重浊分明、稀稠适度便停下来，细赏贴盏的泡沫。",
+            "en": "Stop when texture and separation are right, then admire the persistent foam at the rim."
+          },
+          "source": "daguan",
+          "locator": {
+            "zh": "点 · 七汤",
+            "en": "Whisking: seventh pour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foods",
+      "title": {
+        "zh": "十二味宋食",
+        "en": "Twelve tastes of Song"
+      },
+      "items": [
+        {
+          "id": "crab-orange",
+          "title": {
+            "zh": "蟹酿橙",
+            "en": "Crab-stuffed orange"
+          },
+          "description": {
+            "zh": "取熟橙挖去部分果肉，把蟹肉蟹膏填入，盖回橙顶蒸成。秋蟹的鲜和橙香在一只小小果盅里相会。",
+            "en": "Hollow a ripe orange, fill it with crab meat and rich crab paste, replace the top and steam. The autumn crab and fragrant citrus meet in a tiny vessel."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷上 · 蟹酿橙",
+            "en": "Vol. I: Crab-stuffed orange"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "plum-pasta",
+          "title": {
+            "zh": "梅花汤饼",
+            "en": "Plum-blossom noodles"
+          },
+          "description": {
+            "zh": "面皮凿成五瓣小花，煮好放进鸡清汤，碗里宛若梅花浮水。",
+            "en": "Cut dough sheets into five-petalled blossoms and float the cooked pieces in clear chicken broth."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷上 · 梅花汤饼",
+            "en": "Vol. I: Plum-blossom noodles"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "lotus-fish",
+          "title": {
+            "zh": "莲房鱼包",
+            "en": "Fish in a lotus pod"
+          },
+          "description": {
+            "zh": "嫩莲房挖空，盛入加香料的鳜鱼块，一同蒸熟。连盛鱼的器物都是水边生长的花房。",
+            "en": "Pieces of mandarin fish, seasoned and packed into a hollow young lotus pod, were steamed together: even the vessel came from the water's edge."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷上 · 莲房鱼包",
+            "en": "Vol. I: Fish in a lotus pod"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "jade-soup",
+          "title": {
+            "zh": "玉带羹",
+            "en": "Jade-belt soup"
+          },
+          "description": {
+            "zh": "莼菜和笋凑成一羹，正是清雅夜话时待客的办法；笋如玉、莼如带，名字也有了着落。",
+            "en": "Water shield and bamboo shoots became a soup for late-night literary guests, with pale shoots like jade and strands like belts."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷上 · 玉带羹",
+            "en": "Vol. I: Jade-belt soup"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "gold-jade",
+          "title": {
+            "zh": "金玉羹",
+            "en": "Gold-and-jade soup"
+          },
+          "description": {
+            "zh": "栗子和山药切片，以羊汁烹煮，两种山间食材的色泽给羹汤取了好听的名字。",
+            "en": "Chestnuts and sliced yam simmered in mutton broth; their contrasting colours earned the soup its gilded name."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷下 · 金玉羹",
+            "en": "Vol. II: Gold-and-jade soup"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "mutton",
+          "title": {
+            "zh": "山煮羊",
+            "en": "Mountain-style mutton"
+          },
+          "description": {
+            "zh": "羊肉切块，砂锅中与葱、椒等烹煮。林洪记下了山家慢煮的趣味，并没有留下现代食谱式的定量。",
+            "en": "Chunks of mutton simmered in an earthenware pot with scallion and pepper. Lin Hong records the mountain household's method, not a modern recipe with measured quantities."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷下 · 山煮羊",
+            "en": "Vol. II: Mountain-style mutton"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "gold-chicken",
+          "title": {
+            "zh": "黄金鸡",
+            "en": "Golden chicken"
+          },
+          "description": {
+            "zh": "鸡以盐水和麻油煮，添入葱椒，熟后分切，原汁另盛。林洪还借这道菜讲起古人的待客之道。",
+            "en": "Chicken was simmered with salted water, sesame oil, scallion and pepper, then portioned with its cooking liquor served separately."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷上 · 黄金鸡",
+            "en": "Vol. I: Golden chicken"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "honey-plum",
+          "title": {
+            "zh": "蜜渍梅花",
+            "en": "Honeyed plum blossoms"
+          },
+          "description": {
+            "zh": "用蜜渍梅花，林洪把这点清芬写入席间，借诗说出赏梅、荐酒之兴。",
+            "en": "Plum blossoms preserved in honey introduced a floral fragrance to the table. Lin Hong links the dish with poetry and the pleasures of drinking with friends."
+          },
+          "source": "shan",
+          "locator": {
+            "zh": "卷下 · 蜜渍梅花",
+            "en": "Vol. II: Honeyed plum blossoms"
+          },
+          "kind": {
+            "zh": "山家清供",
+            "en": "Mountain recipes"
+          }
+        },
+        {
+          "id": "ice-dumpling",
+          "title": {
+            "zh": "冰雪冷元子",
+            "en": "Chilled round dumplings"
+          },
+          "description": {
+            "zh": "汴京夏天的冷食行列里有这一名称。书中只列其名，并未给出元子的配料和完整做法。",
+            "en": "This named chilled sweet appears among Kaifeng's summer foods. The source provides the name, not its full ingredients or recipe."
+          },
+          "source": "dong2",
+          "locator": {
+            "zh": "卷二 · 饮食果子",
+            "en": "Vol. 2: Food and fruit"
+          },
+          "kind": {
+            "zh": "东京市食",
+            "en": "Kaifeng street food"
+          }
+        },
+        {
+          "id": "flatbread",
+          "title": {
+            "zh": "胡饼",
+            "en": "Flatbread"
+          },
+          "description": {
+            "zh": "胡饼店有宽焦、侧厚、满麻等各式饼名。光看市上的花样，便知饼不是只卖一种。",
+            "en": "Kaifeng's flatbread shops offered a range of named breads, including versions known for broad crisp surfaces, thick edges or sesame."
+          },
+          "source": "dong4",
+          "locator": {
+            "zh": "卷四 · 饼店",
+            "en": "Vol. 4: Bread shops"
+          },
+          "kind": {
+            "zh": "东京市食",
+            "en": "Kaifeng street food"
+          }
+        },
+        {
+          "id": "perilla",
+          "title": {
+            "zh": "紫苏饮",
+            "en": "Perilla drink"
+          },
+          "description": {
+            "zh": "临安市食名录把紫苏饮列在凉水饮子一类，与姜蜜水、木瓜汁相邻；原书不详配方。",
+            "en": "The market list for Lin'an names perilla drink alongside ginger-honey water and quince juice, without specifying a recipe."
+          },
+          "source": "wulin",
+          "locator": {
+            "zh": "卷六 · 市食 · 凉水",
+            "en": "Vol. 6: Market food — cold drinks"
+          },
+          "kind": {
+            "zh": "临安市食",
+            "en": "Lin'an street food"
+          }
+        },
+        {
+          "id": "bean-sweets",
+          "title": {
+            "zh": "豆团",
+            "en": "Bean sweets"
+          },
+          "description": {
+            "zh": "南宋临安市食中有豆团、麻团等点心，书上留下的是市中品类，不能据此推定馅料和制作细节。",
+            "en": "The Southern Song market list includes bean rounds and sesame rounds. It records categories of snacks rather than detailed fillings or methods."
+          },
+          "source": "wulin",
+          "locator": {
+            "zh": "卷六 · 市食",
+            "en": "Vol. 6: Market food"
+          },
+          "kind": {
+            "zh": "临安市食",
+            "en": "Lin'an street food"
+          }
+        }
+      ]
+    }
+  ]
+}

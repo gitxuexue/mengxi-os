@@ -76,8 +76,8 @@ def test_song_illustrations(tmp_path):
                     page.locator('.global-nav [data-action="home"]').click()
                     page.locator("#home-explore").click()
                     page.locator(".pa-book-front").first.wait_for()
-                    assert page.locator(".pa-scroll-links button").count() == 6
-                    assert page.locator("#pa-scroll-select option").count() == 7
+                    assert page.locator(".pa-scroll-links button").count() == 10
+                    assert page.locator("#pa-scroll-select option").count() == 11
                     assert page.locator(".pa-book-front img").count() == 8
                     verify_images()
                     page.locator(".global-nav [data-action=essays]").click()

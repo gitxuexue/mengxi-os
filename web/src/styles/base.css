@@ -1,0 +1,56 @@
+@layer site {
+/* Foundational document primitives and focus behavior. */
+*,:before,:after{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light;min-width:0}
+body{min-width:0;color:var(--ink-body);font-family:var(--font-sans);margin:0;font-size:16px;line-height:1.72}
+img,svg,canvas,video{vertical-align:middle;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.23em}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button:disabled{opacity:.52}
+button,a,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
+.skip{inset-inline-start:1rem;background:var(--ink-body);color:#fff;z-index:100;padding:.65rem 1rem;position:absolute;top:-150%}
+.skip:focus{top:1rem}
+.icon{object-fit:contain;flex:none;width:1.7em;height:1.7em}
+main{min-width:0;display:block}
+summary{color:var(--ink-body);font-size:.88rem;font-weight:700}
+button,.button{transition:background-color .14s,border-color .14s}
+:focus-visible{outline:3px solid var(--accent-cinnabar);outline-offset:3px}
+button,a,summary,input,select{touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+html{scroll-padding-top:0}
+body{background:var(--bg-subtle)}
+:focus-visible{outline-color:var(--accent-lapis)}
+}
+
+/* Native hidden states and motion preference outrank ordinary component rules. */
+@layer accessibility {
+  [hidden]:not([hidden="until-found"]) { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto; transition: none; animation: none; }
+  }
+}
+
+@layer site {
+  /* Reserve the content viewport throughout route hydration. The small status
+     placeholder follows the selected route, never the unrelated home cover. */
+  #main { min-height:calc(100svh - 78px) }
+  #route-boot { display:none }
+  #route-boot-en { display:none }
+  html[lang^="en"] #route-boot-zh { display:none }
+  html[lang^="en"] #route-boot-en { display:block }
+  html[data-route-boot="content"] #hero { display:none }
+  html[data-route-boot="content"] #route-boot,
+  #journey > .journey-loading,
+  #experience > .journey-loading {
+    display:grid;place-items:center;min-height:calc(100svh - 78px);padding:24px;
+  }
+  .journey-loading,#route-boot { color:var(--ink-muted);font-size:1rem }
+  .journey-loading { padding:1rem }
+  @media(max-width:480px) {
+    .masthead:empty { min-height:112px }
+    #main,html[data-route-boot="content"] #route-boot,
+    #journey > .journey-loading,#experience > .journey-loading { min-height:calc(100svh - 112px) }
+  }
+}

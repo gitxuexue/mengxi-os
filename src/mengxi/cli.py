@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from .catalog import Catalog
 from .labs import compute_lab
-from .song import SongPanorama
+from .song import ASSETS, SongPanorama
 def main():
     parser=argparse.ArgumentParser(prog="mengxi",description="DreamPool OS / 梦溪万象")
     sub=parser.add_subparsers(dest="command",required=True)
@@ -21,7 +21,13 @@ def main():
     s=sub.add_parser("song-hour");s.add_argument("shichen_or_hour");s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("song-atlas");s.add_argument("place_or_year",nargs="?");s.add_argument("--layer");s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("song-canon");s.add_argument("book_id");s.add_argument("--language",choices=["zh","en"],default="zh")
-    s=sub.add_parser("song-data");s.add_argument("asset",choices=["museum","hours","map","people","timeline","books"]);s.add_argument("--language",choices=["zh","en"],default="zh")
+    s=sub.add_parser("song-data");s.add_argument("asset",choices=list(ASSETS));s.add_argument("--language",choices=["zh","en"],default="zh")
+    for asset in ("ceramics", "lifestyle", "governance"):
+        s=sub.add_parser(f"song-{asset}")
+        s.add_argument("--query")
+        s.add_argument("--section")
+        s.add_argument("--limit",type=int,default=30)
+        s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("twelve-qi");s.add_argument("iso_date");s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("song-today");s.add_argument("--language",choices=["zh","en"],default="zh")
     args=parser.parse_args();c=Catalog();song=SongPanorama()
@@ -39,6 +45,9 @@ def main():
         elif args.command=="song-atlas":output=song.atlas_and_timeline(args.place_or_year,args.layer,args.language)
         elif args.command=="song-canon":output=song.canon(args.book_id,args.language)
         elif args.command=="song-data":output=song.dataset(args.asset,args.language)
+        elif args.command in ("song-ceramics","song-lifestyle","song-governance"):
+            method=getattr(song,args.command.removeprefix("song-"))
+            output=method(args.query,args.section,args.language,args.limit)
         elif args.command=="twelve-qi":output=song.calendar(args.iso_date,args.language)
         elif args.command=="song-today":output=song.today(args.language)
         else:c.build_sqlite(args.destination);output={"created":str(args.destination),"count":619}

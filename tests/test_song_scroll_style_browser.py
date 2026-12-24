@@ -48,7 +48,7 @@ def test_song_album_design():
                     page.on("pageerror", lambda e: errors.append(str(e)))
                     page.goto(base + "?lang=" + lang)
                     expect(page.locator("#home-learn")).to_be_visible()
-                    assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/song-scroll.css'))")
+                    assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/components.css'))")
                     assert page.locator(".hero").evaluate("n=>getComputedStyle(n).borderTopWidth") == ("5px" if width > 760 else "4px")
                     assert_viewport(page, (case, "home"))
                     for btn in ("#home-learn", "#home-explore", "#home-essays"):
@@ -76,6 +76,14 @@ def test_song_album_design():
                     expect(page.locator(".ex-topic-card")).to_have_count(0)
                     assert_viewport(page, (case, "panorama"))
                     screenshot(page, case + "-explore")
+                    # The dial's four daylight states must remain distinguishable after a palette change.
+                    hour = page.locator("#pa-hour-range")
+                    fills = set()
+                    for index, state in ((0, "night"), (3, "dawn"), (5, "day"), (9, "dusk")):
+                        hour.fill(str(index))
+                        expect(page.locator("#pa-hour-dial")).to_have_attribute("data-daylight", state)
+                        fills.add(page.locator(".pa-dial-inner").evaluate("el=>getComputedStyle(el).fill"))
+                    assert len(fills) == 4, (case, fills)
                     for section in ("ex-map", "ex-constellation", "ex-topics", "ex-archive"):
                         if section == "ex-topics":
                             page.locator(".global-nav [data-action=essays]").click()

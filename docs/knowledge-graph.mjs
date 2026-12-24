@@ -10,12 +10,12 @@ import {
 export const GRAPH_WIDTH = 1750;
 export const GRAPH_HEIGHT = 1350;
 export const GROUP_COLORS = [
-  "#375f87",
-  "#ad782e",
-  "#514d49",
-  "#6d8ba6",
-  "#a94734",
-  "#80513d",
+  "#184e77",
+  "#91610e",
+  "#5c6066",
+  "#6087b1",
+  "#c8281e",
+  "#704c2a",
 ];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 

@@ -45,15 +45,6 @@ const safeUnit = (unit, lang) =>
         unit
       ] ?? unit)
     : unit;
-function style() {
-  if (!document.querySelector("link[data-song-labs-v4]")) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = new URL("./labs-v4.css", import.meta.url).href;
-    link.dataset.songLabsV4 = "";
-    document.head.append(link);
-  }
-}
 function appendMetric(parent, r, language) {
   const el = document.createElement("article");
   el.className = "labx-metric";
@@ -76,7 +67,6 @@ export function enhanceLab(container, lab, params, output, language = "zh") {
     return () => {};
   const existing = mounted.get(container);
   if (existing) existing();
-  style();
   const L = (zh, en) => (language === "en" ? en : zh);
   const wrap = document.createElement("section");
   wrap.className = "labx";

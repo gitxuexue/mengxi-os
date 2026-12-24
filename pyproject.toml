@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mengxi-os"
-version = "4.5.1"
+version = "5.0.0"
 description = "DreamPool OS: bilingual Dream Pool Essays, Song civilization panorama, guided learning and interactive science"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -31,6 +31,9 @@ packages = ["src/mengxi"]
 "docs/data/song-people.json" = "mengxi/song-people.json"
 "docs/data/song-timeline.json" = "mengxi/song-timeline.json"
 "docs/data/song-books.json" = "mengxi/song-books.json"
+"docs/data/song-ceramics.json" = "mengxi/song-ceramics.json"
+"docs/data/song-lifestyle.json" = "mengxi/song-lifestyle.json"
+"docs/data/song-governance.json" = "mengxi/song-governance.json"
 
 [project.urls]
 Homepage = "https://gitxuexue.github.io/mengxi-os/"

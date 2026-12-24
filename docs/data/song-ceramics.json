@@ -1,0 +1,350 @@
+{
+  "title": {
+    "zh": "宋瓷鉴赏台",
+    "en": "Song ceramics"
+  },
+  "intro": {
+    "zh": "汝、官、哥、钧、定是后世常用的五大名窑称法；再添一只建盏，六种釉面各有风骨。色谱是釉色意象，器物实景才可细细辨赏。",
+    "en": "Later collectors grouped Ru, Guan, Ge, Jun and Ding as five celebrated kiln traditions. Jian tea bowls add a sixth. Swatches evoke their palettes; the object photographs show the actual surfaces."
+  },
+  "sources": [
+    {
+      "id": "cma-1957.40",
+      "title": {
+        "zh": "克利夫兰艺术博物馆 · 汝窑天青釉笔洗",
+        "en": "The Cleveland Museum of Art · Brush Washer"
+      },
+      "url": "https://www.clevelandart.org/art/1957.40"
+    },
+    {
+      "id": "met-52679",
+      "title": {
+        "zh": "大都会艺术博物馆 · 官窑开片青釉瓶",
+        "en": "The Metropolitan Museum of Art · Guan crackled celadon vase"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/52679"
+    },
+    {
+      "id": "met-48480",
+      "title": {
+        "zh": "大都会艺术博物馆 · 钧窑紫斑釉瓶",
+        "en": "The Metropolitan Museum of Art · Jun purple-splashed vase"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/48480"
+    },
+    {
+      "id": "met-52589",
+      "title": {
+        "zh": "大都会艺术博物馆 · 定窑系白釉碗",
+        "en": "The Metropolitan Museum of Art · Ding-type white bowl"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/52589"
+    },
+    {
+      "id": "met-42455",
+      "title": {
+        "zh": "大都会艺术博物馆 · 建窑兔毫盏",
+        "en": "The Metropolitan Museum of Art · Jian hare’s-fur tea bowl"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/42455"
+    },
+    {
+      "id": "met-ge",
+      "title": {
+        "zh": "大都会艺术博物馆 · 哥窑开片笔洗",
+        "en": "The Metropolitan Museum of Art · Ge ware brush washer"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/52683"
+    },
+    {
+      "id": "guan-tech",
+      "title": {
+        "zh": "克利夫兰艺术博物馆 · 官窑盆（釉与开片）",
+        "en": "Cleveland Museum of Art · Guan basin (glaze and crackles)"
+      },
+      "url": "https://www.clevelandart.org/art/1957.48"
+    },
+    {
+      "id": "jun-tech",
+      "title": {
+        "zh": "钧瓷釉色的X射线吸收光谱研究（2022）",
+        "en": "Jun ware glaze colours: An X-ray absorption spectroscopy study (2022)"
+      },
+      "url": "https://doi.org/10.1016/j.jeurceramsoc.2022.02.016"
+    },
+    {
+      "id": "ding-tech",
+      "title": {
+        "zh": "大都会艺术博物馆 · 定窑刻莲纹盆（覆烧）",
+        "en": "The Met · Ding lotus-decorated basin (inverted firing)"
+      },
+      "url": "https://www.metmuseum.org/art/collection/search/42461"
+    },
+    {
+      "id": "jian-tech",
+      "title": {
+        "zh": "大都会艺术博物馆 · 茶碗会说话（兔毫釉）",
+        "en": "The Met · If Tea Bowls Could Talk (Jian glazes)"
+      },
+      "url": "https://www.metmuseum.org/perspectives/chinese-ceramics"
+    }
+  ],
+  "sections": [
+    {
+      "id": "kilns",
+      "title": {
+        "zh": "六种名窑",
+        "en": "Six traditions"
+      },
+      "items": [
+        {
+          "id": "ru",
+          "title": {
+            "zh": "汝窑",
+            "en": "Ru ware"
+          },
+          "description": {
+            "zh": "汝瓷的妙处在分寸：一只小小笔洗，釉面温润，器形端正，施釉一直延到器底，底面只留下细小支烧痕。",
+            "en": "The beauty of Ru ware lies in restraint. A shallow brush washer has a lustrous surface, a simple silhouette and tiny marks on its glazed underside where it rested on supports."
+          },
+          "source": "cma-1957.40",
+          "locator": {
+            "zh": "笔洗，1957.40，北宋末",
+            "en": "Brush washer, 1957.40, late Northern Song"
+          },
+          "glaze": {
+            "zh": "天青、微泛灰蓝，偶见细纹。",
+            "en": "Soft sky-blue with grey undertones; fine crackles may be visible."
+          },
+          "body": {
+            "zh": "胎色较浅，低浅口沿；细看底面支钉痕。",
+            "en": "Pale body and low rim; look for the tiny support marks underneath."
+          },
+          "technique": {
+            "zh": "满釉支烧，造出近乎浑然一体的釉面。",
+            "en": "Support firing allowed glaze to cover almost the entire vessel."
+          },
+          "colors": [
+            "#C2D4D8",
+            "#A7BAC4",
+            "#859B9F"
+          ],
+          "placeId": "ru",
+          "museumIds": [
+            "cma-1957.40"
+          ]
+        },
+        {
+          "id": "guan",
+          "title": {
+            "zh": "官窑",
+            "en": "Guan ware"
+          },
+          "description": {
+            "zh": "南宋临安的官窑承接了北宋宫廷对青瓷的喜爱。把瓶身移到光下，看釉层的深浅与交织纹路，比只看颜色更有意思。",
+            "en": "The official kilns of Southern Song Hangzhou carried on the Northern Song court's interest in celadon. Look at the changing thickness and network of lines in the glaze as well as its hue."
+          },
+          "source": "met-52679",
+          "locator": {
+            "zh": "开片青釉瓶，南宋",
+            "en": "Crackled vase, Southern Song"
+          },
+          "glaze": {
+            "zh": "乳浊青蓝，层层开片。",
+            "en": "Cloudy blue-grey with a network of crackles."
+          },
+          "body": {
+            "zh": "深色胎常在露足处显现，口缘薄釉可透出胎色。",
+            "en": "The dark body often shows at the foot and beneath the thin glaze at the rim."
+          },
+          "technique": {
+            "zh": "施较厚釉层；胎釉冷却收缩有差异，形成开片。",
+            "en": "Thick glaze; differing contraction of glaze and body on cooling produces crackles."
+          },
+          "colors": [
+            "#CED7D8",
+            "#BBC9C9",
+            "#6A777C"
+          ],
+          "placeId": "qiantang",
+          "museumIds": [
+            "met-52679"
+          ],
+          "additionalSources": [
+            "guan-tech"
+          ]
+        },
+        {
+          "id": "ge",
+          "title": {
+            "zh": "哥窑",
+            "en": "Ge ware"
+          },
+          "description": {
+            "zh": "细纹与粗纹相交，常被称作金丝铁线。哥窑的年代和产地仍有不同判断。这里以大都会所藏、定为元代的传世哥窑笔洗作对照，不把它冒称为宋代真迹。",
+            "en": "Fine and dark wider crackles intersect in a pattern known as gold thread and iron wire. The dating and kiln location of Ge ware remain debated. Compare the Met's Yuan-dated washer without treating it as a proven Song object."
+          },
+          "source": "met-ge",
+          "locator": {
+            "zh": "哥窑开片笔洗，元代，52683",
+            "en": "Crackled brush washer, Yuan dynasty, 52683"
+          },
+          "glaze": {
+            "zh": "米灰底色配深浅两层裂纹。",
+            "en": "Warm grey glaze with two distinct scales of crackle."
+          },
+          "body": {
+            "zh": "深色胎，厚釉器的断面有层次。",
+            "en": "Dark body and a layered edge beneath thick glaze."
+          },
+          "technique": {
+            "zh": "观察两种宽窄裂纹；窑址尚无定论。",
+            "en": "Compare the two crackle widths; the specific kiln is unsettled."
+          },
+          "colors": [
+            "#E0DBCC",
+            "#A69983",
+            "#4A4540"
+          ],
+          "referenceImage": {
+            "path": "assets/song-ge-52683.webp",
+            "width": 600,
+            "height": 450,
+            "credit": {
+              "zh": "大都会艺术博物馆，元代，13—14世纪，开放馆藏 CC0",
+              "en": "The Metropolitan Museum of Art, Yuan dynasty, 13th–14th century, Open Access CC0"
+            },
+            "sourceUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP323428.jpg",
+            "catalogUrl": "https://www.metmuseum.org/art/collection/search/52683",
+            "license": "CC0 1.0"
+          }
+        },
+        {
+          "id": "jun",
+          "title": {
+            "zh": "钧窑",
+            "en": "Jun ware"
+          },
+          "description": {
+            "zh": "蓝釉上蓦地晕出一大片紫红，仿佛霞光穿过云层。每件器物的斑色不同，正是观赏钧瓷的乐趣。",
+            "en": "A wash of reddish purple spreads across a blue ground like sunset through cloud. No two splash patterns are exactly alike."
+          },
+          "source": "met-48480",
+          "locator": {
+            "zh": "紫斑釉瓶，馆藏定为宋代",
+            "en": "Purple-splashed vase, museum catalogued as Song"
+          },
+          "glaze": {
+            "zh": "乳浊蓝与紫红斑交融。",
+            "en": "Cloudy blue merging into reddish-purple patches."
+          },
+          "body": {
+            "zh": "厚釉石胎，轮廓常浑厚圆润。",
+            "en": "Stoneware beneath thick glaze, often with full rounded contours."
+          },
+          "technique": {
+            "zh": "釉层中的铁呈色与微观结构影响蓝色深浅，铜呈色使红紫斑更加醒目。",
+            "en": "Iron coloration and the glaze microstructure contribute to its blue shades; copper coloration adds reddish-purple splashes."
+          },
+          "colors": [
+            "#92B3D0",
+            "#436987",
+            "#996781"
+          ],
+          "placeId": "junware",
+          "museumIds": [
+            "met-48480"
+          ],
+          "additionalSources": [
+            "jun-tech"
+          ]
+        },
+        {
+          "id": "ding",
+          "title": {
+            "zh": "定窑",
+            "en": "Ding ware"
+          },
+          "description": {
+            "zh": "定瓷耐看的地方常是浅浅一道刻痕，或简洁的弧形。白釉之下，纹理和器形比浓重的颜色更醒目。",
+            "en": "Ding ware rewards a close look at a shallow carved line or the curve of a bowl. Form and decoration stand out through the pale glaze."
+          },
+          "source": "met-52589",
+          "locator": {
+            "zh": "定窑系碗，11世纪",
+            "en": "Ding-type bowl, 11th century"
+          },
+          "glaze": {
+            "zh": "象牙白，温和而清润。",
+            "en": "Warm ivory-white."
+          },
+          "body": {
+            "zh": "白胎细致；部分器皿口缘露胎。",
+            "en": "Fine pale body; some wares have a bare rim."
+          },
+          "technique": {
+            "zh": "部分定窑器倒扣覆烧，口缘须刮去釉；并非每件都如此。",
+            "en": "Some Ding pieces were fired upside down, requiring an unglazed rim; not every vessel used that method."
+          },
+          "colors": [
+            "#F0E9DC",
+            "#DDD3BD",
+            "#B6AA8F"
+          ],
+          "placeId": "ding",
+          "museumIds": [
+            "met-52589"
+          ],
+          "additionalSources": [
+            "ding-tech"
+          ]
+        },
+        {
+          "id": "jian",
+          "title": {
+            "zh": "建窑",
+            "en": "Jian ware"
+          },
+          "description": {
+            "zh": "建盏的黑釉中拉出棕金细纹，像极了兔毛。宋人爱观白色茶沫，在深色茶盏里更显醒目。",
+            "en": "Fine golden-brown streaks in the dark glaze evoke hare's fur. Pale whisked tea foam stands out beautifully against a dark bowl."
+          },
+          "source": "met-42455",
+          "locator": {
+            "zh": "兔毫茶盏，11—12世纪",
+            "en": "Hare's-fur tea bowl, 11th–12th century"
+          },
+          "glaze": {
+            "zh": "深黑棕釉伴暖金条纹。",
+            "en": "Dark brown-black glaze with warm golden streaks."
+          },
+          "body": {
+            "zh": "厚胎，盏腹内收，露足呈深色。",
+            "en": "Thick body, tapering bowl and a dark unglazed foot."
+          },
+          "technique": {
+            "zh": "富铁釉层受烧成条件影响，析晶留下细长流纹。",
+            "en": "Iron-rich glaze responds to firing conditions, with crystalline structures producing fine streaks."
+          },
+          "colors": [
+            "#2D2523",
+            "#4D3830",
+            "#A57D55"
+          ],
+          "placeId": "jian",
+          "museumIds": [
+            "met-42455"
+          ],
+          "essayIds": [
+            "MX444",
+            "MX460",
+            "MX532"
+          ],
+          "additionalSources": [
+            "jian-tech"
+          ]
+        }
+      ]
+    }
+  ]
+}

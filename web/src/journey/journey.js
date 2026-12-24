@@ -52,7 +52,9 @@ const route = () => {
     v = url.searchParams.get("view");
   return /^#(?:entry\/|explore)/.test(url.hash)
     ? "essays"
-    : ["learn", "experience", "essays"].includes(v) ? v : "home";
+    : ["learn", "experience", "essays"].includes(v)
+      ? v
+      : "home";
 };
 let view = route(),
   legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null;
@@ -68,10 +70,12 @@ let catalog,
   selectedChoice = null,
   labCleanup = null,
   achievementOpen = false,
-  courseLoading = null;
+  courseLoading = null,
+  questionLoader = null;
 function go(next, entry = null) {
   if (!["home", "learn", "experience", "essays"].includes(next)) return;
-  if (next === "essays" && view === "essays" && !entry) unmountExperience($("#experience"), { reset: true });
+  if (next === "essays" && view === "essays" && !entry)
+    unmountExperience($("#experience"), { reset: true });
   const url = new URL(location.href);
   if (next === "home") url.searchParams.delete("view");
   else url.searchParams.set("view", next);
@@ -106,7 +110,7 @@ const img = (id, cls = "icon") =>
   '" src="./assets/illustrations/' +
   id +
   '.webp" alt="" width="224" height="224" decoding="async"' +
-  (id === "brand" ? ' fetchpriority="high"' : ' loading="lazy"') +
+  (id === "brand" ? '' : ' loading="lazy"') +
   ">";
 const b = (a, label, cls = "primary", attributes = "") =>
   '<button class="button ' +
@@ -314,7 +318,12 @@ function hero() {
       "secondary",
       'id="home-explore"',
     ) +
-    b("essays", t("梦溪笔谈 →", "Read Dream Pool Essays →"), "secondary", 'id="home-essays"') +
+    b(
+      "essays",
+      t("梦溪笔谈 →", "Read Dream Pool Essays →"),
+      "secondary",
+      'id="home-essays"',
+    ) +
     b(
       "reset-learning",
       t("重置学习进度", "Start over"),
@@ -957,15 +966,66 @@ function complete(p) {
     "</div>"
   );
 }
+// Fetch only the volume of the active entry. Keep errors local to learning,
+// and never repaint another route when a delayed request settles.
+function requestQuestions(entryId) {
+  const volume = J.questionVolume(course, entryId);
+  const settle = () => {
+    if (view !== "learn" || !started) return;
+    const current = step();
+    if (
+      ["quiz", "correction"].includes(current.kind) &&
+      J.questionVolume(course, current.entryId) === volume
+    ) {
+      const heldFocus = $("#lesson")?.contains(document.activeElement);
+      render();
+      if (heldFocus) $("#lesson")?.focus({ preventScroll: true });
+    }
+  };
+  questionLoader.load(entryId).then(settle, settle);
+}
+function questionGate(s) {
+  if (!["learn", "quiz", "correction"].includes(s.kind)) return null;
+  const status = questionLoader.status(s.entryId);
+  if (status === "idle") requestQuestions(s.entryId);
+  // Read immediately while the current volume downloads; only answer or
+  // correction stages need to wait. A completed fetch must not collapse
+  // an original text or optional note that the reader already expanded.
+  if (s.kind === "learn" || status === "ready") return null;
+  if (status === "error")
+    return (
+      '<div class="question-load-error" role="alert"><h2>' +
+      t("这一卷的题目暂未载入", "This volume could not load") +
+      "</h2><p>" +
+      t(
+        "学习进度没有变化，重试即可。",
+        "Your current progress is unchanged. Try again.",
+      ) +
+      '</p><div class="lesson-actions">' +
+      b("retry-questions", t("重试", "Retry")) +
+      "</div></div>"
+    );
+  return (
+    '<div class="journey-loading" aria-busy="true" role="status"><p>' +
+    t("正在准备这一卷的题目…", "Preparing this volume’s questions…") +
+    "</p></div>"
+  );
+}
 function render() {
   stopLab();
   header();
   hero();
+  delete document.documentElement.dataset.routeBoot;
   const root = $("#journey"),
     experience = $("#experience");
   root.hidden = view !== "learn";
   experience.hidden = !["experience", "essays"].includes(view);
-  experience.setAttribute("aria-label", view === "essays" ? t("梦溪笔谈", "Dream Pool Essays") : t("大宋风华", "Song China"));
+  experience.setAttribute(
+    "aria-label",
+    view === "essays"
+      ? t("梦溪笔谈", "Dream Pool Essays")
+      : t("大宋风华", "Song China"),
+  );
   if (experience.hidden) unmountExperience(experience);
   if (view === "home") return;
   if (!course) {
@@ -996,8 +1056,10 @@ function render() {
     p = progress(),
     ch = getCh(s),
     l = ch.lessons.find((x) => x.id === s.lessonId);
-  let body =
-    s.kind === "learn" || s.kind === "correction"
+  const gate = questionGate(s);
+  const body =
+    gate ??
+    (s.kind === "learn" || s.kind === "correction"
       ? reading(s)
       : s.kind === "quiz"
         ? question(s)
@@ -1005,7 +1067,7 @@ function render() {
           ? workshop(s)
           : s.kind === "chapter"
             ? chapter(s, p)
-            : complete(p);
+            : complete(p));
   root.innerHTML =
     '<div class="journey-shell">' +
     aside(s, p) +
@@ -1154,7 +1216,11 @@ document.addEventListener("click", (e) => {
   if (!course || !started || view !== "learn") return;
   const s = step();
   try {
-    if (a === "read") update(J.markRead(state, course));
+    if (a === "retry-questions" && s.entryId) {
+      requestQuestions(s.entryId);
+      render();
+      $("#lesson")?.focus({ preventScroll: true });
+    } else if (a === "read") update(J.markRead(state, course));
     else if (a === "pick-answer") {
       if (
         !J.getQuestion(s, course, language).options.some(
@@ -1209,13 +1275,7 @@ async function loadCourse() {
   if (courseLoading) return courseLoading;
   courseLoading = (async () => {
     const data = await Promise.all(
-      [
-        "catalog",
-        "vernacular",
-        "english",
-        "locale-en",
-        "journey-questions",
-      ].map((f) =>
+      ["catalog", "vernacular", "english", "locale-en"].map((f) =>
         fetch("./data/" + f + ".json").then((r) => {
           if (!r.ok) throw Error();
           return r.json();
@@ -1225,7 +1285,17 @@ async function loadCourse() {
     catalog = data[0];
     readings = { zh: data[1], en: data[2] };
     locale = data[3];
-    course = J.buildJourney(catalog, readings.zh, readings.en, data[4]);
+    course = J.buildJourneyStructure(catalog, readings.zh, readings.en);
+    questionLoader = J.createQuestionLoader(course, async (volume) => {
+      const response = await fetch(
+        "./data/journey-questions-v" +
+          volume +
+          ".json?v=" +
+          encodeURIComponent(J.JOURNEY_RELEASE),
+      );
+      if (!response.ok) throw Error("Question volume request failed");
+      return response.json();
+    });
     started = false;
     try {
       const raw = JSON.parse(read(key) || "null");

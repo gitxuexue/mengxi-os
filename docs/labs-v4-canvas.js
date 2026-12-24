@@ -11,17 +11,17 @@ const W = 960,
   TAU = 2 * Math.PI,
   RAD = Math.PI / 180;
 const colors = {
-  paper: "#faf8f5",
-  ink: "#1f2328",
-  muted: "#566e69",
-  jade: "#2d7a5e",
-  blue: "#3b6e7c",
-  red: "#b83b2a",
-  gold: "#b7791f",
-  line: "#d9d8ce",
-  soft: "#e5ecdf",
-  water: "#87b1b1",
-  sand: "#e9dfc9",
+  paper: "#ffffff",
+  ink: "#111214",
+  muted: "#5c6066",
+  jade: "#184e77",
+  blue: "#315f8a",
+  red: "#c8281e",
+  gold: "#91610e",
+  line: "#e6e3dc",
+  soft: "#edf4fa",
+  water: "#a8c9e2",
+  sand: "#f7f5f0",
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export function makeDrawing(ctx, lang = "zh") {

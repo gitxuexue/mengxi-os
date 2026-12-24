@@ -1,4 +1,4 @@
-"""Real subprocess MCP protocol tests for the complete v4 server."""
+"""Real subprocess MCP protocol tests for the complete server."""
 import asyncio
 import json
 import os
@@ -20,7 +20,7 @@ def payload(res):
         return json.loads(parts[0])
     return [json.loads(x) for x in parts]
 
-def test_all_16_mcp_tools_and_six_resource_definitions():
+def test_all_19_mcp_tools_and_six_resource_definitions():
     c=Catalog()
     lab_id=next(iter(c.labs))
     trail_id=next(iter(c.trails))
@@ -33,7 +33,8 @@ def test_all_16_mcp_tools_and_six_resource_definitions():
                 assert tool_names=={"search_entries","get_entry","list_entries","list_galleries",
                     "related_entries","list_trails","get_trail","list_entities","get_entity","list_labs",
                     "run_experiment","corpus_stats","get_song_museum_treasures","get_song_daily_hour",
-                    "get_song_atlas_and_timeline","convert_twelve_qi_calendar"}
+                    "get_song_atlas_and_timeline","convert_twelve_qi_calendar",
+                    "get_song_ceramics","get_song_lifestyle","get_song_governance"}
                 cases={
                     "search_entries":{"query":"毕昇"},
                     "get_entry":{"entry_id":"MX309","language":"en"},
@@ -51,6 +52,9 @@ def test_all_16_mcp_tools_and_six_resource_definitions():
                     "get_song_daily_hour":{"shichen_or_hour":"酉","language":"en"},
                     "get_song_atlas_and_timeline":{"place_or_year":1088,"language":"en"},
                     "convert_twelve_qi_calendar":{"iso_date":"2026-12-23","language":"en"},
+                    "get_song_ceramics":{"language":"en","limit":2},
+                    "get_song_lifestyle":{"language":"zh","limit":3},
+                    "get_song_governance":{"language":"en","limit":4},
                 }
                 answers={n: payload(await session.call_tool(n,args)) for n,args in cases.items()}
                 assert "MX309" in json.dumps(answers["search_entries"],ensure_ascii=False)
@@ -64,6 +68,22 @@ def test_all_16_mcp_tools_and_six_resource_definitions():
                 assert answers["get_song_daily_hour"]["id"]=="you"
                 assert answers["get_song_atlas_and_timeline"]["year"]==1088
                 assert answers["convert_twelve_qi_calendar"]["calendarKind"]=="mean-solar-teaching-model"
+                for name, limit in (("ceramics",2),("lifestyle",3),("governance",4)):
+                    answer = answers[f"get_song_{name}"]
+                    assert answer["total"] >= limit
+                    assert answer["returned"] == limit
+                    items = [item for group in answer["sections"] for item in group["items"]]
+                    assert len(items) == limit
+                    assert all(isinstance(item["title"],str) and item["title"] for item in items)
+                    assert all(item["source"] in {src["id"] for src in answer["sources"]} for item in items)
+                    selected = payload(await session.call_tool(f"get_song_{name}",{
+                        "section": answer["sections"][0]["id"], "limit": 1, "language": "en"
+                    }))
+                    assert selected["returned"] == 1
+                    assert selected["sections"][0]["id"] == answer["sections"][0]["id"]
+                    for bad_args in ({"language":"fr"},{"limit":31},{"section":"unknown-sec-xxx"},
+                                     {"query":"x"*161}):
+                        assert (await session.call_tool(f"get_song_{name}",bad_args)).isError
                 inv=payload(await session.call_tool("convert_twelve_qi_calendar",{"iso_date":answers["convert_twelve_qi_calendar"]["modelDate"]}))
                 assert "2026-12-23" in inv["gregorianDates"]
                 invalid=await session.call_tool("get_song_daily_hour",{"shichen_or_hour":25})

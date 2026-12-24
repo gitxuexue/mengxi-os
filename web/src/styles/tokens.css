@@ -1,0 +1,31 @@
+@layer tokens, site, accessibility;
+@layer tokens {
+/* 宣和朱青 / Porcelain, ink, cinnabar & lapis. One canonical palette. */
+:root {
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f7f5f0;
+  --bg-elevated: var(--bg-canvas);
+  --ink-strong: #111214;
+  --ink-body: #232529;
+  --ink-muted: #5c6066;
+  --accent-cinnabar: #c8281e;
+  --accent-cinnabar-hover: #a31d15;
+  --accent-cinnabar-soft: #fdf2f1;
+  --accent-lapis: #184e77;
+  --accent-lapis-hover: #103857;
+  --accent-lapis-soft: #edf4fa;
+  --accent-gold: #91610e;
+  --accent-gold-soft: #fbf6ea;
+  --border-hairline: #e6e3dc;
+  --border-strong: #b4b9c1;
+  --shadow-card: 0 2px 12px rgba(17,18,20,.04);
+  --shadow-float: 0 14px 36px rgba(17,18,20,.09);
+  --font-serif: "Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",Georgia,serif;
+  --font-sans: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --font-mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --scroll-width: 1512px;
+  --scroll-gutter: clamp(24px, 4.6vw, 76px);
+  --scroll-header-space: 96px;
+}
+}

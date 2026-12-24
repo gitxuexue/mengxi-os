@@ -12,6 +12,8 @@ a=parser.parse_args(); a.destination.mkdir(parents=True,exist_ok=True)
 c=Catalog()
 song=SongPanorama()
 panorama_counts={"treasures":len(song.dataset("museum")["treasures"]),"hours":len(song.dataset("hours")["hours"]),"places":len(song.dataset("map")["places"]),"people":len(song.dataset("people")["people"]),"relations":len(song.dataset("people")["relations"]),"events":len(song.dataset("timeline")["events"]),"books":len(song.dataset("books")["books"])}
+for exhibition in ("ceramics", "lifestyle", "governance"):
+    panorama_counts[exhibition] = sum(len(group["items"]) for group in song.dataset(exhibition)["sections"])
 out=a.destination
 entries=out/"dream-pool-619.jsonl"
 readings = {lang: load_readings(lang) for lang in ("zh","en")}
