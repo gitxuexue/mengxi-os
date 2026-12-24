@@ -1,3 +1,5 @@
+import { VISUAL_PALETTE as P, drawPorcelainQR } from "./visual-palette.mjs";
+
 // An independent, non-scored cultural sampler. No learning storage, cookies,
 // network submission or external analytics. Only its tiny question bank is
 // fetched, on demand; the score and poster never leave the browser.
@@ -401,17 +403,11 @@ export function unmountQuickQuiz(root) {
 
 // Explicit poster palette follows the same three-color museum design.
 // The two-language keepsake is composed on a local canvas, at export time.
-const C = {
-  white: "#FFFFFF",
-  paper: "#F7F5F0",
-  ink: "#111214",
-  body: "#232529",
-  muted: "#5C6066",
-  red: "#C8281E",
-  blue: "#184E77",
-  pale: "#EDF4FA",
-  line: "#E6E3DC",
-};
+const C = Object.freeze({
+  ...P,
+  pale: P.blueSoft,
+  blue: P.lapis,
+});
 const serif = '"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif';
 const sans = 'system-ui,"Microsoft YaHei","PingFang SC",sans-serif';
 function posterImage(path) {
@@ -523,8 +519,15 @@ export async function createQuizPoster(result, language = "zh") {
       domain = QUIZ_IDENTITIES[group].domain,
       score = result.domains[group];
     fillFit(ctx, domain.zh + " · " + domain.en, 70, y, 405, 25, C.body);
-    rect(ctx, 485, y - 22, 410, 24, C.pale);
-    rect(ctx, 485, y - 22, (score.correct / score.total) * 410, 24, C.blue);
+    const domainPaints = [
+      [P.lapis, P.blueSoft],
+      [P.gold, P.goldSoft],
+      [P.celadon, P.celadonSoft],
+      [P.plum, P.plumSoft],
+    ];
+    const [paint, field] = domainPaints[i];
+    rect(ctx, 485, y - 22, 410, 24, field);
+    rect(ctx, 485, y - 22, (score.correct / score.total) * 410, 24, paint);
     fillFit(
       ctx,
       score.correct + "/" + score.total,
@@ -570,27 +573,7 @@ export async function createQuizPoster(result, language = "zh") {
     C.ink,
   );
   fillFit(ctx, "619 则笔谈 · 619 essays", 72, 1353, 720, 25, C.muted);
-  if (qr) {
-    // Preserve exactly the existing local QR pattern, rendered in the current
-    // lapis/white palette. This is not a generated or third-party QR service.
-    const stamp = document.createElement("canvas");
-    stamp.width = qr.width;
-    stamp.height = qr.height;
-    const sc = stamp.getContext("2d");
-    if (sc) {
-      sc.drawImage(qr, 0, 0);
-      const pixels = sc.getImageData(0, 0, stamp.width, stamp.height);
-      for (let i = 0; i < pixels.data.length; i += 4) {
-        const dark =
-          (pixels.data[i] + pixels.data[i + 1] + pixels.data[i + 2]) / 3 < 128;
-        pixels.data.set(dark ? [24, 78, 119, 255] : [255, 255, 255, 255], i);
-      }
-      sc.putImageData(pixels, 0, 0);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(stamp, 855, 1214, 158, 158);
-      ctx.imageSmoothingEnabled = true;
-    }
-  }
+  if (qr) drawPorcelainQR(ctx, qr, 855, 1214, 158);
   return new Promise((resolve, reject) =>
     canvas.toBlob(
       (blob) => (blob ? resolve(blob) : reject(Error("PNG export failed"))),

@@ -1,7 +1,8 @@
 import { build } from "vite";
-import { cp, mkdir, rm, copyFile, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { layout, toCompatibility } from "./layout.mjs";
 import { buildQuestionShards } from "./question-shards.mjs";
 
@@ -68,10 +69,23 @@ await writeFile(
   path.join(docs, "assets", "d3-force-notices.txt"),
   forceNotices.trimEnd() + "\n",
 );
-await copyFile(
-  path.join(compiled, "index.html"),
-  path.join(docs, "index.html"),
-);
+// Keep stable offline/public paths while making each browser request refer
+// to the exact released application and stylesheet bytes. In particular a
+// browser must never mix the new app with an older cached theme overlay.
+let page = await readFile(path.join(compiled, "index.html"), "utf8");
+for (const [name, file] of [
+  ["assets/v4/app.js", path.join(generated, "app.js")],
+  ...["tokens.css", "base.css", "components.css"].map((name) => [
+    name, path.join(source, "styles", name),
+  ]),
+]) {
+  const digest = createHash("sha256")
+    .update(await readFile(file)).digest("hex").slice(0, 12);
+  const original = '"./' + name + '"';
+  if (!page.includes(original)) throw Error("Missing published entry " + name);
+  page = page.replace(original, '"./' + name + "?v=" + version + "-" + digest + '"');
+}
+await writeFile(path.join(docs, "index.html"), page);
 // V5 has a single token-driven stylesheet system. Do not leave obsolete
 // generated overlays in a reused static publication directory.
 for (const retiredStyle of [

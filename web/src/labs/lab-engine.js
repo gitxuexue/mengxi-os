@@ -1,3 +1,5 @@
+import { VISUAL_PALETTE as P } from "../share/visual-palette.mjs";
+
 const rad = (x) => (x * Math.PI) / 180,
   deg = (x) => (x * 180) / Math.PI;
 const mod = (x, m) => ((x % m) + m) % m;
@@ -151,10 +153,10 @@ export function computeLab(lab, params = {}) {
 export function renderViz(lab, p, result, language = "zh") {
   const L = (zh, en) => (language === "en" ? en : zh);
   const s = (text, x, y, size = 12) =>
-    `<text x="${x}" y="${y}" text-anchor="middle" fill="#486556" font-size="${size}">${text}</text>`;
-  const line = (a, b, c, d, stroke = "#58776a", width = 2) =>
+    `<text x="${x}" y="${y}" text-anchor="middle" fill="${P.muted}" font-size="${size}">${text}</text>`;
+  const line = (a, b, c, d, stroke = P.lapis, width = 2) =>
     `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke}" stroke-width="${width}"/>`;
-  const circle = (x, y, r, fill = "#325b50", st = "none") =>
+  const circle = (x, y, r, fill = P.lapis, st = "none") =>
     `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${st}"/>`;
   let body = "";
   switch (lab.visual) {
@@ -162,7 +164,7 @@ export function renderViz(lab, p, result, language = "zh") {
       const c = 160,
         y = 120,
         rx = 80;
-      body += circle(c, y, rx, "#e9e7ce", "#7b987b") + circle(c, y, 4);
+      body += circle(c, y, rx, P.blueSoft, P.lapis) + circle(c, y, 4);
       for (let i = 0; i < 12; i++) {
         const a = rad(i * 30);
         body += line(
@@ -178,8 +180,8 @@ export function renderViz(lab, p, result, language = "zh") {
         s(L("南 S", "S"), c, 220) +
         s(L("西 W", "W"), 68, y + 5);
       for (const [angle, color] of [
-        [p.heading, "#9f4634"],
-        [result.magnetic, "#315e55"],
+        [p.heading, P.red],
+        [result.magnetic, P.lapis],
       ]) {
         const a = rad(angle);
         body +=
@@ -187,7 +189,7 @@ export function renderViz(lab, p, result, language = "zh") {
           circle(c + Math.sin(a) * 67, y - Math.cos(a) * 67, 4, color);
       }
       body += s(
-        L("朱：真航向　青：磁航向", "Red: true / green: magnetic"),
+        L("朱砂：真航向　石青：磁航向", "Red: true / lapis: magnetic"),
         160,
         238,
         10,
@@ -198,8 +200,8 @@ export function renderViz(lab, p, result, language = "zh") {
       const frac = result.lit / 100,
         phase = rad(result.angle),
         wax = p.day <= 29.53059 / 2;
-      body += circle(160, 120, 79, "#2b4a43", "#1c3933");
-      if (frac >= 0.9999) body += circle(160, 120, 78, "#f2e3b6");
+      body += circle(160, 120, 79, P.night, P.lapis);
+      if (frac >= 0.9999) body += circle(160, 120, 78, P.moonlight);
       else if (frac > 0.0001) {
         const rx = Math.max(0.001, Math.abs(Math.cos(phase)) * 78),
           outerSweep = wax ? 1 : 0,
@@ -210,7 +212,7 @@ export function renderViz(lab, p, result, language = "zh") {
             : Math.cos(phase) < 0
               ? 0
               : 1;
-        body += `<path d="M160 42 A78 78 0 0 ${outerSweep} 160 198 A${rx} 78 0 0 ${innerSweep} 160 42Z" fill="#f2e3b6"/>`;
+        body += `<path d="M160 42 A78 78 0 0 ${outerSweep} 160 198 A${rx} 78 0 0 ${innerSweep} 160 42Z" fill="${P.moonlight}"/>`;
       }
       body += s(
         L("可见明亮比例 ", "Illuminated fraction ") +
@@ -223,14 +225,14 @@ export function renderViz(lab, p, result, language = "zh") {
     }
     case "polar": {
       for (const r of [32, 64, 96])
-        body += circle(160, 120, r, "none", "#b5c6a7");
+        body += circle(160, 120, r, "none", P.outline);
       body +=
-        line(160, 16, 160, 224, "#bdc6a6", 1) +
-        line(56, 120, 264, 120, "#bdc6a6", 1) +
-        circle(160, 120, 4, "#b8864c");
+        line(160, 16, 160, 224, P.outline, 1) +
+        line(56, 120, 264, 120, P.outline, 1) +
+        circle(160, 120, 4, P.gold);
       const x = 160 + result.x * 12,
         y = 120 - result.y * 12;
-      body += line(160, 120, x, y, "#9b4634") + circle(x, y, 7, "#a44735");
+      body += line(160, 120, x, y, P.red) + circle(x, y, 7, P.red);
       body +=
         s(L("天极", "Celestial pole"), 160, 111) +
         s(L("观测星位置", "Star position"), x, Math.max(12, y - 11));
@@ -250,9 +252,9 @@ export function renderViz(lab, p, result, language = "zh") {
         vals.push((40 + i).toFixed(1) + "," + (120 - 55 * y).toFixed(1));
       }
       body +=
-        line(31, 120, 289, 120, "#99ad92", 1) +
-        line(40, 35, 40, 205, "#99ad92", 1) +
-        `<polyline points="${vals.join(" ")}" fill="none" stroke="#a44735" stroke-width="3"/>`;
+        line(31, 120, 289, 120, P.outline, 1) +
+        line(40, 35, 40, 205, P.outline, 1) +
+        `<polyline points="${vals.join(" ")}" fill="none" stroke="${P.red}" stroke-width="3"/>`;
       body += s(
         L(
           "波形示意 · 横轴按示意周期归一化",
@@ -267,9 +269,9 @@ export function renderViz(lab, p, result, language = "zh") {
     case "optics": {
       const x = 160;
       body +=
-        line(20, 120, 300, 120, "#9bad90", 1) +
-        line(160, 35, 160, 105, "#3d6756", 5) +
-        line(160, 135, 160, 205, "#3d6756", 5);
+        line(20, 120, 300, 120, P.outline, 1) +
+        line(160, 35, 160, 105, P.lapis, 5) +
+        line(160, 135, 160, 205, P.lapis, 5);
       const a = Math.min(72, 22 + (p.height ?? p.angle ?? p.alt ?? 6) * 2),
         b = Math.max(
           10,
@@ -279,23 +281,23 @@ export function renderViz(lab, p, result, language = "zh") {
           ),
         );
       body +=
-        line(56, 120, 56, 120 - a, "#a44735", 4) +
-        line(264, 120, 264, 120 + b, "#315e55", 4) +
-        line(56, 120 - a, x, 120, "#b68d52", 2) +
-        line(x, 120, 264, 120 + b, "#b68d52", 2) +
-        line(56, 120, x, 120, "#b68d52", 1);
+        line(56, 120, 56, 120 - a, P.red, 4) +
+        line(264, 120, 264, 120 + b, P.lapis, 4) +
+        line(56, 120 - a, x, 120, P.gold, 2) +
+        line(x, 120, 264, 120 + b, P.gold, 2) +
+        line(56, 120, x, 120, P.gold, 1);
       if (lab.id === "rainbow") {
         const inc = rad(p.angle),
           out = rad(result.angleOut);
         body =
-          line(20, 120, 300, 120, "#315e55", 3) +
-          line(160, 22, 160, 216, "#99ad92", 1) +
+          line(20, 120, 300, 120, P.lapis, 3) +
+          line(160, 22, 160, 216, P.outline, 1) +
           line(
             160 - Math.sin(inc) * 98,
             120 - Math.cos(inc) * 98,
             160,
             120,
-            "#a44735",
+            P.red,
             3,
           ) +
           line(
@@ -303,7 +305,7 @@ export function renderViz(lab, p, result, language = "zh") {
             120,
             160 + Math.sin(out) * 100,
             120 + Math.cos(out) * 100,
-            "#b68d52",
+            P.gold,
             3,
           ) +
           s(L("空气 / 水滴介质边界", "Air / water interface"), 160, 110, 10);
@@ -311,10 +313,10 @@ export function renderViz(lab, p, result, language = "zh") {
       if (lab.id === "gnomon") {
         const shadow = Math.min(180, Math.max(10, result.shadow * 20));
         body =
-          line(32, 190, 300, 190, "#58776a", 2) +
-          line(95, 190, 95, 60, "#315e55", 4) +
-          line(95, 60, 95 + shadow, 190, "#b68d52", 3) +
-          line(95, 195, 95 + shadow, 195, "#a44735", 3) +
+          line(32, 190, 300, 190, P.lapis, 2) +
+          line(95, 190, 95, 60, P.lapis, 4) +
+          line(95, 60, 95 + shadow, 190, P.gold, 3) +
+          line(95, 195, 95 + shadow, 195, P.red, 3) +
           s(
             L("竿高与影长（示意比例）", "Gnomon and shadow (illustrative)"),
             160,
@@ -333,7 +335,7 @@ export function renderViz(lab, p, result, language = "zh") {
         lab.id === "layers" ? Math.min(12, Math.max(1, Math.round(p.n))) : 8;
       for (let k = 0; k < n; k++) {
         const width = (k + 1) * 20;
-        body += `<rect x="${160 - width / 2}" y="${43 + k * (160 / n)}" width="${width}" height="${Math.max(2, 160 / n - 3)}" rx="2" fill="${k % 2 ? "#9aaf8b" : "#5b826f"}" stroke="#d9d5b4"/>`;
+        body += `<rect x="${160 - width / 2}" y="${43 + k * (160 / n)}" width="${width}" height="${Math.max(2, 160 / n - 3)}" rx="2" fill="${k % 2 ? P.celadonSoft : P.celadonMid}" stroke="${P.outline}"/>`;
       }
       body += s(
         lab.id === "layers"
@@ -346,17 +348,17 @@ export function renderViz(lab, p, result, language = "zh") {
       break;
     }
     case "circle": {
-      body += circle(160, 120, 83, "#f1ead1", "#536f58");
+      body += circle(160, 120, 83, P.blueSoft, P.lapis);
       const theta = p.theta ?? p.longitude ?? 90;
       const a = rad(theta - 90);
       const x = 160 + 83 * Math.cos(a),
         y = 120 + 83 * Math.sin(a);
       body +=
         (theta >= 359.999
-          ? circle(160, 120, 83, "#b49155")
-          : `<path d="M160 37 A83 83 0 ${theta > 180 ? 1 : 0} 1 ${x} ${y} L160 37Z" fill="#b49155" opacity=".65"/>`) +
-        line(160, 120, 160, 37, "#315e55") +
-        line(160, 120, x, y, "#315e55");
+          ? circle(160, 120, 83, P.brassLight)
+          : `<path d="M160 37 A83 83 0 ${theta > 180 ? 1 : 0} 1 ${x} ${y} L160 37Z" fill="${P.brassLight}" opacity=".65"/>`) +
+        line(160, 120, 160, 37, P.lapis) +
+        line(160, 120, x, y, P.lapis);
       body += s(theta.toFixed(0) + "°", 160, 225);
       break;
     }
@@ -367,20 +369,20 @@ export function renderViz(lab, p, result, language = "zh") {
         [32, h1],
         [184, h2],
       ])
-        body += `<rect x="${x}" y="45" width="104" height="150" rx="4" fill="none" stroke="#647b66" stroke-width="2"/><rect x="${x + 3}" y="${192 - 142 * h}" width="98" height="${142 * h}" fill="#82b4a2" opacity=".85"/>`;
+        body += `<rect x="${x}" y="45" width="104" height="150" rx="4" fill="none" stroke="${P.lapis}" stroke-width="2"/><rect x="${x + 3}" y="${192 - 142 * h}" width="98" height="${142 * h}" fill="${P.water}" opacity=".85"/>`;
       if (lab.id === "waterlock") {
         const y = 192 - (142 * result.level) / 6;
-        body += line(20, y, 300, y, "#a44735", 2);
+        body += line(20, y, 300, y, P.red, 2);
       }
       body += s(L("水量与水位 · 示意", "Water volume and level"), 160, 224);
       break;
     }
     case "stability":
       body +=
-        `<rect x="108" y="57" width="104" height="155" fill="#c2b18a" stroke="#687e64" stroke-width="3"/>` +
-        line(74, 212, 246, 212, "#315e55", 4) +
-        circle(160, 115, 7, "#a44735") +
-        line(160, 115, 216, 212, "#a44735", 2) +
+        `<rect x="108" y="57" width="104" height="155" fill="${P.clay}" stroke="${P.lapis}" stroke-width="3"/>` +
+        line(74, 212, 246, 212, P.lapis, 4) +
+        circle(160, 115, 7, P.red) +
+        line(160, 115, 216, 212, P.red, 2) +
         s(L("理想重心投影", "Ideal center projection"), 160, 43) +
         s(result.angle.toFixed(1) + "°", 160, 231);
       break;
@@ -390,7 +392,7 @@ export function renderViz(lab, p, result, language = "zh") {
         const x = 48 + (i % 4) * 57,
           y = 35 + Math.floor(i / 4) * 62;
         body +=
-          `<rect x="${x}" y="${y}" width="49" height="51" rx="3" fill="#d2c4a2" stroke="#9b784a"/>` +
+          `<rect x="${x}" y="${y}" width="49" height="51" rx="3" fill="${P.clayLight}" stroke="${P.gold}"/>` +
           s(words[i], x + 24, y + 33, 22);
       }
       body +=
@@ -412,7 +414,7 @@ export function renderViz(lab, p, result, language = "zh") {
       for (let i = 0; i < values.length; i++) {
         const width = (200 * Math.abs(values[i])) / max;
         body +=
-          `<rect x="48" y="${35 + i * 85}" width="224" height="28" rx="3" fill="#d6dfc5"/><rect x="48" y="${35 + i * 85}" width="${Math.max(1, width)}" height="28" rx="3" fill="${i % 2 ? "#a88952" : "#4e7a65"}"/>` +
+          `<rect x="48" y="${35 + i * 85}" width="224" height="28" rx="3" fill="${P.blueSoft}"/><rect x="48" y="${35 + i * 85}" width="${Math.max(1, width)}" height="28" rx="3" fill="${i % 2 ? P.gold : P.lapis}"/>` +
           s(values[i].toFixed(2), 160, 85 + i * 85, 14);
       }
       body += s(

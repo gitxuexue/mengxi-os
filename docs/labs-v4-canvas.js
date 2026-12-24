@@ -6,23 +6,18 @@ import {
   mirrorImage,
 } from "./labs-v4-physics.js";
 
+import { VISUAL_PALETTE as P } from "./visual-palette.mjs";
+
 const W = 960,
   H = 450,
   TAU = 2 * Math.PI,
   RAD = Math.PI / 180;
-const colors = {
-  paper: "#ffffff",
-  ink: "#111214",
-  muted: "#5c6066",
-  jade: "#184e77",
-  blue: "#315f8a",
-  red: "#c8281e",
-  gold: "#91610e",
-  line: "#e6e3dc",
-  soft: "#edf4fa",
-  water: "#a8c9e2",
-  sand: "#f7f5f0",
-};
+const colors = Object.freeze({
+  ...P,
+  paper: P.white,
+  sand: P.paper,
+  soft: P.blueSoft,
+});
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export function makeDrawing(ctx, lang = "zh") {
   const L = (a, b) => (lang === "en" ? b : a);
@@ -77,7 +72,7 @@ export function makeDrawing(ctx, lang = "zh") {
     }
     ctx.restore();
   };
-  const arc = (x, y, r, a, b, col = colors.jade, width = 2) => {
+  const arc = (x, y, r, a, b, col = colors.lapis, width = 2) => {
     ctx.save();
     ctx.strokeStyle = col;
     ctx.lineWidth = width;
@@ -155,9 +150,9 @@ export function makeDrawing(ctx, lang = "zh") {
     y = 85,
     w = 400,
     h = 285,
-    col = colors.jade,
+    col = colors.lapis,
   ) => {
-    box(x, y, w, h, "#f7f5ec");
+    box(x, y, w, h, P.paper);
     for (let i = 1; i < 5; i++) {
       line(x, y + (h * i) / 5, x + w, y + (h * i) / 5, colors.line, 1);
       line(x + (w * i) / 5, y, x + (w * i) / 5, y + h, colors.line, 1);
@@ -217,7 +212,7 @@ function backdrop(ctx) {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = colors.paper;
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = "#e6e2d5";
+  ctx.strokeStyle = P.line;
   ctx.lineWidth = 0.6;
   for (let x = 0; x < W; x += 30) {
     ctx.beginPath();
@@ -239,7 +234,7 @@ function bars(D, values, max, x = 540, y = 90, w = 350, h = 300) {
     const xx = x + (i * w) / values.length + 18,
       bw = w / values.length - 36,
       hh = clamp((Math.abs(item.value) / Math.max(1e-12, max)) * h, 0, h);
-    box(xx, y + h - hh, bw, hh, item.color ?? colors.jade, null, 2);
+    box(xx, y + h - hh, bw, hh, item.color ?? colors.lapis, null, 2);
     text(item.label, xx + bw / 2, y + h + 24, 15, colors.muted);
     text(
       n(item.value, 2),
@@ -314,7 +309,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         completed = q.end.filter((e) => e <= at).length;
       for (let i = 0; i < 2; i++) {
         const x = 90 + i * 440;
-        box(x, 103, 345, 190, "#eee7d5", colors.gold, 10);
+        box(x, 103, 345, 190, P.clayLight, colors.gold, 10);
         text(
           L("版台 ", "Plate ") + (i + 1),
           x + 172,
@@ -337,10 +332,10 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         for (let j = 0; j < 8; j++) {
           let xx = x + 55 + (j % 4) * 62,
             yy = 151 + Math.floor(j / 4) * 58;
-          box(xx, yy, 52, 49, active ? "#b9cfb8" : "#d7ccb1", colors.gold, 3);
+          box(xx, yy, 52, 49, active ? P.celadonSoft : P.clay, colors.gold, 3);
           text(chars[j], xx + 26, yy + 25, 23, colors.ink);
         }
-        box(x + 52, 271, 240, 30, printing ? "#c4d9bb" : "#e9dfc9");
+        box(x + 52, 271, 240, 30, printing ? P.celadonSoft : P.clayLight);
         text(
           printing
             ? L("印刷中", "Printing")
@@ -361,7 +356,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           340 + (i % 2) * 29,
           Math.max(3, w),
           23,
-          i % 2 === 0 ? "#c5dabb" : "#c7d8e1",
+          i % 2 === 0 ? P.celadonMid : P.porcelainBlue,
           null,
           2,
         );
@@ -393,7 +388,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       const cx = 300,
         cy = 240,
         r = 143;
-      circle(cx, cy, r, "#eee9d5", colors.jade, 3);
+      circle(cx, cy, r, P.blueSoft, colors.lapis, 3);
       for (let i = 0; i < 72; i++) {
         const a = (i * TAU) / 72;
         line(
@@ -423,7 +418,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         pointer(cx, cy, cx + 115 * Math.sin(a), cy - 115 * Math.cos(a), col, 5);
       }
       circle(cx, cy, 8, colors.gold, colors.ink);
-      label(L("朱：真向 · 青：磁向", "Red: true · Blue: magnetic"), cx, 411);
+      label(L("朱砂：真向 · 石青：磁向", "Red: true · Lapis: magnetic"), cx, 411);
       const g = graph(
         (x) => 20 * Math.exp(-damp * x) * Math.cos(4 * x),
         0,
@@ -464,8 +459,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           hscale = 120 / Math.max(p.height, Math.abs(o.image), 1),
           h = p.height * hscale,
           H2 = o.image * hscale;
-        line(center, 75, center, cy - 5, colors.jade, 9);
-        line(center, cy + 5, center, 420, colors.jade, 9);
+        line(center, 75, center, cy - 5, colors.lapis, 9);
+        line(center, cy + 5, center, 420, colors.lapis, 9);
         arrowObject(x, cy, h, colors.red);
         arrowObject(X, cy, H2, colors.blue);
         line(x, cy - h, center, cy, colors.gold, 2.5);
@@ -601,7 +596,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         phase = (TAU * p.day) / 29.53059,
         wax = p.day <= 29.53059 / 2,
         k = Math.cos(phase);
-      circle(cx, cy, r, "#263b3e", colors.blue, 2);
+      circle(cx, cy, r, P.night, colors.blue, 2);
       const pts = [];
       for (let j = 0; j <= 80; j++) {
         const a = -Math.PI / 2 + (Math.PI * j) / 80;
@@ -614,7 +609,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           cy + r * Math.sin(a),
         ]);
       }
-      if (o.lit > 0.000001) poly(pts, "#f2df9d", null);
+      if (o.lit > 0.000001) poly(pts, P.moonlight, null);
       text(n(o.lit, 1) + "%", cx, 411, 25, colors.ink, "center", 700);
       const g = graph(
         (x) => 50 * (1 - Math.cos((TAU * x) / 29.53059)),
@@ -657,7 +652,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
             [x + s, y - r],
             [x, y - 2 * r],
           ],
-          k % 2 ? "#a6c2ae" : "#d7dfc7",
+          k % 2 ? P.celadonMid : P.celadonSoft,
           colors.blue,
           1,
         );
@@ -668,7 +663,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
             [x, y + dz * 0.5],
             [x - s, y - r + dz * 0.5],
           ],
-          "#7f9f8b",
+          P.celadonDeep,
           colors.blue,
           1,
         );
@@ -679,7 +674,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
             [x + s, y - r + dz * 0.5],
             [x, y + dz * 0.5],
           ],
-          "#b6b899",
+          P.porcelainBlue,
           colors.blue,
           1,
         );
@@ -711,7 +706,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           {
             label: L("离散和", "Discrete sum"),
             value: o.count,
-            color: colors.jade,
+            color: colors.lapis,
           },
           { label: L("积分", "Integral"), value: approx, color: colors.gold },
         ],
@@ -740,7 +735,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         r = 140,
         a = p.theta * RAD,
         q = segmentComparison(p, o);
-      circle(cx, cy, r, "#e9efdf", colors.blue, 3);
+      circle(cx, cy, r, P.blueSoft, colors.blue, 3);
       const a0 = -Math.PI / 2 - a / 2,
         a1 = -Math.PI / 2 + a / 2,
         pts = [];
@@ -748,11 +743,11 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         const z = a0 + ((a1 - a0) * i) / 120;
         pts.push([cx + r * Math.cos(z), cy + r * Math.sin(z)]);
       }
-      poly(pts, "#e9cda0", null);
+      poly(pts, P.brassLight, null);
       arc(cx, cy, r, a0, a1, colors.red, 4);
       line(...pts[0], ...pts.at(-1), colors.blue, 3);
       const chordY = (pts[0][1] + pts.at(-1)[1]) / 2;
-      line(cx, chordY, cx, cy - r, colors.jade, 3, [6, 4]);
+      line(cx, chordY, cx, cy - r, colors.lapis, 3, [6, 4]);
       text("c", cx + 22, chordY + 15, 18, colors.blue);
       text("h", cx + 16, (chordY + cy - r) / 2, 18, colors.red);
       if (q.approx != null) {
@@ -799,18 +794,18 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       );
       const v = clamp(p.volume / 500, 0, 1),
         m = clamp(p.mass / 500, 0, 1);
-      box(135, 115, 220, 250, "#f6f0df", colors.blue);
+      box(135, 115, 220, 250, P.paper, colors.blue);
       box(150, 350 - 210 * v, 190, 210 * v, colors.water, null, 1);
       text(n(p.volume, 1) + " mL", 245, 390, 19, colors.ink);
-      box(590, 115, 220, 250, "#f6f0df", colors.gold);
-      box(605, 350 - 210 * m, 190, 210 * m, "#c8a96c", null, 1);
+      box(590, 115, 220, 250, P.paper, colors.gold);
+      box(605, 350 - 210 * m, 190, 210 * m, P.brass, null, 1);
       text(n(p.mass, 1) + " g", 700, 390, 19, colors.ink);
       text(
         "ρ = " + n(o.density, 3) + " g/mL",
         480,
         85,
         23,
-        colors.jade,
+        colors.lapis,
         "center",
         700,
       );
@@ -833,7 +828,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         102,
         435,
         282,
-        colors.jade,
+        colors.lapis,
       );
       const alternate = (x) =>
           (p.rate * 5000 * (1 - Math.exp(-x / 5000))) / 1000,
@@ -856,7 +851,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           [410, 400],
           [55, 400],
         ],
-        "#c8c2a7",
+        P.stone,
         colors.muted,
         2,
       );
@@ -865,7 +860,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       line(247, y, 350, 235, colors.water, 4);
       label(L("理想谷底示意", "Illustrative valley floor"), 230, 421);
       label(
-        L("绿：恒定速率 · 金：递减速率", "Green: constant · Gold: declining"),
+        L("石青实线：恒定速率 · 金色虚线：递减速率", "Lapis: constant · Gold dashed: declining"),
         680,
         410,
       );
@@ -888,7 +883,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         [510, h2, p.b],
       ]) {
         const w = 320;
-        box(x, 95, w, 295, "#f4ecda", colors.blue, 2);
+        box(x, 95, w, 295, P.paper, colors.blue, 2);
         box(x + 4, base - h * scale, w - 8, h * scale, colors.water, null, 0);
         line(
           x + 4,
@@ -900,8 +895,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         );
         text(n(h, 3) + " m · A=" + A + " m²", x + w / 2, 414, 19, colors.ink);
       }
-      const green = options.gate !== false;
-      box(454, 118, 32, 244, green ? "#e1e6d1" : "#bca77c", colors.gold, 3);
+      const gateOpen = options.gate !== false;
+      box(454, 118, 32, 244, gateOpen ? P.celadonSoft : P.wood, colors.gold, 3);
       line(
         90,
         base - o.level * scale,
@@ -911,17 +906,17 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         2,
         [7, 6],
       );
-      if (green && Math.abs(h1 - h2) > 0.02)
+      if (gateOpen && Math.abs(h1 - h2) > 0.02)
         pointer(
           h1 > h2 ? 422 : 510,
           348,
           h1 > h2 ? 510 : 422,
           348,
-          colors.jade,
+          colors.lapis,
           4,
         );
       text(
-        (green ? L("闸门开", "Gate open") : L("闸门闭", "Gate closed")) +
+        (gateOpen ? L("闸门开", "Gate open") : L("闸门闭", "Gate closed")) +
           " · " +
           L("目标平衡", "Equilibrium") +
           " " +
@@ -949,13 +944,13 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       ctx.save();
       ctx.translate(cx, base);
       ctx.rotate(-o.angle * RAD * 0.65);
-      box(-w / 2, -h, w, h, "#d4ccaf", colors.blue, 2);
+      box(-w / 2, -h, w, h, P.clay, colors.blue, 2);
       circle(0, -h / 2, 9, colors.red, null);
       line(0, -h / 2, 0, 30, colors.red, 2, [7, 4]);
       ctx.restore();
       line(cx - 250, base, cx + 250, base, colors.ink, 3);
       arc(cx, base, 60, Math.PI, Math.PI + o.angle * RAD, colors.red, 3);
-      text("θ = " + n(o.angle) + "°", 760, 230, 28, colors.jade, "center", 700);
+      text("θ = " + n(o.angle) + "°", 760, 230, 28, colors.lapis, "center", 700);
       label(
         L("宽 / 高", "Width / height") + " = " + n(p.width / p.height),
         760,
@@ -1007,8 +1002,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         colors.blue,
       );
       for (const yy of [148, 295]) {
-        box(44, yy - 22, 20, 44, "#d2c4a5", colors.gold);
-        box(896, yy - 22, 20, 44, "#d2c4a5", colors.gold);
+        box(44, yy - 22, 20, 44, P.clay, colors.gold);
+        box(896, yy - 22, 20, 44, P.clay, colors.gold);
       }
       paper(480, 258 - (active ? 35 * Math.abs(swing) : 0), swing * 0.25, 1.4);
       text(n(fq, 2) + " Hz", 117, 100, 20, colors.red);
@@ -1034,7 +1029,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       );
       const cx = 130,
         cy = 230;
-      circle(cx, cy, 26, "#edcb7f", colors.gold, 2);
+      circle(cx, cy, 26, P.moonlight, colors.gold, 2);
       for (let a = -0.75; a <= 0.751; a += 0.15)
         line(cx + 26, cy, 440, cy + Math.tan(a) * 145, colors.gold, 2);
       for (let j = 1; j <= 3; j++)
@@ -1143,8 +1138,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         "斯涅尔律 · 单次折射",
         "Snell’s law · single refraction",
       );
-      box(45, 75, 420, 155, "#f5eee0", null);
-      box(45, 230, 420, 170, "#d6e6db", null);
+      box(45, 75, 420, 155, P.paper, null);
+      box(45, 230, 420, 170, P.blueSoft, null);
       line(45, 230, 465, 230, colors.blue, 4);
       line(255, 80, 255, 405, colors.muted, 2, [6, 4]);
       const a = p.angle * RAD,
@@ -1162,11 +1157,11 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         230,
         255 + Math.sin(b) * 160,
         230 + Math.cos(b) * 160,
-        colors.jade,
+        colors.lapis,
         4,
       );
       arc(255, 230, 45, -Math.PI / 2 - a, -Math.PI / 2, colors.red, 2);
-      arc(255, 230, 65, Math.PI / 2 - b, Math.PI / 2, colors.jade, 2);
+      arc(255, 230, 65, Math.PI / 2 - b, Math.PI / 2, colors.lapis, 2);
       label(L("空气", "Air"), 100, 100);
       label(L("介质", "Medium"), 105, 390);
       const g = graph(
@@ -1183,7 +1178,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       line(g.x(0), g.y(0), g.x(85), g.y(85 / p.index), colors.gold, 2, [6, 5]);
       circle(g.x(p.angle), g.y(o.angleOut), 6, colors.red, null);
       label(
-        L("绿：精确 · 金：小角近似", "Green: exact · Gold: small-angle"),
+        L("石青曲线：精确值 · 金色虚线：小角近似", "Lapis: exact · Gold dashed: small angle"),
         710,
         408,
       );
@@ -1200,7 +1195,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         D,
         [
           { label: L("基数", "Baseline"), value: p.before, color: colors.gold },
-          { label: L("新值", "New value"), value: p.after, color: colors.jade },
+          { label: L("新值", "New value"), value: p.after, color: colors.lapis },
         ],
         Math.max(p.before, p.after),
         110,
@@ -1228,7 +1223,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         "Modern projection and an illustrative landscape comparison",
       );
       for (const x of [40, 505])
-        box(x, 84, 415, 310, "#f4ecda", colors.line, 4);
+        box(x, 84, 415, 310, P.paper, colors.line, 4);
       const vx = 245,
         vy = 150;
       circle(vx, vy, 5, colors.red, null);
@@ -1241,8 +1236,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           [245, 345 - sc],
           [245 + sc, 345],
         ],
-        "#82a794",
-        colors.jade,
+        P.celadonDeep,
+        colors.lapis,
       );
       label(L("固定投影", "Fixed projection"), 245, 410);
       for (let i = 0; i < 4; i++) {
@@ -1254,8 +1249,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
             [xx, yy - 65],
             [xx + 56, yy],
           ],
-          i % 2 ? "#a2bfab" : "#c6d8bc",
-          colors.jade,
+          i % 2 ? P.celadonMid : P.celadonSoft,
+          colors.lapis,
         );
         circle(xx, yy - 75, 4, colors.red, null);
       }
@@ -1279,7 +1274,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         h = p.height * s,
         sh = o.shadow * s;
       line(60, base, 890, base, colors.ink, 3);
-      line(cx, base, cx, base - h, colors.jade, 7);
+      line(cx, base, cx, base - h, colors.lapis, 7);
       line(cx, base - h, cx + sh, base, colors.gold, 3);
       pointer(cx + sh, base - 10, cx, base - 10, colors.red, 3);
       line(cx + sh, base, cx + sh + 120, base, colors.muted, 1, [6, 5]);
@@ -1315,8 +1310,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           [cx + rb, y - hh],
           [cx + ra, y],
         ],
-        "#dbe5cd",
-        colors.jade,
+        P.porcelainBlue,
+        colors.lapis,
         3,
       );
       ctx.save();
@@ -1326,7 +1321,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       ctx.stroke();
       ctx.beginPath();
       ctx.ellipse(cx, y - hh, rb, Math.max(1, rb * 0.28), 0, 0, TAU);
-      ctx.fillStyle = "#e9dfc9";
+      ctx.fillStyle = P.clayLight;
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -1372,8 +1367,8 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           [cx, 245],
           [cx + 65, 355],
         ],
-        "#a9c2aa",
-        colors.jade,
+        P.celadonMid,
+        colors.lapis,
         3,
       );
       line(x1, y, x2, y, colors.ink, 9);
@@ -1383,7 +1378,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       ]) {
         line(x, y, x, y + 55, col, 3);
         const w = clamp(35 + Math.log1p(m) * 22, 40, 125);
-        box(x - w / 2, y + 55, w, 62, "#dfd7b9", col);
+        box(x - w / 2, y + 55, w, 62, P.paper, col);
         text(n(m, 2) + " kg", x, y + 86, 19, col, "center", 700);
       }
       label(
@@ -1404,7 +1399,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         480,
         405,
         23,
-        colors.jade,
+        colors.lapis,
       );
       break;
     }
@@ -1424,7 +1419,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         base - dep - 25,
         width + 36,
         dep + 25,
-        "#d3c7aa",
+        P.stone,
         colors.gold,
         2,
       );
@@ -1455,7 +1450,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         700,
         225,
         24,
-        colors.jade,
+        colors.lapis,
         "center",
         700,
       );
@@ -1477,19 +1472,19 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         y0 - 20,
         (N - 1) * s + 40,
         (N - 1) * s + 40,
-        "#dbc48f",
+        P.wood,
         colors.gold,
         7,
       );
       for (let i = 0; i < N; i++) {
-        line(x0 + i * s, y0, x0 + i * s, y0 + (N - 1) * s, "#796749", 1);
-        line(x0, y0 + i * s, x0 + (N - 1) * s, y0 + i * s, "#796749", 1);
+        line(x0 + i * s, y0, x0 + i * s, y0 + (N - 1) * s, P.woodLine, 1);
+        line(x0, y0 + i * s, x0 + (N - 1) * s, y0 + i * s, P.woodLine, 1);
       }
       for (let i = 0; i < Math.min(N * N, 18); i++) {
         const j = (i * 7 + Math.floor(i / 4) * 3) % (N * N),
           x = x0 + (j % N) * s,
           y = y0 + Math.floor(j / N) * s;
-        circle(x, y, s * 0.36, i % 2 ? "#f9f7ed" : "#31463f", colors.ink, 0.7);
+        circle(x, y, s * 0.36, i % 2 ? P.white : P.ink, colors.ink, 0.7);
       }
       const max = 300;
       line(520, 330, 895, 330, colors.ink, 2);
@@ -1524,7 +1519,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
       for (let j = 0; j < count; j++) {
         const x = 70 + (j % cols) * 35,
           y = 120 + Math.floor(j / cols) * 65;
-        circle(x, y, 10, "#d1b785", colors.gold);
+        circle(x, y, 10, P.brass, colors.gold);
         line(x, y + 11, x, y + 30, colors.gold, 4);
       }
       text(L("来客", "Guests") + " " + p.guests, 240, 335, 21, colors.ink);
@@ -1545,7 +1540,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         680,
         418,
         23,
-        o.balance < 0 ? colors.red : colors.jade,
+        o.balance < 0 ? colors.red : colors.lapis,
       );
       break;
     }
@@ -1569,9 +1564,9 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         }
         poly(
           points,
-          j === o.month - 1 ? "#dbc087" : j % 2 ? "#d9e5d0" : "#e8ebdc",
-          colors.blue,
-          1,
+          [P.celadonSoft, P.goldSoft, P.plumSoft, P.blueSoft][Math.floor(j / 3)],
+          j === o.month - 1 ? P.red : P.outline,
+          j === o.month - 1 ? 3 : 1,
         );
         const z = (a + b) / 2;
         text(
@@ -1579,9 +1574,26 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           cx + 116 * Math.cos(z),
           cy + 116 * Math.sin(z),
           19,
-          colors.ink,
+          j === o.month - 1 ? P.red : P.ink,
+          "center",
+          j === o.month - 1 ? 700 : 500,
         );
       }
+      // Seasonal fields and a separate selected arc keep the active month
+      // clear even where adjacent sectors share a border.
+      const activeStart = -Math.PI / 2 + (o.month - 1) * TAU / 12;
+      arc(cx, cy, r, activeStart, activeStart + TAU / 12, P.red, 4);
+      const seasons = [
+        [P.celadonSoft, P.celadon, L("春", "Spring")],
+        [P.goldSoft, P.gold, L("夏", "Summer")],
+        [P.plumSoft, P.plum, L("秋", "Autumn")],
+        [P.blueSoft, P.lapis, L("冬", "Winter")],
+      ];
+      seasons.forEach(([field, ink, name], i) => {
+        const xx = 125 + i * 94;
+        box(xx, 408, 14, 14, field, ink, 2);
+        text(name, xx + 20, 415, 14, ink, "left", 600);
+      });
       const a = (o.elapsed / 365.2422) * TAU - Math.PI / 2;
       pointer(
         cx,
@@ -1606,7 +1618,7 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
         710,
         205,
         22,
-        colors.jade,
+        colors.lapis,
       );
       text(
         n(o.solarLongitude, 2) + "°",
@@ -1649,18 +1661,18 @@ export function drawLab(ctx, lab, p, o, lang, time = 0, options = {}) {
           cy + Math.sin(a) * r - 10,
           20,
           20,
-          "#e1d2ae",
+          P.wood,
           colors.gold,
         );
       }
       circle(cx, cy, r, null, colors.gold, 7);
       circle(cx, cy, 20, colors.blue, null);
-      box(110, 112, 236, 230, "#f5ecdb", colors.blue, 4);
+      box(110, 112, 236, 230, P.paper, colors.blue, 4);
       box(118, 333 - frac * 210, 220, frac * 210, colors.water, null, 2);
       line(230, 77, 230, 110, colors.blue, 4);
       circle(230, 85 + ((t * 32) % 26), 5, colors.blue, null);
-      line(336, 310, 492, 310, colors.jade, 4);
-      line(492, 310, 515, 290, colors.jade, 4);
+      line(336, 310, 492, 310, colors.lapis, 4);
+      line(492, 310, 515, 290, colors.lapis, 4);
       text(
         L("动画节拍", "Animation ticks") + " " + ticks,
         620,

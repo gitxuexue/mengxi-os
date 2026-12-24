@@ -12,7 +12,7 @@
 [![正式发行](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![MIT 许可](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：首页宋韵长卷、十二时辰圆盘、格物工坊、宋瓷鉴赏台与群星力导向人物关系图" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：首页宋韵长卷、十二时辰圆盘、原典阅读与原位返回、格物工坊、宋瓷鉴赏台与群星力导向人物关系图" width="100%"></a>
 
 **619 则笔谈 · 28 座格物工坊 · 133 位宋代人物**
 
@@ -54,7 +54,7 @@ mengxi lab printing --params '{"setup":40,"copies":100,"print":0.5}'
 | 阅读、回忆、交错复习与跨卷会试 | 48 处水墨山河地名；133 位人物、109 条史料关系 | 619 条原典与双语讲述，可检索开读 |
 | 知识印章与本机学习进度 | 宋与世界左右对照编年、八部宋代典籍、科举与官制 | 28 项自由互动工坊 |
 
-瓷白、徽墨、朱砂与石青铺开整座展厅。沿侧边目录去细看宋瓷釉色，在点茶、焚香与宋宴中体味风雅，再读一读大宋科举和官职。点亮群星图谱中的姓名，悬停或轻触高亮连线便能查看人物关系。山河舆图各处地名皆可独立选择，时代坐标让宋与世界的历史并列展开。从纸人应弦到阳燧成像，从毕昇活字到十二气历，工坊让古人的发现变成可以亲手体验的小实验。
+瓷白、徽墨、朱砂与石青铺开整座展厅。沿侧边目录去细看宋瓷釉色，在点茶、焚香与宋宴中体味风雅，再读一读大宋科举和官职。点亮群星图谱中的姓名，悬停或轻触高亮连线便能查看人物关系。山河舆图各处地名皆可独立选择，时代坐标让宋与世界的历史并列展开。沿展品、时辰、人物等线索阅读笔谈后，可返回原来的展览位置，继续刚才的漫游。从纸人应弦到阳燧成像，从毕昇活字到十二气历，工坊让古人的发现变成可以亲手体验的小实验。
 
 [**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/)
 

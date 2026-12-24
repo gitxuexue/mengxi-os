@@ -108,6 +108,10 @@ const essaySections = [
   ["ex-topics", "专题漫游", "Themes"],
   ["ex-archive", "全本纵览", "All essays"],
 ];
+export function songSectionName(id, language) {
+  const item = songSections.find((x) => x[0] === id);
+  return item?.[language === "en" ? 2 : 1] || "";
+}
 const navSections = (mode) =>
   mode === "essays" ? essaySections : songSections;
 export function panoramaNavigation(language, mode) {
@@ -626,6 +630,22 @@ const point = (angle, r, cx = 160, cy = 160) => [
   cx + r * Math.cos((angle * Math.PI) / 180),
   cy + r * Math.sin((angle * Math.PI) / 180),
 ];
+// Use the same semantic phase for the ring, face tint and current-hour state.
+const hourMoment = (i) =>
+  i < 3 ? "night" : i < 5 ? "dawn" : i < 9 ? "day" : i < 11 ? "dusk" : "night";
+
+// A small gap between sectors lets the selected cinnabar outline stand out,
+// while the phase fills keep all twelve inscriptions readable.
+function hourSector(i) {
+  const a = i * 30 - 90 - 14,
+    b = a + 28,
+    outer = 143,
+    inner = 121;
+  return (
+    `M${point(a, outer).join(" ")} A${outer} ${outer} 0 0 1 ${point(b, outer).join(" ")} ` +
+    `L${point(b, inner).join(" ")} A${inner} ${inner} 0 0 0 ${point(a, inner).join(" ")} Z`
+  );
+}
 function hours(s) {
   const d = s.data.hours,
     items = d.hours;
@@ -643,7 +663,13 @@ function hours(s) {
             [x2, y2] = point(i * 30 - 105, 119),
             label = loc(s, h.name);
           return (
-            '<line x1="' +
+            '<path class="pa-hour-segment" data-hour="' +
+            i +
+            '" data-moment="' +
+            hourMoment(i) +
+            '" d="' +
+            hourSector(i) +
+            '"/><line class="pa-hour-mark" x1="' +
             x1 +
             '" y1="' +
             y1 +
@@ -667,7 +693,7 @@ function hours(s) {
           );
         })
         .join("") +
-      '<g id="pa-hour-hand"><path d="M160 160 153 85 160 66 167 85Z"/><circle cx="160" cy="160" r="10"/></g><text x="160" y="194" text-anchor="middle" id="pa-hour-center"></text></svg></div><label class="pa-hour-slider"><span>' +
+      '<g id="pa-hour-hand"><path d="M160 160 154 83 160 66 166 83Z"/><circle cx="160" cy="160" r="8"/></g></svg></div><output class="pa-hour-readout" id="pa-hour-center" for="pa-hour-range" aria-live="off"></output><label class="pa-hour-slider"><span>' +
       txt(s, "拖动选择时辰", "Drag to select an hour") +
       '</span><input id="pa-hour-range" type="range" min="0" max="11" step="1" value="' +
       s.hourIndex +
@@ -737,16 +763,7 @@ function paintHour(s, index) {
   const dial = $(s, "#pa-hour-dial");
   dial.setAttribute("aria-valuenow", index);
   dial.setAttribute("aria-valuetext", loc(s, h.name) + " · " + h.range);
-  dial.dataset.daylight =
-    index < 3
-      ? "night"
-      : index < 5
-        ? "dawn"
-        : index < 9
-          ? "day"
-          : index < 11
-            ? "dusk"
-            : "night";
+  dial.dataset.daylight = hourMoment(index);
   $(s, "#pa-hour-hand").setAttribute(
     "transform",
     "rotate(" + 30 * index + " 160 160)",
@@ -1039,6 +1056,15 @@ function people(s) {
       generation: 0,
     };
   }
+  if (s.returnGraph) {
+    const saved = s.returnGraph;
+    if (Array.isArray(saved.coords))
+      s.network.model.restore?.(new Map(saved.coords));
+    const { scale, x, y } = saved.view || {};
+    if ([scale, x, y].every(Number.isFinite))
+      s.network.view = camera(scale, x, y, s.network.width, s.network.height);
+    delete s.returnGraph;
+  }
   const depths = [
     ["1", "直接关系", "Direct connections"],
     ["2", "二阶关联", "Two levels"],
@@ -1176,7 +1202,7 @@ function renderForceGraph(s) {
       return `<g class="pa-edge"><line aria-hidden="true" class="muted" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><path class="pa-edge-hit" data-edge="${i}" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" role="button" tabindex="-1" aria-hidden="true" aria-label="${e(s, from.name)} · ${e(s, to.name)} · ${e(s, r.kind)} · ${e(s, source?.title)}" aria-expanded="false"/></g>`;
     })
     .join("");
-  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#E6E3DC" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7F5F0"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
+  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="var(--border-hairline)" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="var(--bg-canvas)"/><stop offset="1" stop-color="var(--bg-subtle)"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
     .map((x) => {
       const [a, b] = coords.get(x.id),
         metric = model.metrics.get(x.id),
@@ -2415,6 +2441,76 @@ function events(s) {
     s.root.removeEventListener("keydown", onKey);
   };
 }
+// Only durable view data travels in history; never DOM nodes, event handlers,
+// running simulations, promises, or learning storage.
+const returnFields = [
+  "museumFilter", "hourIndex", "mapPlace", "person", "personQuery",
+  "personGroup", "graphDepth", "event", "timelinePeriod", "galleryKiln",
+];
+export function capturePanorama(root) {
+  const s = mounts.get(root);
+  if (!s) return {};
+  const values = {};
+  for (const name of returnFields)
+    if (typeof s[name] === "string" || Number.isFinite(s[name]))
+      values[name] = s[name];
+  const modal = $(s, "#pa-museum-modal");
+  const viewport = $(s, ".pa-museum-viewport");
+  const trigger = s.museumTrigger;
+  return {
+    values,
+    mapLayers: s.mapLayers ? [...s.mapLayers] : null,
+    galleryChoices: { ...s.galleryChoices },
+    graph: s.network ? {
+      coords: [...s.network.coords].map(([id, xy]) => [id, [...xy]]),
+      view: { ...s.network.view },
+    } : null,
+    timelineScroll: $(s, "#pa-timeline-rows")?.scrollTop || 0,
+    timelineYear: Number($(s, "#pa-timeline-year")?.value) || null,
+    modal: modal?.open ? {
+      id: s.museumCurrent, hotspot: s.museumHotspot,
+      layer: s.museumLayer, zoom: s.museumZoom,
+      scroll: modal.scrollTop, viewportX: viewport?.scrollLeft || 0,
+      viewportY: viewport?.scrollTop || 0,
+      trigger: trigger?.dataset.paAction ? {
+        action: trigger.dataset.paAction, id: trigger.dataset.id,
+      } : null,
+    } : null,
+  };
+}
+function applyPanoramaSnapshot(s, snapshot) {
+  if (!snapshot) return;
+  for (const name of returnFields) {
+    const value = snapshot.values?.[name];
+    if (typeof value === "string" || Number.isFinite(value)) s[name] = value;
+  }
+  if (Array.isArray(snapshot.mapLayers)) s.mapLayers = new Set(snapshot.mapLayers);
+  s.galleryChoices = { ...snapshot.galleryChoices };
+  s.returnGraph = snapshot.graph;
+}
+export function finishPanoramaReturn(root, snapshot) {
+  const s = mounts.get(root);
+  if (!s || !snapshot) return;
+  const rows = $(s, "#pa-timeline-rows");
+  if (rows) {
+    if (snapshot.timelineYear && s.event)
+      paintTimeline(s, s.event, snapshot.timelineYear);
+    rows.scrollTop = snapshot.timelineScroll || 0;
+  }
+  const m = snapshot.modal;
+  if (!m || !s.data?.museum?.treasures.some((item) => item.id === m.id)) return;
+  const trigger = m.trigger && [...root.querySelectorAll("[data-pa-action]")].find(
+    (b) => b.dataset.paAction === m.trigger.action && b.dataset.id === m.trigger.id,
+  );
+  openMuseum(s, m.id, trigger);
+  s.museumHotspot = Number.isInteger(m.hotspot) ? m.hotspot : 0;
+  s.museumLayer = m.layer !== false;
+  s.museumZoom = Math.min(3, Math.max(1, Number(m.zoom) || 1));
+  paintMuseum(s);
+  const modal = $(s, "#pa-museum-modal"), viewport = $(s, ".pa-museum-viewport");
+  modal?.scrollTo({ top: m.scroll || 0, behavior: "instant" });
+  viewport?.scrollTo({ left: m.viewportX || 0, top: m.viewportY || 0, behavior: "instant" });
+}
 export async function mountPanorama({
   root,
   language,
@@ -2422,6 +2518,7 @@ export async function mountPanorama({
   readings,
   locale,
   mode = "song",
+  returnSnapshot,
 }) {
   let s = mounts.get(root);
   if (!s) {
@@ -2432,6 +2529,7 @@ export async function mountPanorama({
     unmountPanorama(root);
     Object.assign(s, { language, catalog, readings, locale });
   }
+  if (mode === "song" && returnSnapshot) applyPanoramaSnapshot(s, returnSnapshot);
   const epoch = ++s.epoch;
   if (mode === "song" && !root.hidden) mountQuickQuiz(root, language);
   if (mode === "essays") {

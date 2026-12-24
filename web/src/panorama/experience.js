@@ -5,6 +5,9 @@ import {
   panoramaShell,
   mountPanorama,
   unmountPanorama,
+  capturePanorama,
+  finishPanoramaReturn,
+  songSectionName,
 } from "./panorama.js";
 
 import { readingNote } from "../journey/reading-note.js";
@@ -599,6 +602,16 @@ function excerpt(text, max = 130) {
     : chars.join("");
 }
 
+function contextReturnMarkup(s) {
+  if (!s.songReturn) return "";
+  const t = (a, b) => text(s, a, b);
+  const section = songSectionName(s.songReturn.section, s.language);
+  return '<div class="ex-context-return" role="navigation" aria-label="' +
+    esc(t("返回来源展览", "Return to source gallery")) +
+    '"><button type="button" class="button secondary ex-context-return-button" data-ex-action="return-song">← ' +
+    t("返回大宋风华", "Back to Song China") +
+    '</button>' + (section ? '<span>' + esc(section) + '</span>' : '') + '</div>';
+}
 function mountLayout(s) {
   const t = (a, b) => text(s, a, b);
   s.root.classList.add("experience");
@@ -799,7 +812,7 @@ function mountLayout(s) {
     "</select></label></div>" +
     '<div class="ex-result-row"><p id="ex-count" role="status" aria-live="polite"></p><button class="ex-text-link" data-ex-action="clear">' +
     t("重置筛选与展开", "Reset filters and open essays") +
-    '</button></div><aside id="ex-theme-guide" class="ex-theme-guide" hidden></aside><div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section></div></div><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
+    '</button></div><aside id="ex-theme-guide" class="ex-theme-guide" hidden></aside>' + contextReturnMarkup(s) + '<div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section></div></div><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
     t("关闭赏画", "Close illustration") +
     '">×</button></div><img id="ex-art-image" alt=""><div class="ex-lightbox-controls"><button class="button secondary" data-ex-action="art-prev">' +
     t("← 上一幅", "← Previous") +
@@ -1001,6 +1014,7 @@ function events(s) {
       id = b.dataset.id;
     if (action === "home") return s.onHome?.();
     if (action === "mode") return s.onMode?.(id);
+    if (action === "return-song") return s.onReturnSong?.();
     if (action === "scroll") {
       if (id === "ex-archive") {
         clearFilter(s);
@@ -1030,9 +1044,10 @@ function events(s) {
     if (action === "art-next") return paintArt(s, s.artIndex + 1);
     if (action === "region" || action === "topic") return filter(s, action, id);
     if (action === "show-entry") {
-      const modal = s.root.querySelector("#pa-museum-modal");
-      if (modal?.open) modal.close();
-      return s.mode === "song" ? s.onEntry?.(id) : showEntry(s, id);
+      // Capture before closing a modal: it is itself part of the source view.
+      return s.mode === "song"
+        ? s.onEntry?.(id, captureSongSource(s.root, b))
+        : showEntry(s, id);
     }
     if (action === "clear") {
       clearFilter(s);
@@ -1098,6 +1113,65 @@ function events(s) {
     s.root.removeEventListener("keydown", key);
   };
 }
+// Describe links by their scoped ID and ordinal, not by translated text.
+function sourceLink(root, scopeId, id, ordinal = 0) {
+  const scope = scopeId ? root.querySelector("#" + CSS.escape(scopeId)) : root;
+  return [...(scope?.querySelectorAll('[data-ex-action="show-entry"]') || [])]
+    .filter((n) => n.dataset.id === id)[ordinal];
+}
+function captureSongSource(root, trigger) {
+  const panorama = capturePanorama(root);
+  const modal = panorama.modal;
+  const sourceScope = trigger.closest("[id]")?.id || "";
+  const sourceId = trigger.dataset.id;
+  const sourceOrdinal = [...(sourceScope
+    ? root.querySelector("#" + CSS.escape(sourceScope))
+    : root).querySelectorAll('[data-ex-action="show-entry"]')]
+    .filter((n) => n.dataset.id === sourceId).indexOf(trigger);
+  const background = modal?.trigger
+    ? [...root.querySelectorAll("[data-pa-action]")].find(
+        (n) => n.dataset.paAction === modal.trigger.action && n.dataset.id === modal.trigger.id,
+      )
+    : trigger;
+  const anchor = (background || trigger).closest("[id]");
+  const section = (background || trigger).closest("#pa-timeline, .ex-section[id]")?.id || "";
+  const anchorId = anchor?.id || section;
+  return {
+    panorama, section, sourceScope, sourceId, sourceOrdinal: Math.max(0, sourceOrdinal),
+    expandedLinks: Boolean(trigger.closest(".pa-more-links")?.open),
+    scrollY: window.scrollY, anchorId,
+    anchorTop: anchor?.getBoundingClientRect().top ?? null,
+    linkTop: trigger.getBoundingClientRect().top,
+    backgroundTop: background?.getBoundingClientRect().top ?? null,
+  };
+}
+function restoreSongSource(root, snapshot) {
+  let link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal);
+  const more = link?.closest(".pa-more-links");
+  if (more && snapshot.expandedLinks) more.open = true;
+  const modalTrigger = snapshot.panorama?.modal?.trigger;
+  const background = modalTrigger && [...root.querySelectorAll("[data-pa-action]")].find(
+    (n) => n.dataset.paAction === modalTrigger.action && n.dataset.id === modalTrigger.id,
+  );
+  const anchor = snapshot.anchorId && root.querySelector("#" + CSS.escape(snapshot.anchorId));
+  const useLink = !snapshot.panorama?.modal && link;
+  const target = useLink || background || anchor;
+  const offset = useLink ? snapshot.linkTop : background ? snapshot.backgroundTop : snapshot.anchorTop;
+  // Anchor to the actual originating control if possible; preserve the exact
+  // viewport offset, even if switching language changes the surrounding text.
+  const top = target && Number.isFinite(offset)
+    ? window.scrollY + target.getBoundingClientRect().top - offset
+    : snapshot.scrollY || 0;
+  window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  finishPanoramaReturn(root, snapshot.panorama);
+  link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal);
+  if (link) {
+    const more = link.closest(".pa-more-links");
+    if (more && snapshot.expandedLinks) more.open = true;
+    link.focus({ preventScroll: true });
+  }
+}
+
 /**
  * Mount in an existing container. Re-render for a language change, without
  * affecting the learning journey or its save. A separate container lets the
@@ -1114,6 +1188,9 @@ export function renderExperience({
   onEntry,
   onMode,
   initialEntry,
+  songReturn,
+  returnSnapshot,
+  onReturnSong,
 }) {
   if (typeof root === "string") root = document.querySelector(root);
   if (!root) throw Error("Missing exhibition container");
@@ -1169,6 +1246,8 @@ export function renderExperience({
       onHome,
       onEntry,
       onMode,
+      songReturn,
+      onReturnSong,
       mode,
       search,
       trailMap: new Map(
@@ -1183,7 +1262,7 @@ export function renderExperience({
     sessions.set(root, s);
     events(s);
   } else {
-    Object.assign(s, { language, readings, locale, onHome, onEntry, onMode });
+    Object.assign(s, { language, readings, locale, onHome, onEntry, onMode, songReturn, onReturnSong });
   }
   if (mode === "essays" && initialEntry && s.search.has(initialEntry)) {
     clearFilter(s);
@@ -1231,15 +1310,27 @@ export function renderExperience({
     readings,
     locale,
     mode,
+    returnSnapshot: returnSnapshot?.panorama,
   }).catch(console.error);
   ready.then(() => {
-    if (cancelled || root.hidden || !archive?.isConnected) return;
+    if (cancelled || root.hidden) return;
+    if (mode === "song") {
+      if (returnSnapshot) restoreSongSource(root, returnSnapshot);
+      return;
+    }
+    if (!archive?.isConnected) return;
     if ((initialEntry && s.query === initialEntry) || restoreArchive) {
-      const reading = [...root.querySelectorAll(".ex-object[open]")][0];
-      (reading || archive).scrollIntoView({
-        block: "start",
-        behavior: "instant",
-      });
+      const context = root.querySelector(".ex-context-return");
+      if (context && initialEntry) {
+        context.scrollIntoView({ block: "start", behavior: "instant" });
+        context.querySelector("button")?.focus({ preventScroll: true });
+      } else {
+        const reading = [...root.querySelectorAll(".ex-object[open]")][0];
+        (reading || archive).scrollIntoView({
+          block: "start",
+          behavior: "instant",
+        });
+      }
     }
     checkArchive();
     window.addEventListener("scroll", checkArchive, { passive: true });

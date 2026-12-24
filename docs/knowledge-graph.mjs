@@ -9,13 +9,15 @@ import {
 } from "./assets/v4/d3-force.mjs";
 export const GRAPH_WIDTH = 1750;
 export const GRAPH_HEIGHT = 1350;
+// Semantic pigments from the active site theme. No hard-coded fallback
+// belonging to a previous palette; the map and legend share these tokens.
 export const GROUP_COLORS = [
-  "#184e77",
-  "#91610e",
-  "#5c6066",
-  "#6087b1",
-  "#c8281e",
-  "#704c2a",
+  "var(--accent-lapis)",
+  "var(--accent-gold)",
+  "var(--accent-plum)",
+  "var(--accent-celadon)",
+  "var(--accent-ochre)",
+  "var(--accent-cinnabar)",
 ];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -460,6 +462,31 @@ export function createForceNetwork(
       publish();
     }
   }
+  // A route-scoped snapshot can restore the actual drag-adjusted diagram.
+  // Validate the whole snapshot before changing any live node or frame.
+  function restore(savedCoords) {
+    if (!(savedCoords instanceof Map) || savedCoords.size !== nodes.length)
+      return false;
+    const validated = new Map();
+    for (const n of nodes) {
+      const position = savedCoords.get(n.id);
+      if (
+        !Array.isArray(position) ||
+        position.length !== 2 ||
+        !position.every(Number.isFinite)
+      ) return false;
+      validated.set(n.id, boundedPosition(n, ...position, width, height));
+    }
+    stopMotion();
+    for (const n of nodes) {
+      [n.x, n.y] = validated.get(n.id);
+      n.vx = n.vy = 0;
+      n.fx = n.fy = null;
+    }
+    simulation.alpha(0).stop();
+    publish();
+    return true;
+  }
   function reset() {
     stopMotion();
     for (const n of nodes) {
@@ -483,6 +510,7 @@ export function createForceNetwork(
     drag,
     endDrag,
     stopMotion,
+    restore,
     reset,
     components: graphComponents(people, relations).groups.length,
   };

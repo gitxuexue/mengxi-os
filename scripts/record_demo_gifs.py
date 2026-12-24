@@ -78,7 +78,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                 assert bounds and bounds['y'] + bounds['height'] <= 1050, bounds
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.mouse.move(45, 95)
-            hold(20)
+            hold(18)
 
             # II. The genuine twelve-hour dial (four distinct times of day).
             page.locator('#home-explore').click()
@@ -88,7 +88,35 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                 scroll('#ex-hours', 30)
                 page.mouse.move(45, 95)
                 assert page.locator('#pa-hour-dial').get_attribute('aria-valuenow') == str(hour)
-                hold(7)
+                hold(6)
+
+            # Follow an actual source from the selected time of day, then
+            # use the contextual return; the original gallery and hour must
+            # be restored, rather than leaving the reader at the top.
+            source = page.locator('#pa-hour-detail [data-ex-action="show-entry"]').first
+            source.scroll_into_view_if_needed()
+            original_y = source.bounding_box()['y']
+            entry = source.get_attribute('data-id')
+            source.click()
+            page.locator(f'.ex-object[data-entry="{entry}"][open]').wait_for()
+            contextual_return = page.locator('.ex-context-return-button')
+            contextual_return.wait_for()
+            assert contextual_return.evaluate('el=>el===document.activeElement')
+            bounds = contextual_return.bounding_box()
+            masthead = page.locator('#masthead').bounding_box()
+            assert bounds and masthead and bounds['y'] >= masthead['height'] - 2
+            assert bounds['y'] + bounds['height'] <= 1050
+            page.mouse.move(45, 95)
+            hold(9)
+            contextual_return.click()
+            source.wait_for(timeout=15000)
+            page.wait_for_function(
+                'id=>document.activeElement?.dataset.id===id && document.activeElement?.dataset.exAction==="show-entry"', arg=entry
+            )
+            assert page.locator('#pa-hour-range').input_value() == '10'
+            assert abs(source.bounding_box()['y'] - original_y) <= 6
+            page.mouse.move(45, 95)
+            hold(7)
 
             # III. Physics workshops: detune the visual string response
             # without activating synthesized sound, then move an object
@@ -101,17 +129,17 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             detune = page.locator('[data-labx-control="detune"]')
             assert detune.count() == 1
             page.mouse.move(45, 95)
-            hold(6)
+            hold(4)
             detune.click()
             assert detune.get_attribute('aria-pressed') == 'true'
             scroll('#pa-lab-body', 90)
             page.mouse.move(45, 95)
-            hold(6)
+            hold(4)
             detune.click()
             assert detune.get_attribute('aria-pressed') == 'false'
             scroll('#pa-lab-body', 90)
             page.mouse.move(45, 95)
-            hold(6)
+            hold(4)
 
             page.locator('#pa-lab-select').select_option('pinhole')
             page.locator('.labx[data-workshop-id="pinhole"]').wait_for()
@@ -121,7 +149,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                 scroll('#pa-lab-body', 90)
                 assert page.locator('[data-labx-control="mirror"]').get_attribute('aria-pressed') == 'true'
                 page.mouse.move(45, 95)
-                hold(6)
+                hold(5)
 
             # IV. Three ceramic traditions from the real exhibit. Selecting
             # an actual exhibit tab (rather than rebuilding display cards)

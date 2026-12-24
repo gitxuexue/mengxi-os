@@ -72,25 +72,54 @@ let catalog,
   achievementOpen = false,
   courseLoading = null,
   questionLoader = null;
-function go(next, entry = null) {
+// An article opened from Song China has its own history entry; the immediately
+// preceding entry carries the source view (not a generic global "last page").
+let pendingSongSnapshot = view === "experience" ? history.state?.songSnapshot : null,
+  returningToSong = false;
+history.scrollRestoration = "manual";
+function go(next, entry = null, songSource = null) {
   if (!["home", "learn", "experience", "essays"].includes(next)) return;
   if (next === "essays" && view === "essays" && !entry)
     unmountExperience($("#experience"), { reset: true });
+  const contextual = view === "experience" && next === "essays" && entry && songSource;
+  if (contextual)
+    history.replaceState({ ...history.state, songSnapshot: songSource }, "");
   const url = new URL(location.href);
   if (next === "home") url.searchParams.delete("view");
   else url.searchParams.set("view", next);
   url.hash = entry ? "entry/" + entry : "";
-  if (url.href !== location.href) history.pushState({}, "", url);
+  const nextState = contextual
+    ? { songReturn: { entry, section: songSource.section } }
+    : {};
+  if (url.href !== location.href) history.pushState(nextState, "", url);
+  else history.replaceState(nextState, "", url);
+  pendingSongSnapshot = null;
   view = next;
   legacyEntry = entry;
-  openRoute();
   window.scrollTo({ top: 0, behavior: "instant" });
+  openRoute();
+}
+function returnToSong() {
+  if (view !== "essays" || !history.state?.songReturn || returningToSong) return;
+  returningToSong = true;
+  // The source is immediately behind the article; browser Back and the visible
+  // return control use the same history transition and the same restoration.
+  history.back();
 }
 window.addEventListener("popstate", () => {
+  returningToSong = false;
   view = route();
   legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null;
-  openRoute();
+  pendingSongSnapshot = view === "experience" ? history.state?.songSnapshot : null;
+  if (pendingSongSnapshot || history.state?.songReturn) {
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang") && url.searchParams.get("lang") !== language) {
+      url.searchParams.set("lang", language);
+      history.replaceState(history.state, "", url);
+    }
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
+  openRoute();
 });
 
 const icons = {
@@ -191,7 +220,7 @@ function setLang(l) {
   write(langKey, l);
   const url = new URL(location.href);
   url.searchParams.set("lang", l);
-  history.replaceState(null, "", url);
+  history.replaceState(history.state, "", url);
   render();
 }
 function focusLesson() {
@@ -1039,8 +1068,11 @@ function render() {
   if (view === "experience" || view === "essays") {
     renderExperience({
       mode: view === "essays" ? "essays" : "song",
-      onEntry: (id) => go("essays", id),
+      onEntry: (id, songSource) => go("essays", id, songSource),
       onMode: (next) => go(next),
+      songReturn: view === "essays" ? history.state?.songReturn : null,
+      returnSnapshot: view === "experience" ? pendingSongSnapshot : null,
+      onReturnSong: returnToSong,
       root: experience,
       language,
       catalog,
@@ -1049,6 +1081,7 @@ function render() {
       onHome: () => go("home"),
       initialEntry: legacyEntry,
     });
+    pendingSongSnapshot = null;
     legacyEntry = null;
     return;
   }

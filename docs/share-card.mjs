@@ -1,14 +1,11 @@
 // Client-only share art. Nothing is uploaded; all text and images are local.
+import { VISUAL_PALETTE as P, drawPorcelainQR } from "./visual-palette.mjs";
 export const CARD_SIZE = Object.freeze({ width: 1080, height: 1440 });
 const SITE = "https://gitxuexue.github.io/mengxi-os/";
-const C = {
-  paper: "#faf8f5",
-  ink: "#1f302a",
-  red: "#b83b2a",
-  jade: "#3b6e7c",
-  gold: "#b7791f",
-  line: "#d5c8b3",
-};
+const C = Object.freeze({
+  ...P,
+  paper: P.white,
+});
 const serif = '"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif';
 const sans = 'system-ui,"Microsoft YaHei","PingFang SC",sans-serif';
 const at = (path) => new URL(path, document.baseURI).href;
@@ -112,20 +109,19 @@ export async function createSongCard({
     image("./assets/dreampool-qr.png").catch(() => null),
     image("./assets/illustrations/brand.webp").catch(() => null),
   ]);
-  if (art) cover(ctx, art, 0, 0, w, 485);
-  else rect(ctx, 0, 0, w, 485, "#e9dbbc");
-  const fade = ctx.createLinearGradient(0, 0, 0, 500);
-  fade.addColorStop(0, "rgba(250,248,245,0.04)");
-  fade.addColorStop(0.54, "rgba(250,248,245,0.05)");
-  fade.addColorStop(1, C.paper);
-  rect(ctx, 0, 0, w, 500, fade);
+  // Keep the illustration untouched below a clear porcelain masthead. The
+  // English and Chinese branding no longer sits over unpredictable artwork.
+  rect(ctx, 0, 0, w, 16, C.red);
+  if (art) cover(ctx, art, 46, 168, 988, 292);
+  else rect(ctx, 46, 168, 988, 292, P.blueSoft);
   ctx.strokeStyle = C.line;
   ctx.lineWidth = 2;
   ctx.strokeRect(34, 34, w - 68, h - 68);
   if (brand) {
-    rect(ctx, 55, 46, 96, 96, "rgba(250,248,245,0.84)");
+    rect(ctx, 55, 46, 96, 96, C.white);
     ctx.drawImage(brand, 55, 46, 96, 96);
   }
+  rect(ctx, 1000, 54, 6, 88, C.lapis);
   ctx.textAlign = "left";
   ctx.fillStyle = C.ink;
   ctx.font = "700 39px " + serif;
@@ -160,7 +156,7 @@ export async function createSongCard({
     73,
     2,
   );
-  ctx.fillStyle = C.jade;
+  ctx.fillStyle = C.lapis;
   ctx.font = "34px " + serif;
   y = textBlock(
     ctx,
@@ -182,7 +178,7 @@ export async function createSongCard({
     const x = i % 2 === 0 ? 76 : 568,
       yy = rowY + Math.floor(i / 2) * 106;
     ctx.font = "23px " + sans;
-    ctx.fillStyle = C.jade;
+    ctx.fillStyle = C.lapis;
     textBlock(ctx, label, x, yy, 430, 27, 1);
     ctx.font = "bold 39px " + serif;
     ctx.fillStyle = C.ink;
@@ -203,14 +199,15 @@ export async function createSongCard({
       Math.min(3, Math.max(1, Math.floor((1170 - quoteY) / 38))),
     );
   }
-  rect(ctx, 66, 1200, w - 132, 168, "#eee9df");
+  rect(ctx, 66, 1200, w - 132, 168, P.blueSoft);
+  rect(ctx, 66, 1200, 6, 168, P.lapis);
   ctx.fillStyle = C.red;
   ctx.font = "bold 29px " + sans;
   ctx.fillText(en ? "Enter Song China" : "扫码入梦溪", 92, 1251);
   ctx.fillStyle = C.ink;
   ctx.font = "22px " + sans;
   ctx.fillText(SITE, 92, 1290);
-  ctx.fillStyle = C.jade;
+  ctx.fillStyle = C.lapis;
   ctx.font = "20px " + sans;
   ctx.fillText(
     en
@@ -219,7 +216,7 @@ export async function createSongCard({
     92,
     1330,
   );
-  if (qr) ctx.drawImage(qr, 830, 1211, 144, 144);
+  if (qr) drawPorcelainQR(ctx, qr, 830, 1211, 144);
   return new Promise((resolve, reject) =>
     canvas.toBlob(
       (blob) =>

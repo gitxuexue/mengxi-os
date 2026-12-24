@@ -10,7 +10,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button,summary{cursor:pointer}
 button:disabled{opacity:.52}
 button,a,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
-.skip{inset-inline-start:1rem;background:var(--ink-body);color:#fff;z-index:100;padding:.65rem 1rem;position:absolute;top:-150%}
+.skip{inset-inline-start:1rem;background:var(--ink-body);color:var(--accent-on-color);z-index:100;padding:.65rem 1rem;position:absolute;top:-150%}
 .skip:focus{top:1rem}
 .icon{object-fit:contain;flex:none;width:1.7em;height:1.7em}
 main{min-width:0;display:block}

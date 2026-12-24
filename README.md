@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through the Song China home, twelve-hour dial, science workshops, ceramic kiln gallery and continuous historical relationship network" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through the Song China home, twelve-hour dial, essay reading with contextual return, science workshops, ceramic kiln gallery and continuous historical relationship network" width="100%"></a>
 
 **619 essays · 28 interactive science workshops · 133 historical figures**
 
@@ -54,7 +54,7 @@ Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived
 | Read, recall, revisit and pass the final examination | Ink-wash atlas with 48 historical places; 133 people and 109 recorded relationships | All 619 essays, searchable and ready to read |
 | Earn seals and track your own mastery | Parallel Song/world chronology, eight historical books and the examinations and government gallery | 28 hands-on science workshops |
 
-White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Follow the side directory to compare kiln traditions, revisit tea and dining culture, or explore Song official life. Select a name in the continuous force-directed network; hover or tap a highlighted line to read its documented relationship. The atlas has independently selectable labels, and the chronology presents events alongside parallel timelines.
+White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Follow the side directory to compare kiln traditions, revisit tea and dining culture, or explore Song official life. Select a name in the continuous force-directed network; hover or tap a highlighted line to read its documented relationship. The atlas has independently selectable labels, and the chronology presents events alongside parallel timelines. Follow a related essay and return to the same exhibit, selection and reading position without losing your place.
 
 **[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
 

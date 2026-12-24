@@ -19,6 +19,7 @@ export const layout = Object.freeze({
   "labs-v4-canvas.js": "labs/labs-v4-canvas.js",
   "labs-v4-audio.js": "labs/labs-v4-audio.js",
   "share-card.mjs": "share/share-card.mjs",
+  "visual-palette.mjs": "share/visual-palette.mjs",
   "tokens.css": "styles/tokens.css",
   "base.css": "styles/base.css",
   "components.css": "styles/components.css",

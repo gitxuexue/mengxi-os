@@ -1,6 +1,6 @@
 @layer tokens, site, accessibility;
 @layer tokens {
-/* 宣和朱青 / Porcelain, ink, cinnabar & lapis. One canonical palette. */
+/* 宣和朱青 / Porcelain, ink, cinnabar & lapis; supporting Song pigments. */
 :root {
   color-scheme: light;
   --bg-canvas: #ffffff;
@@ -17,6 +17,20 @@
   --accent-lapis-soft: #edf4fa;
   --accent-gold: #91610e;
   --accent-gold-soft: #fbf6ea;
+  /* Contextual accents: celadon glaze, plum ink and iron-rich ochre. */
+  --accent-celadon: #305f52;
+  --accent-celadon-hover: #21483d;
+  --accent-celadon-soft: #e8f3ee;
+  --accent-plum: #684a67;
+  --accent-plum-soft: #f3ecf3;
+  --accent-ochre: #974924;
+  --accent-ochre-soft: #f9eee8;
+  --accent-on-color: #ffffff;
+  --border-control: #7b8791;
+  --hour-night: var(--accent-lapis-soft);
+  --hour-dawn: var(--accent-cinnabar-soft);
+  --hour-day: var(--accent-celadon-soft);
+  --hour-dusk: var(--accent-gold-soft);
   --border-hairline: #e6e3dc;
   --border-strong: #b4b9c1;
   --shadow-card: 0 2px 12px rgba(17,18,20,.04);

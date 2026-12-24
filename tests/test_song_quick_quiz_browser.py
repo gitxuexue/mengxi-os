@@ -5,6 +5,7 @@ import struct
 import pytest
 from playwright.sync_api import sync_playwright
 from test_graph_timeline_browser import ROOT, assert_width, base, launch
+from test_theme_graphics_browser import POSTER_PROBE, assert_poster_paints
 
 BANK = json.loads((ROOT/"docs/data/song-quick-quiz.json").read_text())["questions"]
 
@@ -17,6 +18,7 @@ def test_quick_quiz_untimed_poster_reviews_and_route_reentry(base,language,width
     with sync_playwright() as p:
         browser=launch(p)
         page=browser.new_page(viewport={"width":width,"height":900},accept_downloads=True,reduced_motion="reduce")
+        page.add_init_script(POSTER_PROBE)
         errors=[]; requests=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:requests.append(r.url))
@@ -64,6 +66,7 @@ def test_quick_quiz_untimed_poster_reviews_and_route_reentry(base,language,width
         assert data[:8]==b'\x89PNG\r\n\x1a\n'
         assert struct.unpack(">II",data[16:24])==(1080,1440)
         assert len(data)>20_000
+        assert_poster_paints(page,quiz=True)
         assert progress(page)==before
         # Re-entering the route returns to the clean intro, without scoring or storage.
         page.locator(".global-nav [data-action=essays]").click()

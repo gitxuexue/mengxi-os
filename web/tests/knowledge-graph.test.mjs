@@ -84,6 +84,27 @@ describe("complete D3 constellation", () => {
     graph.reset();
     expect(graph.coords).toEqual(initial);
   });
+  it("restores a drag-adjusted route snapshot without altering the reset baseline", () => {
+    const graph = createForceNetwork(people, relations, () => {}, {
+      requestFrame: null,
+    });
+    const initial = new Map(graph.coords);
+    const [x, y] = graph.coords.get("wang");
+    graph.startDrag("wang");
+    graph.drag("wang", x + 180, y + 100);
+    graph.endDrag();
+    const moved = new Map(graph.coords);
+    expect(moved).not.toEqual(initial);
+    graph.reset();
+    expect(graph.restore(moved)).toBe(true);
+    expect(graph.coords).toEqual(moved);
+    const invalid = new Map(moved);
+    invalid.set("wang", [NaN, 20]);
+    expect(graph.restore(invalid)).toBe(false);
+    expect(graph.coords).toEqual(moved);
+    graph.reset();
+    expect(graph.coords).toEqual(initial);
+  });
   it("locates selected people by a camera transform only", () => {
     const graph = createForceNetwork(people, relations),
       initial = new Map(graph.coords);
