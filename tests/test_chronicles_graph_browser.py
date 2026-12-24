@@ -96,7 +96,8 @@ def test_article_annotation_targets_real_graph_and_timeline(base):
         expect(page.locator("#pa-timeline-year")).to_have_value("1084")
         assert "资治通鉴" in page.locator("#pa-timeline-detail-title").inner_text()
         page.go_back()
-        disclosure.click()
+        expect(page.locator(".chr-all-notes")).to_have_attribute("open","")
+        expect(timeline).to_be_focused()
         person = page.locator('.chr-all-notes [data-chr-destination="person"]').first
         expect(person).to_be_visible()
         target = person.get_attribute("data-chr-target")

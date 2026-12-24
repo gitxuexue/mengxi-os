@@ -79,6 +79,14 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.mouse.move(45, 95)
             hold(16)
+            # The homepage also separates the permanent cover from the
+            # chronological three latest issues (loaded as it enters view).
+            page.locator('#home-latest').scroll_into_view_if_needed()
+            pinned = page.locator('.chr-pinned-home')
+            pinned.wait_for(timeout=15000)
+            assert pinned.get_attribute('data-chr-nav') == 'shen-kuo-1096'
+            assert page.locator('.chr-latest-grid .chr-latest-card').count() == 3
+            page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
 
             # II. The genuine twelve-hour dial (three distinct times of day).
             page.locator('#home-explore').click()
@@ -242,17 +250,47 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
               window.scrollTo({top:0,behavior:'instant'});
             }""")
             page.mouse.move(45, 95)
-            hold(12)
+            hold(9)
 
-            # Read the actual article text and its living margin notes. A
-            # separate index remains available, with genuine series filtering.
-            page.locator('.chr-margin .chr-note').first.wait_for()
+            # The prose is uninterrupted. All historical notes and links
+            # appear only in a collapsed references section after the text.
+            assert page.locator('.chr-prose a, .chr-margin, .chr-live-note').count() == 0
+            references = page.locator('.chr-all-notes')
+            assert references.count() == 1
+            assert references.get_attribute('open') is None
+            assert references.evaluate(
+                'el=>!!(document.querySelector(".chr-prose").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)'
+            )
             scroll('.chr-reader-layout', 110)
             page.mouse.move(45, 95)
-            hold(12)
+            hold(8)
+            scroll('.chr-all-notes', 115)
+            assert not references.locator('.chr-note').first.is_visible()
+            page.mouse.move(45, 95)
+            hold(4)
+            references.locator('summary').click()
+            assert references.get_attribute('open') is not None
+            link = references.locator('[data-chr-destination="entry"]').first
+            assert link.is_visible()
+            scroll('.chr-all-notes', 115)
+            page.mouse.move(45, 95)
+            hold(7)
+
+            # Follow a reference from the end notes, not from the essay body.
+            target = link.get_attribute('data-chr-target')
+            link.click()
+            page.locator(f'.ex-object[data-entry="{target}"][open]').wait_for()
+            return_to_chronicle = page.locator('#context-return [data-action="chronicle-return"]')
+            return_to_chronicle.wait_for()
+            page.mouse.move(45, 95)
+            hold(6)
+            return_to_chronicle.click()
+            page.locator('.chr-reader-head h1').wait_for()
+            assert page.evaluate('location.hash==="#/chronicles/shen-kuo-1096"')
             page.locator('.chr-reader-footer [data-chr-nav=""]').click()
             page.locator('.chr-overview .chr-cover').wait_for()
             assert page.evaluate('location.hash==="#/chronicles"'), page.url
+            assert page.locator('.chr-cover [data-chr-nav]').get_attribute('data-chr-nav') == 'shen-kuo-1096'
             assert page.locator('.chr-grid .chr-card').count() >= 5
             page.evaluate("""async () => {
               await Promise.all([...document.querySelectorAll('.chr-cover img')]
@@ -260,18 +298,19 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
               window.scrollTo({top:0,behavior:'instant'});
             }""")
             page.mouse.move(45, 95)
-            hold(16)
+            hold(10)
             category = page.locator('[data-chr-action="series"][data-series="文坛巨匠"]')
             category.click()
             assert category.get_attribute('aria-pressed') == 'true'
             assert 0 < page.locator('.chr-grid .chr-card').count() < 5
+            assert page.locator('.chr-cover [data-chr-nav]').get_attribute('data-chr-nav') == 'shen-kuo-1096'
             scroll('.chr-catalog-heading', 110)
             page.evaluate("""async () => {
               await Promise.all([...document.querySelectorAll('.chr-grid img')]
                 .map(img => img.decode().catch(()=>{})));
             }""")
             page.mouse.move(45, 95)
-            hold(10)
+            hold(6)
             assert not errors, errors
             browser.close()
     finally:

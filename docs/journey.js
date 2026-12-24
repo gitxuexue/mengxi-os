@@ -104,16 +104,28 @@ function captureChroniclePosition() {
   const blocks = Array.from(document.querySelectorAll("#chronicles [data-chr-block]"));
   const block = blocks.find(n=>n.getBoundingClientRect().top >= mast + 8 && n.getBoundingClientRect().top < Math.min(window.innerHeight, line+180))
     || blocks.find(n=>n.getBoundingClientRect().bottom > line && n.getBoundingClientRect().top < window.innerHeight);
+  const disclosure = $("#chronicles .chr-all-notes");
+  const active = document.activeElement;
+  const noteLink = active?.closest?.("#chronicles .chr-all-notes [data-chr-destination]");
   return {slug:chronicleSlug,scrollY:window.scrollY,
     block: block?.dataset.chrBlock ?? null,
-    offset:block ? block.getBoundingClientRect().top : 0};
+    offset:block ? block.getBoundingClientRect().top : 0,
+    notesOpen: !!disclosure?.open,
+    noteFocus:noteLink ? {kind:noteLink.dataset.chrDestination,target:noteLink.dataset.chrTarget} : null};
 }
 function restoreChroniclePosition(snapshot) {
   if (!snapshot || snapshot.slug !== chronicleSlug) return;
   requestAnimationFrame(() => {
+    const disclosure = $("#chronicles .chr-all-notes");
+    if (disclosure && snapshot.notesOpen) disclosure.open = true;
     const block = snapshot.block !== null && /^\d+$/.test(String(snapshot.block))
       ? $("#chronicles [data-chr-block='"+snapshot.block+"']") : null;
     window.scrollTo({top:block ? window.scrollY + block.getBoundingClientRect().top - snapshot.offset : snapshot.scrollY || 0,behavior:"instant"});
+    if (snapshot.noteFocus && disclosure?.open) {
+      const link = Array.from(disclosure.querySelectorAll("[data-chr-destination]")).find(el =>
+        el.dataset.chrDestination === snapshot.noteFocus.kind && el.dataset.chrTarget === snapshot.noteFocus.target);
+      if (link) link.focus({preventScroll:true});
+    }
   });
 }
 function go(next, entry = null, songSource = null, options = {}) {
@@ -364,7 +376,10 @@ function hero() {
   const galleries = $("#home-galleries"), latest = $("#home-latest");
   galleries.hidden = latest.hidden = view !== "home";
   latestObserver?.disconnect(); latestObserver = null;
-  if (view !== "home") { unmountChronicles(latest); return; }
+  if (view !== "home") {
+    unmountChronicles(latest); latest.innerHTML=""; galleries.innerHTML="";
+    return;
+  }
   let priorRead = 0;
   if (course && state) priorRead = progress().read;
   else {
@@ -1134,7 +1149,7 @@ function render() {
   if (experience.hidden) unmountExperience(experience);
   chronicles.hidden = view !== "chronicles";
   chronicles.setAttribute("aria-label",t("梦溪别录","Chronicles"));
-  if (chronicles.hidden) unmountChronicles(chronicles);
+  if (chronicles.hidden) { unmountChronicles(chronicles); chronicles.innerHTML=""; }
   const returnToArticle = ["experience","essays"].includes(view) && history.state?.chronicleReturn;
   contextReturn.hidden = !returnToArticle;
   contextReturn.innerHTML = returnToArticle ? b("chronicle-return",t("← 返回梦溪别录原文","← Return to the chronicle"),"secondary") : "";

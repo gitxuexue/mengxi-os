@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through four galleries, the twelve-hour dial, original essays with contextual return, science workshops, Song ceramics, the continuous people graph and Chronicles with living annotations and series filters" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through four galleries, the twelve-hour dial, original essays with contextual return, science workshops, Song ceramics, the continuous people graph and Chronicles with uninterrupted reading, optional end notes and series filters" width="100%"></a>
 
 **619 original entries · 28 interactive science workshops · 133 historical figures · original historical longform**
 
@@ -52,9 +52,9 @@ Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived
 |---|---|---|---|
 | Learn by doing | Explore an age | Read the source | Meet its people |
 | Eight chapters, 66 lessons, 1,937 recall challenges and 28 hands-on workshops | 27 museum objects, ceramics, the twelve hours and arts of daily life | 619 entries, eight reading galleries and 24 curated trails | Five long-form portraits: Shen Kuo, Wang Anshi, Zhang Dun, Mi Fu and Li Qingzhao |
-| Read, recall and revisit; earn seals and track progress | Ink-wash atlas, 133 historical figures, 109 documented relationships and parallel Song/world chronology | Search the classical text and bilingual interpretations | Related source entries, people and dates; paired reading and RSS subscription |
+| Read, recall and revisit; earn seals and track progress | Ink-wash atlas, 133 historical figures, 109 documented relationships and parallel Song/world chronology | Search the classical text and bilingual interpretations | Optional end notes, paired reading and RSS subscription |
 
-White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles links its portraits to the historical figures and primary-source entries; the figure graph offers a route back to the portraits.
+White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles begins with its permanent opening portrait of Shen Kuo, *In the Company of All Things*, while the three newest articles appear separately. Essays are presented as continuous prose, without inline annotation or navigation. Open the related sources, people and dates at the end if you wish to explore further; the figure graph also offers a route back to each portrait.
 
 Only the Learning gallery tracks formal learning progress. Explore the other three galleries at your own pace.
 
@@ -104,7 +104,7 @@ Add either line to a profile or project README. A scheduled workflow generates t
 
 ## Publish a Chronicles essay
 
-Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the index, per-article data, figure backlinks and RSS feed. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions.
+Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the index, per-article data, figure backlinks and RSS feed. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions. New articles appear in the latest issues without replacing the fixed opening portrait.
 
 [Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [RSS feed](https://gitxuexue.github.io/mengxi-os/rss.xml)
 

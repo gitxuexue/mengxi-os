@@ -9,14 +9,14 @@ DreamPool OS has two separate editorial collections:
 - **Dream Pool Essays:** 619 original entries, with a bilingual reading card for each in [data/readings/](data/readings/). Use the exact MX identifier and follow the [reading-card guide](data/READING_CARDS.md). Keep the original text, modern interpretation and present-day note distinct.
 - **Chronicles:** original modern essays on Song people and civilization, maintained in [data/chronicles/](data/chronicles/). These are not additional entries by Shen Kuo and do not count towards the 619 entries or the guided-learning progress. See the [prose rights notice](data/chronicles/RIGHTS.md) before redistributing modern articles or translations.
 
-Cite reliable public sources for historical assertions. Note uncertainty and variant readings where relevant. In an authored portrait, keep editorial notes separate from the author's narrative. Do not invent quotations, translations, relationships or source identifiers. Calculation models need explicit assumptions, units, formulas and tests in both Python and JavaScript.
+Cite reliable public sources for historical assertions. Note uncertainty and variant readings where relevant. In an authored portrait, keep the narrative free of inline annotations and navigation. Put all editorial notes and source links in the optional collapsed section at the end. Do not invent quotations, translations, relationships or source identifiers. Calculation models need explicit assumptions, units, formulas and tests in both Python and JavaScript.
 
 ## Publish to Chronicles
 
 Adding an ordinary article requires a pair of Markdown files, not a new component or CSS rule. Start by copying an existing published file and follow its structure from top to bottom.
 
 1. Choose a permanent, unique slug. Pick a series and publication date, and use the exact historical figure ID from [the Song people dataset](docs/data/song-people.json). Do not make up an ID from the person’s name.
-2. Write the original article and its complete English translation as paired files: `NN-<slug>.md` contains the metadata and Chinese text; `NN-<slug>.en.md` contains the English H1 and translated body, with the same paragraph and heading structure. Keep the related source-entry IDs and reading recommendations consistent with both languages.
+2. Write the original article and its complete English translation as paired files: `NN-<slug>.md` contains the metadata and Chinese text; `NN-<slug>.en.md` contains the English H1 and translated body, with the same paragraph and heading structure. Keep the related source-entry IDs and reading recommendations consistent with both languages. Put these links and notes in the structured metadata rather than adding markers or links in the prose. Leave `featured` absent or false for ordinary new articles; the permanent opening portrait, *In the Company of All Things* (Shen Kuo), is the sole `featured: true` article.
 3. Place both files in `data/chronicles/`. The article is served at `/#/chronicles/<slug>` after publication.
 4. Run the Chronicles build and checks from the repository root:
 
@@ -29,10 +29,11 @@ Adding an ordinary article requires a pair of Markdown files, not a new componen
 
 ### Article metadata
 
-The Chinese source starts with a YAML frontmatter block between two `---` lines. Copy an existing article's block and use quoted values or JSON arrays/objects. These fields are required:
+The Chinese source starts with a YAML frontmatter block between two `---` lines. Copy an existing article's block and use quoted values or JSON arrays/objects. These fields are required except where marked optional:
 
 | Fields | What to enter |
 |---|---|
+| `featured` (optional, boolean) | Defaults to false. Only the permanent opening portrait of Shen Kuo, `shen-kuo-1096`, is true; publishing a new issue does not replace it. The latest three issues appear separately. The build requires exactly one true value across the collection. |
 | `slug`, `order`, `published_at` | Stable lowercase identifier (letters, digits and hyphens), unique positive issue order matching the filename prefix, and date in YYYY-MM-DD format |
 | `series` | One of 朝堂奇人 (Court & character), 文坛巨匠 (Literary masters), 隐秘造物者 (Hidden makers), 大宋异数 (Singular lives) |
 | `figure_id`, `year_anchor` | Existing historical figure ID and a Song-era year (960–1279) |
@@ -42,7 +43,7 @@ The Chinese source starts with a YAML frontmatter block between two `---` lines.
 | `cover` | Object with `src`, `alt_zh`, `alt_en`, `credit_zh`, `credit_en`, `source_url`; identify the source and usage rights |
 | `annotations` | Array of objects with `kind`, `target`, `anchor_text`, `label_zh`, `label_en`, `description_zh`, `description_en` |
 
-For each annotation, choose `entry` (MX identifier), `person` (figure ID), `timeline` (Song event ID from [the chronology](docs/data/song-timeline.json)), or `note` (a unique lowercase hyphenated label). The `anchor_text` must match exactly one Chinese body block. For covers, use a valid image under `docs/assets/` and a public attribution URL.
+For each annotation, choose `entry` (MX identifier), `person` (figure ID), `timeline` (Song event ID from [the chronology](docs/data/song-timeline.json)), or `note` (a unique lowercase hyphenated label). The `anchor_text` must match exactly one Chinese body block; it validates the reference without adding a visible marker to the prose. For covers, use a valid image under `docs/assets/` and a public attribution URL.
 
 The compiler derives names, lifespans, excerpts and reading times. It produces `docs/data/chronicles-index.json`, `docs/data/chronicles-by-figure.json`, `docs/data/chronicles/<slug>.json` and `docs/rss.xml`. Do not edit the generated files directly.
 
@@ -60,7 +61,7 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 日常发稿不必编写前端代码。从目录中找一篇现有稿件作为范本，按原有格式新建 Markdown 文件即可。
 
 1. 确定唯一且稳定的短链接标识（slug）、刊载日期、所属专题和人物。人物 ID 从[宋人数据集](docs/data/song-people.json)中查找，而不是按名字猜测。
-2. 成对准备两份文件：`NN-<slug>.md` 存放元数据及完整中文原稿；`NN-<slug>.en.md` 存放英文一级标题及全文译述，中英文标题和段落结构一一对照。史料有异文、争议或年代疑点时，单列旁注，不径自改写作者正文。原典关联、人物与对照连读应与正文准确对应。
+2. 成对准备两份文件：`NN-<slug>.md` 存放元数据及完整中文原稿；`NN-<slug>.en.md` 存放英文一级标题及全文译述，中英文标题和段落结构一一对照。史料有异文、争议或年代疑点时，单列文末参考注解，不径自改写作者正文。原典关联、人物与对照连读应与正文准确对应，并统一放入结构化元数据，不插入正文标记或跳转。日常新刊不填写 `featured` 或设为 false；只有固定卷首《万物为邻》的 `featured` 为 true。
 3. 将两份新稿放进 `data/chronicles/`。发布后，文章链接为 `/#/chronicles/<slug>`。
 4. 如需本地预览，在项目根目录执行：
 
@@ -70,26 +71,27 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
    python -m http.server 8765 --directory docs
    ```
 
-   浏览 [http://localhost:8765/#/chronicles](http://localhost:8765/#/chronicles)，分别查看中英文正文、边注、对照连读和图谱反向入口。
+   浏览 [http://localhost:8765/#/chronicles](http://localhost:8765/#/chronicles)，分别查看中英文纯净正文、文末默认收起的关联线索、对照连读和图谱反向入口。
 
 5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走全量验收。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
 
 ### 发稿元数据
 
-中文稿件开头的两行 `---` 之间是 YAML 元数据区。直接复制已刊稿件的格式，逐项更换，字符串用引号包裹，数组和对象可写成 JSON。以下字段必填：
+中文稿件开头的两行 `---` 之间是 YAML 元数据区。直接复制已刊稿件的格式，逐项更换，字符串用引号包裹，数组和对象可写成 JSON。除注明可选外，以下字段必填：
 
 | 字段 | 填写内容 |
 |---|---|
+| `featured`（可选，布尔值） | 默认 false。只有固定卷首《万物为邻》（`shen-kuo-1096`）设为 true；续刊不改变卷首，最新三篇另列。构建校验全馆恰有一篇为 true。 |
 | `slug`、`order`、`published_at` | 小写字母、数字和连字符组成的稳定短链接；唯一正整数刊序须与文件名前缀一致；YYYY-MM-DD 刊载日期 |
 | `series` | 朝堂奇人、文坛巨匠、隐秘造物者、大宋异数，四选一 |
 | `figure_id`、`year_anchor` | 宋人星图中的已有 ID、宋代年份（960—1279） |
 | `title_zh`、`subtitle_zh`、`subtitle_en` | 与原稿一级标题一致的中文标题及双语副题；英文标题取自译文的一级标题 |
-| `contrast_slugs`、`related_entries` | 最多两篇已刊文章的 slug（不含本篇）；MX 编号数组须与原典边注一致 |
+| `contrast_slugs`、`related_entries` | 最多两篇已刊文章的 slug（不含本篇）；MX 编号数组须与原典关联线索一致 |
 | `highlight_quotes` | 一至三段与原稿逐字一致的完整书摘段落 |
 | `cover` | 包含 `src`、`alt_zh`、`alt_en`、`credit_zh`、`credit_en`、`source_url` 的封面对象，标明图像出处及使用权 |
-| `annotations` | 边注对象数组，字段为 `kind`、`target`、`anchor_text`、`label_zh`、`label_en`、`description_zh`、`description_en` |
+| `annotations` | 文末关联线索对象数组，字段为 `kind`、`target`、`anchor_text`、`label_zh`、`label_en`、`description_zh`、`description_en` |
 
-边注类型 `kind` 为 `entry`（MX 编号）、`person`（人物 ID）、`timeline`（[编年数据](docs/data/song-timeline.json)中的宋代事件 ID）、`note`（自定义小写连字符标识）四种。原文锚点 `anchor_text` 只能匹配中文正文的一个段落或结构块。封面使用 `docs/assets/` 下的有效图片，并提供公开来源链接。
+文末线索类型 `kind` 为 `entry`（MX 编号）、`person`（人物 ID）、`timeline`（[编年数据](docs/data/song-timeline.json)中的宋代事件 ID）、`note`（自定义小写连字符标识）四种。原文锚点 `anchor_text` 只能匹配中文正文的一个段落或结构块，仅供编译校验，不在正文中显示。封面使用 `docs/assets/` 下的有效图片，并提供公开来源链接。
 
 人物名称、生卒年份、摘要与阅读时间由程序生成。输出文件为 `docs/data/chronicles-index.json`、`docs/data/chronicles-by-figure.json`、`docs/data/chronicles/<slug>.json` 及 `docs/rss.xml`，不要直接编辑这些文件。
 

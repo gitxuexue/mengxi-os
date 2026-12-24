@@ -1,6 +1,7 @@
 ---
 slug: "shen-kuo-1096"
 order: 1
+featured: true
 published_at: "2026-12-24"
 series: "隐秘造物者"
 figure_id: "shen"

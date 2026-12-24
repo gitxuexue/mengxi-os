@@ -1,2 +1,2 @@
 // Generated from web/package.json by npm run build.
-export const RELEASE = "5.2.0";
+export const RELEASE = "5.2.1";

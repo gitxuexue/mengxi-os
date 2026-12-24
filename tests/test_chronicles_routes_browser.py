@@ -27,6 +27,8 @@ def test_all_five_standalone_reader_routes_exact_content(base,lang,width,height)
             assert page.locator("#experience").is_hidden() and page.locator("#journey").is_hidden()
             assert head.locator("h1").inner_text()==record[f"title_{lang}"]
             assert page.locator(".chr-prose").get_attribute("lang").startswith("zh" if lang=="en" and model["translation_status"]=="unavailable" else lang)
+            assert page.locator(".chr-prose [data-chr-destination], .chr-prose .chr-inline-notes").count()==0
+            expect(page.locator(".chr-all-notes")).not_to_have_attribute("open","")
             nodes=page.locator(".chr-prose [data-chr-block]")
             assert nodes.count()==len(model[f"blocks_{lang}"])
             for i,block in enumerate(model[f"blocks_{lang}"]):

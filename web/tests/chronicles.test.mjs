@@ -4,6 +4,7 @@ import { curateArticles } from "../src/chronicles/chronicles.js";
 const articles = [
   {
     slug: "one",
+    featured: true,
     series: "朝堂奇人",
     order: 1,
     published_at: "2026-12-24",
@@ -106,7 +107,10 @@ describe("Chronicles view contract", () => {
   it("shows cover, filters, cards, RSS; overview and homepage never fetch bodies", async () => {
     const root = makeRoot();
     await api.renderChronicles({ root, language: "zh" });
-    expect(root.innerHTML).toContain("封面头条");
+    expect(root.innerHTML).toContain("卷首头条 · 置顶");
+    expect(root.innerHTML).toMatch(
+      /class="chr-cover"><a href="#\/chronicles\/one"/,
+    );
     expect(root.innerHTML).toContain("#/chronicles/two");
     expect(root.innerHTML).toContain("复制 RSS 地址");
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -125,12 +129,30 @@ describe("Chronicles view contract", () => {
     const home = makeRoot();
     await api.renderChroniclesLatest({ root: home, language: "en" });
     expect(home.innerHTML).toContain("Latest stories");
+    expect(home.innerHTML).toMatch(
+      /class="chr-pinned-home" href="#\/chronicles\/one"/,
+    );
+    expect(home.innerHTML).toMatch(
+      /class="chr-card chr-latest-card"><a href="#\/chronicles\/two"/,
+    );
     expect(
       home.innerHTML.match(/class="chr-card chr-latest-card"/g),
     ).toHaveLength(3);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem).not.toHaveBeenCalled();
     expect(localStorage.setItem).not.toHaveBeenCalled();
+  });
+  it("keeps a permanent cover in both languages when a future issue leads the latest shelf", async () => {
+    const next = { ...articles[1], slug: "next", order: 4, published_at: "2026-12-25", title_zh: "新稿", title_en: "New issue" };
+    fetchMock.mockImplementation(async () => response({ articles: [...articles, next] }));
+    for (const language of ["zh", "en"]) {
+      const overview = makeRoot(), home = makeRoot();
+      await api.renderChronicles({ root: overview, language });
+      expect(overview.innerHTML).toMatch(/class="chr-cover"><a href="#\/chronicles\/one"/);
+      await api.renderChroniclesLatest({ root: home, language });
+      expect(home.innerHTML).toMatch(/class="chr-pinned-home" href="#\/chronicles\/one"/);
+      expect(home.innerHTML).toMatch(/class="chr-card chr-latest-card"><a href="#\/chronicles\/next"/);
+    }
   });
   it("loads only the chosen full article, escapes text, honestly handles missing English and provides destination callbacks", async () => {
     const root = makeRoot(),
@@ -151,9 +173,25 @@ describe("Chronicles view contract", () => {
     expect(root.innerHTML).not.toContain("<script>");
     expect(root.innerHTML).not.toContain("untrusted.example");
     expect(root.innerHTML).toContain('data-chr-destination="entry"');
+    const prose = root.innerHTML.match(
+      /<article class="chr-prose"[^>]*>(.*?)<\/article>/s,
+    )[1];
+    expect(prose).toContain("原文段落");
+    expect(prose).not.toMatch(
+      /<a\b|<details|data-chr-destination|chr-inline-notes|chr-note/,
+    );
+    expect(root.innerHTML).toMatch(
+      /<\/article><\/div>\s*<section class="chr-quote-panel"/,
+    );
+    expect(root.innerHTML).toContain('<details class="chr-all-notes">');
     expect(root.innerHTML).toContain("Return to previous view");
     expect(root.innerHTML).toContain("Read in counterpoint");
-    expect(root.innerHTML).toContain("Download quotation card PNG");
+    expect(root.innerHTML).toMatch(
+      /<details class="chr-all-notes">.*?class="chr-pair"/s,
+    );
+    expect(root.innerHTML).not.toContain('class="chr-card');
+    expect(root.innerHTML).not.toContain("chr-notes-count");
+    expect(root.innerHTML).toContain("Save excerpt");
     const click = root.addEventListener.mock.calls.find(
       ([x]) => x === "click",
     )[1];

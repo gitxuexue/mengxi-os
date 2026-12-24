@@ -32,6 +32,7 @@ REQUIRED = {
     "title_zh", "subtitle_zh", "subtitle_en", "contrast_slugs", "related_entries",
     "highlight_quotes", "cover", "annotations",
 }
+OPTIONAL = {"featured"}
 UNSAFE = re.compile(r"<\s*/?\s*[a-zA-Z!]|(?:javascript|vbscript|data):", re.IGNORECASE)
 
 
@@ -155,7 +156,11 @@ def registry(root):
 
 def compile_article(path, root, people, timeline, entries):
     meta, body = split_frontmatter(path.read_bytes())
-    require(set(meta) == REQUIRED, f"missing or unknown frontmatter fields: {sorted(set(meta) ^ REQUIRED)}")
+    missing = REQUIRED - set(meta)
+    unknown = set(meta) - REQUIRED - OPTIONAL
+    require(not missing and not unknown, f"missing or unknown frontmatter fields: {sorted(missing | unknown)}")
+    featured = meta.get("featured", False)
+    require(type(featured) is bool, "featured must be a boolean (true or false)")
     title, blocks = parse_markdown(body)
     slug = meta["slug"]
     require(isinstance(slug, str) and SLUG.fullmatch(slug) and len(slug) <= 80, "invalid slug")
@@ -235,7 +240,7 @@ def compile_article(path, root, people, timeline, entries):
     minutes = max(1, math.ceil(sum(len(re.findall(r"[\u3400-\u9fff]", b["text"])) for b in blocks) / 300))
     index = {k:meta[k] for k in ("slug","order","published_at","series","figure_id","year_anchor","title_zh",
              "subtitle_zh","subtitle_en","contrast_slugs","related_entries","cover")}
-    index.update(series_en=SERIES[meta["series"]], figure_name_zh=f["name"]["zh"], figure_name_en=f["name"]["en"],
+    index.update(featured=featured, series_en=SERIES[meta["series"]], figure_name_zh=f["name"]["zh"], figure_name_en=f["name"]["en"],
                  figure_lifespan=lifespan, figure_birth_year=f["born"], title_en=title_en,
                  reading_minutes=minutes, highlight_quotes=quote_rows,
                  excerpt_zh=blocks[0]["text"], excerpt_en=blocks_en[0]["text"],
@@ -293,6 +298,7 @@ def compiled_assets(root=ROOT):
         articles.append(idx)
         shards[idx["slug"]] = article
     require(len({x["order"] for x in articles}) == len(articles), "duplicate order")
+    require(sum(row["featured"] for row in articles) == 1, "exactly one Chronicles article must be featured")
     for row in articles:
         require(all(slug in shards for slug in row["contrast_slugs"]),f'{row["slug"]}: unknown contrast slug')
     articles.sort(key=lambda x:x["order"])

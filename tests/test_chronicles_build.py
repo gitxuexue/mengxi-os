@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
 import hashlib
 import importlib.util
@@ -35,6 +36,8 @@ def test_each_author_source_and_translation_match_published_shard():
         assert idx["title_zh"]==body.decode().splitlines()[0][2:]
         published=get(ROOT/"docs/data/chronicles"/f"{meta['slug']}.json")
         assert published==article
+        assert type(idx["featured"]) is bool
+        assert idx["featured"] is meta.get("featured", False)
         assert len(article["blocks_en"])==len(article["blocks_zh"])
         if article["translation_status"]=="unavailable":
             assert article["blocks_en"]==article["blocks_zh"]
@@ -50,6 +53,7 @@ def test_mirrors_reverse_map_actual_ids_and_context_notes():
     data=get(ROOT/"docs/data/chronicles-index.json")
     assert data["schema_version"]==1
     assert len(data["articles"])>=5
+    assert [r["slug"] for r in data["articles"] if r["featured"]] == ["shen-kuo-1096"]
     # Budget the first publication without preventing 20+ future articles.
     initial = {"shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff","mi-fu-madness","li-qingzhao-courtyard"}
     assert len(cms.json_bytes({"schema_version":1,"articles":[r for r in data["articles"] if r["slug"] in initial]})) < 15_000
@@ -94,24 +98,70 @@ def sandbox(tmp_path):
         dst=tmp_path/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,dst)
     return tmp_path
 
-def test_drop_in_new_article_and_absent_translation_fallback(sandbox):
+@pytest.mark.parametrize("explicit_false",[True,False])
+def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_false):
     p=sandbox/"data/chronicles/01-shen-kuo-1096.md"
-    meta,body=cms.split_frontmatter(p.read_bytes())
-    meta={**meta,"slug":"new-article","order":6,"published_at":"2026-12-25","contrast_slugs":["shen-kuo-1096"]}
-    write_source(p.with_name("06-new-article.md"),meta,body)
+    original_meta,body=cms.split_frontmatter(p.read_bytes())
+    # Do not assume the catalog always contains five articles. This fixture
+    # remains valid during future Markdown-only publications.
+    existing = [cms.split_frontmatter(q.read_bytes())[0] for q in p.parent.glob("[0-9]*.md")
+                if not q.name.endswith(".en.md")]
+    order=max(m["order"] for m in existing)+1
+    newest=(max(date.fromisoformat(m["published_at"]) for m in existing)+timedelta(days=1)).isoformat()
+    meta={**original_meta,"slug":"new-article","order":order,"published_at":newest,
+          "contrast_slugs":["shen-kuo-1096"]}
+    if explicit_false: meta["featured"]=False
+    else: meta.pop("featured")
+    new=p.with_name(f"{order:02}-new-article.md")
+    write_source(new,meta,body)
     cms.build(sandbox)
     cms.build(sandbox,check=True)
     row=get(sandbox/"docs/data/chronicles/new-article.json")
     assert row["translation_status"]=="unavailable"
     assert row["blocks_zh"]==row["blocks_en"] and row["title_zh"]==row["title_en"]
-    assert get(sandbox/"docs/data/chronicles-by-figure.json")["shen"]==["new-article","shen-kuo-1096"]
+    assert row["featured"] is False
+    index=get(sandbox/"docs/data/chronicles-index.json")["articles"]
+    assert [x["slug"] for x in index if x["featured"]] == ["shen-kuo-1096"]
+    assert index[-1]["slug"]=="new-article"
+    assert get(sandbox/"docs/data/chronicles/shen-kuo-1096.json")["featured"] is True
+    assert cms.split_frontmatter(p.read_bytes()) == (original_meta,body)
+    by=get(sandbox/"docs/data/chronicles-by-figure.json")["shen"]
+    assert by[0]=="new-article" and "shen-kuo-1096" in by
     assert ET.parse(sandbox/"docs/rss.xml").findtext("./channel/item/guid")==cms.article_link("new-article")
-    p.with_name("06-new-article.md").unlink()
+    # A duplicate featured manuscript is rejected before generated assets
+    # change. Ordinary publishing with the marker omitted remains allowed.
+    previous=(sandbox/"docs/data/chronicles-index.json").read_bytes()
+    write_source(new,{**meta,"featured":True},body)
+    with pytest.raises(ValueError,match="exactly one Chronicles article must be featured"):
+        cms.build(sandbox)
+    assert (sandbox/"docs/data/chronicles-index.json").read_bytes()==previous
+    new.unlink()
     with pytest.raises(ValueError,match="outdated Chronicles"):
         cms.build(sandbox,check=True)
     cms.build(sandbox)
     assert not (sandbox/"docs/data/chronicles/new-article.json").exists()
     cms.build(sandbox,check=True)
+
+
+@pytest.mark.parametrize("invalid",[None,False,"true",1,[],{}])
+def test_featured_requires_one_boolean_and_rejects_invalid_marker(sandbox,invalid):
+    cms.build(sandbox)
+    previous=(sandbox/"docs/data/chronicles-index.json").read_bytes()
+    p=sandbox/"data/chronicles/01-shen-kuo-1096.md"
+    meta,body=cms.split_frontmatter(p.read_bytes())
+    if invalid is None:
+        del meta["featured"]
+        error="exactly one Chronicles article must be featured"
+    elif invalid is False:
+        meta["featured"]=False
+        error="exactly one Chronicles article must be featured"
+    else:
+        meta["featured"]=invalid
+        error="featured must be a boolean"
+    write_source(p,meta,body)
+    with pytest.raises(ValueError,match=error):
+        cms.build(sandbox)
+    assert (sandbox/"docs/data/chronicles-index.json").read_bytes()==previous
 
 
 @pytest.mark.parametrize("defect",["invalid-figure","invented-entry","invented-timeline","missing-anchor","nonliteral-quote","bad-contrast","unsafe-html","title-mismatch","invalid-cover","bad-translation","orphan-translation","bad-filename","duplicate-key"])
