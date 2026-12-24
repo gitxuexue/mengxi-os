@@ -13,7 +13,7 @@ LABS=json.loads((ROOT/"data/labs.json").read_text(encoding="utf-8"))
 LEGACY_IDS=("printing","declination","pinhole","moon","layers","segment","density","erosion","waterlock","stability","string","inverseSquare","solar","polar","tides","rainbow","baseline","perspective","tuning","beats","gnomon","frustum","lever","flow")
 NEW_IDS=("weiqi","junliang","twelve_qi_cal","water_clock")
 NODE_EVAL="""import fs from 'node:fs';
-import {computeLab,exactWeiQi,twelveQiDate} from './docs/lab-engine.js';
+import {computeLab,exactWeiQi,twelveQiDate} from './web/src/labs/lab-engine.js';
 const cases=JSON.parse(fs.readFileSync(0,'utf8'));
 let result=cases.map(c=>{try{return {value:computeLab(c.lab,c.params)}}catch(e){return {error:true}}});
 console.log(JSON.stringify(result));"""
@@ -114,7 +114,7 @@ def test_invalid_params_both_runtimes(lab):
 def test_exact_integer_and_approx_calendar():
     assert weiqi_exact(2)=="81" and weiqi_exact(3)=="19683"
     assert weiqi_exact(19)==str(3**361) and len(weiqi_exact(19))==173
-    code="""import {exactWeiQi,twelveQiDate} from './docs/lab-engine.js';console.log(JSON.stringify({n:exactWeiQi(19),d:twelveQiDate(2000,2,4)}));"""
+    code="""import {exactWeiQi,twelveQiDate} from './web/src/labs/lab-engine.js';console.log(JSON.stringify({n:exactWeiQi(19),d:twelveQiDate(2000,2,4)}));"""
     r=json.loads(subprocess.check_output(["node","--input-type=module","-e",code],cwd=ROOT,text=True))
     assert r["n"]==weiqi_exact(19)
     assert r["d"]==twelve_qi_date(2000,2,4)=={"modelYear":2000,"month":1,"day":1,"solarLongitude":315.0,"elapsed":0.0}

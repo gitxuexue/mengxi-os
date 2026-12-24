@@ -2,6 +2,7 @@
 from ci_profiles import widths
 import json, os, pathlib
 from playwright.sync_api import sync_playwright, expect
+from browser_source import route_canonical_test_helpers
 
 SAVE_KEY = "mengxi-journey-" + json.loads((pathlib.Path(__file__).resolve().parents[1]/"web/package.json").read_text())["version"]
 BASE = os.getenv("BASE_URL", "http://127.0.0.1:8765/")
@@ -120,16 +121,17 @@ with sync_playwright() as p:
     gallery.close()
 
     d = browser.new_page(viewport={"width":1460,"height":900}, accept_downloads=True)
+    route_canonical_test_helpers(d)
     d.on("pageerror", lambda e: errors.append(str(e)))
     d.goto(BASE+"?lang=zh")
     d.locator('#home-learn').click()
     # Expose course/state in test context only, never in production UI.
     d.evaluate("""async () => {
-      window.TestJ = await import('./journey-core.mjs');
-      window.TestLab = await import('./campaign-labs.mjs');
-      const loader=await import('./corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
+      window.TestJ = await import('./__test_source__/journey/journey-core.mjs');
+      window.TestLab = await import('./__test_source__/journey/campaign-labs.mjs');
+      const loader=await import('./__test_source__/journey/corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
       const data=await Promise.all([loader.loadCatalog(),read('vernacular'),read('english'),
-        Promise.all(Array.from({length:8},(_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))]);
+        fetch('./__test_source__/journey-questions.json').then(r=>r.json())]);
       window.TestCourse=TestJ.buildJourney(...data);
     }""")
     q = """() => {const s=JSON.parse(localStorage.getItem(TestJ.STORAGE_KEY)).state;
@@ -190,7 +192,7 @@ with sync_playwright() as p:
     d.locator("#lab-submit").wait_for()
     assert d.locator("#lab-submit").is_disabled()
     # Load test helper again after reload; solve actual controls.
-    solution=d.evaluate("""async () => {const {GOALS}=await import('./campaign-labs.mjs');
+    solution=d.evaluate("""async () => {const {GOALS}=await import('./__test_source__/journey/campaign-labs.mjs');
        const id=document.querySelector('.lesson-meta span:last-child').innerText; return GOALS[id].solution}""")
     for k,v in solution.items():
         d.locator(f'input[type=number][data-param="{k}"]').fill(str(v))
@@ -204,10 +206,10 @@ with sync_playwright() as p:
     assert d.locator("html").get_attribute("lang")=="en"
     # Reconstruct a genuine near-complete save via the production state machine
     # and exercise the final assessment and conclusion in the actual UI.
-    d.evaluate("""async () => {const J=await import('./journey-core.mjs'),L=await import('./campaign-labs.mjs');
-      const loader=await import('./corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
+    d.evaluate("""async () => {const J=await import('./__test_source__/journey/journey-core.mjs'),L=await import('./__test_source__/journey/campaign-labs.mjs');
+      const loader=await import('./__test_source__/journey/corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
       const data=await Promise.all([loader.loadCatalog(),read('vernacular'),read('english'),
-        Promise.all(Array.from({length:8},(_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))]);
+        fetch('./__test_source__/journey-questions.json').then(r=>r.json())]);
       const C=J.buildJourney(...data);let s=J.createJourney(),n;
       while((n=J.nextStep(s,C)).kind!=='complete'){
         if(n.kind==='chapter'&&n.boundary==='final')break;

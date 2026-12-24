@@ -55,3 +55,19 @@ def test_museum_mirror_and_artwork_assets():
             assert h['description']['zh'] and h['description']['en']
         assert m['entries'] and all(x.startswith('MX') for x in m['entries'])
     assert any(m['license']=='CC0' and 'Ru ware' in m['medium']['en'] for m in objects)
+
+
+def test_gallery_thumbnails_cover_all_objects_and_preserve_originals():
+    docs = ROOT / "docs"
+    objects = json.loads((docs / "data/song-museum.json").read_text())["treasures"]
+    sources = [docs / m["image"] for m in objects]
+    sources += [docs / "assets" / f"experience-{n}.webp" for n in ("rivers", "workshop", "observatory")]
+    previews = docs / "assets/thumbs"
+    assert {p.name for p in previews.glob("*.webp")} == {p.name for p in sources}
+    assert sum(p.stat().st_size for p in previews.glob("*.webp")) < 900_000
+    for source in sources:
+        thumbnail = previews / source.name
+        sw, sh = webp_dimensions(source.read_bytes())
+        tw, th = webp_dimensions(thumbnail.read_bytes())
+        assert tw == min(560, sw) and abs(th - sh * tw / sw) <= 1
+        assert thumbnail.stat().st_size < source.stat().st_size

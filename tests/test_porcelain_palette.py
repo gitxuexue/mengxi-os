@@ -62,7 +62,7 @@ def test_primary_reading_and_navigation_contrast():
     ]:
         assert contrast(palette[fg], palette[bg]) >= 4.5, (fg, bg, contrast(palette[fg], palette[bg]))
     styles = list((ROOT / "web/src/styles").glob("*.css"))
-    assert {path.name for path in styles} == {"tokens.css", "base.css", "shell-home.css", "journey.css", "panorama.css", "chronicles.css", "chronicles-graph.css", "command-palette.css"}
+    assert {path.name for path in styles} == {"tokens.css", "base.css", "shell-home.css", "journey.css", "exhibit-common.css", "song-china.css", "essays.css", "chronicles.css", "chronicles-graph.css", "command-palette.css"}
     assert all("!important" not in path.read_text() and "feTurbulence" not in path.read_text() for path in styles)
 
 

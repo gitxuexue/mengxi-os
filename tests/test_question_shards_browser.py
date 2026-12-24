@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("MENGXI_BROWSER_DOCS", ROOT / "docs"))
 KEY = "mengxi-journey-" + json.loads((ROOT / "web/package.json").read_text())["version"]
-VOLUME_URL = re.compile(r"/data/journey-questions-v\d+\.json(?:\?|$)")
+VOLUME_URL = re.compile(r"/data/journey-questions-v\d+-(?:zh|en)\.json(?:\?|$)")
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -56,7 +56,7 @@ def collect(page):
 
 
 def test_delayed_volume_survives_language_and_route_changes(site, browser):
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page = browser.new_page(service_workers="block", viewport={"width": 390, "height": 844})
     banks, errors = collect(page)
     held = []
     page.route(VOLUME_URL, lambda route: held.append(route))
@@ -70,17 +70,18 @@ def test_delayed_volume_survives_language_and_route_changes(site, browser):
         page.locator('[data-action="read"]').click()
         page.get_by_text("Preparing this volume’s questions…").wait_for()
         page.wait_for_timeout(100)
-        assert len(held) == 1 and banks == ["journey-questions-v1.json"]
+        assert len(held) == 1 and banks == ["journey-questions-v1-en.json"]
         progress = page.evaluate("(key)=>localStorage.getItem(key)", KEY)
         page.locator('[data-action="language"]').click()
         page.get_by_text("正在准备这一卷的题目…").wait_for()
-        assert len(held) == 1 and len(banks) == 1
+        assert len(held) == 2 and banks == ["journey-questions-v1-en.json", "journey-questions-v1-zh.json"]
         page.locator('.global-nav [data-action="essays"]').click()
         page.locator("#ex-search").fill("MX309")
         page.locator('.ex-object[data-entry="MX309"]').wait_for()
         assert page.locator(".ex-object").count() == 1
-        with page.expect_response(VOLUME_URL):
-            held[0].continue_()
+        for request in held:
+            with page.expect_response(VOLUME_URL):
+                request.continue_()
         page.wait_for_timeout(100)
         assert page.locator("#experience").is_visible()
         assert page.locator("#ex-search").input_value() == "MX309"
@@ -88,14 +89,14 @@ def test_delayed_volume_survives_language_and_route_changes(site, browser):
         page.locator('.global-nav [data-action="start"]').click()
         page.locator(".options button").first.wait_for()
         assert page.evaluate("(key)=>localStorage.getItem(key)", KEY) == progress
-        assert banks == ["journey-questions-v1.json"]
+        assert banks == ["journey-questions-v1-en.json", "journey-questions-v1-zh.json"]
         assert not errors
     finally:
         page.close()
 
 
 def test_failed_or_partial_volume_has_local_retry_and_keeps_progress(site, browser):
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page = browser.new_page(service_workers="block", viewport={"width": 390, "height": 844})
     banks, errors = collect(page)
     attempts = []
 
@@ -125,12 +126,12 @@ def test_failed_or_partial_volume_has_local_retry_and_keeps_progress(site, brows
         assert len(attempts) == 3
         assert page.evaluate("document.activeElement.id") == "lesson"
         assert page.evaluate("(key)=>localStorage.getItem(key)", KEY) == before
-        assert banks == ["journey-questions-v1.json"] * 3 and not errors
+        assert banks == ["journey-questions-v1-en.json"] * 3 and not errors
     finally:
         page.close()
 
 
-def final_prefix():
+def journey_prefix(stop_at="final"):
     """Create a genuine contiguous save externally, never fetching a bank in the test browser."""
     script = """
       import {readFileSync} from 'node:fs';
@@ -141,8 +142,9 @@ def final_prefix():
       let state=J.createJourney();
       for(let i=0;i<3000;i++){
         const s=J.nextStep(state,course);
-        if(s.kind==='quiz'&&s.mode==='final'){
-          console.log(JSON.stringify({save:{started:true,state},entries:course.finalEntries.slice(0,8)}));break;
+        if((process.argv[1]==='final' && s.kind==='quiz'&&s.mode==='final')||
+            (process.argv[1]==='volume4' && s.kind==='learn'&&J.questionVolume(course,s.entryId)===4)){
+          console.log(JSON.stringify({save:{started:true,state},entries:course.finalEntries.slice(0,8),entry:s.entryId}));break;
         }
         if(s.kind==='learn'||s.kind==='correction')state=J.markRead(state,course);
         else if(s.kind==='quiz')state=J.answerStep(state,course,J.getQuestion(s,course).answerId);
@@ -152,12 +154,12 @@ def final_prefix():
       }
     """
     return json.loads(subprocess.check_output(
-        ["node", "--input-type=module", "-e", script], cwd=ROOT, text=True))
+        ["node", "--input-type=module", "-e", script, stop_at], cwd=ROOT, text=True))
 
 
 def test_resume_final_exam_loads_the_eight_entry_volumes_not_the_last_chapter(site, browser):
-    prefix = final_prefix()
-    page = browser.new_page(viewport={"width": 1024, "height": 768})
+    prefix = journey_prefix()
+    page = browser.new_page(service_workers="block", viewport={"width": 1024, "height": 768})
     banks, errors = collect(page)
     try:
         page.goto(site)
@@ -166,7 +168,7 @@ def test_resume_final_exam_loads_the_eight_entry_volumes_not_the_last_chapter(si
         for volume, entry in enumerate(prefix["entries"], 1):
             option = page.locator(f'[data-choice="{entry}:0"]')
             option.wait_for()
-            assert banks == [f"journey-questions-v{i}.json" for i in range(1, volume + 1)]
+            assert banks == [f"journey-questions-v{i}-en.json" for i in range(1, volume + 1)]
             needs_commit = option.get_attribute("data-action") == "pick-answer"
             option.click()
             if needs_commit:
@@ -175,5 +177,32 @@ def test_resume_final_exam_loads_the_eight_entry_volumes_not_the_last_chapter(si
         page.locator(".options button").first.wait_for()
         assert len(banks) == 8
         assert not errors
+    finally:
+        page.close()
+
+def test_resume_reading_preloads_only_saved_entry_volume_and_language(site, browser):
+    prefix = journey_prefix("volume4")
+    page = browser.new_page(service_workers="block", viewport={"width":390, "height":844})
+    requests=[]
+    page.on("request",lambda req: requests.append(Path(urlsplit(req.url).path).name))
+    try:
+        page.goto(site)
+        page.evaluate("([key,save])=>localStorage.setItem(key,JSON.stringify(save))", [KEY,prefix["save"]])
+        page.goto(site+"?view=learn&lang=en")
+        page.locator(".reading-story").wait_for()
+        assert [path for path in requests if re.fullmatch(r"(english|vernacular)(-v\d+)?\.json",path)]==["english-v4.json"]
+        assert not any(path.startswith("journey-questions-v") for path in requests)
+        page.locator('[data-action="read"]').click()
+        page.locator(".options button").first.wait_for()
+        assert [path for path in requests if path.startswith("journey-questions-v")]==["journey-questions-v4-en.json"]
+        page.locator('[data-action="language"]').click()
+        localized=json.loads((ROOT/"data/generated/journey-questions.json").read_text())[prefix["entry"]]["variants"]["recall"]["zh"]["prompt"]
+        page.get_by_text(localized,exact=True).wait_for()
+        assert [path for path in requests if re.fullmatch(r"(english|vernacular)(-v\d+)?\.json",path)]==["english-v4.json","vernacular-v4.json"]
+        assert [path for path in requests if path.startswith("journey-questions-v")]==["journey-questions-v4-en.json","journey-questions-v4-zh.json"]
+        page.locator(f'[data-choice="{prefix["entry"]}:0"]').click()
+        if page.locator('[data-action="commit-answer"]').count():
+            page.locator('[data-action="commit-answer"]').click()
+        assert json.loads(page.evaluate("(key)=>localStorage.getItem(key)", KEY))["state"]["correct"]==prefix["save"]["state"]["correct"]+1
     finally:
         page.close()

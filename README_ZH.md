@@ -18,6 +18,29 @@
 
 </div>
 
+### 三条入门路径
+
+[在线探索大宋](https://gitxuexue.github.io/mengxi-os/) · [阅读梦溪别录](https://gitxuexue.github.io/mengxi-os/chronicles/) · 用 [uv](https://docs.astral.sh/uv/) 接入智能体。
+
+```sh
+uvx --from "mengxi-os[mcp] @ https://github.com/gitxuexue/mengxi-os/releases/download/v6.1.0/mengxi_os-6.1.0-py3-none-any.whl" mengxi-mcp
+```
+
+支持 JSON 配置的 MCP 客户端也可直接填写：
+
+```json
+{
+  "mcpServers": {
+    "mengxi-os": {
+      "command": "uvx",
+      "args": ["--from", "mengxi-os[mcp] @ https://github.com/gitxuexue/mengxi-os/releases/download/v6.1.0/mengxi_os-6.1.0-py3-none-any.whl", "mengxi-mcp"]
+    }
+  }
+}
+```
+
+安装包来自 GitHub 正式发行，而非 PyPI；无需配置模型 API 密钥。
+
 ## 试一试沈括笔下的三个奇思妙想
 
 让月份紧跟四季，而不是追着圆月变化？围棋盘上一共有多少种摆法？毕昇怎样让同一枚活字印出百册书？这三个问题，都可以动手算一算。

@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { layout, toCompatibility } from "./layout.mjs";
+import { initialStyles, deferredStyles, retiredFiles } from "./layout.mjs";
 import { buildQuestionShards } from "./question-shards.mjs";
-import { buildCorpusShards } from "./corpus-shards.mjs";
+import { buildCorpusShards, learningPreload } from "./corpus-shards.mjs";
 
 const web = fileURLToPath(new URL("..", import.meta.url));
 const source = path.join(web, "src");
@@ -18,6 +18,10 @@ const { version } = JSON.parse(
 );
 if (!/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version))
   throw Error("Invalid release version");
+const worker = path.join(docs,"sw.js");
+const workerSource=await readFile(worker,"utf8");
+if(!/const RELEASE = "[^"]+";/.test(workerSource))throw Error("Missing PWA release marker");
+await writeFile(worker,workerSource.replace(/const RELEASE = "[^"]+";/, "const RELEASE = "+JSON.stringify(version)+";"));
 await writeFile(
   path.join(source, "journey", "journey-release.mjs"),
   "// Generated from web/package.json by npm run build.\nexport const RELEASE = " +
@@ -26,8 +30,6 @@ await writeFile(
 );
 await buildCorpusShards(path.join(docs, "data"));
 await buildQuestionShards(path.join(docs, "data"));
-const initialStyles = ["tokens.css","base.css","shell-home.css"];
-const deferredStyles = ["journey.css","panorama.css","chronicles.css","chronicles-graph.css","command-palette.css"];
 const styleAssets={};
 for(const name of [...initialStyles,...deferredStyles]){
   const file=path.join(source,"styles",name);
@@ -44,29 +46,27 @@ const chronicleBuild = spawnSync(
 );
 if (chronicleBuild.error || chronicleBuild.status !== 0)
   throw chronicleBuild.error || Error("Chronicles compilation failed");
+const thumbBuild = spawnSync(
+  process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"),
+  [path.join(web, "..", "scripts", "build_thumbnails.py")],
+  { cwd: path.join(web, ".."), stdio: "inherit" },
+);
+if (thumbBuild.error || thumbBuild.status !== 0)
+  throw thumbBuild.error || Error("Thumbnail compilation failed");
+for (const script of ["build_learning_icons.py", "build_pwa_icons.py"]) {
+  const result = spawnSync(
+    process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"),
+    [path.join(web, "..", "scripts", script)],
+    { cwd: path.join(web, ".."), stdio: "inherit" },
+  );
+  if (result.error || result.status !== 0)
+    throw result.error || Error(script + " compilation failed");
+}
 await build({ configFile: path.join(web, "vite.config.ts") });
 const generated = path.join(docs, "assets", "v4");
 await rm(generated, { recursive: true, force: true });
 await mkdir(generated, { recursive: true });
 await cp(path.join(compiled, "assets", "v4"), generated, { recursive: true });
-// Publish the pinned force engine as an independent local ESM module for
-// the historical unbundled graph path. The main application bundles it too.
-await build({
-  configFile: false,
-  root: web,
-  publicDir: false,
-  build: {
-    target: "es2022",
-    outDir: generated,
-    emptyOutDir: false,
-    minify: true,
-    lib: {
-      entry: fileURLToPath(import.meta.resolve("d3-force")),
-      formats: ["es"],
-      fileName: () => "d3-force.mjs",
-    },
-  },
-});
 const forcePackages = ["d3-force", "d3-dispatch", "d3-quadtree", "d3-timer"];
 let forceNotices = "D3 force engine — bundled third-party license notices\n\n";
 for (const name of forcePackages) {
@@ -93,9 +93,23 @@ await writeFile(
 // Vite's hashed script URL is canonical, including references between
 // emitted chunks. Stable stylesheet paths use exact content SHA-256 queries.
 let page = await readFile(path.join(compiled, "index.html"), "utf8");
+if (!page.includes("/* LEARNING_PRELOAD */"))
+  throw Error("Missing learning preload marker");
+page = page.replace("/* LEARNING_PRELOAD */", await learningPreload(path.join(docs,"data"), version));
 const shells=(await readdir(generated)).filter(name=>/^app-shell-[A-Za-z0-9_-]+\.js$/.test(name));
 if(shells.length!==1 || !page.includes('"./assets/v4/'+shells[0]+'"'))
   throw Error("Missing unique content-hashed shell entry");
+// Direct learning deep links start their route modules and styles in parallel
+// with the shell. Other galleries never preload these modules.
+const routeModules = (await readdir(generated)).filter(name =>
+  /^(?:chunk-journey|corpus|reading-note|visual-palette)-[A-Za-z0-9_-]+\.js$/.test(name));
+if (routeModules.length !== 4 || !page.includes("/* LEARNING_ASSET_PRELOAD */"))
+  throw Error("Missing learning preload modules");
+page = page.replace("/* LEARNING_ASSET_PRELOAD */",
+  "for(const href of "+JSON.stringify(routeModules.map(name=>"./assets/v4/"+name))+
+  "){const l=document.createElement('link'); l.rel='modulepreload'; l.href=href; document.head.append(l);}"+
+  "preload("+JSON.stringify("./journey.css?v="+styleAssets["journey.css"])+",'style');");
+
 for (const [name,file] of initialStyles.map(name=>[name,path.join(source,"styles",name)])) {
   const digest = createHash("sha256")
     .update(await readFile(file)).digest("hex").slice(0, 12);
@@ -104,23 +118,9 @@ for (const [name,file] of initialStyles.map(name=>[name,path.join(source,"styles
   page = page.replace(original, '"./' + name + "?v=" + version + "-" + digest + '"');
 }
 await writeFile(path.join(docs, "index.html"), page);
-// V5 has a single token-driven stylesheet system. Do not leave obsolete
-// generated overlays in a reused static publication directory.
-for (const retiredStyle of [
-  "components.css",
-  "experience.css",
-  "song-v4.css",
-  "song-scroll.css",
-  "labs-v4.css",
-]) {
-  await rm(path.join(docs, retiredStyle), { force: true });
-}
-if (!process.argv.includes("--bundle-only")) {
-  for (const [filename, module] of Object.entries(layout)) {
-    const body = await readFile(path.join(source, module), "utf8");
-    await writeFile(path.join(docs, filename), toCompatibility(filename, body));
-  }
-}
-console.log(
-  "Published the Vite app and stable source-module compatibility paths to docs/.",
-);
+// Keep the public tree limited to runtime assets, never source mirrors.
+for (const filename of retiredFiles)
+  await rm(path.join(docs, filename), { force: true });
+for (const name of [...initialStyles, ...deferredStyles])
+  await cp(path.join(source, "styles", name), path.join(docs, name));
+console.log("Published the content-hashed Vite app and stable stylesheet URLs to docs/.");

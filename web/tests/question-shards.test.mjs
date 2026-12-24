@@ -10,118 +10,100 @@ const catalog = read("catalog"),
   en = read("english"),
   bank = read("journey-questions"),
   build = () => J.buildJourneyStructure(catalog, zh, en);
-const shard = (volume) => read("journey-questions-v" + volume);
+const shard = (volume,language) => read("journey-questions-v" + volume + "-" + language);
 
-describe("lazy eight-volume bank", () => {
-  it("mirrors the exact complete bank, one volume per chapter", () => {
+describe("lazy language-specific eight-volume bank", () => {
+  it("keeps each authored browser variant and choice-source mapping, omitting the other language and duplicate archival fields", () => {
     const course = build();
-    const merged = {};
-    for (let i = 1; i <= 8; i++) {
-      const records = shard(i);
-      expect(Object.keys(records)).toEqual(J.questionEntries(course, i));
-      expect(
-        Object.keys(records).every((id) => !Object.hasOwn(merged, id)),
-      ).toBe(true);
-      Object.assign(merged, records);
-      expect(
-        bytes("journey-questions-v" + i).length /
-          bytes("journey-questions").length,
-      ).toBeLessThan(0.2);
+    for(const lang of ["zh","en"]) {
+      const seen=new Set();
+      const other = lang==="en"?"zh":"en";
+      for(let i=1;i<=8;i++) {
+        const records=shard(i,lang);
+        expect(Object.keys(records)).toEqual(J.questionEntries(course,i));
+        for(const [id,record] of Object.entries(records)) {
+          expect(seen.has(id)).toBe(false);
+          seen.add(id);
+          expect(record.source).toBe(bank[id].source);
+          expect(record.type).toBe(bank[id].type);
+          expect(record.entryId).toBe(id);
+          for(const [mode,variant] of Object.entries(record.variants)) {
+            expect(variant[lang]).toEqual(bank[id].variants[mode][lang]);
+            expect(variant.choiceEntries).toEqual(bank[id].variants[mode].choiceEntries);
+            expect(variant).not.toHaveProperty(other);
+          }
+        }
+        expect(bytes("journey-questions-v"+i+"-"+lang).length/bytes("journey-questions").length).toBeLessThan(0.1);
+      }
+      expect(seen.size).toBe(619);
     }
-    expect(merged).toEqual(bank);
-    expect(Object.keys(merged)).toHaveLength(619);
     expect(Object.keys(course.questionBank)).toHaveLength(0);
   });
 
   it("retains the identical curriculum and questions, including all 80 interleaved final tasks", async () => {
     const complete = J.buildJourney(catalog, zh, en, bank);
-    const course = build(),
-      calls = [],
-      loader = J.createQuestionLoader(course, async (i) => {
-        calls.push(i);
-        return shard(i);
+    const course = build(), calls = [],
+      loader = J.createQuestionLoader(course, async (i,lang) => {
+        calls.push([i,lang]);
+        return shard(i,lang);
       });
     expect(course.steps).toEqual(complete.steps);
-    expect(J.restoreJourney(J.createJourney(), course)).toEqual(
-      J.createJourney(),
-    );
+    expect(J.restoreJourney(J.createJourney(), course)).toEqual(J.createJourney());
     const quizzes = course.steps.filter((step) => step.kind === "quiz");
     expect(quizzes).toHaveLength(1937);
     expect(quizzes.filter((step) => step.mode === "final")).toHaveLength(80);
     for (const step of quizzes) {
-      await loader.load(step.entryId);
       for (const lang of ["zh", "en"]) {
-        expect(J.getQuestion(step, course, lang)).toEqual(
-          J.getQuestion(step, complete, lang),
-        );
+        await loader.load(step.entryId,lang);
+        expect(J.getQuestion(step, course, lang)).toEqual(J.getQuestion(step, complete, lang));
       }
     }
-    expect(calls).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    // The visible chapter stays on the last volume during the final exam,
-    // but the actual question data comes from the entry's own chapter.
-    expect(
-      quizzes
-        .filter((step) => step.mode === "final")
-        .slice(0, 8)
-        .map((step) => J.questionVolume(course, step.entryId)),
-    ).toEqual(calls);
+    expect(calls).toEqual(Array.from({length:8},(_,i)=>[[i+1,"zh"],[i+1,"en"]]).flat());
+    expect(quizzes.filter(step=>step.mode==="final").slice(0,8).map(step=>J.questionVolume(course,step.entryId))).toEqual([1,2,3,4,5,6,7,8]);
   });
 
-  it("deduplicates in-flight requests, validates every record before install, retries safely", async () => {
-    const course = build(),
-      entries = J.questionEntries(course, 1),
-      calls = [];
+  it("deduplicates in-flight requests per language and retries partial payloads atomically", async () => {
+    const course = build(), entries = J.questionEntries(course, 1), calls = [];
     let resolveCurrent;
-    const loader = J.createQuestionLoader(course, (volume) => {
-      calls.push(volume);
-      return new Promise((resolve) => {
-        resolveCurrent = resolve;
-      });
+    const loader = J.createQuestionLoader(course, (volume,lang) => {
+      calls.push([volume,lang]);
+      return new Promise((resolve) => { resolveCurrent = resolve; });
     });
-    expect(loader.status(entries[0])).toBe("idle");
-    const first = loader.load(entries[0]);
-    expect(loader.status(entries[0])).toBe("loading");
-    expect(loader.load(entries[1])).toBe(first);
+    expect(loader.status(entries[0],"zh")).toBe("idle");
+    const first = loader.load(entries[0],"zh");
+    expect(loader.status(entries[0],"zh")).toBe("loading");
+    expect(loader.status(entries[0],"en")).toBe("idle");
+    expect(loader.load(entries[1],"zh")).toBe(first);
     await Promise.resolve();
-    const malformed = shard(1);
-    delete malformed[entries.at(-1)];
+    const malformed=shard(1,"zh"); delete malformed[entries.at(-1)];
     resolveCurrent(malformed);
-    await expect(first).rejects.toThrow("Incomplete bilingual question volume");
-    expect(loader.status(entries[0])).toBe("error");
+    await expect(first).rejects.toThrow("Incomplete question language volume");
+    expect(loader.status(entries[0],"zh")).toBe("error");
     expect(Object.keys(course.questionBank)).toHaveLength(0);
-    const retry = loader.load(entries[0]);
-    await Promise.resolve();
-    resolveCurrent(shard(1));
+    const retry=loader.load(entries[0],"zh");
+    await Promise.resolve(); resolveCurrent(shard(1,"zh"));
     await retry;
-    expect(loader.status(entries[1])).toBe("ready");
-    await loader.load(entries[1]);
-    expect(calls).toEqual([1, 1]);
+    expect(loader.status(entries[1],"zh")).toBe("ready");
+    await loader.load(entries[1],"zh");
+    expect(calls).toEqual([[1,"zh"],[1,"zh"]]);
     expect(Object.keys(course.questionBank)).toHaveLength(entries.length);
   });
 
-  it("completes different pending volumes out of order without overwriting each other", async () => {
-    const course = build(),
-      resolvers = {},
-      loader = J.createQuestionLoader(
-        course,
-        (volume) =>
-          new Promise((resolve) => {
-            resolvers[volume] = resolve;
-          }),
-      );
-    const a = J.questionEntries(course, 1)[0],
-      b = J.questionEntries(course, 2)[0];
-    const first = loader.load(a),
-      second = loader.load(b);
+  it("completes different volumes and languages out of order and keeps both installed variants", async () => {
+    const course=build(), resolvers={},
+      loader=J.createQuestionLoader(course,(volume,lang)=>new Promise(resolve=>{resolvers[volume+lang]=resolve;}));
+    const a=J.questionEntries(course,1)[0], b=J.questionEntries(course,2)[0];
+    const first=loader.load(a,"zh"), second=loader.load(b,"en"), third=loader.load(a,"en");
     await Promise.resolve();
-    resolvers[2](shard(2));
-    await second;
-    expect(loader.status(b)).toBe("ready");
-    expect(loader.status(a)).toBe("loading");
-    expect(course.questionBank[a]).toBeUndefined();
-    resolvers[1](shard(1));
-    await first;
-    expect(course.questionBank[a]).toEqual(bank[a]);
-    expect(course.questionBank[b]).toEqual(bank[b]);
+    resolvers["2en"](shard(2,"en")); await second;
+    resolvers["1en"](shard(1,"en")); await third;
+    expect(loader.status(b,"en")).toBe("ready");
+    expect(loader.status(a,"zh")).toBe("loading");
+    expect(course.questionBank[a].variants.recall.en).toEqual(bank[a].variants.recall.en);
+    expect(course.questionBank[a].variants.recall.zh).toBeUndefined();
+    resolvers["1zh"](shard(1,"zh")); await first;
+    expect(course.questionBank[a].variants.recall.en).toEqual(bank[a].variants.recall.en);
+    expect(course.questionBank[a].variants.recall.zh).toEqual(bank[a].variants.recall.zh);
+    expect(course.questionBank[b].variants.recall.en).toEqual(bank[b].variants.recall.en);
   });
 });

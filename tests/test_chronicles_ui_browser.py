@@ -47,7 +47,7 @@ def test_chronicles_publication_reader_and_quotes(base, lang,width,height):
         assert not any("/data/chronicles/" in u for u in requests)
         assert_width(page)
         canonical=page.locator("#chronicles .chr-card [data-chr-nav='shen-kuo-1096']")
-        assert canonical.get_attribute("href")=="./chronicles/shen-kuo-1096/"+("?lang=en" if lang=="en" else "")
+        assert canonical.get_attribute("href")=="./chronicles/"+("en/" if lang=="en" else "")+"shen-kuo-1096/"
         canonical.click()
         page.locator(".chr-reader-head").wait_for()
         expect(page.locator(".chr-prose p").first).to_be_visible()
@@ -80,6 +80,12 @@ def test_chronicles_publication_reader_and_quotes(base, lang,width,height):
         assert page.locator(".chr-prose").bounding_box()["width"]<=681
         assert page.locator(".chr-prose").evaluate("n=>{const b=n.getBoundingClientRect();return Math.abs((b.left+b.right)/2-innerWidth/2)<2}")
         assert page.locator(".chr-all-notes").get_attribute("open") is None
+        footer=page.locator(".chr-adjacent")
+        siblings=sorted(articles,key=lambda a:(a["published_at"],a["order"]),reverse=True)
+        pos=next(i for i,a in enumerate(siblings) if a["slug"]=="shen-kuo-1096")
+        adjacent=[a["slug"] for a in siblings[max(0,pos-1):pos+2] if a["slug"]!="shen-kuo-1096"]
+        assert footer.locator("a").evaluate_all("ns=>ns.map(n=>n.dataset.chrNav)")==adjacent
+        assert footer.locator("a").count()>0
         assert page.locator(".chr-all-notes [data-chr-destination]").count()>0
         expect(page.locator(".chr-all-notes [data-chr-destination]").first).not_to_be_visible()
         page.locator(".chr-all-notes summary").click()
@@ -91,6 +97,13 @@ def test_chronicles_publication_reader_and_quotes(base, lang,width,height):
         assert_width(page)
         assert page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([key])=>key.startsWith("mengxi-journey-")))""")==marker
         assert not errors,errors
+        # The adjacent link is outside the manuscript and quote panel; it
+        # performs same-tab navigation without altering learning progress.
+        target=footer.locator("a").first.get_attribute("data-chr-nav")
+        footer.locator("a").first.click()
+        expect(page.locator(".chr-reader-head h1")).to_have_text(next(a[f"title_{lang}"] for a in articles if a["slug"]==target))
+        assert page.url.endswith("#/chronicles/"+target)
+        assert page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([key])=>key.startsWith("mengxi-journey-")))""")==marker
         context.close()
         browser.close()
 
@@ -101,6 +114,12 @@ def test_chronicle_chapter_navigation_and_real_viewing(base,lang,width,height):
     with sync_playwright() as pw:
         browser=launch(pw)
         page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
+        if lang=="en":
+            # The canonical crawler URL must enter English with no query.
+            page.goto(base+"chronicles/en/shen-kuo-1096/")
+            expect(page.locator(".chr-prose[lang='en']")).to_be_visible()
+            assert page.evaluate("location.search")=="?lang=en"
+        # Old query-form links must still open the same manuscript.
         page.goto(base+f"chronicles/shen-kuo-1096/?lang={lang}")
         expect(page.locator(".chr-reader-head h1")).to_be_visible()
         assert page.evaluate("location.pathname") == "/"
@@ -174,4 +193,43 @@ def test_chronicle_chapter_navigation_and_real_viewing(base,lang,width,height):
         if pos:
             page.keyboard.press("[")
             expect(page.locator(".chr-reader-head h1")).to_have_text(order[pos-1]["title_"+lang])
+        browser.close()
+
+
+def test_known_short_routes_only(base):
+    """Execute the real generated 404 script in Chromium at project scope."""
+    from urllib.parse import urlsplit
+    fallback=(ROOT/"docs/404.html").read_bytes()
+    with sync_playwright() as pw:
+        browser=launch(pw)
+        page=browser.new_page(service_workers="block")
+        root=base+"mengxi-os/"
+        def handle(route):
+            path=urlsplit(route.request.url).path
+            relative=path.removeprefix("/mengxi-os/")
+            file=ROOT/"docs"/relative/"index.html"
+            if relative=="" or (relative.endswith("/") and file.is_file()):
+                # Destination landing is observed without executing a second
+                # redirect, since article-to-SPA behavior is tested elsewhere.
+                route.fulfill(status=200,content_type="text/html",body="<h1>Destination reached</h1>")
+            else:
+                route.fulfill(status=404,content_type="text/html",body=fallback)
+        page.route("**/mengxi-os/**",handle)
+        cases={
+            "learn": "?view=learn",
+            "experience/?lang=en": "?lang=en&view=experience",
+            "song": "?view=experience",
+            "essays": "?view=essays",
+            "mx309": "#entry/MX309",
+            "CHRONICLES/SHEN-KUO-1096": "chronicles/shen-kuo-1096/",
+            "chronicles/EN/SHEN-KUO-1096": "chronicles/en/shen-kuo-1096/",
+        }
+        for source,target in cases.items():
+            page.goto(root+source,wait_until="commit")
+            expect(page.locator("h1")).to_have_text("Destination reached")
+            assert page.url==root+target
+        for unknown in ("mx000","MX620","chronicles/nonexistent","chronicles/en/nonexistent","constructor"):
+            page.goto(root+unknown)
+            expect(page.locator("h1")).to_have_text("这页书不在此处")
+            assert page.url==root+unknown
         browser.close()

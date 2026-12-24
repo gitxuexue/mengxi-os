@@ -25,7 +25,8 @@ def test_learning_source_expands_one_volume_and_toggle_only_fetches_missing_lang
         source=page.locator("details.original")
         source.wait_for()
         other="english.json" if language=="zh" else "vernacular.json"
-        assert other not in requests
+        other_volume=other.replace(".json","-v1.json")
+        assert other not in requests and other_volume not in requests
         assert not any(x.startswith("original-v") for x in requests)
         assert "catalog.json" not in requests
         assert ("locale-en.json" in requests)==(language=="en")
@@ -42,8 +43,9 @@ def test_learning_source_expands_one_volume_and_toggle_only_fetches_missing_lang
         expect(page.locator("html")).to_have_attribute("lang","en" if language=="zh" else "zh-Hans")
         next_account=json.loads((ROOT/"docs/data"/other).read_text())[eid]["text"]
         expect(page.locator(".reading-story p")).to_have_text(next_account)
-        assert requests.count(other)==1
-        assert requests.count("catalog-meta.json")==1
+        assert requests.count(other_volume)==1 and other not in requests
+        assert requests.count("catalog-learn.json")==1
+        assert "catalog-meta.json" not in requests
         assert requests.count(f"original-v{VOLUMES[eid]}.json")==1
         assert not errors
         browser.close()

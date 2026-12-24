@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "梦溪万象 · DreamPool OS",
+  "short_name": "梦溪万象",
+  "lang": "zh",
+  "description": "北宋梦溪纪行 · A living museum of Song China",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "./assets/pwa/seal-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/pwa/seal-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/pwa/seal-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

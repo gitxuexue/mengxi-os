@@ -320,7 +320,7 @@ def compile_article(path, root, people, timeline, entries):
     require(type(featured) is bool, "featured must be a boolean (true or false)")
     title, blocks = parse_markdown(body)
     slug = meta["slug"]
-    require(isinstance(slug, str) and SLUG.fullmatch(slug) and len(slug) <= 80, "invalid slug")
+    require(isinstance(slug, str) and SLUG.fullmatch(slug) and len(slug) <= 80 and slug != "en", "invalid or reserved slug")
     order = meta["order"]
     require(type(order) is int and order > 0, "order must be positive integer")
     require(path.stem == f"{order:02}-{slug}", "filename must match order and slug")
@@ -411,8 +411,8 @@ def compile_article(path, root, people, timeline, entries):
 
 
 def article_link(slug=None, language=None):
-    """Stable public URL. Locale is a query parameter, not part of the fragment."""
-    return BASE_URL + "chronicles/" + (slug+"/" if slug else "") + ("?lang=en" if language == "en" else "")
+    """Stable crawler-visible bilingual URLs; legacy query URLs still redirect."""
+    return BASE_URL + "chronicles/" + ("en/" if language == "en" else "") + (slug+"/" if slug else "")
 
 
 def jpeg_dimensions(raw):
@@ -487,6 +487,8 @@ def rss_bytes(articles, root, language="zh"):
     ET.SubElement(channel,"copyright").text = RIGHTS_NOTICE[language]
     ET.SubElement(channel,"{http://www.w3.org/2005/Atom}link", {"href":BASE_URL+name,"rel":"self","type":"application/rss+xml"})
     for row in sorted(articles,key=lambda x:(x["published_at"],x["order"]),reverse=True):
+        if language == "en" and row["translation_status"] != "complete":
+            continue
         item = ET.SubElement(channel,"item")
         link = article_link(row["slug"],language)
         ET.SubElement(item,"title").text = row["title_"+language]
@@ -511,11 +513,19 @@ def safe_script_json(value):
 LANDING_STYLE = """body{margin:0;padding:4rem 1.5rem;background:#f7f5f0;color:#232529;font:17px/1.8 system-ui,sans-serif}main{max-width:48rem;margin:auto}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(1.65rem,5vw,2.6rem)}a{color:#184e77;text-underline-offset:.2em}a+a{margin-inline-start:1.2rem}small{color:#555}"""
 
 
+def language_alternates(slug=None):
+    return {"zh":article_link(slug), "en":article_link(slug,"en"),
+            "x-default":article_link(slug)}
+
+
 def landing_document(title, description, canonical, article_body, target_hash, relative_root, image,
-                     image_type, dimensions, structured, article=False, language_alt=False, image_alt="梦溪万象"):
+                     image_type, dimensions, structured, article=False, alternates=None,
+                     image_alt="梦溪万象", language="zh"):
     esc = escape
+    locale = "en_US" if language == "en" else "zh_CN"
+    document_language = "en" if language == "en" else "zh-Hans"
     html = [
-        '<!doctype html>', '<html lang="zh-Hans">', '<head>',
+        '<!doctype html>', f'<html lang="{document_language}">', '<head>',
         '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
         '<title>'+esc(title)+'</title>',
         '<meta name="description" content="'+esc(description)+'">',
@@ -527,99 +537,142 @@ def landing_document(title, description, canonical, article_body, target_hash, r
         '<meta property="og:image" content="'+esc(image)+'">',
         '<meta property="og:image:type" content="'+esc(image_type)+'">',
         '<meta property="og:image:alt" content="'+esc(image_alt)+'">',
-        '<meta property="og:locale" content="zh_CN">',
+        '<meta property="og:locale" content="'+locale+'">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="twitter:title" content="'+esc(structured.get("headline") or title)+'">',
         '<meta name="twitter:description" content="'+esc(description)+'">',
         '<meta name="twitter:image" content="'+esc(image)+'">',
         '<meta name="twitter:image:alt" content="'+esc(image_alt)+'">',
-        '<link rel="alternate" type="application/rss+xml" hreflang="zh" title="梦溪别录" href="'+BASE_URL+'rss.xml">',
-        '<link rel="alternate" type="application/rss+xml" hreflang="en" title="DreamPool Chronicles" href="'+BASE_URL+'rss-en.xml">',
+        '<link rel="alternate" type="application/rss+xml" title="梦溪别录" href="'+BASE_URL+'rss.xml">',
+        '<link rel="alternate" type="application/rss+xml" title="DreamPool Chronicles" href="'+BASE_URL+'rss-en.xml">',
     ]
     if dimensions:
         html += [f'<meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">']
-    if language_alt:
-        html += ['<meta property="og:locale:alternate" content="en_US">']
+    if alternates:
+        html += ['<meta property="og:locale:alternate" content="'+("zh_CN" if language=="en" else "en_US")+'">']
+        html += [f'<link rel="alternate" hreflang="{lang}" href="{esc(url)}">' for lang,url in alternates.items()]
     if article:
         html += ['<meta property="article:published_time" content="'+esc(structured["datePublished"])+'">']
     html += [
         '<script type="application/ld+json">'+safe_script_json(structured)+'</script>',
-        # Only the already validated static slug is embedded. Transfer the
-        # full query BEFORE the SPA hash, keeping localization and old URLs.
-        '<script>(()=>{const u=new URL('+safe_script_json(relative_root)+',location.href);u.search=location.search;u.hash='+safe_script_json(target_hash)+';location.replace(u.href)})()</script>',
+        # Keep legacy ?lang=en on Chinese landing URLs, and locale before hash.
+        '<script>(()=>{const u=new URL('+safe_script_json(relative_root)+',location.href);u.search=location.search;'
+        'if(!["zh","en"].includes(u.searchParams.get("lang")))u.searchParams.set("lang",'+safe_script_json(language)+');'
+        'u.hash='+safe_script_json(target_hash)+';location.replace(u.href)})()</script>',
         '<style>'+LANDING_STYLE+'</style>', '</head>',
         '<body><main>'+article_body+'</main></body>','</html>',''
     ]
     return "\n".join(html).encode("utf-8")
 
 
-def article_page(row, root):
-    title = row["title_zh"]
-    canonical = article_link(row["slug"])
-    description = summary(row,"zh")
+def article_page(row, root, language="zh"):
+    translated = row["translation_status"] == "complete"
+    require(language != "en" or translated,"English landing requires a complete translation")
+    en = language == "en"
+    title = row["title_"+language]
+    canonical = article_link(row["slug"],language)
+    description = summary(row,language,155 if en else 120)
     cover,_,image_type,dimensions = share_image(row,root)
     image = BASE_URL + cover
-    translated = row["translation_status"] == "complete"
     structured = {
         "@context":"https://schema.org","@type":"Article","headline":title,
         "description":description,"datePublished":row["published_at"],
-        "inLanguage":["zh-CN","en"] if translated else "zh-CN",
-        "author":{"@type":"Person","name":"站主原创"},"image":image,
+        "inLanguage":"en" if en else "zh-CN",
+        "author":{"@type":"Person","name":"Site author" if en else "站主原创"},"image":image,
         "url":canonical,"mainEntityOfPage":{"@type":"WebPage","@id":canonical},
-        "copyrightNotice":RIGHTS_NOTICE["zh"],"isAccessibleForFree":True,
+        "copyrightNotice":RIGHTS_NOTICE[language],"isAccessibleForFree":True,
     }
-    # No full manuscript is duplicated into another public asset. Crawlers
-    # and no-JS visitors see a real bilingual summary and useful link.
+    # Only summary and links: no duplication of an entire manuscript.
+    relative_root = "../../../" if en else "../../"
     h = [f'<h1>{escape(title)}</h1>',f'<p>{escape(description)}</p>']
+    other = "zh" if en else "en"
     if translated:
-        h += [f'<h2 lang="en">{escape(row["title_en"])}</h2><p lang="en">{escape(summary(row,"en",200))}</p>']
-    zh = "../../?lang=zh#/chronicles/"+row["slug"]
-    en = "../../?lang=en#/chronicles/"+row["slug"]
-    h += [f'<p><a href="{escape(zh)}">阅读中文原文</a> <a href="{escape(en)}" lang="en">{"Read in English" if translated else "Read the Chinese original"}</a> <a href="../">别录目录</a></p>',
-          '<p><small>'+escape(RIGHTS_NOTICE["zh"])+'</small></p>']
-    return landing_document(title+" · 梦溪别录",description,canonical,"".join(h),
-                            "/chronicles/"+row["slug"], "../../", image,image_type,dimensions,
-                            structured,article=True,language_alt=translated,image_alt=row["cover"]["alt_zh"])
+        h += [f'<h2 lang="{other}">{escape(row["title_"+other])}</h2><p lang="{other}">{escape(summary(row,other,155 if other=="en" else 120))}</p>']
+    zh = relative_root+"?lang=zh#/chronicles/"+row["slug"]
+    english = relative_root+"?lang=en#/chronicles/"+row["slug"]
+    h += [f'<p><a href="{escape(zh)}" lang="zh">阅读中文原文</a> <a href="{escape(english)}" lang="en">{"Read in English" if translated else "Read the Chinese original"}</a> <a href="../">{"Chronicles index" if en else "别录目录"}</a></p>',
+          '<p><small>'+escape(RIGHTS_NOTICE[language])+'</small></p>']
+    return landing_document(title+(" · DreamPool Chronicles" if en else " · 梦溪别录"),description,canonical,"".join(h),
+                            "/chronicles/"+row["slug"], relative_root, image,image_type,dimensions,
+                            structured,article=True,alternates=language_alternates(row["slug"]) if translated else None,
+                            image_alt=row["cover"]["alt_"+language],language=language)
 
 
-def directory_page(articles):
-    canonical = article_link()
-    title = "梦溪别录 · DreamPool Chronicles"
-    description = "朝堂奇人、文坛巨匠、隐秘造物者、大宋异数：览大宋人物与文明长文。"
-    body = ['<h1>梦溪别录</h1>',
-            '<p>'+description+'</p>',
-            '<p lang="en">Court &amp; character, literary masters, hidden makers and singular lives.</p>',
-            '<p><a href="../?lang=zh#/chronicles">进入中文别录</a><a href="../?lang=en#/chronicles">Browse in English</a></p>',
+def directory_page(articles,language="zh"):
+    en = language == "en"
+    canonical = article_link(language=language)
+    title = "DreamPool Chronicles · 梦溪别录" if en else "梦溪别录 · DreamPool Chronicles"
+    description = ("Court & character, literary masters, hidden makers and singular lives: essays on Song China."
+                   if en else "朝堂奇人、文坛巨匠、隐秘造物者、大宋异数：览大宋人物与文明长文。")
+    relative_root = "../../" if en else "../"
+    body = ['<h1>'+("DreamPool Chronicles" if en else "梦溪别录")+'</h1>',
+            '<p>'+escape(description)+'</p>',
+            '<p><a href="'+relative_root+'?lang=zh#/chronicles">进入中文别录</a><a href="'+relative_root+'?lang=en#/chronicles">Browse in English</a></p>',
             '<ul>']
     for row in sorted(articles,key=lambda x:(not x["featured"],-int(x["published_at"].replace("-","")),-x["order"])):
-        body.append('<li><a href="'+escape(row["slug"]+"/")+'">'+escape(row["title_zh"])+'</a><br><span lang="en">'+escape(row["title_en"])+'</span></li>')
-    body += ['</ul><p><a href="../">返回梦溪万象</a></p>']
+        if en and row["translation_status"] != "complete":
+            continue
+        body.append('<li><a href="'+escape(row["slug"]+"/")+'">'+escape(row["title_"+language])+'</a></li>')
+    body += ['</ul><p><a href="'+relative_root+'">'+("Return to DreamPool OS" if en else "返回梦溪万象")+'</a></p>']
     structured = {"@context":"https://schema.org","@type":"CollectionPage","headline":title,
-                  "description":description,"url":canonical,"inLanguage":["zh-CN","en"]}
-    return landing_document(title,description,canonical,"".join(body),"/chronicles","../",
-                            BASE_URL+"assets/song-v4-social.jpg","image/jpeg",None,structured,language_alt=True)
+                  "description":description,"url":canonical,"inLanguage":"en" if en else "zh-CN"}
+    return landing_document(title,description,canonical,"".join(body),"/chronicles",relative_root,
+                            BASE_URL+"assets/song-v4-social.jpg","image/jpeg",None,structured,
+                            alternates=language_alternates(),image_alt="DreamPool OS" if en else "梦溪万象",language=language)
 
 
 def sitemap_bytes(articles):
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    xhtml = "http://www.w3.org/1999/xhtml"
+    ET.register_namespace("xhtml",xhtml)
     urlset = ET.Element("urlset",{"xmlns":ns})
-    # Sitemap protocol excludes fragments; query-based routes are existing app
-    # destinations, and all Chronicles have crawler-readable static pages.
-    paths = [(BASE_URL,None), *((BASE_URL+"?view="+name,None) for name in ("learn","experience","essays")), (article_link(),None)]
-    paths += [(article_link(row["slug"]),row["published_at"]) for row in articles]
-    for path,lastmod in paths:
+    # Sitemap protocol excludes fragments; both language pages are canonical.
+    paths = [(BASE_URL,None,None), *((BASE_URL+"?view="+name,None,None) for name in ("learn","experience","essays"))]
+    for loc in (article_link(),article_link(language="en")):
+        paths.append((loc,None,language_alternates()))
+    for row in articles:
+        translated = row["translation_status"] == "complete"
+        alt = language_alternates(row["slug"]) if translated else None
+        paths.append((article_link(row["slug"]),row["published_at"],alt))
+        if translated:
+            paths.append((article_link(row["slug"],"en"),row["published_at"],alt))
+    for path,lastmod,alternates in paths:
         url = ET.SubElement(urlset,"url")
         ET.SubElement(url,"loc").text = path
         if lastmod:
             ET.SubElement(url,"lastmod").text = lastmod
+        if alternates:
+            for lang,href in alternates.items():
+                ET.SubElement(url,"{"+xhtml+"}link",{"rel":"alternate","hreflang":lang,"href":href})
     ET.indent(urlset,space="  ")
     return ET.tostring(urlset,encoding="utf-8",xml_declaration=True)+b"\n"
 
 
-def not_found_bytes():
-    # Keep the HTTP 404 rather than redirecting unknown paths to a soft 404.
+def not_found_bytes(articles):
+    # Resolve only known public destinations, avoiding bogus-URL soft 404s and
+    # canonical redirects back to the same URL. The allowlist is compiler-owned.
+    zh = sorted(row["slug"] for row in articles)
+    en = sorted(row["slug"] for row in articles if row["translation_status"]=="complete")
+    script = r"""(()=>{
+const base="/mengxi-os/", path=location.pathname;
+if(!path.toLowerCase().startsWith(base))return;
+const part=path.slice(base.length).replace(/\/$/,"").toLowerCase();
+const u=new URL(base,location.href);u.search=location.search;
+const views={learn:"learn",experience:"experience",song:"experience",essays:"essays"};
+if(Object.hasOwn(views,part)){u.searchParams.set("view",views[part]);}
+else if(/^mx[0-9]{3}$/.test(part)&&+part.slice(2)>=1&&+part.slice(2)<=619){u.searchParams.delete("view");u.hash="entry/"+part.toUpperCase();}
+else{
+const zhSlugs=ZH_LIST, enSlugs=EN_LIST;
+const m=/^chronicles(?:\/(en))?(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?$/.exec(part);
+if(!m||(m[2]&&!(m[1]?enSlugs:zhSlugs).includes(m[2])))return;
+u.pathname=base+"chronicles/"+(m[1]?"en/":"")+(m[2]?m[2]+"/":"");
+if(u.pathname===path)return;
+}
+location.replace(u.href);
+})()""".replace("ZH_LIST",safe_script_json(zh)).replace("EN_LIST",safe_script_json(en))
     return ('<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex"><title>页面未找到 · 梦溪万象</title><style>'+LANDING_STYLE+'</style></head>'
+            '<meta name="robots" content="noindex"><title>页面未找到 · 梦溪万象</title><style>'+LANDING_STYLE+'</style>'
+            '<script>'+script+'</script></head>'
             '<body><main><h1>这页书不在此处</h1><p lang="en">This page could not be found.</p><p><a href="'+BASE_URL+'">回到梦溪万象 / Home</a>'
             '<a href="'+article_link()+'">梦溪别录 / Chronicles</a></p></main></body></html>\n').encode("utf-8")
 
@@ -718,13 +771,16 @@ def compiled_assets(root=ROOT):
                    docs/"rss.xml":rss_bytes(detail,root,"zh"),
                    docs/"rss-en.xml":rss_bytes(detail,root,"en"),
                    docs/"chronicles/index.html":directory_page(articles),
+                   docs/"chronicles/en/index.html":directory_page(articles,"en"),
                    docs/"sitemap.xml":sitemap_bytes(articles),
                    docs/"robots.txt":("User-agent: *\nAllow: /\nSitemap: "+BASE_URL+"sitemap.xml\n").encode(),
-                   docs/"404.html":not_found_bytes(),
+                   docs/"404.html":not_found_bytes(articles),
                    root/"src/mengxi/chronicles-referrals.json":referral_bytes(detail)})
     for slug,article in shards.items():
         result[docs/"data/chronicles"/(slug+".json")] = json_bytes(article)
         result[docs/"chronicles"/slug/"index.html"] = article_page(article,root)
+        if article["translation_status"] == "complete":
+            result[docs/"chronicles/en"/slug/"index.html"] = article_page(article,root,"en")
     return result
 
 
@@ -735,6 +791,8 @@ def build(root=ROOT,check=False):
              | {p for p in (root/"docs/data").glob("chronicles-index-v2-p*.json")
                 if re.fullmatch(r"chronicles-index-v2-p(?:[2-9]|[1-9]\d+)\.json",p.name)}
              | {p for p in (root/"docs/chronicles").glob("*/index.html")
+                if SLUG.fullmatch(p.parent.name)}
+             | {p for p in (root/"docs/chronicles/en").glob("*/index.html")
                 if SLUG.fullmatch(p.parent.name)}) - set(assets)
     mismatches=[str(p.relative_to(root)) for p,raw in assets.items() if not p.exists() or p.read_bytes()!=raw]
     if check:

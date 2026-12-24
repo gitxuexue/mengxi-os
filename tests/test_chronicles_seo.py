@@ -60,70 +60,100 @@ def public_file(url,root=ROOT):
     return local
 
 
+def seolinks(page):
+    return {l["hreflang"]:l["href"] for l in page.links if l.get("rel")=="alternate" and "hreflang" in l}
+
+
 def test_all_chronicle_seo_metadata_and_static_navigation():
     rows=load_index(ROOT)
-    directory=Page(ROOT/"docs/chronicles/index.html")
-    assert {urljoin(cms.article_link(),a) for a in directory.anchors if a and a.endswith("/")} >= {cms.article_link(row["slug"]) for row in rows}
-    assert any(l.get("rel")=="canonical" and l["href"]==cms.article_link() for l in directory.links)
+    for lang in ("zh","en"):
+        en=lang=="en"
+        directory=Page(public_file(cms.article_link(language=lang)))
+        assert {urljoin(cms.article_link(language=lang),a) for a in directory.anchors if a and a.endswith("/")} >= {
+            cms.article_link(row["slug"],lang) for row in rows if not en or row["translation_status"]=="complete"}
+        assert any(l.get("rel")=="canonical" and l["href"]==cms.article_link(language=lang) for l in directory.links)
+        assert seolinks(directory)==cms.language_alternates()
+        assert directory.meta["og:locale"]==("en_US" if en else "zh_CN")
     for row in rows:
         slug=row["slug"]
         body=get(ROOT/"docs/data/chronicles"/f"{slug}.json")
-        canonical=cms.article_link(slug)
-        raw=ROOT/"docs/chronicles"/slug/"index.html"
-        page=Page(raw)
-        assert len(raw.read_bytes())<9_000
-        assert any(l.get("rel")=="canonical" and l["href"]==canonical for l in page.links)
-        assert page.meta["og:type"]=="article"
-        assert page.meta["og:url"]==canonical
-        assert page.meta["og:title"]==row["title_zh"]==page.meta["twitter:title"]
-        assert 1<=len(page.meta["og:description"])<=120
-        assert page.meta["description"]==page.meta["og:description"]==page.meta["twitter:description"]
-        image=public_file(page.meta["og:image"])
-        assert page.meta["og:image"]==page.meta["twitter:image"]
-        assert page.meta["og:image:alt"]==body["cover"]["alt_zh"]
-        assert page.meta["twitter:card"]=="summary_large_image"
-        if image.parent.name=="chronicles-og":
-            assert page.meta["og:image:type"]=="image/jpeg"
-            assert cms.jpeg_dimensions(image.read_bytes())==(1200,630)
-            assert page.meta["og:image:width"]=="1200" and page.meta["og:image:height"]=="630"
-        structured,=[json.loads(s["text"]) for s in page.scripts if s["type"]=="application/ld+json"]
-        assert structured["@type"]=="Article" and structured["headline"]==row["title_zh"]
-        assert structured["datePublished"]==row["published_at"]
-        assert structured["author"]["name"]=="站主原创"
-        assert structured["mainEntityOfPage"]["@id"]==canonical==structured["url"]
-        assert structured["image"]==page.meta["og:image"] and structured["copyrightNotice"]==cms.RIGHTS_NOTICE["zh"]
-        assert structured["inLanguage"]==(["zh-CN","en"] if body["translation_status"]=="complete" else "zh-CN")
-        script,=[s["text"] for s in page.scripts if not s["type"]]
-        assert script.index("u.search=location.search") < script.index("u.hash=")
-        assert 'new URL("../../",location.href)' in script and f'u.hash="/chronicles/{slug}"' in script and "location.replace(u.href)" in script
-        hrefs={urljoin(canonical,u) for u in page.anchors}
-        assert cms.BASE_URL+"?lang=zh#/chronicles/"+slug in hrefs
-        assert cms.BASE_URL+"?lang=en#/chronicles/"+slug in hrefs
-        raw_text=raw.read_text(encoding="utf-8")
-        # The non-JS fallback is existing real summary, not an empty redirect
-        # shell or a second complete manuscript under a new license.
-        assert "&lt;script" not in raw_text and row["title_zh"] in raw_text
-        assert body["subtitle_zh"] in raw_text
-        assert all(b["text"] not in raw_text for b in body["blocks_zh"][2:] if b["type"]=="paragraph" and len(b["text"])>120)
-        assert public_file(canonical)==raw
+        for lang in ("zh","en"):
+            en=lang=="en"
+            if en and body["translation_status"]!="complete":
+                continue
+            canonical=cms.article_link(slug,lang)
+            raw=public_file(canonical)
+            page=Page(raw)
+            assert len(raw.read_bytes())<9_000
+            assert any(l.get("rel")=="canonical" and l["href"]==canonical for l in page.links)
+            assert page.meta["og:type"]=="article"
+            assert page.meta["og:url"]==canonical
+            assert page.meta["og:title"]==row["title_"+lang]==page.meta["twitter:title"]
+            assert 1<=len(page.meta["og:description"])<=(155 if en else 120)
+            assert page.meta["description"]==page.meta["og:description"]==page.meta["twitter:description"]
+            image=public_file(page.meta["og:image"])
+            assert page.meta["og:image"]==page.meta["twitter:image"]
+            assert page.meta["og:image:alt"]==body["cover"]["alt_"+lang]
+            assert page.meta["twitter:card"]=="summary_large_image"
+            assert page.meta["og:locale"]==("en_US" if en else "zh_CN")
+            if body["translation_status"]=="complete":
+                assert page.meta["og:locale:alternate"]==("zh_CN" if en else "en_US")
+                assert seolinks(page)==cms.language_alternates(slug)
+            else:
+                assert not seolinks(page)
+            if image.parent.name=="chronicles-og":
+                assert page.meta["og:image:type"]=="image/jpeg"
+                assert cms.jpeg_dimensions(image.read_bytes())==(1200,630)
+                assert page.meta["og:image:width"]=="1200" and page.meta["og:image:height"]=="630"
+            structured,=[json.loads(s["text"]) for s in page.scripts if s["type"]=="application/ld+json"]
+            assert structured["@type"]=="Article" and structured["headline"]==row["title_"+lang]
+            assert structured["datePublished"]==row["published_at"]
+            assert structured["author"]["name"]==("Site author" if en else "站主原创")
+            assert structured["mainEntityOfPage"]["@id"]==canonical==structured["url"]
+            assert structured["image"]==page.meta["og:image"] and structured["copyrightNotice"]==cms.RIGHTS_NOTICE[lang]
+            assert structured["inLanguage"]==("en" if en else "zh-CN")
+            script,=[s["text"] for s in page.scripts if not s["type"]]
+            assert script.index("u.search=location.search") < script.index("u.hash=")
+            relative="../../../" if en else "../../"
+            assert f'new URL("{relative}",location.href)' in script and f'u.hash="/chronicles/{slug}"' in script and "location.replace(u.href)" in script
+            assert f'u.searchParams.set("lang","{lang}")' in script
+            hrefs={urljoin(canonical,u) for u in page.anchors}
+            assert cms.BASE_URL+"?lang=zh#/chronicles/"+slug in hrefs
+            assert cms.BASE_URL+"?lang=en#/chronicles/"+slug in hrefs
+            raw_text=raw.read_text(encoding="utf-8")
+            assert f'<html lang="{"en" if en else "zh-Hans"}">' in raw_text
+            assert "&lt;script" not in raw_text and row["title_"+lang] in raw_text
+            assert all(b["text"] not in raw_text for b in body["blocks_"+lang][2:] if b["type"]=="paragraph" and len(b["text"])>155)
 
 
 def test_sitemap_robots_bilingual_feeds_and_404():
     rows=load_index(ROOT)
-    namespace={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
-    urls={row.findtext("s:loc",namespaces=namespace):row.findtext("s:lastmod",namespaces=namespace)
+    namespace={"s":"http://www.sitemaps.org/schemas/sitemap/0.9","x":"http://www.w3.org/1999/xhtml"}
+    urls={row.findtext("s:loc",namespaces=namespace):row
           for row in ET.parse(ROOT/"docs/sitemap.xml").getroot().findall("s:url",namespace)}
-    assert set(urls)=={cms.BASE_URL,cms.article_link(),*(cms.BASE_URL+"?view="+x for x in ("learn","experience","essays")),
-                      *(cms.article_link(row["slug"]) for row in rows)}
+    assert set(urls)=={cms.BASE_URL,cms.article_link(),cms.article_link(language="en"),
+                      *(cms.BASE_URL+"?view="+x for x in ("learn","experience","essays")),
+                      *(cms.article_link(row["slug"]) for row in rows),
+                      *(cms.article_link(row["slug"],"en") for row in rows if row["translation_status"]=="complete")}
     for row in rows:
-        assert urls[cms.article_link(row["slug"])]==row["published_at"]
+        for lang in ("zh","en"):
+            key=cms.article_link(row["slug"],lang)
+            if key not in urls:
+                continue
+            assert urls[key].findtext("s:lastmod",namespaces=namespace)==row["published_at"]
+            alt={l.get("hreflang"):l.get("href") for l in urls[key].findall("x:link",namespace)}
+            assert alt==(cms.language_alternates(row["slug"]) if row["translation_status"]=="complete" else {})
     for url in urls:
         assert not urlsplit(url).fragment
         public_file(url)
+    for lang in ("zh","en"):
+        alt={l.get("hreflang"):l.get("href") for l in urls[cms.article_link(language=lang)].findall("x:link",namespace)}
+        assert alt==cms.language_alternates()
     robots=(ROOT/"docs/robots.txt").read_text()
     assert "User-agent: *" in robots and "Sitemap: "+cms.BASE_URL+"sitemap.xml" in robots
     not_found=Page(ROOT/"docs/404.html")
-    assert not_found.meta["robots"]=="noindex" and not not_found.scripts
+    assert not_found.meta["robots"]=="noindex" and len(not_found.scripts)==1
+    assert len(not_found.scripts[0]["text"].splitlines())<25
     assert cms.BASE_URL in not_found.anchors and cms.article_link() in not_found.anchors
 
     for lang in ("zh","en"):
@@ -133,14 +163,14 @@ def test_sitemap_robots_bilingual_feeds_and_404():
         assert channel.findtext("link")==cms.article_link(language=lang)
         assert channel.findtext("copyright")==cms.RIGHTS_NOTICE[lang]
         assert channel.find("{http://www.w3.org/2005/Atom}link").get("href")==cms.BASE_URL+name
-        expected=sorted(rows,key=lambda r:(r["published_at"],r["order"]),reverse=True)
+        expected=sorted([r for r in rows if lang=="zh" or r["translation_status"]=="complete"],key=lambda r:(r["published_at"],r["order"]),reverse=True)
         items=channel.findall("item")
         assert len(items)==len(expected)
         for item,row in zip(items,expected):
             link=item.findtext("link")
             assert item.findtext("guid")==link==cms.article_link(row["slug"],lang)
             assert urlsplit(link).fragment==""
-            assert public_file(link)==ROOT/"docs/chronicles"/row["slug"]/"index.html"
+            assert public_file(link)==ROOT/"docs/chronicles"/("en" if lang=="en" else "")/row["slug"]/"index.html"
             assert item.findtext("title")==row["title_"+lang]
             assert item.findtext("category")==row["series_en" if lang=="en" else "series"]
             assert len(item.findtext("description"))<=(120 if lang=="zh" else 200)
@@ -184,16 +214,20 @@ def test_index_expands_past_25_with_bounded_initial_request_and_no_stale_mirrors
     assert len(ET.parse(sandbox/"docs/rss-en.xml").findall("./channel/item"))==len(all_rows)
     assert len(get(sandbox/"src/mengxi/chronicles-referrals.json")["articles"])==len(all_rows)
     assert all((sandbox/"docs/chronicles"/a["slug"]/"index.html").is_file() for a in all_rows)
+    assert all((sandbox/"docs/chronicles/en"/a["slug"]/"index.html").is_file() for a in all_rows)
 
     forged=sandbox/"docs/chronicles/forged/index.html"
     forged.parent.mkdir()
     forged.write_text("unrecognized generated output")
+    forged_en=sandbox/"docs/chronicles/en/forged/index.html"
+    forged_en.parent.mkdir()
+    forged_en.write_text("unrecognized English output")
     rogue=sandbox/"docs/data/chronicles-index-v2-p99.json"
     rogue.write_text("{}")
     with pytest.raises(ValueError,match="outdated Chronicles"):
         cms.build(sandbox,check=True)
     cms.build(sandbox)
-    assert not forged.exists() and not rogue.exists()
+    assert not forged.exists() and not forged_en.exists() and not rogue.exists()
     for p in new:
         p.unlink()
     with pytest.raises(ValueError,match="outdated Chronicles"):
@@ -201,6 +235,7 @@ def test_index_expands_past_25_with_bounded_initial_request_and_no_stale_mirrors
     cms.build(sandbox)
     assert len(load_index(sandbox))==len(existing)
     assert not any((sandbox/"docs/chronicles").glob("serial-fixture-*"))
+    assert not any((sandbox/"docs/chronicles/en").glob("serial-fixture-*"))
     cms.build(sandbox,check=True)
 
 

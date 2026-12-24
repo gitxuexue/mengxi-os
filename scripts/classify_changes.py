@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = re.compile(r"data/chronicles/[0-9]{2,}-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.en)?\.md\Z")
 MIRROR = re.compile(r"docs/data/chronicles/[a-z0-9]+(?:-[a-z0-9]+)*\.json\Z")
-LANDING = re.compile(r"docs/chronicles/[a-z0-9]+(?:-[a-z0-9]+)*/index\.html\Z")
+LANDING = re.compile(r"docs/chronicles/(?:en/)?[a-z0-9]+(?:-[a-z0-9]+)*/index\.html\Z")
 INDEX_CONTINUATION = re.compile(r"docs/data/chronicles-index-v2-p(?:[2-9]|[1-9][0-9]+)\.json\Z")
 EXACT_MIRRORS = {
     "docs/data/chronicles-index.json",
@@ -20,6 +20,7 @@ EXACT_MIRRORS = {
     "docs/sitemap.xml",
     "docs/404.html",
     "docs/chronicles/index.html",
+    "docs/chronicles/en/index.html",
     "src/mengxi/chronicles-referrals.json",
 }
 COMMIT = re.compile(r"[0-9a-f]{40,64}\Z")

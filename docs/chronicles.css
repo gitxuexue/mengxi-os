@@ -734,6 +734,28 @@
     margin: 1rem auto 0;
     border-top: 0;
   }
+  .chr-adjacent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .45rem 1.5rem;
+    padding-block: .85rem;
+    margin-block-end: .75rem;
+    border-bottom: 1px solid var(--border-hairline);
+    line-height: 1.65;
+  }
+  .chr-adjacent a {
+    flex: 1 1 14rem;
+    overflow-wrap: anywhere;
+  }
+  .chr-adjacent a[rel="next"] {
+    text-align: end;
+  }
+  @media (max-width: 560px) {
+    .chr-adjacent a[rel="next"] {
+      text-align: start;
+    }
+  }
   .chr-reader-footer .chr-link {
     color: var(--ink-muted);
     font-weight: 500;

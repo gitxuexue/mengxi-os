@@ -73,18 +73,21 @@ let view = route(),
   restoredChronicle = null,
   latestObserver = null,
   renderGeneration = 0;
-let learningModule, panoramaModule, chroniclesModule;
+let learningModule, panoramaModule, panoramaMode, chroniclesModule;
 const loadChronicles = async () => {
   const [module] = await Promise.all([
     import("../chronicles/chronicles.js"), ensureStyles("chronicles.css"),
   ]);
   chroniclesModule=module; return module;
 };
-const loadPanorama = async () => {
+const loadPanorama = async (mode) => {
   const [module] = await Promise.all([
-    import("../panorama/experience.js"),ensureStyles("panorama.css","chronicles-graph.css"),
+    mode === "essays" ? import("../panorama/essays.js") : import("../panorama/song-china.js"),
+    mode === "essays"
+      ? ensureStyles("exhibit-common.css", "essays.css")
+      : ensureStyles("exhibit-common.css", "song-china.css", "chronicles-graph.css"),
   ]);
-  panoramaModule=module; return module;
+  return module;
 };
 const loadLearning = async () => {
   const [module] = await Promise.all([
@@ -199,7 +202,9 @@ const img = (id, cls = "icon") =>
   '" src="./assets/illustrations/' +
   id +
   '.webp" alt="" width="224" height="224" decoding="async"' +
-  (id === "brand" ? '' : ' loading="lazy"') +
+  (id === "brand"
+    ? ' srcset="./assets/chapter-thumbs/brand-64.webp 64w, ./assets/chapter-thumbs/brand-96.webp 96w, ./assets/illustrations/brand.webp 256w" sizes="(max-width:760px) 39px, 48px"'
+    : ' loading="lazy"') +
   ">";
 const b = (a, label, cls = "primary", attributes = "") =>
   '<button class="button ' +
@@ -489,7 +494,15 @@ async function openRoute() {
       ? t("梦溪笔谈", "Dream Pool Essays")
       : t("大宋风华", "Song China"),
   );
-  if (experience.hidden) { panoramaModule?.unmountExperience(experience); experience.innerHTML=""; }
+  const nextPanoramaMode = view === "essays" ? "essays" : "song";
+  if (experience.hidden) {
+    panoramaModule?.unmountExperience(experience);
+    experience.innerHTML="";
+  } else if (panoramaModule && panoramaMode !== nextPanoramaMode) {
+    panoramaModule.unmountExperience(experience, {reset: true});
+    panoramaModule=undefined;
+    panoramaMode=undefined;
+  }
   chronicles.hidden = view !== "chronicles";
   chronicles.setAttribute("aria-label",t("梦溪别录","Chronicles"));
   if (chronicles.hidden) { chroniclesModule?.unmountChronicles(chronicles); chronicles.innerHTML=""; }
@@ -528,9 +541,11 @@ async function openRoute() {
       if(current()) await module.enterLearning(language,notice,current);
       return;
     }
-    const [module,{loadCorpus}]=await Promise.all([loadPanorama(),import("./corpus.mjs")]);
-    const {catalog,readings,locale}=await loadCorpus(language);
+    const [module,corpus]=await Promise.all([loadPanorama(nextPanoramaMode),import("./corpus.mjs")]);
+    const {catalog,readings,locale}=await (nextPanoramaMode==="song" ? corpus.loadCorpusSkeleton(language) : corpus.loadCorpus(language));
     if(!current())return;
+    panoramaModule=module;
+    panoramaMode=nextPanoramaMode;
     module.renderExperience({
       mode:view==="essays"?"essays":"song",
       onEntry:(id,songSource)=>go("essays",id,songSource),

@@ -136,6 +136,8 @@ def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_fa
     cms.build(sandbox,check=True)
     row=get(sandbox/"docs/data/chronicles/new-article.json")
     assert row["translation_status"]=="unavailable"
+    assert not (sandbox/"docs/chronicles/en/new-article/index.html").exists()
+    assert all(not item.findtext("link").endswith("/new-article/") for item in ET.parse(sandbox/"docs/rss-en.xml").findall("./channel/item"))
     assert row["blocks_zh"]==row["blocks_en"] and row["title_zh"]==row["title_en"]
     assert row["featured"] is False
     assert all("emphasis" not in b for b in row["blocks_zh"])

@@ -111,7 +111,7 @@ class ChronicleCatalog:
             "requested_language": language,
             "related_entries": list(article["related_entries"]),
             "related_people": list(article["related_people"]),
-            "url": BASE_URL + article["slug"] + "/",
+            "url": BASE_URL + ("en/" if actual == "en" else "") + article["slug"] + "/",
             "rights": rights[language],
         }
 

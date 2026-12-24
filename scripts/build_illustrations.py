@@ -10,7 +10,7 @@ import argparse
 import base64
 from io import BytesIO
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/assets/illustrations"
@@ -88,14 +88,8 @@ def refresh_legacy_aliases(out: Path, assets: Path) -> None:
         mobile = panorama.convert("RGB")
         mobile.thumbnail((900,506),Image.Resampling.LANCZOS)
         mobile.save(assets/"song-world-hero-mobile.webp","WEBP",quality=82,method=6,exact=True)
-        data = BytesIO()
-        ImageOps.fit(panorama.convert("RGB"), (1280,650), centering=(.66,.5)).save(data, "JPEG", quality=84, optimize=True)
-    uri = base64.b64encode(data.getvalue()).decode("ascii")
-    (assets/"scroll.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 650" role="img" aria-label="宋韵长卷">'
-        f'<image width="1280" height="650" href="data:image/jpeg;base64,{uri}"/></svg>\n',
-        encoding="utf-8",
-    )
+    # The former raster-wrapped scroll.svg is no longer published.
+    (assets/"scroll.svg").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

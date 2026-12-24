@@ -2,7 +2,7 @@ import * as J from "./journey-core.mjs";
 import { readingNote } from "./reading-note.js";
 import { GOALS, defaults, labGoal } from "./campaign-labs.mjs";
 import { renderViz } from "../labs/lab-engine.js";
-import { loadCorpus, originalMarkup, bindOriginals } from "./corpus.mjs";
+import { loadLearningCorpus, loadReadingVolume, readingVolumeStatus, originalMarkup, bindOriginals } from "./corpus.mjs";
 
 const $ = (s) => document.querySelector(s),
   key = J.STORAGE_KEY,
@@ -54,14 +54,13 @@ const icons = {
   xfiles: "lantern",
 };
 // The illustrations are local Song-style artwork; text remains the accessible label.
-const img = (id, cls = "icon") =>
-  '<img class="' +
-  cls +
-  '" src="./assets/illustrations/' +
-  id +
-  '.webp" alt="" width="224" height="224" decoding="async"' +
-  (id === "brand" ? '' : ' loading="lazy"') +
-  ">";
+const img = (id, cls = "icon", sizes = "(max-width: 760px) 42px, 58px") => {
+  const source="./assets/illustrations/"+id+".webp";
+  const previews="./assets/chapter-thumbs/"+id;
+  return '<img class="'+cls+'" src="'+source+'"'+
+    (cls==="icon"?' srcset="'+previews+'-64.webp 64w, '+previews+'-96.webp 96w, '+source+' 224w" sizes="'+sizes+'"':'')+
+    ' alt="" width="224" height="224" decoding="async" loading="lazy">';
+};
 const b = (a, label, cls = "primary", attributes = "") =>
   '<button class="button ' +
   cls +
@@ -157,7 +156,7 @@ function achievements(p) {
     '<details class="achievement-board" ' +
     (achievementOpen ? "open" : "") +
     "><summary>" +
-    img("seal") +
+    img("seal", "icon", "48px") +
     t("宋韵十二印", "Twelve Song seals") +
     " · " +
     earned +
@@ -168,7 +167,7 @@ function achievements(p) {
           '<div class="achievement-card ' +
           (a.earned ? "earned" : "") +
           '">' +
-          img("badge-" + a.id) +
+          img("badge-" + a.id,"icon","50px") +
           "<div><strong>" +
           esc(localized(a.title)) +
           "</strong><small>" +
@@ -194,12 +193,17 @@ function shareButton() {
   );
 }
 async function shareProgress() {
-  const p = progress(),
-    s = step(),
-    title = t("梦溪万象 · 宋韵长卷", "DreamPool · Song Scroll"),
-    quote = s.entryId
-      ? readings[language][s.entryId].title
-      : t("一部奇书，万象大宋。", "One extraordinary book. A whole world.");
+  const p = progress(), s = step(), lang=language;
+  const title = t("梦溪万象 · 宋韵长卷", "DreamPool · Song Scroll");
+  // A resumed workshop may not have loaded its reading volume yet.
+  if(s.entryId && !readings[lang][s.entryId]) {
+    try { await loadReadingVolume(lang,J.questionVolume(course,s.entryId)); }
+    catch { notice(t("长图生成失败，请重试。","Could not create the poster. Try again.")); return; }
+    if(!active || language!==lang) return;
+  }
+  const quote = s.entryId
+    ? readings[lang][s.entryId].title
+    : t("一部奇书，万象大宋。", "One extraordinary book. A whole world.");
   const stats = [
     { label: t("检索掌握", "Retrieval mastery"), value: p.mastered + "/619" },
     {
@@ -241,7 +245,7 @@ function aside(s, p) {
     "</div><h2>" +
     t("我的旅程", "My journey") +
     '</h2><div class="player-rank">' +
-    img("seal") +
+    img("seal", "icon", "48px") +
     "<div><strong>" +
     rank(p) +
     "</strong><small>" +
@@ -263,7 +267,7 @@ function aside(s, p) {
           '" ' +
           (active ? 'aria-current="step"' : "") +
           ">" +
-          img(icons[x.id] || "map") +
+          img(icons[x.id] || "map", "icon", "(max-width: 760px) 30px, 38px") +
           "<div><small>" +
           t("第", "CHAPTER ") +
           (i + 1) +
@@ -279,7 +283,7 @@ function aside(s, p) {
     '</ol></div><div class="journal"><details ' +
     (journalOpen ? "open" : "") +
     ' id="journal"><summary>' +
-    img("quill") +
+    img("quill", "icon", "(max-width: 760px) 30px, 38px") +
     t("行囊与存档", "Journal & save") +
     '</summary><div class="review-grid"><span>' +
     t("已阅", "Read") +
@@ -508,7 +512,7 @@ function decisionResult() {
 function answerChoice(s, id) {
   const q = J.getQuestion(s, course, language),
     correct = id === q.answerId;
-  state = J.answerStep(state, course, id);
+  state = J.answerStep(state, course, id, language);
   feedback = correct ? { step: s } : null;
   selectedChoice = null;
   persist();
@@ -780,26 +784,41 @@ function complete(p) {
 }
 // Fetch only the volume of the active entry. Keep errors local to learning,
 // and never repaint another route when a delayed request settles.
+function settleVolume(volume, lang, epoch) {
+  if (!active || !started || epoch !== activeEpoch || language !== lang) return;
+  const current = step();
+  if (current.entryId && J.questionVolume(course,current.entryId) === volume) {
+    const heldFocus = $("#lesson")?.contains(document.activeElement);
+    render();
+    if (heldFocus) $("#lesson")?.focus({ preventScroll: true });
+  }
+}
+function requestReading(entryId) {
+  const volume = J.questionVolume(course,entryId), lang=language, epoch=activeEpoch;
+  const settle=()=>settleVolume(volume,lang,epoch);
+  loadReadingVolume(lang,volume).then(settle,settle);
+}
+function readingGate(s) {
+  if (!["learn","quiz","correction"].includes(s.kind) || readings[language][s.entryId]) return null;
+  const volume=J.questionVolume(course,s.entryId), status=readingVolumeStatus(language,volume);
+  if (status==="idle" || status==="loading") requestReading(s.entryId);
+  if (status==="error")
+    return '<div class="question-load-error" role="alert"><h2>'+
+      t("这一卷的正文暂未载入","This volume could not load")+
+      "</h2><p>"+t("学习进度没有变化，重试即可。","Your current progress is unchanged. Try again.")+
+      '</p><div class="lesson-actions">'+b("retry-reading",t("重试","Retry"))+"</div></div>";
+  return '<div class="journey-loading" aria-busy="true" role="status"><p>'+
+    t("正在展开这一卷…","Opening this volume…")+"</p></div>";
+}
 function requestQuestions(entryId) {
-  const volume = J.questionVolume(course, entryId);
-  const settle = () => {
-    if (!active || !started) return;
-    const current = step();
-    if (
-      ["quiz", "correction"].includes(current.kind) &&
-      J.questionVolume(course, current.entryId) === volume
-    ) {
-      const heldFocus = $("#lesson")?.contains(document.activeElement);
-      render();
-      if (heldFocus) $("#lesson")?.focus({ preventScroll: true });
-    }
-  };
-  questionLoader.load(entryId).then(settle, settle);
+  const volume = J.questionVolume(course, entryId), lang=language, epoch=activeEpoch;
+  const settle=()=>settleVolume(volume,lang,epoch);
+  questionLoader.load(entryId,lang).then(settle, settle);
 }
 function questionGate(s) {
   if (!["quiz", "correction"].includes(s.kind)) return null;
-  const status = questionLoader.status(s.entryId);
-  if (status === "idle") requestQuestions(s.entryId);
+  const status = questionLoader.status(s.entryId,language);
+  if (status === "idle" || status === "loading") requestQuestions(s.entryId);
   // Reading requires no authored question payload. The first request begins
   // only upon entering a drill; a failed load never affects the reading save.
   if (status === "ready") return null;
@@ -830,7 +849,7 @@ function render() {
     p = progress(),
     ch = getCh(s),
     l = ch.lessons.find((x) => x.id === s.lessonId);
-  const gate = questionGate(s);
+  const gate = readingGate(s) ?? questionGate(s);
   const body =
     gate ??
     (s.kind === "learn" || s.kind === "correction"
@@ -930,7 +949,11 @@ document.addEventListener("click", (e)=>{
   if (!course || !started || !active) return;
   const s = step();
   try {
-    if (a === "retry-questions" && s.entryId) {
+    if (a === "retry-reading" && s.entryId) {
+      requestReading(s.entryId);
+      render();
+      $("#lesson")?.focus({ preventScroll: true });
+    } else if (a === "retry-questions" && s.entryId) {
       requestQuestions(s.entryId);
       render();
       $("#lesson")?.focus({ preventScroll: true });
@@ -1002,17 +1025,21 @@ export async function enterLearning(nextLanguage, onNotice, isCurrent) {
   const epoch=++activeEpoch;
   active=false;
   stopLab();
-  const data=await loadCorpus(nextLanguage);
+  // The first volume can start immediately for a new learner; the stable
+  // metadata determines the actual entry volume for any resumed journey.
+  if (!course && !read(key)) loadReadingVolume(nextLanguage,1).catch(()=>{});
+  const data=await loadLearningCorpus(nextLanguage);
   if (epoch!==activeEpoch || !isCurrent()) return;
+  if (language!==nextLanguage) { feedback=null; selectedChoice=null; }
   language=nextLanguage;
   notify=onNotice;
   catalog=data.catalog; readings=data.readings; locale=data.locale;
   if (!course) {
-    course = J.buildJourneyStructure(catalog, readings.zh, readings.en);
-    questionLoader = J.createQuestionLoader(course, async (volume) => {
+    course = J.buildJourneyStructure(catalog, readings.zh, readings.en, {partial:true});
+    questionLoader = J.createQuestionLoader(course, async (volume, language) => {
       const response = await fetch(
         "./data/journey-questions-v" +
-          volume +
+          volume + "-" + language +
           ".json?v=" +
           encodeURIComponent(J.JOURNEY_RELEASE),
       );
@@ -1049,6 +1076,14 @@ export async function enterLearning(nextLanguage, onNotice, isCurrent) {
       }
     } catch {}
 
+  }
+  // Finish the selected reading in parallel with the initial shell's preload.
+  // For an already-active quiz, fetch both required files concurrently.
+  const current=step();
+  if (["learn","quiz","correction"].includes(current.kind)) {
+    if(current.kind!=="learn") questionLoader.load(current.entryId,language).catch(()=>{});
+    await loadReadingVolume(language,J.questionVolume(course,current.entryId)).catch(()=>{});
+    if (epoch!==activeEpoch || !isCurrent()) return;
   }
   active=true;
   if (!started) { started=true; persist(); }

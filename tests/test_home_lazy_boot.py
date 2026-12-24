@@ -42,9 +42,9 @@ def test_home_loads_content_only_on_entering_a_mode():
             page.locator('#home-learn').click()
             page.locator('.reading-story').wait_for()
             assert not any('/data/journey-questions' in url for url in requests)
-            with page.expect_request(lambda request: '/data/journey-questions-v1.json' in request.url):
+            with page.expect_request(lambda request: '/data/journey-questions-v1-en.json' in request.url):
                 page.locator('[data-action="read"]').click()
-            assert [urlsplit(url).path.rsplit('/', 1)[-1] for url in requests if '/data/journey-questions' in url] == ['journey-questions-v1.json']
+            assert [urlsplit(url).path.rsplit('/', 1)[-1] for url in requests if '/data/journey-questions' in url] == ['journey-questions-v1-en.json']
             assert page.evaluate("(key)=>localStorage.getItem(key)", SAVE_KEY)
             browser.close()
     finally:
@@ -56,7 +56,7 @@ def test_direct_learning_boot_uses_route_placeholder_and_preloads_once():
     import time
     class SlowCatalog(Quiet):
         def do_GET(self):
-            if urlsplit(self.path).path.endswith('/data/catalog-meta.json'):
+            if urlsplit(self.path).path.endswith('/data/catalog-learn.json'):
                 time.sleep(0.8)
             super().do_GET()
     server=http.server.ThreadingHTTPServer(
@@ -83,16 +83,17 @@ def test_direct_learning_boot_uses_route_placeholder_and_preloads_once():
                 assert page.locator('html').get_attribute('data-route-boot') is None
                 assert abs(page.locator('#main').bounding_box()['y']-main_top)<=2
                 assert not any(path.endswith(('/song-world-hero.webp','/song-world-hero-mobile.webp')) for path in reqs), reqs
-                for name in ('catalog-meta','vernacular' if lang=='zh' else 'english'):
+                for name in ('catalog-learn','vernacular-v1' if lang=='zh' else 'english-v1'):
                     assert reqs.count('/data/'+name+'.json')==1, reqs
                 assert reqs.count('/data/locale-en.json') == (1 if lang=='en' else 0)
-                assert '/data/'+('english' if lang=='zh' else 'vernacular')+'.json' not in reqs
+                assert not any(path.startswith('/data/'+('english' if lang=='zh' else 'vernacular')) for path in reqs)
+                assert '/data/'+('vernacular' if lang=='zh' else 'english')+'.json' not in reqs
                 assert not any('/data/original-v' in x for x in reqs)
-                assert '/data/catalog.json' not in reqs
+                assert '/data/catalog.json' not in reqs and '/data/catalog-meta.json' not in reqs
                 assert not any('/data/journey-questions' in x for x in reqs)
-                with page.expect_request(lambda r:'/data/journey-questions-v1.json' in r.url):
+                with page.expect_request(lambda r:f'/data/journey-questions-v1-{lang}.json' in r.url):
                     page.locator('[data-action="read"]').click()
-                assert [x for x in reqs if '/data/journey-questions' in x]==['/data/journey-questions-v1.json']
+                assert [x for x in reqs if '/data/journey-questions' in x]==[f'/data/journey-questions-v1-{lang}.json']
                 page.close()
             browser.close()
     finally:

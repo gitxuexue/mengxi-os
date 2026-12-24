@@ -40,8 +40,8 @@ describe("metadata and language-on-demand corpus", () => {
     const course=J.buildJourneyStructure(first.catalog, first.readings.zh, first.readings.en);
     const s=J.markRead(J.createJourney(),course);
     const step=J.nextStep(s,course);
-    const bank=read("journey-questions-v1");
-    J.installQuestionShard(course,1,bank);
+    const bank=read("journey-questions-v1-en");
+    J.installQuestionShard(course,1,bank,"en");
     const q=J.getQuestion(step,course,"en");
     expect(q.explanation).toBe(first.readings.en[step.entryId].text);
     expect(J.answerStep(s,course,q.answerId)).not.toEqual(s);
@@ -60,6 +60,37 @@ describe("metadata and language-on-demand corpus", () => {
     expect(calls.filter(x=>x==="locale-en")).toHaveLength(1);
   });
 
+  it("loads only exact language volume for a partial curriculum, then expands or searches all when needed", async () => {
+    const calls=[];
+    const loader=createCorpusLoader(async name=>(calls.push(name),read(name)));
+    const {catalog,readings}=await loader.loadLearningCorpus("zh");
+    const course=J.buildJourneyStructure(catalog,readings.zh,readings.en,{partial:true});
+    expect(Object.keys(readings.zh)).toHaveLength(0);
+    const complete=J.buildJourneyStructure(read("catalog"),read("vernacular"),read("english"));
+    expect(course.steps).toEqual(complete.steps);
+    expect(course.labs).toEqual(complete.labs);
+    for(const e of catalog.entries) {
+      expect(e.category).toBe(complete.entries[e.id].category);
+      expect(e.engine).toBe(complete.entries[e.id].engine);
+      expect(e.section_en).toBe(complete.entries[e.id].section_en);
+      expect(e.source_url).toBe(complete.entries[e.id].source_url);
+      expect(e.originalVolume).toBe(J.questionVolume(complete,e.id));
+    }
+    expect(readFileSync(new URL("../../docs/data/catalog-learn.json",import.meta.url)).length).toBeLessThan(48000);
+    const first=J.questionEntries(course,1)[0];
+    await Promise.all([loader.loadReadingVolume("zh",1),loader.loadReadingVolume("zh",1)]);
+    expect(calls.sort()).toEqual(["catalog-learn","vernacular-v1"]);
+    expect(Object.keys(readings.zh)).toHaveLength(J.questionEntries(course,1).length);
+    expect(readings.zh[first]).toEqual(read("vernacular")[first]);
+    expect(await loader.loadOriginal(first)).toBe(complete.entries[first].text);
+    expect(calls).not.toContain("catalog-meta");
+    expect(Object.keys(readings.en)).toHaveLength(0);
+    await loader.loadReadingVolume("en",1);
+    expect(readings.en[first]).toEqual(read("english")[first]);
+    for(let i=2;i<=8;i++) await loader.loadReadingVolume("zh",i);
+    expect(readings.zh).toEqual(read("vernacular"));
+  });
+
   it("rejects incomplete language and original shard without partial state, then retries", async () => {
     let attempts=0, zhAttempts=0;
     const loader=createCorpusLoader(async name=>{
@@ -75,5 +106,24 @@ describe("metadata and language-on-demand corpus", () => {
     await loader.loadCorpus("zh");
     expect(readings.zh.MX001).toEqual(read("vernacular").MX001);
     expect(await loader.loadOriginal("MX001")).toBe(read("original-v1").MX001);
+  });
+
+  it("keeps a failed reading volume empty, retries only that volume and never fetches the full gallery metadata", async () => {
+    let attempts=0;
+    const calls=[];
+    const loader=createCorpusLoader(async name=>{
+      calls.push(name);
+      if(name==="english-v2" && ++attempts===1) return {};
+      return read(name);
+    });
+    const {readings}=await loader.loadLearningCorpus("en");
+    await expect(loader.loadReadingVolume("en",2)).rejects.toThrow("Incomplete reading volume");
+    expect(loader.readingVolumeStatus("en",2)).toBe("error");
+    expect(Object.keys(readings.en)).toHaveLength(0);
+    await loader.loadReadingVolume("en",2);
+    expect(loader.readingVolumeStatus("en",2)).toBe("ready");
+    expect(readings.en).toEqual(read("english-v2"));
+    expect(calls.filter(x=>x==="english-v2")).toHaveLength(2);
+    expect(calls).not.toContain("catalog-meta");
   });
 });

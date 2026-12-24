@@ -6,7 +6,7 @@
 
 **Explore Song China through an extraordinary book, hands-on science and the lives of its people.**
 
-[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en) · [简体中文](README_ZH.md)
+[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/en/) · [简体中文](README_ZH.md)
 
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
@@ -17,6 +17,29 @@
 **619 original entries · 28 interactive science workshops · 133 historical figures · original historical longform**
 
 </div>
+
+### Three ways to begin
+
+[Explore Song China](https://gitxuexue.github.io/mengxi-os/?lang=en) · [Read Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/en/) · Connect your AI agent with [uv](https://docs.astral.sh/uv/).
+
+```sh
+uvx --from "mengxi-os[mcp] @ https://github.com/gitxuexue/mengxi-os/releases/download/v6.1.0/mengxi_os-6.1.0-py3-none-any.whl" mengxi-mcp
+```
+
+For MCP clients that accept JSON configuration, use the same verified GitHub Release wheel:
+
+```json
+{
+  "mcpServers": {
+    "mengxi-os": {
+      "command": "uvx",
+      "args": ["--from", "mengxi-os[mcp] @ https://github.com/gitxuexue/mengxi-os/releases/download/v6.1.0/mengxi_os-6.1.0-py3-none-any.whl", "mengxi-mcp"]
+    }
+  }
+}
+```
+
+This installs from the GitHub Release, not from PyPI. No model API credentials are needed.
 
 ## Try three ideas from 1088
 
@@ -58,7 +81,7 @@ White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explor
 
 Use the search icon or press **Ctrl / Cmd + K** to find an essay, historical figure, workshop or Chronicles portrait across the galleries. Only the Learning gallery tracks formal learning progress; explore the other galleries at your own pace.
 
-**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)** · [Read Chronicles →](https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en)
+**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)** · [Read Chronicles →](https://gitxuexue.github.io/mengxi-os/chronicles/en/)
 
 ## Run the web experience locally
 
@@ -106,7 +129,7 @@ Add either line to a profile or project README. A scheduled workflow generates t
 
 ## Publish a Chronicles essay
 
-Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the compact index, per-article data, figure backlinks, searchable public landing pages and bilingual RSS feeds. Share the clean [opening portrait link](https://gitxuexue.github.io/mengxi-os/chronicles/shen-kuo-1096/?lang=en) for its article-specific preview; the original hash routes remain valid. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions. New articles appear in the latest issues without replacing the fixed opening portrait.
+Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the compact index, per-article data, figure backlinks, searchable public landing pages and bilingual RSS feeds. Share the clean [opening portrait link](https://gitxuexue.github.io/mengxi-os/chronicles/en/shen-kuo-1096/) for its article-specific preview; the original hash routes remain valid. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions. New articles appear in the latest issues without replacing the fixed opening portrait.
 
 [Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [English RSS](https://gitxuexue.github.io/mengxi-os/rss-en.xml) · [中文 RSS](https://gitxuexue.github.io/mengxi-os/rss.xml)
 

@@ -119,7 +119,7 @@ describe("Chronicles view contract", () => {
     await api.renderChronicles({ root, language: "zh" });
     expect(root.innerHTML).toContain("卷首头条 · 置顶");
     expect(root.innerHTML).toMatch(
-      /class="chr-cover"><a href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
+      /class="chr-cover"><a href="\.\/chronicles\/(?:en\/)?one\/"/,
     );
     expect(root.innerHTML).toContain("./chronicles/two/");
     expect(root.innerHTML).toContain("复制 RSS 地址");
@@ -142,10 +142,10 @@ describe("Chronicles view contract", () => {
     await api.renderChroniclesLatest({ root: home, language: "en" });
     expect(home.innerHTML).toContain("Latest stories");
     expect(home.innerHTML).toMatch(
-      /class="chr-pinned-home" href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
+      /class="chr-pinned-home" href="\.\/chronicles\/en\/one\/"/,
     );
     expect(home.innerHTML).toMatch(
-      /class="chr-card chr-latest-card"><a href="\.\/chronicles\/two\/(?:\?lang=en)?"/,
+      /class="chr-card chr-latest-card"><a href="\.\/chronicles\/en\/two\/"/,
     );
     expect(
       home.innerHTML.match(/class="chr-card chr-latest-card"/g),
@@ -171,14 +171,14 @@ describe("Chronicles view contract", () => {
         home = makeRoot();
       await api.renderChronicles({ root: overview, language });
       expect(overview.innerHTML).toMatch(
-        /class="chr-cover"><a href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
+        /class="chr-cover"><a href="\.\/chronicles\/(?:en\/)?one\/"/,
       );
       await api.renderChroniclesLatest({ root: home, language });
       expect(home.innerHTML).toMatch(
-        /class="chr-pinned-home" href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
+        /class="chr-pinned-home" href="\.\/chronicles\/(?:en\/)?one\/"/,
       );
       expect(home.innerHTML).toMatch(
-        /class="chr-card chr-latest-card"><a href="\.\/chronicles\/next\/(?:\?lang=en)?"/,
+        /class="chr-card chr-latest-card"><a href="\.\/chronicles\/(?:en\/)?next\/"/,
       );
     }
   });
@@ -241,6 +241,9 @@ describe("Chronicles view contract", () => {
     expect(root.innerHTML).toContain('<details class="chr-all-notes">');
     expect(root.innerHTML).toContain("Return to previous view");
     expect(root.innerHTML).toContain("Read in counterpoint");
+    expect(root.innerHTML).toMatch(/<\/details><\/section>\s*<footer class="chr-reader-footer"><nav class="chr-adjacent"/);
+    expect(root.innerHTML).toContain('rel="prev" href="./chronicles/en/two/"');
+    expect(root.innerHTML).toContain('rel="next" href="./chronicles/en/three/"');
     expect(root.innerHTML).toMatch(
       /<details class="chr-all-notes">.*?class="chr-pair"/s,
     );

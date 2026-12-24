@@ -1,1 +1,17 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>页面未找到 · 梦溪万象</title><style>body{margin:0;padding:4rem 1.5rem;background:#f7f5f0;color:#232529;font:17px/1.8 system-ui,sans-serif}main{max-width:48rem;margin:auto}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(1.65rem,5vw,2.6rem)}a{color:#184e77;text-underline-offset:.2em}a+a{margin-inline-start:1.2rem}small{color:#555}</style></head><body><main><h1>这页书不在此处</h1><p lang="en">This page could not be found.</p><p><a href="https://gitxuexue.github.io/mengxi-os/">回到梦溪万象 / Home</a><a href="https://gitxuexue.github.io/mengxi-os/chronicles/">梦溪别录 / Chronicles</a></p></main></body></html>
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>页面未找到 · 梦溪万象</title><style>body{margin:0;padding:4rem 1.5rem;background:#f7f5f0;color:#232529;font:17px/1.8 system-ui,sans-serif}main{max-width:48rem;margin:auto}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(1.65rem,5vw,2.6rem)}a{color:#184e77;text-underline-offset:.2em}a+a{margin-inline-start:1.2rem}small{color:#555}</style><script>(()=>{
+const base="/mengxi-os/", path=location.pathname;
+if(!path.toLowerCase().startsWith(base))return;
+const part=path.slice(base.length).replace(/\/$/,"").toLowerCase();
+const u=new URL(base,location.href);u.search=location.search;
+const views={learn:"learn",experience:"experience",song:"experience",essays:"essays"};
+if(Object.hasOwn(views,part)){u.searchParams.set("view",views[part]);}
+else if(/^mx[0-9]{3}$/.test(part)&&+part.slice(2)>=1&&+part.slice(2)<=619){u.searchParams.delete("view");u.hash="entry/"+part.toUpperCase();}
+else{
+const zhSlugs=["li-qingzhao-courtyard","mi-fu-madness","shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff"], enSlugs=["li-qingzhao-courtyard","mi-fu-madness","shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff"];
+const m=/^chronicles(?:\/(en))?(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?$/.exec(part);
+if(!m||(m[2]&&!(m[1]?enSlugs:zhSlugs).includes(m[2])))return;
+u.pathname=base+"chronicles/"+(m[1]?"en/":"")+(m[2]?m[2]+"/":"");
+if(u.pathname===path)return;
+}
+location.replace(u.href);
+})()</script></head><body><main><h1>这页书不在此处</h1><p lang="en">This page could not be found.</p><p><a href="https://gitxuexue.github.io/mengxi-os/">回到梦溪万象 / Home</a><a href="https://gitxuexue.github.io/mengxi-os/chronicles/">梦溪别录 / Chronicles</a></p></main></body></html>

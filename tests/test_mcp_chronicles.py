@@ -48,7 +48,7 @@ def _validate_summary(item, lang):
         assert item[field] == source[field]
     assert item["figure_name"] == source[f"figure_name_{actual}"]
     assert item["series"] == source["series_en" if actual == "en" else "series"]
-    assert item["url"] == SITE + item["slug"] + "/"
+    assert item["url"] == SITE + ("en/" if item["language"] == "en" else "") + item["slug"] + "/"
     assert item["translation_status"] == source["translation_status"]
     notice = json.loads((ROOT / "src/mengxi/chronicles-referrals.json").read_text(encoding="utf-8"))["rights"]
     assert item["rights"] == notice[lang]

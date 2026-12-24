@@ -11,6 +11,7 @@ export function createCorpusLoader(readJSON = fetchJSON) {
   const readings = { zh: {}, en: {} };
   const originals = Object.create(null);
   const locales = {};
+  const readingVolumes = new Map();
   const memo = (key, read) => {
     if (!requests.has(key)) {
       const work = Promise.resolve().then(read).catch((error) => {
@@ -42,6 +43,35 @@ export function createCorpusLoader(readJSON = fetchJSON) {
       };
     });
   }
+  function loadLearningCatalog() {
+    // Reuse a full catalog if the reader already visited a gallery.
+    return requests.get("catalog-meta") || memo("catalog-learn", async () => {
+      const model=await readJSON("catalog-learn");
+      if (!Array.isArray(model?.rows) || model.rows.length!==619 ||
+          !Array.isArray(model.categories) || !Array.isArray(model.engines) || !Array.isArray(model.sections) ||
+          !Array.isArray(model.sources) || !Array.isArray(model.labs) || model.labs.length!==28 ||
+          model.engines.length!==8 || new Set(model.engines).size!==8 ||
+          model.rows.some(row=>!Array.isArray(row)||row.length!==4||
+            row.some(x=>!Number.isInteger(x)||x<0)||
+            typeof model.categories[row[0]]!=="string"||typeof model.engines[row[1]]!=="string"||
+            typeof model.sections[row[2]]!=="string"||typeof model.sources[row[3]]!=="string"))
+        throw Error("Incomplete learning catalog");
+      return {
+        version:model.version, labs:model.labs,
+        entries:model.rows.map(([category,engine,section,source],i)=>({
+          id:"MX"+String(i+1).padStart(3,"0"),
+          category:model.categories[category], engine:model.engines[engine],
+          section_en:model.sections[section], originalVolume:engine+1,
+          source, source_url:model.sources[source],
+        })),
+      };
+    });
+  }
+  // Classical source expansion already has either the gallery or learning
+  // catalog in memory. No reason to fetch a second metadata representation.
+  function loadEntryCatalog() {
+    return requests.get("catalog-meta") || requests.get("catalog-learn") || loadCatalog();
+  }
   function loadLocale(language) {
     return language === "en"
       ? memo("locale-en", async () => {
@@ -66,6 +96,43 @@ export function createCorpusLoader(readJSON = fetchJSON) {
       return readings[lang];
     });
   }
+  function loadReadingVolume(language, volume) {
+    const lang = language === "en" ? "en" : "zh";
+    if (!Number.isInteger(volume) || volume < 1 || volume > 8)
+      return Promise.reject(Error("Unknown reading volume"));
+    const name = (lang === "en" ? "english" : "vernacular") + "-v" + volume;
+    const prior = readingVolumes.get(name);
+    if (prior?.status === "ready" || prior?.status === "loading") return prior.promise;
+    const state = {status:"loading", promise:null};
+    state.promise = Promise.resolve().then(async () => {
+      const full = Object.keys(readings[lang]).length === 619;
+      const [catalog, rows] = await Promise.all([loadLearningCatalog(), full ? Promise.resolve(null) : readJSON(name)]);
+      const expected = catalog.entries.filter(e => e.originalVolume === volume);
+      if (!full) {
+        if (!rows || Object.keys(rows).length !== expected.length || expected.some(({id}) =>
+          typeof rows[id]?.title !== "string" || !rows[id].title ||
+          typeof rows[id]?.text !== "string" || !rows[id].text))
+          throw Error("Incomplete reading volume");
+        Object.assign(readings[lang], rows);
+      }
+      state.status = "ready";
+      return readings[lang];
+    }).catch(error => { state.status = "error"; throw error; });
+    readingVolumes.set(name, state);
+    return state.promise;
+  }
+  function readingVolumeStatus(language, volume) {
+    const lang = language === "en" ? "en" : "zh";
+    return readingVolumes.get((lang === "en" ? "english" : "vernacular") + "-v" + volume)?.status ?? "idle";
+  }
+  async function loadCorpusSkeleton(language) {
+    const [catalog, locale] = await Promise.all([loadCatalog(), loadLocale(language)]);
+    return {catalog, readings, locale};
+  }
+  async function loadLearningCorpus(language) {
+    const [catalog, locale] = await Promise.all([loadLearningCatalog(), loadLocale(language)]);
+    return {catalog, readings, locale};
+  }
   async function loadCorpus(language) {
     const [catalog, , locale] = await Promise.all([
       loadCatalog(),
@@ -76,7 +143,7 @@ export function createCorpusLoader(readJSON = fetchJSON) {
   }
   function loadVolume(volume) {
     return memo("original-v" + volume, async () => {
-      const catalog = await loadCatalog();
+      const catalog = await loadEntryCatalog();
       const expected = catalog.entries.filter((e) => e.originalVolume === volume);
       if (!expected.length) throw Error("Unknown original-text volume");
       const shard = await readJSON("original-v" + volume);
@@ -89,7 +156,7 @@ export function createCorpusLoader(readJSON = fetchJSON) {
   }
   async function loadOriginal(entryId) {
     if (Object.hasOwn(originals, entryId)) return originals[entryId];
-    const catalog = await loadCatalog();
+    const catalog = await loadEntryCatalog();
     const entry = catalog.entries.find((x) => x.id === entryId);
     if (!entry) throw Error("Unknown original-text entry");
     await loadVolume(entry.originalVolume);
@@ -101,7 +168,7 @@ export function createCorpusLoader(readJSON = fetchJSON) {
   }
 
   return {
-    loadCatalog, loadLocale, loadReadings, loadCorpus, loadVolume,
+    loadCatalog, loadLocale, loadReadings, loadCorpus, loadCorpusSkeleton, loadLearningCorpus, loadReadingVolume, readingVolumeStatus, loadVolume,
     loadOriginal, loadAllOriginals,
     peekOriginal: (entryId) => originals[entryId],
   };
@@ -109,7 +176,7 @@ export function createCorpusLoader(readJSON = fetchJSON) {
 
 const loader = createCorpusLoader();
 export const {
-  loadCatalog, loadLocale, loadReadings, loadCorpus, loadVolume,
+  loadCatalog, loadLocale, loadReadings, loadCorpus, loadCorpusSkeleton, loadLearningCorpus, loadReadingVolume, readingVolumeStatus, loadVolume,
   loadOriginal, loadAllOriginals, peekOriginal,
 } = loader;
 

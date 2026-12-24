@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import * as C from '../docs/campaign-core.mjs';
-import {GOALS,labGoal,defaults} from '../docs/campaign-labs.mjs';
+import * as C from '../web/src/journey/campaign-core.mjs';
+import {GOALS,labGoal,defaults} from '../web/src/journey/campaign-labs.mjs';
 const catalog=JSON.parse(fs.readFileSync(new URL('../data/generated/catalog.json',import.meta.url)));
 const E=catalog.entries,byId=new Map(E.map(e=>[e.id,e]));
 const byLab=new Map(catalog.labs.map(l=>[l.id,l]));

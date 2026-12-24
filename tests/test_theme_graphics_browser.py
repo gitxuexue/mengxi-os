@@ -1,4 +1,5 @@
 """Live diagrams and exported PNG paints must match the website's visual language."""
+from browser_source import route_canonical_test_helpers
 import json
 import struct
 from playwright.sync_api import sync_playwright
@@ -45,6 +46,7 @@ def test_all_28_live_workshops_use_shared_palette_and_truthful_legends(base):
     with sync_playwright() as p:
         browser=launch(p)
         page=browser.new_page(viewport={"width":1460,"height":900},reduced_motion="reduce")
+        route_canonical_test_helpers(page)
         page.add_init_script(PAINT_PROBE)
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         for lang in ("zh","en"):
@@ -52,7 +54,7 @@ def test_all_28_live_workshops_use_shared_palette_and_truthful_legends(base):
             picker=page.locator("#pa-lab-select")
             picker.wait_for()
             assert picker.locator("option").count()==28
-            allowed=page.evaluate("""async()=>Object.values((await import('./visual-palette.mjs')).VISUAL_PALETTE)""")
+            allowed=page.evaluate("""async()=>Object.values((await import('./__test_source__/share/visual-palette.mjs')).VISUAL_PALETTE)""")
             for lab in LABS:
                 key=lab["id"]
                 picker.select_option(key)

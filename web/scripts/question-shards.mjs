@@ -1,6 +1,6 @@
-// Generate the browser's eight deterministic volume files from the complete
+// Generate the browser's sixteen deterministic language-specific volume files from the complete
 // frozen bank. Keep the original file unchanged for offline corpus exchange.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -27,10 +27,25 @@ export async function buildQuestionShards(dataDir) {
       questionEntries(course, volume).map((id) => [id, bank[id]]),
     );
     installQuestionShard(course, volume, records);
-    await writeFile(
-      join(dataDir, "journey-questions-v" + volume + ".json"),
-      JSON.stringify(records) + "\n",
-    );
+    for (const language of ["zh", "en"]) {
+      const localized = Object.fromEntries(Object.entries(records).map(([id, record]) => {
+        // The archived bank remains byte-identical. The browser needs
+        // authored variants and source, not duplicate recall or originalBasis.
+        const {type, entryId, source, variants} = record;
+        return [id, {
+          type, entryId, source,
+          variants: Object.fromEntries(Object.entries(variants).map(([mode, variant]) => [
+            mode, { choiceEntries: variant.choiceEntries, [language]: variant[language] },
+          ])),
+        }];
+      }));
+      installQuestionShard(course, volume, localized, language);
+      await writeFile(
+        join(dataDir, "journey-questions-v" + volume + "-" + language + ".json"),
+        JSON.stringify(localized) + "\n",
+      );
+    }
+    await rm(join(dataDir, "journey-questions-v" + volume + ".json"), {force:true});
   }
 }
 

@@ -36,6 +36,16 @@ def bump(root, version):
     server["_meta"][key]["installation"] = server["_meta"][key]["installation"].replace(f"/v{previous}", f"/v{version}")
     assert f"/v{version}#" in server["websiteUrl"]
     assert server["_meta"][key]["installation"].endswith(f"/v{version}")
+    # The README quick-start points to a GitHub release wheel until PyPI
+    # distribution is configured. Rotate only the exact project-owned URLs.
+    old_wheel = f"/releases/download/v{previous}/mengxi_os-{previous}-py3-none-any.whl"
+    new_wheel = f"/releases/download/v{version}/mengxi_os-{version}-py3-none-any.whl"
+    for name in ("README.md", "README_ZH.md"):
+        readme = root / name
+        if readme.exists():
+            body = readme.read_text(encoding="utf-8")
+            assert body.count(old_wheel) == 2, f"Expected two MCP installation links in {name}"
+            readme.write_text(body.replace(old_wheel, new_wheel), encoding="utf-8")
     project.write_text(project_new)
     init.write_text(init_new)
     for path, data in ((manifest, package), (lock, locked), (mcp, server)):

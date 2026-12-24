@@ -81,7 +81,7 @@ def test_quick_quiz_untimed_poster_reviews_and_route_reentry(base,language,width
 def test_quick_quiz_timeout_and_retry(base):
     with sync_playwright() as p:
         browser=launch(p)
-        page=browser.new_page(viewport={"width":1280,"height":900},reduced_motion="reduce")
+        page=browser.new_page(viewport={"width":1280,"height":900},reduced_motion="reduce",service_workers="block")
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         # First load rejects, second is allowed. The error must not poison cache.

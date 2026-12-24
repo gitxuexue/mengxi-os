@@ -155,7 +155,7 @@ function chapterLessonTitle(number, ids, entries) {
 }
 // A curriculum and saved progress are independent of the authored answer bank.
 // The browser builds this skeleton first; offline clients can still load all questions.
-export function buildJourneyStructure(catalog, zh, en) {
+export function buildJourneyStructure(catalog, zh, en, { partial = false } = {}) {
   const entries = Object.fromEntries(catalog.entries.map((e) => [e.id, e])),
     readings = { zh, en };
   const validReading = (rows) =>
@@ -167,7 +167,8 @@ export function buildJourneyStructure(catalog, zh, en) {
   if (
     Object.keys(entries).length !== 619 ||
     catalog.entries.length !== 619 ||
-    !loaded.length || !loaded.every(validReading)
+    (!partial && (!loaded.length || !loaded.every(validReading))) ||
+    (partial && loaded.some(rows => Object.keys(rows).some(id => !entries[id] || !rows[id]?.title || !rows[id]?.text)))
   )
     throw Error("Incomplete journey corpus");
   const chapters = CHAPTERS.map(([id, z, e, dz, de], index) => ({
@@ -303,7 +304,8 @@ export function questionEntries(course, volume) {
 }
 
 // Install atomically only when the volume exactly matches the curriculum.
-export function installQuestionShard(course, volume, records) {
+export function installQuestionShard(course, volume, records, language = null) {
+  if (language !== null && !LANG.includes(language)) throw Error("Unknown question language");
   const ids = questionEntries(course, volume);
   if (
     !records ||
@@ -313,40 +315,55 @@ export function installQuestionShard(course, volume, records) {
     ids.some(
       (id) =>
         !Object.hasOwn(records, id) ||
-        !validRecord(records[id], id) ||
+        !validRecord(records[id], id, language ? [language] : LANG) ||
         records[id].source !== course.entries[id].source_url,
     )
   )
-    throw Error("Incomplete bilingual question volume");
-  for (const id of ids) course.questionBank[id] = records[id];
+    throw Error(language ? "Incomplete question language volume" : "Incomplete bilingual question volume");
+  for (const id of ids) {
+    const record = records[id];
+    const prior = course.questionBank[id];
+    if (!language || !prior) {
+      course.questionBank[id] = record;
+      continue;
+    }
+    course.questionBank[id] = {
+      ...prior, ...record,
+      variants: Object.fromEntries(KNOWLEDGE_MODES.map(mode => [
+        mode, { ...prior.variants[mode], ...record.variants[mode] },
+      ])),
+    };
+  }
 }
 
 // Deduplicate concurrent loads (including language changes and repeated
 // routing); failed loads can be retried without installing a partial bank.
 export function createQuestionLoader(course, fetchVolume) {
   const volumes = new Map();
-  const volumeState = (entryId) => volumes.get(questionVolume(course, entryId));
+  const key = (volume, language) => volume + ":" + (language || "all");
+  const volumeState = (entryId, language) => volumes.get(key(questionVolume(course, entryId), language));
   return {
-    status(entryId) {
-      return volumeState(entryId)?.status ?? "idle";
+    status(entryId, language = null) {
+      return volumeState(entryId, language)?.status ?? "idle";
     },
-    load(entryId) {
+    load(entryId, language = null) {
       const volume = questionVolume(course, entryId);
-      const prior = volumes.get(volume);
+      const cacheKey = key(volume, language);
+      const prior = volumes.get(cacheKey);
       if (prior?.status === "ready" || prior?.status === "loading")
         return prior.promise;
       const request = { status: "loading", promise: null };
       request.promise = Promise.resolve()
-        .then(() => fetchVolume(volume))
+        .then(() => fetchVolume(volume, language))
         .then((records) => {
-          installQuestionShard(course, volume, records);
+          installQuestionShard(course, volume, records, language);
           request.status = "ready";
         })
         .catch((err) => {
           request.status = "error";
           throw err;
         });
-      volumes.set(volume, request);
+      volumes.set(cacheKey, request);
       return request.promise;
     },
   };
@@ -428,12 +445,12 @@ function validBank(b, lang) {
     new Set(q.choices.map(words)).size === 4
   );
 }
-function validRecord(r, id) {
+function validRecord(r, id, languages = LANG) {
   return (
     r?.entryId === id &&
     QUESTION_TYPES.slice(0, 4).includes(r.type) &&
     KNOWLEDGE_MODES.every((m) =>
-      LANG.every((l) => validBank(r.variants?.[m], l)),
+      languages.every((l) => validBank(r.variants?.[m], l)),
     )
   );
 }
@@ -446,7 +463,7 @@ export function getQuestion(step, course, lang = "zh") {
     retry = step.attempt ?? (step.retry ? 1 : 0);
   if (!entry) throw Error("Reading language not loaded");
   const record = course.questionBank[entryId];
-  if (!record) throw Error("Question volume not loaded");
+  if (!record?.variants?.[mode]?.[lang]) throw Error("Question language volume not loaded");
   const variant = record.variants[mode],
     q = variant[lang];
   const choices = q.choices.map((text, i) => ({ id: entryId + ":" + i, text }));
@@ -462,10 +479,10 @@ export function getQuestion(step, course, lang = "zh") {
     source: record.source,
   };
 }
-export function answerStep(s, course, choiceId) {
+export function answerStep(s, course, choiceId, lang = null) {
   const step = nextStep(s, course);
   if (step.kind !== "quiz") throw Error("No knowledge question");
-  const q = getQuestion(step, course, Object.hasOwn(course.readings.zh ?? {}, step.entryId) ? "zh" : "en");
+  const q = getQuestion(step, course, lang || LANG.find(l => Object.hasOwn(course.readings[l] ?? {}, step.entryId) && course.questionBank[step.entryId]?.variants?.[step.mode]?.[l]) || "zh");
   if (!q.options.some((o) => o.id === choiceId)) throw Error("Invalid choice");
   const n = copy(s),
     key = stepKey(step),

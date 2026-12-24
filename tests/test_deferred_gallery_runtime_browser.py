@@ -15,16 +15,16 @@ def test_cold_gallery_routes_request_only_their_own_application(base):
          {"tokens.css", "base.css", "shell-home.css", "chronicles.css"}),
         ("?view=learn&lang=en", ".reading-story", {"journey"},
          {"tokens.css", "base.css", "shell-home.css", "journey.css"}),
-        ("?view=experience&lang=zh", ".ex-museum-card", {"panorama"},
-         {"tokens.css", "base.css", "shell-home.css", "panorama.css"}),
-        ("?view=essays&lang=zh", ".ex-object", {"panorama"},
-         {"tokens.css", "base.css", "shell-home.css", "panorama.css"}),
+        ("?view=experience&lang=zh", ".ex-museum-card", {"song-china"},
+         {"tokens.css", "base.css", "shell-home.css", "exhibit-common.css", "song-china.css", "chronicles-graph.css"}),
+        ("?view=essays&lang=zh", ".ex-object", {"essays"},
+         {"tokens.css", "base.css", "shell-home.css", "exhibit-common.css", "essays.css"}),
     ]
     with sync_playwright() as pw:
         browser = launch(pw)
         try:
             for suffix, selector, expected_modules, expected_styles in routes:
-                context = browser.new_context(viewport={"width": 390, "height": 844})
+                context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
                 page = context.new_page()
                 requested = set()
                 requested_shells = []
@@ -42,12 +42,11 @@ def test_cold_gallery_routes_request_only_their_own_application(base):
                 page.goto(base + suffix, wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for()
                 page.wait_for_load_state("networkidle")
-                modules = {
-                    path.rsplit("/", 1)[-1].split("-")[1]
-                    for path in requested
-                    if "/assets/v4/chunk-" in path and path.endswith(".js")
-                }
                 names = {path.rsplit("/", 1)[-1] for path in requested}
+                modules = {
+                    module for module in ("chronicles", "journey", "song-china", "essays", "labs")
+                    if any(filename.startswith("chunk-" + module + "-") and filename.endswith(".js") for filename in names)
+                }
                 assert len(requested_shells) == 1, (suffix, requested_shells)
                 shell = urlsplit(requested_shells[0])
                 assert "/assets/v4/app-shell-" in shell.path and not shell.query, requested_shells
@@ -57,8 +56,24 @@ def test_cold_gallery_routes_request_only_their_own_application(base):
                     assert "chronicles.css" not in names
                 if expected_modules != {"journey"}:
                     assert "journey.css" not in names
-                if expected_modules != {"panorama"}:
-                    assert "panorama.css" not in names
+                for hall in ("song-china", "essays"):
+                    if hall not in expected_modules:
+                        assert hall + ".css" not in names
+                if not expected_modules.intersection({"song-china", "essays"}):
+                    assert "exhibit-common.css" not in names
+                assert "panorama.css" not in names
+                if expected_modules == {"song-china"}:
+                    assert "vernacular.json" not in names
+                    assert "english.json" not in names
+                    assert not any(name.startswith("vernacular-v") or name.startswith("english-v") for name in names)
+                    assert page.locator(".ex-museum-card img[src*='/thumbs/']").count() == 27
+                    assert not any("/assets/met-song-" in path or "/assets/cma-song-" in path for path in requested)
+                if expected_modules == {"essays"}:
+                    assert page.locator(".ex-highlight-figure img[src*='/thumbs/']").count() == 3
+                    assert "chronicles-graph.css" not in names
+                if expected_modules.intersection({"song-china", "essays"}):
+                    assert "song-world-hero-mobile.webp" in names
+                    assert "song-world.webp" not in names
                 assert "components.css" not in names
                 assert "command-palette.css" not in names
                 if "view=experience" not in suffix:

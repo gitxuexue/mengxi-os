@@ -1,6 +1,7 @@
 """Real browser acceptance of optional historical context in both reading paths."""
 import functools
 import http.server
+from browser_source import route_canonical_test_helpers
 import json
 import os
 from pathlib import Path
@@ -39,6 +40,7 @@ def test_optional_notes_do_not_change_learning():
             browser = p.chromium.launch(**cfg)
             for language in ("zh", "en"):
                 page = browser.new_page(viewport={"width": 390, "height": 844})
+                route_canonical_test_helpers(page)
                 errors = []
                 page.on("pageerror", lambda err: errors.append(str(err)))
                 page.goto(base + "?lang=" + language)
@@ -46,13 +48,13 @@ def test_optional_notes_do_not_change_learning():
                 # Generate a valid contiguous learning prefix using the real engine,
                 # stopping just before the first available note in the actual corpus.
                 eid = page.evaluate("""async () => {
-                  const J = await import('./journey-core.mjs');
-                  const {GOALS} = await import('./campaign-labs.mjs');
-                  const loader = await import('./corpus.mjs');
+                  const J = await import('./__test_source__/journey/journey-core.mjs');
+                  const {GOALS} = await import('./__test_source__/journey/campaign-labs.mjs');
+                  const loader = await import('./__test_source__/journey/corpus.mjs');
                   const read = name=>fetch('./data/'+name+'.json').then(r=>r.json());
                   const [catalog, zh, en, bank] = await Promise.all([
                     loader.loadCatalog(), read('vernacular'), read('english'),
-                    Promise.all(Array.from({length:8}, (_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))
+                    fetch('./__test_source__/journey-questions.json').then(r=>r.json())
                   ]);
                   const course=J.buildJourney(catalog,zh,en,bank);
                   let s=J.createJourney();

@@ -31,7 +31,7 @@ def unexpected_outputs(root: Path) -> list[str]:
     """The editorial compiler already checks its mirrors byte-for-byte.
 
     This complementary check applies to everything else, including the
-    browser shards, the offline catalog and question bank, and source mirrors.
+    browser shards, the offline catalog and question bank, and static assets.
     """
     unexpected = {name for name in changed_files(root) if not is_mirror(name)}
     docs = root / "docs"

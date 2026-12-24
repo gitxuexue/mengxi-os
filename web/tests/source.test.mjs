@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { layout, toCanonical, toCompatibility } from "../scripts/layout.mjs";
+import { initialStyles, deferredStyles, retiredFiles } from "../scripts/layout.mjs";
 import {
   buildJourney,
   createJourney,
@@ -23,15 +23,17 @@ const read = (file) =>
   );
 
 describe("source publication", () => {
-  for (const [flat, module] of Object.entries(layout)) {
-    it(`preserves imports at ${flat}`, () => {
-      const body = readFileSync(
-        new URL("../src/" + module, import.meta.url),
-        "utf8",
-      );
-      expect(toCanonical(flat, toCompatibility(flat, body))).toBe(body);
-    });
-  }
+  it("publishes only canonical styles and keeps executable source modules private to the checkout", () => {
+    const styles = [...initialStyles, ...deferredStyles];
+    expect(new Set(styles).size).toBe(styles.length);
+    expect(styles.every(name => name.endsWith(".css"))).toBe(true);
+    expect(styles.some(name => retiredFiles.includes(name))).toBe(false);
+    for (const name of styles) {
+      const original = readFileSync(new URL("../src/styles/" + name, import.meta.url));
+      const published = readFileSync(new URL("../../docs/" + name, import.meta.url));
+      expect(published.equals(original)).toBe(true);
+    }
+  });
 });
 
 describe("canonical unbundled modules", () => {

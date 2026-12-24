@@ -12,7 +12,7 @@ mod=module_from_spec(spec);spec.loader.exec_module(mod)
     ["data/chronicles/06-person.md"],
     ["data/chronicles/11-another-person.md","docs/data/chronicles-index.json","docs/data/chronicles/another-person.json","docs/rss.xml"],
     ["data/chronicles/06-person.md","docs/chronicles/index.html",
-     "docs/chronicles/person/index.html","docs/rss-en.xml","docs/404.html",
+     "docs/chronicles/person/index.html","docs/chronicles/en/index.html","docs/chronicles/en/person/index.html","docs/rss-en.xml","docs/404.html",
      "docs/robots.txt","docs/sitemap.xml","src/mengxi/chronicles-referrals.json",
      "docs/data/chronicles-index-v2-p2.json","docs/data/chronicles-index-v2-p10.json"],
 ])
@@ -32,6 +32,7 @@ def test_fast_only_authored_markdown(paths):
     ["docs/chronicles/person/index.html","src/mengxi/chronicles-referrals.json"],
     ["data/chronicles/06-person.md","docs/chronicles/person/script.js"],
     ["data/chronicles/06-person.md","docs/chronicles/person/nested/index.html"],
+    ["data/chronicles/06-person.md","docs/chronicles/en/person/nested/index.html"],
     ["data/chronicles/06-person.md","docs/data/chronicles-index-v2-p01.json"],
     ["data/chronicles/06-person.md","docs/assets/chronicles-og/new.jpg"],
     ["data/chronicles/06-person.md","docs/data/catalog-meta.json"],

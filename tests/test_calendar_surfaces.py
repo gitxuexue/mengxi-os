@@ -15,7 +15,7 @@ def test_shared_calendar_fixture(tmp_path):
         m=song.today(now=t)
         assert m['isoDate']==civil and m['timezone']=='UTC+08:00'
         params=list(map(int,civil.split('-')))
-        js='import {twelveQiDate} from "./docs/lab-engine.js"; console.log(JSON.stringify(twelveQiDate(...JSON.parse(process.argv[1]))));'
+        js='import {twelveQiDate} from "./web/src/labs/lab-engine.js"; console.log(JSON.stringify(twelveQiDate(...JSON.parse(process.argv[1]))));'
         r=json.loads(subprocess.check_output(['node','--input-type=module','-e',js,json.dumps(params)],text=True,cwd=ROOT))
         assert (m['modelYear'],m['month'],m['day'])==(r['modelYear'],r['month'],r['day'])
         out=tmp_path/civil

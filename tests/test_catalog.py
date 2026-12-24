@@ -47,7 +47,7 @@ def test_lab_bounds_and_parity(lab_id):
     for key in ("default","min","max"):
         params={m["key"]:m[key] for m in lab["params"]}
         a=compute_lab(lab,params)
-        code="import {computeLab} from './docs/lab-engine.js'; const x=JSON.parse(process.argv[1]); console.log(JSON.stringify(computeLab(x.lab,x.params)));"
+        code="import {computeLab} from './web/src/labs/lab-engine.js'; const x=JSON.parse(process.argv[1]); console.log(JSON.stringify(computeLab(x.lab,x.params)));"
         b=json.loads(subprocess.check_output(["node","--input-type=module","-e",code,json.dumps({"lab":lab,"params":params},ensure_ascii=False)],cwd=ROOT,text=True))
         assert a.keys()==b.keys() and all(math.isclose(a[k],b[k],rel_tol=1e-9,abs_tol=1e-9) for k in a)
         assert set(a)=={o["key"] for o in lab["outputs"]}

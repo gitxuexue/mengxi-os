@@ -21,7 +21,8 @@ export default defineConfig({
         chunkFileNames: (chunk) => {
           const names: Record<string,string> = {
             learning: "chunk-journey",
-            experience: "chunk-panorama",
+            "song-china": "chunk-song-china",
+            essays: "chunk-essays",
             chronicles: "chunk-chronicles",
             "labs-v4": "chunk-labs",
           };
@@ -50,6 +51,16 @@ export default defineConfig({
                 href: "./assets/illustrations/brand-favicon.png",
                 type: "image/png",
               },
+              injectTo: "head",
+            },
+            {
+              tag: "link",
+              attrs: { rel: "manifest", href: "./manifest.webmanifest" },
+              injectTo: "head",
+            },
+            {
+              tag: "link",
+              attrs: { rel: "apple-touch-icon", href: "./assets/pwa/seal-192.png" },
               injectTo: "head",
             },
             {

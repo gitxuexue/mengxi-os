@@ -202,6 +202,33 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/*.zip dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "DreamPool OS $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+  # Optional: the owner must first configure the PyPI pending/trusted
+  # publisher for this repository, workflow and environment, then set the
+  # repository variable PUBLISH_PYPI=true. Disabled by default.
+  publish-pypi:
+    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'gitxuexue/mengxi-os' && vars.PUBLISH_PYPI == 'true'
+    needs: release
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mengxi-os/
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: verified-release-files
+          path: dist
+      - name: Verify and select the exact released Python distributions
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          mkdir package-dist
+          cp dist/*.whl dist/*.tar.gz package-dist/
+      - name: Publish to PyPI with Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: package-dist/
   registry:
     if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'gitxuexue/mengxi-os'
     needs: release

@@ -35,10 +35,17 @@ def test_28_live_canvases_and_audio(base,tmp_path):
         assert select.locator("option").count()==28
         # Each actual panorama selector loads a DPI-backed canvas in both languages.
         for lang in ("zh","en"):
-            if lang=="en":page.locator('[data-action="language"]').click();select.wait_for()
+            if lang=="en":
+                page.locator('[data-action="language"]').click()
+                # Locale, corpus and hall rendering are async. The old selector
+                # can remain briefly visible, so wait for the new localized view.
+                english_title=json.loads((ROOT/"docs/data/locale-en.json").read_text())["labs"]["printing"]["title"]
+                page.wait_for_function("(title) => document.querySelector('#pa-lab-select option[value=printing]')?.textContent === title", arg=english_title)
+                select.wait_for()
             for lab in LABS:
                 select.select_option(lab["id"]);widget=page.locator('.labx[data-workshop-id="'+lab["id"]+'"]');widget.wait_for()
                 canvas=widget.locator("canvas[data-lab-canvas]")
+                canvas.wait_for(state="visible")
                 assert canvas.is_visible(),lab["id"]
                 assert widget.locator(".labx-metric").count()>=2,lab["id"]
                 # A non-empty picture: several colors besides the paper background.

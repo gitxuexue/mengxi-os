@@ -50,9 +50,22 @@ def test_song_illustrations(tmp_path):
                         info = page.locator('img[src^="./assets/illustrations/"]').evaluate_all(
                             """async imgs => { for (const i of imgs) i.loading = 'eager';
                             await Promise.all(imgs.map(i=>i.decode()));
-                            return imgs.map(i=>({src:i.getAttribute('src').split('/').pop(),w:i.naturalWidth,h:i.naturalHeight,alt:i.getAttribute('alt')})); }"""
+                            return imgs.map(i=>({src:i.getAttribute('src').split('/').pop(),current:i.currentSrc,w:i.naturalWidth,h:i.naturalHeight,alt:i.getAttribute('alt')})); }"""
                         )
-                        assert info and all(x["w"] >= 224 and x["h"] >= 224 and x["alt"] == "" for x in info), info
+                        assert info
+                        for x in info:
+                            assert x["alt"] == "" and x["w"] > 0 and x["h"] > 0, x
+                            if "/assets/chapter-thumbs/" in x["current"]:
+                                from PIL import Image
+                                selected = ROOT/"docs/assets/chapter-thumbs"/x["current"].rsplit("/",1)[-1]
+                                assert selected.name in {x["src"].replace(".webp","-64.webp"), x["src"].replace(".webp","-96.webp")}
+                                with Image.open(selected) as im:
+                                    assert im.width == im.height and im.width in (64,96)
+                            else:
+                                assert "/assets/illustrations/" in x["current"], x
+                                from PIL import Image
+                                with Image.open(ROOT/"docs/assets/illustrations"/x["src"]) as im:
+                                    assert im.width >= 224 and im.height >= 224
                         seen.update(x["src"] for x in info)
                         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (language,width,"overflow")
 

@@ -48,9 +48,9 @@ def test_published_theme_and_app_use_exact_release_asset_urls():
 
     # Every deferred route stylesheet is likewise content-addressed; the
     # browser loads it only upon opening that route or the search panel.
-    manifest = (ROOT / "docs/style-assets.mjs").read_text()
+    manifest = (ROOT / "web/src/styles/style-assets.mjs").read_text()
     registry = json.loads(manifest.split("export const STYLE_ASSETS =",1)[1].strip().removesuffix(";"))
-    names = {"tokens.css","base.css","shell-home.css","journey.css","panorama.css","chronicles.css","chronicles-graph.css","command-palette.css"}
+    names = {"tokens.css","base.css","shell-home.css","journey.css","exhibit-common.css","song-china.css","essays.css","chronicles.css","chronicles-graph.css","command-palette.css"}
     assert set(registry)==names
     for name,value in registry.items():
         assert value==version+"-"+sha256((ROOT/"docs"/name).read_bytes()).hexdigest()[:12]

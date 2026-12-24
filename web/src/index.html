@@ -46,13 +46,16 @@
           document.head.append(link);
         };
         if (view === "home") preload(matchMedia("(max-width:760px)").matches?"./assets/song-world-hero-mobile.webp":"./assets/song-world-hero.webp","image");
-        else if (view !== "learn" && view !== "chronicles") preload("./assets/song-world.webp", "image");
+        else if (view !== "learn" && view !== "chronicles") preload(matchMedia("(max-width:760px)").matches ? "./assets/song-world-hero-mobile.webp" : "./assets/song-world.webp", "image");
         if (view !== "home") {
           document.documentElement.dataset.routeBoot = "content";
           if (view !== "chronicles") {
-            preload("./data/catalog-meta.json","fetch");
+            preload(view==="learn"?"./data/catalog-learn.json":"./data/catalog-meta.json","fetch");
             const english=document.documentElement.lang==="en";
-            preload("./data/"+(english?"english":"vernacular")+".json","fetch");
+            if (view === "learn") {
+              /* LEARNING_PRELOAD */
+              /* LEARNING_ASSET_PRELOAD */
+            } else if (view === "essays") preload("./data/"+(english?"english":"vernacular")+".json","fetch");
             if(english)preload("./data/locale-en.json","fetch");
           }
         }
