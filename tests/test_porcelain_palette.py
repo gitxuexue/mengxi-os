@@ -38,7 +38,7 @@ def test_semantic_pigments_and_interaction_contrast():
     assert contrast(palette["--border-control"], palette["--bg-canvas"]) >= 3
     # The UI palette is centralised: raw literal values are confined to the
     # shared token sheet (transparency is a rendering property, not a pigment).
-    for path in (src / "base.css", src / "components.css"):
+    for path in (src / "base.css", src / "components.css", src / "chronicles.css", src / "chronicles-graph.css"):
         assert not re.search(r"#[\da-fA-F]{6}(?:[\da-fA-F]{2})?\b", path.read_text()), path.name
 
 
@@ -62,12 +62,12 @@ def test_primary_reading_and_navigation_contrast():
     ]:
         assert contrast(palette[fg], palette[bg]) >= 4.5, (fg, bg, contrast(palette[fg], palette[bg]))
     styles = list((ROOT / "web/src/styles").glob("*.css"))
-    assert {path.name for path in styles} == {"tokens.css", "base.css", "components.css"}
+    assert {path.name for path in styles} == {"tokens.css", "base.css", "components.css", "chronicles.css", "chronicles-graph.css"}
     assert all("!important" not in path.read_text() and "feTurbulence" not in path.read_text() for path in styles)
 
 
 def test_cover_destinations_fit_short_desktop():
-    """All three entrances and the reset remain in view on common laptops."""
+    """One primary hero CTA and all four gallery entrances fit common laptops."""
     from functools import partial
     from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
     from threading import Thread
@@ -91,8 +91,9 @@ def test_cover_destinations_fit_short_desktop():
                     page = browser.new_page(viewport={"width": width, "height": height})
                     page.goto(f"http://127.0.0.1:{server.server_port}/?lang={lang}")
                     page.locator("#home-essays").wait_for()
-                    assert page.locator(".hero-actions button").count() == 4
-                    assert page.locator(".hero-actions button").evaluate_all(
+                    assert page.locator(".hero-actions button").count() == 2
+                    assert page.locator(".home-gallery-card").count() == 4
+                    assert page.locator(".hero-actions button, .home-gallery-card").evaluate_all(
                         "nodes=>nodes.every(n=>n.getBoundingClientRect().bottom<=innerHeight)"
                     ), (width, height, lang)
                     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")

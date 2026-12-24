@@ -25,7 +25,7 @@ def test_published_theme_and_app_use_exact_release_asset_urls():
     version = json.loads((ROOT / "web/package.json").read_text())["version"]
     p = Entries()
     p.feed((ROOT / "docs/index.html").read_text())
-    expected = {"assets/v4/app.js", "tokens.css", "base.css", "components.css"}
+    expected = {"assets/v4/app.js", "tokens.css", "base.css", "components.css", "chronicles.css", "chronicles-graph.css"}
     found = set()
     for href in p.links:
         url = urlsplit(href)

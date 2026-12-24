@@ -1,10 +1,100 @@
-# Contributing to DreamPool OS
+# Contributing to DreamPool OS · 参与梦溪万象
 
-Prefer an exact entry ID and original wording. Explain uncertainty and variant readings, and link reliable public primary sources. Distinguish original text from editorial interpretation, simulated demonstrations, time/place indexes and modern science. Do not introduce invented translations, quotations, or historical relationships. New calculation models need clear bounds, units, mathematical formulas and tests in both Python and JavaScript.
+[中文发稿指南](#梦溪别录发稿指南) · [English publishing guide](#publish-to-chronicles) · [Development and tests](README.md#develop-and-test)
 
-1. Edit the appropriate frozen source or structured editorial data.
-2. Rebuild with `python scripts/build_catalog.py`.
-3. Run unit, MCP and real browser tests as documented in README.
-4. Submit a focused pull request with exact source anchors and worked examples.
+## Work with the sources
 
-We welcome medieval Chinese literature, history, digital humanities, accessible design, and mathematical modeling contributions.
+DreamPool OS has two separate editorial collections:
+
+- **Dream Pool Essays:** 619 original entries, with a bilingual reading card for each in [data/readings/](data/readings/). Use the exact MX identifier and follow the [reading-card guide](data/READING_CARDS.md). Keep the original text, modern interpretation and present-day note distinct.
+- **Chronicles:** original modern essays on Song people and civilization, maintained in [data/chronicles/](data/chronicles/). These are not additional entries by Shen Kuo and do not count towards the 619 entries or the guided-learning progress. See the [prose rights notice](data/chronicles/RIGHTS.md) before redistributing modern articles or translations.
+
+Cite reliable public sources for historical assertions. Note uncertainty and variant readings where relevant. In an authored portrait, keep editorial notes separate from the author's narrative. Do not invent quotations, translations, relationships or source identifiers. Calculation models need explicit assumptions, units, formulas and tests in both Python and JavaScript.
+
+## Publish to Chronicles
+
+Adding an ordinary article requires a pair of Markdown files, not a new component or CSS rule. Start by copying an existing published file and follow its structure from top to bottom.
+
+1. Choose a permanent, unique slug. Pick a series and publication date, and use the exact historical figure ID from [the Song people dataset](docs/data/song-people.json). Do not make up an ID from the person’s name.
+2. Write the original article and its complete English translation as paired files: `NN-<slug>.md` contains the metadata and Chinese text; `NN-<slug>.en.md` contains the English H1 and translated body, with the same paragraph and heading structure. Keep the related source-entry IDs and reading recommendations consistent with both languages.
+3. Place both files in `data/chronicles/`. The article is served at `/#/chronicles/<slug>` after publication.
+4. Run the Chronicles build and checks from the repository root:
+
+   ```sh
+   python scripts/build_chronicles.py
+   python scripts/build_chronicles.py --check
+   ```
+
+5. Open a focused pull request. Preview the article in both languages, test its links and confirm that its historical figure backlink works. The publishing pipeline validates the metadata and generates the article index, individual reading data and RSS feed. A Markdown-only contribution is sufficient if you reuse existing artwork: CI uses the fast editorial gate: compile and test the Chronicles data and deploy the verified Pages artifact after merge, with no frontend rebuild or software release. Any code, asset or other non-editorial change automatically takes the full verification path. If you build locally, you may also commit the regenerated artifacts; never edit them manually.
+
+### Article metadata
+
+The Chinese source starts with a YAML frontmatter block between two `---` lines. Copy an existing article's block and use quoted values or JSON arrays/objects. These fields are required:
+
+| Fields | What to enter |
+|---|---|
+| `slug`, `order`, `published_at` | Stable lowercase identifier (letters, digits and hyphens), unique positive issue order matching the filename prefix, and date in YYYY-MM-DD format |
+| `series` | One of 朝堂奇人 (Court & character), 文坛巨匠 (Literary masters), 隐秘造物者 (Hidden makers), 大宋异数 (Singular lives) |
+| `figure_id`, `year_anchor` | Existing historical figure ID and a Song-era year (960–1279) |
+| `title_zh`, `subtitle_zh`, `subtitle_en` | Chinese title matching the source H1 and bilingual subtitle; English title comes from the translated H1 |
+| `contrast_slugs`, `related_entries` | Up to two distinct existing Chronicles slugs (not the current article); the MX identifiers must match the entry annotations |
+| `highlight_quotes` | One to three exact, complete source paragraphs suitable for excerpt cards |
+| `cover` | Object with `src`, `alt_zh`, `alt_en`, `credit_zh`, `credit_en`, `source_url`; identify the source and usage rights |
+| `annotations` | Array of objects with `kind`, `target`, `anchor_text`, `label_zh`, `label_en`, `description_zh`, `description_en` |
+
+For each annotation, choose `entry` (MX identifier), `person` (figure ID), `timeline` (Song event ID from [the chronology](docs/data/song-timeline.json)), or `note` (a unique lowercase hyphenated label). The `anchor_text` must match exactly one Chinese body block. For covers, use a valid image under `docs/assets/` and a public attribution URL.
+
+The compiler derives names, lifespans, excerpts and reading times. It produces `docs/data/chronicles-index.json`, `docs/data/chronicles-by-figure.json`, `docs/data/chronicles/<slug>.json` and `docs/rss.xml`. Do not edit the generated files directly.
+
+Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/mengxi-os/rss.xml). The public article list is at [Chronicles](https://gitxuexue.github.io/mengxi-os/#/chronicles).
+
+## 梦溪别录发稿指南
+
+梦溪万象的正文分属两套编辑源，互不混写：
+
+- `data/readings/`：619 则《梦溪笔谈》的独立双语知识卡片。修订哪一条就修改相应 MX 编号的文件，详见[知识卡片维护指南](data/READING_CARDS.md)。
+- `data/chronicles/`：今人原创的宋代人物与文明散文。它们是独立刊载的文章，不增加沈括原典的条目数，也不改变学习之旅的任务和进度。转载今人散文或译文前，请阅读[文字权利说明](data/chronicles/RIGHTS.md)。
+
+### 新增一篇
+
+日常发稿不必编写前端代码。从目录中找一篇现有稿件作为范本，按原有格式新建 Markdown 文件即可。
+
+1. 确定唯一且稳定的短链接标识（slug）、刊载日期、所属专题和人物。人物 ID 从[宋人数据集](docs/data/song-people.json)中查找，而不是按名字猜测。
+2. 成对准备两份文件：`NN-<slug>.md` 存放元数据及完整中文原稿；`NN-<slug>.en.md` 存放英文一级标题及全文译述，中英文标题和段落结构一一对照。史料有异文、争议或年代疑点时，单列旁注，不径自改写作者正文。原典关联、人物与对照连读应与正文准确对应。
+3. 将两份新稿放进 `data/chronicles/`。发布后，文章链接为 `/#/chronicles/<slug>`。
+4. 如需本地预览，在项目根目录执行：
+
+   ```sh
+   python scripts/build_chronicles.py
+   python scripts/build_chronicles.py --check
+   python -m http.server 8765 --directory docs
+   ```
+
+   浏览 [http://localhost:8765/#/chronicles](http://localhost:8765/#/chronicles)，分别查看中英文正文、边注、对照连读和图谱反向入口。
+
+5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走全量验收。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
+
+### 发稿元数据
+
+中文稿件开头的两行 `---` 之间是 YAML 元数据区。直接复制已刊稿件的格式，逐项更换，字符串用引号包裹，数组和对象可写成 JSON。以下字段必填：
+
+| 字段 | 填写内容 |
+|---|---|
+| `slug`、`order`、`published_at` | 小写字母、数字和连字符组成的稳定短链接；唯一正整数刊序须与文件名前缀一致；YYYY-MM-DD 刊载日期 |
+| `series` | 朝堂奇人、文坛巨匠、隐秘造物者、大宋异数，四选一 |
+| `figure_id`、`year_anchor` | 宋人星图中的已有 ID、宋代年份（960—1279） |
+| `title_zh`、`subtitle_zh`、`subtitle_en` | 与原稿一级标题一致的中文标题及双语副题；英文标题取自译文的一级标题 |
+| `contrast_slugs`、`related_entries` | 最多两篇已刊文章的 slug（不含本篇）；MX 编号数组须与原典边注一致 |
+| `highlight_quotes` | 一至三段与原稿逐字一致的完整书摘段落 |
+| `cover` | 包含 `src`、`alt_zh`、`alt_en`、`credit_zh`、`credit_en`、`source_url` 的封面对象，标明图像出处及使用权 |
+| `annotations` | 边注对象数组，字段为 `kind`、`target`、`anchor_text`、`label_zh`、`label_en`、`description_zh`、`description_en` |
+
+边注类型 `kind` 为 `entry`（MX 编号）、`person`（人物 ID）、`timeline`（[编年数据](docs/data/song-timeline.json)中的宋代事件 ID）、`note`（自定义小写连字符标识）四种。原文锚点 `anchor_text` 只能匹配中文正文的一个段落或结构块。封面使用 `docs/assets/` 下的有效图片，并提供公开来源链接。
+
+人物名称、生卒年份、摘要与阅读时间由程序生成。输出文件为 `docs/data/chronicles-index.json`、`docs/data/chronicles-by-figure.json`、`docs/data/chronicles/<slug>.json` 及 `docs/rss.xml`，不要直接编辑这些文件。
+
+[梦溪别录](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [RSS 订阅](https://gitxuexue.github.io/mengxi-os/rss.xml)
+
+## Verify a change
+
+Run the [documented build and test commands](README.md#develop-and-test) before requesting review. Submit a focused change with exact source anchors, worked examples and any relevant browser test evidence. We welcome contributions in medieval Chinese literature, history, digital humanities, accessible design and mathematical modeling.

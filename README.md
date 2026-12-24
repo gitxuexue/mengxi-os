@@ -4,17 +4,17 @@
 
 # DreamPool OS · 梦溪万象
 
-**An eleventh-century book. A living museum. Science you can try.**
+**Explore Song China through an extraordinary book, hands-on science and the lives of its people.**
 
-[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [简体中文](README_ZH.md)
+[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [简体中文](README_ZH.md)
 
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through the Song China home, twelve-hour dial, essay reading with contextual return, science workshops, ceramic kiln gallery and continuous historical relationship network" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through four galleries, the twelve-hour dial, original essays with contextual return, science workshops, Song ceramics, the continuous people graph and Chronicles with living annotations and series filters" width="100%"></a>
 
-**619 essays · 28 interactive science workshops · 133 historical figures**
+**619 original entries · 28 interactive science workshops · 133 historical figures · original historical longform**
 
 </div>
 
@@ -44,19 +44,21 @@ These are reproducible teaching models; the calendar is not an astronomical ephe
 
 Start the stdio MCP service with `mengxi-mcp`. Or embed a piece of this world in your [GitHub profile](#a-little-song-china-for-your-github-profile).
 
-## Three ways into Song China
+## Four ways into Song China
 
-Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived. Read all **619 essays** in conversational modern Chinese or English. Classical originals and optional present-day notes sit in separate, collapsed panels, leaving the stories to speak for themselves.
+Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived. Read all **619 entries** in conversational modern Chinese or English. Classical originals and optional present-day notes sit in separate, collapsed panels, leaving the stories to speak for themselves. The fourth gallery, **Chronicles**, tells the lives of Song figures in original modern prose, separately from Shen Kuo’s book.
 
-| Learning journey | Song China | Dream Pool Essays |
-|---|---|---|
-| Eight chapters, 66 lessons and 1,937 retrieval challenges | 27 museum objects, historic ceramics, twelve hours and the arts of daily life | Eight reading galleries and 24 curated trails |
-| Read, recall, revisit and pass the final examination | Ink-wash atlas with 48 historical places; 133 people and 109 recorded relationships | All 619 essays, searchable and ready to read |
-| Earn seals and track your own mastery | Parallel Song/world chronology, eight historical books and the examinations and government gallery | 28 hands-on science workshops |
+| Learning | Song China | Essays | Chronicles |
+|---|---|---|---|
+| Learn by doing | Explore an age | Read the source | Meet its people |
+| Eight chapters, 66 lessons, 1,937 recall challenges and 28 hands-on workshops | 27 museum objects, ceramics, the twelve hours and arts of daily life | 619 entries, eight reading galleries and 24 curated trails | Five long-form portraits: Shen Kuo, Wang Anshi, Zhang Dun, Mi Fu and Li Qingzhao |
+| Read, recall and revisit; earn seals and track progress | Ink-wash atlas, 133 historical figures, 109 documented relationships and parallel Song/world chronology | Search the classical text and bilingual interpretations | Related source entries, people and dates; paired reading and RSS subscription |
 
-White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Follow the side directory to compare kiln traditions, revisit tea and dining culture, or explore Song official life. Select a name in the continuous force-directed network; hover or tap a highlighted line to read its documented relationship. The atlas has independently selectable labels, and the chronology presents events alongside parallel timelines. Follow a related essay and return to the same exhibit, selection and reading position without losing your place.
+White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles links its portraits to the historical figures and primary-source entries; the figure graph offers a route back to the portraits.
 
-**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
+Only the Learning gallery tracks formal learning progress. Explore the other three galleries at your own pace.
+
+**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)** · [Read Chronicles →](https://gitxuexue.github.io/mengxi-os/#/chronicles)
 
 ## Run the web experience locally
 
@@ -100,15 +102,25 @@ Add either line to a profile or project README. A scheduled workflow generates t
 [![Daily Song culture](https://gitxuexue.github.io/mengxi-os/badges/daily-song.svg)](https://gitxuexue.github.io/mengxi-os/)
 ```
 
+## Publish a Chronicles essay
+
+Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the index, per-article data, figure backlinks and RSS feed. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions.
+
+[Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [RSS feed](https://gitxuexue.github.io/mengxi-os/rss.xml)
+
+Content-only Markdown changes, with optional generated Chronicles mirrors, take a fast publishing gate: compile and validate Chronicles and deploy the verified static output without rebuilding the JS application, running the full browser matrix or creating a software release. Code, theme, assets or other changes automatically use full CI.
+
 ## Develop and test
 
-Edit exactly one of the [619 bilingual Markdown reading cards](data/readings/) by its MX ID. The cards are the single editorial source for the static site and SDK; see the [maintenance guide](data/READING_CARDS.md).
+Edit exactly one of the [619 bilingual Markdown reading cards](data/readings/) by its MX ID. The cards are the single editorial source for the bilingual interpretations in the static site and SDK; see the [maintenance guide](data/READING_CARDS.md).
 
 ```sh
 pip install -e '.[mcp,test]'
 python scripts/build_catalog.py
 python scripts/build_readings.py
 python scripts/build_readings.py --check
+python scripts/build_chronicles.py
+python scripts/build_chronicles.py --check
 python scripts/build_song_panorama.py --check
 node tests/campaign_rules.mjs
 node tests/journey_rules.mjs
@@ -117,4 +129,4 @@ python -m playwright install chromium
 pytest -q tests tests/panorama_browser.py
 ```
 
-[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [MIT code license](LICENSE) · [Chronicles prose rights](data/chronicles/RIGHTS.md)

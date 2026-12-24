@@ -10,7 +10,68 @@ concurrency:
   group: dreampool-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - id: route
+        name: Route publication-only or engineering changes
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          HEAD: ${{ github.sha }}
+        run: |
+          # Run the comparison policy from the trusted base, so an edit to
+          # the classifier itself cannot silently choose the fast route.
+          mode=full
+          if [[ "$REF" != refs/tags/* && "$BASE" =~ ^[0-9a-f]{40,64}$ && ! "$BASE" =~ ^0+$ ]]; then
+            if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$BASE" || true
+            fi
+          fi
+          if [[ "$BASE" =~ ^[0-9a-f]{40,64}$ ]] && git cat-file -e "$BASE:scripts/classify_changes.py" 2>/dev/null; then
+            git show "$BASE:scripts/classify_changes.py" > "$RUNNER_TEMP/classify_changes.py"
+            mode="$(python "$RUNNER_TEMP/classify_changes.py" --event "$EVENT" --ref "$REF" --base "$BASE" --head "$HEAD" --root "$GITHUB_WORKSPACE")"
+            [[ "$mode" == "chronicles" || "$mode" == "full" ]] || mode=full
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Selected gate: $mode"
+  verify_chronicles:
+    if: needs.classify.outputs.mode == 'chronicles'
+    needs: classify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pytest>=8'
+      - name: Compile and verify only the editorial collection
+        run: |
+          python scripts/build_chronicles.py
+          python scripts/build_chronicles.py --check
+          pytest -q tests/test_chronicles_build.py tests/test_chronicles_fast_build.py
+          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
+          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
+      - name: Upload verified fast-published Pages output
+        if: github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
   verify:
+    if: needs.classify.outputs.mode == 'full'
+    needs: classify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -34,11 +95,15 @@ jobs:
         run: |
           npm ci
           npm run build
+          python ../scripts/build_chronicles.py --check
           npm test
       - name: Verify reproducible checked-in Pages output
         run: |
-          git diff --exit-code -- docs
-          test -z "$(git status --porcelain --untracked-files=all -- docs)"
+          # Chronicles is a drop-in Markdown CMS. Its verified generated mirrors
+          # may differ after an author-only commit; all other static outputs must
+          # still match the checked-in publication exactly.
+          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
+          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
       - run: node tests/campaign_rules.mjs
       - run: node tests/journey_rules.mjs
       - run: python -m playwright install --with-deps chromium
@@ -60,9 +125,17 @@ jobs:
         with:
           name: browser-evidence
           path: /tmp/dreampool-smoke
+      - name: Upload verified Pages output
+        if: github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
   pages:
-    if: github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os'
-    needs: verify
+    if: >-
+      always() && github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os' &&
+      ((needs.classify.outputs.mode == 'chronicles' && needs.verify_chronicles.result == 'success') ||
+       (needs.classify.outputs.mode == 'full' && needs.verify.result == 'success'))
+    needs: [classify, verify, verify_chronicles]
     permissions:
       contents: read
       pages: write
@@ -74,10 +147,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - name: Deploy bilingual adventure
+      - name: Deploy verified four-gallery website
         id: deploy
         uses: actions/deploy-pages@v4
   release:

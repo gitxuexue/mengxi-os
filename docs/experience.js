@@ -7,6 +7,7 @@ import {
   unmountPanorama,
   capturePanorama,
   finishPanoramaReturn,
+  finishPanoramaTarget,
   songSectionName,
 } from "./panorama.js";
 
@@ -1043,6 +1044,7 @@ function events(s) {
     if (action === "art-prev") return paintArt(s, s.artIndex - 1);
     if (action === "art-next") return paintArt(s, s.artIndex + 1);
     if (action === "region" || action === "topic") return filter(s, action, id);
+    if (action === "show-chronicle") return s.onChronicle?.(id, captureSongSource(s.root, b));
     if (action === "show-entry") {
       // Capture before closing a modal: it is itself part of the source view.
       return s.mode === "song"
@@ -1114,9 +1116,9 @@ function events(s) {
   };
 }
 // Describe links by their scoped ID and ordinal, not by translated text.
-function sourceLink(root, scopeId, id, ordinal = 0) {
+function sourceLink(root, scopeId, id, ordinal = 0, action = "show-entry") {
   const scope = scopeId ? root.querySelector("#" + CSS.escape(scopeId)) : root;
-  return [...(scope?.querySelectorAll('[data-ex-action="show-entry"]') || [])]
+  return [...(scope?.querySelectorAll('[data-ex-action="' + CSS.escape(action) + '"]') || [])]
     .filter((n) => n.dataset.id === id)[ordinal];
 }
 function captureSongSource(root, trigger) {
@@ -1124,9 +1126,10 @@ function captureSongSource(root, trigger) {
   const modal = panorama.modal;
   const sourceScope = trigger.closest("[id]")?.id || "";
   const sourceId = trigger.dataset.id;
+  const sourceAction = trigger.dataset.exAction;
   const sourceOrdinal = [...(sourceScope
     ? root.querySelector("#" + CSS.escape(sourceScope))
-    : root).querySelectorAll('[data-ex-action="show-entry"]')]
+    : root).querySelectorAll('[data-ex-action="' + CSS.escape(sourceAction) + '"]')]
     .filter((n) => n.dataset.id === sourceId).indexOf(trigger);
   const background = modal?.trigger
     ? [...root.querySelectorAll("[data-pa-action]")].find(
@@ -1137,7 +1140,7 @@ function captureSongSource(root, trigger) {
   const section = (background || trigger).closest("#pa-timeline, .ex-section[id]")?.id || "";
   const anchorId = anchor?.id || section;
   return {
-    panorama, section, sourceScope, sourceId, sourceOrdinal: Math.max(0, sourceOrdinal),
+    panorama, section, sourceScope, sourceId, sourceAction, sourceOrdinal: Math.max(0, sourceOrdinal),
     expandedLinks: Boolean(trigger.closest(".pa-more-links")?.open),
     scrollY: window.scrollY, anchorId,
     anchorTop: anchor?.getBoundingClientRect().top ?? null,
@@ -1146,7 +1149,7 @@ function captureSongSource(root, trigger) {
   };
 }
 function restoreSongSource(root, snapshot) {
-  let link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal);
+  let link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal, snapshot.sourceAction);
   const more = link?.closest(".pa-more-links");
   if (more && snapshot.expandedLinks) more.open = true;
   const modalTrigger = snapshot.panorama?.modal?.trigger;
@@ -1164,7 +1167,7 @@ function restoreSongSource(root, snapshot) {
     : snapshot.scrollY || 0;
   window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
   finishPanoramaReturn(root, snapshot.panorama);
-  link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal);
+  link = sourceLink(root, snapshot.sourceScope, snapshot.sourceId, snapshot.sourceOrdinal, snapshot.sourceAction);
   if (link) {
     const more = link.closest(".pa-more-links");
     if (more && snapshot.expandedLinks) more.open = true;
@@ -1191,6 +1194,9 @@ export function renderExperience({
   songReturn,
   returnSnapshot,
   onReturnSong,
+  onChronicle,
+  initialPerson,
+  initialTimeline,
 }) {
   if (typeof root === "string") root = document.querySelector(root);
   if (!root) throw Error("Missing exhibition container");
@@ -1248,6 +1254,7 @@ export function renderExperience({
       onMode,
       songReturn,
       onReturnSong,
+      onChronicle,
       mode,
       search,
       trailMap: new Map(
@@ -1262,7 +1269,7 @@ export function renderExperience({
     sessions.set(root, s);
     events(s);
   } else {
-    Object.assign(s, { language, readings, locale, onHome, onEntry, onMode, songReturn, onReturnSong });
+    Object.assign(s, { language, readings, locale, onHome, onEntry, onMode, songReturn, onReturnSong, onChronicle });
   }
   if (mode === "essays" && initialEntry && s.search.has(initialEntry)) {
     clearFilter(s);
@@ -1311,11 +1318,15 @@ export function renderExperience({
     locale,
     mode,
     returnSnapshot: returnSnapshot?.panorama,
+    initialPerson,
+    initialTimeline,
   }).catch(console.error);
   ready.then(() => {
     if (cancelled || root.hidden) return;
     if (mode === "song") {
       if (returnSnapshot) restoreSongSource(root, returnSnapshot);
+      else if (initialTimeline || initialPerson)
+        finishPanoramaTarget(root, initialPerson, initialTimeline);
       return;
     }
     if (!archive?.isConnected) return;

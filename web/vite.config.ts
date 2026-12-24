@@ -51,11 +51,11 @@ export default defineConfig({
               attrs: { rel: "stylesheet", href: "./base.css" },
               injectTo: "head",
             },
-            {
+            ...["components.css", "chronicles.css", "chronicles-graph.css"].map(href => ({
               tag: "link",
-              attrs: { rel: "stylesheet", href: "./components.css" },
+              attrs: { rel: "stylesheet", href: "./" + href },
               injectTo: "head",
-            },
+            } as const)),
           ];
         },
       },

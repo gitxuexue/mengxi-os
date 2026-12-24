@@ -3,6 +3,7 @@ import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { layout, toCompatibility } from "./layout.mjs";
 import { buildQuestionShards } from "./question-shards.mjs";
 
@@ -23,6 +24,13 @@ await writeFile(
     ";\n",
 );
 await buildQuestionShards(path.join(docs, "data"));
+const chronicleBuild = spawnSync(
+  process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"),
+  [path.join(web, "..", "scripts", "build_chronicles.py")],
+  { cwd: path.join(web, ".."), stdio: "inherit" },
+);
+if (chronicleBuild.error || chronicleBuild.status !== 0)
+  throw chronicleBuild.error || Error("Chronicles compilation failed");
 await build({ configFile: path.join(web, "vite.config.ts") });
 const generated = path.join(docs, "assets", "v4");
 await rm(generated, { recursive: true, force: true });
@@ -75,7 +83,7 @@ await writeFile(
 let page = await readFile(path.join(compiled, "index.html"), "utf8");
 for (const [name, file] of [
   ["assets/v4/app.js", path.join(generated, "app.js")],
-  ...["tokens.css", "base.css", "components.css"].map((name) => [
+  ...["tokens.css", "base.css", "components.css", "chronicles.css", "chronicles-graph.css"].map((name) => [
     name, path.join(source, "styles", name),
   ]),
 ]) {

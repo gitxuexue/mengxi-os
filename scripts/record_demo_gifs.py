@@ -72,23 +72,23 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                     frames.append(shot())
 
             # I. The new home: all primary routes fit into the real viewport.
-            for selector in ('#home-learn', '#home-explore', '#home-essays'):
+            for selector in ('#home-learn', '#home-learn-gallery', '#home-explore', '#home-essays', '#home-chronicles'):
                 assert page.locator(selector).is_visible(), selector
                 bounds = page.locator(selector).bounding_box()
                 assert bounds and bounds['y'] + bounds['height'] <= 1050, bounds
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.mouse.move(45, 95)
-            hold(18)
+            hold(16)
 
-            # II. The genuine twelve-hour dial (four distinct times of day).
+            # II. The genuine twelve-hour dial (three distinct times of day).
             page.locator('#home-explore').click()
             page.locator('#pa-hour-dial').wait_for(timeout=30000)
-            for hour in (1, 4, 7, 10):
+            for hour in (1, 4, 10):
                 page.locator('#pa-hour-range').fill(str(hour))
                 scroll('#ex-hours', 30)
                 page.mouse.move(45, 95)
                 assert page.locator('#pa-hour-dial').get_attribute('aria-valuenow') == str(hour)
-                hold(6)
+                hold(5)
 
             # Follow an actual source from the selected time of day, then
             # use the contextual return; the original gallery and hour must
@@ -107,7 +107,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             assert bounds and masthead and bounds['y'] >= masthead['height'] - 2
             assert bounds['y'] + bounds['height'] <= 1050
             page.mouse.move(45, 95)
-            hold(9)
+            hold(6)
             contextual_return.click()
             source.wait_for(timeout=15000)
             page.wait_for_function(
@@ -116,7 +116,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             assert page.locator('#pa-hour-range').input_value() == '10'
             assert abs(source.bounding_box()['y'] - original_y) <= 6
             page.mouse.move(45, 95)
-            hold(7)
+            hold(5)
 
             # III. Physics workshops: detune the visual string response
             # without activating synthesized sound, then move an object
@@ -129,27 +129,27 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             detune = page.locator('[data-labx-control="detune"]')
             assert detune.count() == 1
             page.mouse.move(45, 95)
-            hold(4)
+            hold(3)
             detune.click()
             assert detune.get_attribute('aria-pressed') == 'true'
             scroll('#pa-lab-body', 90)
             page.mouse.move(45, 95)
-            hold(4)
+            hold(3)
             detune.click()
             assert detune.get_attribute('aria-pressed') == 'false'
             scroll('#pa-lab-body', 90)
             page.mouse.move(45, 95)
-            hold(4)
+            hold(3)
 
             page.locator('#pa-lab-select').select_option('pinhole')
             page.locator('.labx[data-workshop-id="pinhole"]').wait_for()
             page.locator('[data-labx-control="mirror"]').click()
-            for u in (70, 35, 30, 20):
+            for u in (70, 30, 20):
                 page.locator('input[type="number"][data-pa-lab-param="u"]').fill(str(u))
                 scroll('#pa-lab-body', 90)
                 assert page.locator('[data-labx-control="mirror"]').get_attribute('aria-pressed') == 'true'
                 page.mouse.move(45, 95)
-                hold(5)
+                hold(3)
 
             # IV. Three ceramic traditions from the real exhibit. Selecting
             # an actual exhibit tab (rather than rebuilding display cards)
@@ -177,13 +177,13 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                 else:
                     raise AssertionError(('ceramics viewport alignment', kiln, heading))
                 page.mouse.move(45, 95)
-                hold(8, 100)
+                hold(6, 100)
 
             # V. The complete, continuous force network. Click named nodes,
             # retain every person/relationship, and show a real edge tooltip.
             page.locator('#pa-people-graph').wait_for()
             scroll('#pa-people-graph', 195)
-            for person in ('wang', 'lv_huiqing', 'shen'):
+            for person in ('wang', 'shen'):
                 node = page.locator(f'.pa-person-node[data-id="{person}"] .pa-node-name')
                 node.scroll_into_view_if_needed()
                 box = node.bounding_box()
@@ -206,10 +206,10 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
                     capture(3)
                     page.mouse.up()
                     page.mouse.move(45, 95)
-                    capture(7)
+                    capture(5)
                 else:
                     page.mouse.move(45, 95)
-                    capture(10)
+                    capture(8)
 
             point = page.locator('#pa-people-graph').evaluate("""svg=>{
               for(const hit of svg.querySelectorAll('.pa-edge-hit')){
@@ -225,6 +225,53 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             page.mouse.move(*point)
             page.locator('#pa-edge-tooltip').wait_for()
             hold(6)
+
+            # VI. The graph's featured essay backlink is a genuine route
+            # into the modern long-form collection, not an original MX entry.
+            page.mouse.move(45, 95)
+            portrait = page.locator('.pa-chronicle-card[data-id="shen-kuo-1096"]').first
+            portrait.wait_for(timeout=15000)
+            assert page.locator('.pa-person-node[data-id="shen"] .pa-chronicle-ring').count() == 1
+            portrait.click()
+            page.locator('.chr-reader-head h1').wait_for(timeout=15000)
+            assert page.evaluate('location.hash==="#/chronicles/shen-kuo-1096"'), page.url
+            assert page.locator('.chr-prose').get_attribute('lang') == ('en' if language == 'en' else 'zh-CN')
+            page.evaluate("""async () => {
+              await Promise.all([...document.querySelectorAll('.chr-reader-art img')]
+                .map(img => img.decode().catch(()=>{})));
+              window.scrollTo({top:0,behavior:'instant'});
+            }""")
+            page.mouse.move(45, 95)
+            hold(12)
+
+            # Read the actual article text and its living margin notes. A
+            # separate index remains available, with genuine series filtering.
+            page.locator('.chr-margin .chr-note').first.wait_for()
+            scroll('.chr-reader-layout', 110)
+            page.mouse.move(45, 95)
+            hold(12)
+            page.locator('.chr-reader-footer [data-chr-nav=""]').click()
+            page.locator('.chr-overview .chr-cover').wait_for()
+            assert page.evaluate('location.hash==="#/chronicles"'), page.url
+            assert page.locator('.chr-grid .chr-card').count() >= 5
+            page.evaluate("""async () => {
+              await Promise.all([...document.querySelectorAll('.chr-cover img')]
+                .map(img => img.decode().catch(()=>{})));
+              window.scrollTo({top:0,behavior:'instant'});
+            }""")
+            page.mouse.move(45, 95)
+            hold(16)
+            category = page.locator('[data-chr-action="series"][data-series="文坛巨匠"]')
+            category.click()
+            assert category.get_attribute('aria-pressed') == 'true'
+            assert 0 < page.locator('.chr-grid .chr-card').count() < 5
+            scroll('.chr-catalog-heading', 110)
+            page.evaluate("""async () => {
+              await Promise.all([...document.querySelectorAll('.chr-grid img')]
+                .map(img => img.decode().catch(()=>{})));
+            }""")
+            page.mouse.move(45, 95)
+            hold(10)
             assert not errors, errors
             browser.close()
     finally:
@@ -232,7 +279,7 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
         server.server_close()
 
     assert len(frames) == TICKS, len(frames)
-    # Shared palette from all six actual surfaces, preserving pictorial
+    # Shared palette from all actual surfaces, preserving pictorial
     # colors. Repeated hold frames share references and are quantized once;
     # GIF encoding can coalesce them into a single longer frame.
     sample_size = (300, 219)

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="梦溪万象 · DreamPool OS — Walk into Song China: 619 bilingual essays, guided learning, 28 interactive workshops and separate Song China and Dream Pool Essays galleries."
+      content="梦溪万象 · DreamPool OS — Walk into Song China: 619 bilingual original entries, guided learning, 28 interactive workshops, Song China and a living collection of original historical chronicles."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="A living museum and a guided adventure through all 619 Dream Pool Essays."
+      content="A living museum, a guided adventure through all 619 Dream Pool Essays, and original longform chronicles."
     />
     <meta
       property="og:image"
@@ -23,13 +23,14 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>梦溪万象 · DreamPool OS</title>
+    <link rel="alternate" type="application/rss+xml" title="梦溪别录 · Chronicles" href="./rss.xml" />
     <script>
       // Reserve the intended route before the asynchronous application mounts.
       (() => {
         const params = new URLSearchParams(location.search);
-        const view = /^#(?:entry\/|explore)/.test(location.hash)
+        const view = /^#\/chronicles(?:\/|$)/.test(location.hash) ? "chronicles" : /^#(?:entry\/|explore)/.test(location.hash)
           ? "essays"
-          : ["learn", "experience", "essays"].includes(params.get("view"))
+          : ["learn", "experience", "essays", "chronicles"].includes(params.get("view"))
             ? params.get("view")
             : "home";
         let lang = params.get("lang");
@@ -43,19 +44,21 @@
           document.head.append(link);
         };
         if (view === "home") preload("./assets/song-world-hero.webp", "image");
-        else if (view !== "learn") preload("./assets/song-world.webp", "image");
+        else if (view !== "learn" && view !== "chronicles") preload("./assets/song-world.webp", "image");
         if (view !== "home") {
           document.documentElement.dataset.routeBoot = "content";
-          for (const name of ["catalog", "vernacular", "english", "locale-en"])
+          if (view !== "chronicles") for (const name of ["catalog", "vernacular", "english", "locale-en"])
             preload("./data/" + name + ".json", "fetch");
         }
       })();
     </script>
-    <script type="module" crossorigin src="./assets/v4/app.js?v=5.1.0-b6d8271b4433"></script>
+    <script type="module" crossorigin src="./assets/v4/app.js?v=5.2.0-10385dfe36a7"></script>
     <link rel="icon" href="./assets/illustrations/brand-favicon.png" type="image/png">
-    <link rel="stylesheet" href="./tokens.css?v=5.1.0-669dba0d4241">
-    <link rel="stylesheet" href="./base.css?v=5.1.0-a3b5d0f892af">
-    <link rel="stylesheet" href="./components.css?v=5.1.0-5b17c8b6e5b0">
+    <link rel="stylesheet" href="./tokens.css?v=5.2.0-669dba0d4241">
+    <link rel="stylesheet" href="./base.css?v=5.2.0-a3b5d0f892af">
+    <link rel="stylesheet" href="./components.css?v=5.2.0-a90e88b59810">
+    <link rel="stylesheet" href="./chronicles.css?v=5.2.0-29c84caa96d1">
+    <link rel="stylesheet" href="./chronicles-graph.css?v=5.2.0-d6e3b3db459f">
   </head>
   <body>
     <a class="skip" href="#main" id="skip">跳到正文</a>
@@ -73,8 +76,12 @@
         <p id="route-boot-zh">正在展开大宋长卷…</p>
         <p id="route-boot-en">Opening the Song scroll…</p>
       </div>
+      <section id="home-galleries" class="home-galleries" hidden aria-label="四主馆"></section>
+      <section id="home-latest" class="home-latest" hidden aria-label="梦溪别录最新刊载"></section>
+      <div id="context-return" class="context-return" hidden></div>
       <div id="journey" hidden></div>
       <section id="experience" hidden aria-label="大宋风华"></section>
+      <section id="chronicles" hidden aria-label="梦溪别录"></section>
       <noscript><p>请启用 JavaScript / Please enable JavaScript.</p></noscript>
     </main>
     <footer class="footer" id="footer"></footer>

@@ -84,6 +84,29 @@ function getData(key) {
     }));
 }
 
+// Optional publisher-generated metadata: an unavailable index must never hide a gallery.
+function getChronicleData(filename) {
+  return (cache[filename] ??= fetch("./data/" + filename + ".json")
+    .then((response) => {
+      if (!response.ok) throw Error(filename);
+      return response.json();
+    })
+    .catch(() => {
+      delete cache[filename];
+      return null;
+    }));
+}
+function figureChronicles(s, id) {
+  const value = s.chroniclesByFigure?.[id];
+  const slugs = Array.isArray(value) ? value : value ? [value] : [];
+  return slugs.map((slug) => s.chronicleIndex?.find((a) => a.slug === slug)).filter(Boolean);
+}
+function chronicleCards(s, articles, person = false) {
+  if (!articles.length) return "";
+  return '<div class="pa-chronicles-list">' + articles.map((a) =>
+    `<button type="button" class="pa-chronicle-card" data-ex-action="show-chronicle" data-id="${esc(a.slug)}"><span class="pa-chronicle-kicker"><i aria-hidden="true">卷</i>${person ? txt(s,"人物别传 · 精读","Portrait · Close reading") : txt(s,"梦溪别录 · 相关延伸阅读","Chronicles · Related reading")}</span><strong>${esc(s.language === "en" ? a.title_en : a.title_zh)}</strong><span class="pa-chronicle-arrow" aria-hidden="true">→</span></button>`
+  ).join("") + "</div>";
+}
 const galleries = [
   ["ex-ceramics", "宋瓷鉴赏台", "Song ceramics"],
   ["ex-lifestyle", "风雅生活志", "Arts of daily life"],
@@ -1041,6 +1064,7 @@ function paintMap(s) {
 function people(s) {
   const d = s.data.people,
     items = d.people;
+  if (items.some((p) => p.id === s.initialPerson)) s.person = s.initialPerson;
   s.person ??= items.find((p) => p.id === "shen")?.id ?? items[0]?.id;
   s.graphDepth ??= "1";
   if (!s.network?.model) {
@@ -1090,12 +1114,13 @@ function people(s) {
           </div>
           <p class="pa-force-mobile-tip">${txt(s, "全图预览 · 点击「定位选中人物」近看姓名，双指缩放或搜索任意人物。", "Full graph preview · Locate the selected person to read names, pinch to zoom or search any person.")}</p>
           <div class="pa-graph-canvas"><svg tabindex="0" role="group" aria-label="${txt(s, "完整宋代人物关系力导向图；方向键平移，加减键缩放，Home恢复布局", "Complete force-directed Song people network; arrow keys pan, plus or minus zoom, Home restores layout")}" id="pa-people-graph"></svg><div id="pa-edge-tooltip" class="pa-edge-tooltip" role="tooltip" hidden></div></div>
-          <div class="pa-graph-summary" id="pa-graph-summary" role="status"></div>
+          <div class="pa-graph-summary" id="pa-graph-summary" role="status"></div>${s.chronicleIndex?.length ? `<p class="pa-chronicle-legend"><i aria-hidden="true"></i>${txt(s,"朱砂细环 · 已刊人物别传","Cinnabar ring · Published portrait")}</p>` : ""}
           <p class="pa-caption">${txt(s, "点选人物，再悬停高亮连线查看关系（触屏点按）。可拖动人物和图谱，用上方按钮定位、缩放或复位。", "Select a person, then hover over a highlighted connection (tap on touchscreens) to read its relationship. Drag people or the graph, and use the controls above to locate, zoom or reset.")}</p>
         </div><aside class="pa-detail pa-force-detail" id="pa-person-detail"></aside></div><div class="pa-timeline" id="pa-timeline"></div>`,
   );
   renderForceGraph(s);
   paintPeople(s);
+  if (s.initialPerson === s.person) graphFocus(s);
   timeline(s);
   s.graphCleanup?.();
   const stopNetwork = wireNetwork(
@@ -1207,8 +1232,9 @@ function renderForceGraph(s) {
       const [a, b] = coords.get(x.id),
         metric = model.metrics.get(x.id),
         r = metric.radius,
-        displayWidth = labelWidth(loc(s, x.name));
-      return `<g class="pa-person-node pa-force-node" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="-1" role="button" aria-pressed="false" aria-label="${e(s, x.name)} · ${e(s, x.role)}" style="--node-color:${color(x)}"><circle class="pa-node-halo" r="${r + 4}"/><circle class="pa-node-core" r="${r}"/><rect class="pa-label-hit" x="${-displayWidth / 2 - 3}" y="6" width="${displayWidth + 6}" height="34" rx="3"/><text class="pa-node-name" x="0" y="${metric.labelY}" text-anchor="middle" textLength="${displayWidth}" lengthAdjust="spacingAndGlyphs">${e(s, x.name)}</text><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
+        displayWidth = labelWidth(loc(s, x.name)),
+        featured = figureChronicles(s, x.id).length > 0;
+      return `<g class="pa-person-node pa-force-node${featured ? " pa-chronicle-featured" : ""}" data-id="${esc(x.id)}" data-pa-action="person-select" transform="translate(${a} ${b})" tabindex="-1" role="button" aria-pressed="false" aria-label="${e(s, x.name)} · ${e(s, x.role)}${featured ? txt(s, " · 已刊人物别传", " · Published portrait") : ""}" style="--node-color:${color(x)}"><circle class="pa-node-halo" r="${r + 4}"/><circle class="pa-node-core" r="${r}"/>${featured ? `<circle class="pa-chronicle-ring" aria-hidden="true" r="${r + 3}"/>` : ""}<rect class="pa-label-hit" x="${-displayWidth / 2 - 3}" y="6" width="${displayWidth + 6}" height="34" rx="3"/><text class="pa-node-name" x="0" y="${metric.labelY}" text-anchor="middle" textLength="${displayWidth}" lengthAdjust="spacingAndGlyphs">${e(s, x.name)}</text><title>${e(s, x.name)} · ${e(s, x.role)}</title></g>`;
     })
     .join("")}</g></g>`;
   // Label hit boxes follow the actual rendered glyph bounds, not invisible
@@ -1588,7 +1614,7 @@ function paintPeople(s) {
   $(s, "#pa-graph-summary").innerHTML =
     `<strong>${e(s, p.name)}</strong><span>${txt(s, `高亮 ${count} 位 · 直接关联 ${direct} 位 · 全图 ${items.length} 位`, `${count} highlighted · ${direct} direct · ${items.length} in graph`)}</span><span>${txt(s, `目录 ${matches.length}/${items.length}`, `${matches.length}/${items.length} directory matches`)}</span>`;
   $(s, "#pa-person-detail").innerHTML =
-    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p><p class="pa-main-text">${e(s, p.description)}</p><button type="button" class="pa-person-locate-button" data-pa-action="graph-focus">${txt(s, "在全图中定位", "Locate in graph")}</button>${entryLinks(s, p.entries, { showAll: true })}${sourceLink(s, d, p.source)}`;
+    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p>${chronicleCards(s, figureChronicles(s, p.id), true)}<p class="pa-main-text">${e(s, p.description)}</p><button type="button" class="pa-person-locate-button" data-pa-action="graph-focus">${txt(s, "在全图中定位", "Locate in graph")}</button>${entryLinks(s, p.entries, { showAll: true })}${sourceLink(s, d, p.source)}`;
 }
 function timeline(s) {
   const d = s.data.timeline,
@@ -1629,6 +1655,19 @@ function timeline(s) {
     </div><article class="pa-detail pa-timeline-detail" id="pa-timeline-detail" aria-labelledby="pa-timeline-detail-title"></article></div>`;
   $(s, "#pa-timeline-period").value = s.timelinePeriod;
   applyTimelinePeriod(s, s.timelinePeriod, false);
+  const intent = s.initialTimeline;
+  if (intent) {
+    const year = Number(typeof intent === "object" ? intent.year : intent);
+    const eventId = typeof intent === "object" ? (intent.eventId ?? intent.event_id ?? intent.id) : String(intent);
+    const exact = events.find((x) => x.id === eventId && (!Number.isFinite(year) || x.year === year))
+      || events.find((x) => x.year === year && x.track === "song")
+      || events.find((x) => x.year === year);
+    const nearest = Number.isFinite(year) && events.filter((x) => x.track === "song").reduce((a, b) => Math.abs(a.year-year)<=Math.abs(b.year-year)?a:b);
+    if (exact || nearest) {
+      paintTimeline(s, (exact || nearest).id, Number.isFinite(year) ? Math.max(start, Math.min(end,year)) : null);
+      return;
+    }
+  }
   paintTimeline(s, s.event);
 }
 function applyTimelinePeriod(s, period, updateSelection = true) {
@@ -1737,7 +1776,7 @@ function paintTimeline(s, id, locateYear = null) {
       : "";
   const navigation =
     step(nearby[index - 1], "prev") + step(nearby[index + 1], "next");
-  detail.innerHTML = `<button type="button" class="pa-timeline-return" data-pa-action="timeline-return">${txt(s, "↑ 返回时间轴", "↑ Back to chronology")}</button><p class="ex-overline"><span class="pa-timeline-detail-year">${x.year}</span> · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3 id="pa-timeline-detail-title" tabindex="-1">${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}${navigation ? `<div class="pa-timeline-neighbors" aria-label="${txt(s, "前后史事", "Adjacent events")}">${navigation}</div>` : ""}`;
+  detail.innerHTML = `<button type="button" class="pa-timeline-return" data-pa-action="timeline-return">${txt(s, "↑ 返回时间轴", "↑ Back to chronology")}</button><p class="ex-overline"><span class="pa-timeline-detail-year">${x.year}</span> · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3 id="pa-timeline-detail-title" tabindex="-1">${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}${chronicleCards(s, x.track === "song" ? (s.chronicleIndex || []).filter((a) => Number(a.year_anchor) === x.year || a.timeline_event_ids?.includes(x.id)) : [])}${navigation ? `<div class="pa-timeline-neighbors" aria-label="${txt(s, "前后史事", "Adjacent events")}">${navigation}</div>` : ""}`;
   focusTimelineRow(s, locateYear !== null);
 }
 function books(s) {
@@ -2488,6 +2527,21 @@ function applyPanoramaSnapshot(s, snapshot) {
   s.galleryChoices = { ...snapshot.galleryChoices };
   s.returnGraph = snapshot.graph;
 }
+// Locate the actual workspace instead of leaving the selected star/event
+// beneath the fold of the exhibition heading and multiple control rows.
+export function finishPanoramaTarget(root, person, timelineIntent) {
+  const s = mounts.get(root);
+  if (!s) return;
+  if (timelineIntent) {
+    const workspace = $(s, ".pa-timeline-workspace");
+    workspace?.scrollIntoView({block:"start",behavior:"instant"});
+    focusTimelineRow(s, true);
+    $(s, '.pa-timeline-event[aria-pressed="true"]')?.focus({preventScroll:true});
+  } else if (person) {
+    $(s, ".pa-force-layout")?.scrollIntoView({block:"start",behavior:"instant"});
+    $(s, ".pa-force-node.selected")?.focus({preventScroll:true});
+  }
+}
 export function finishPanoramaReturn(root, snapshot) {
   const s = mounts.get(root);
   if (!s || !snapshot) return;
@@ -2519,6 +2573,8 @@ export async function mountPanorama({
   locale,
   mode = "song",
   returnSnapshot,
+  initialPerson,
+  initialTimeline,
 }) {
   let s = mounts.get(root);
   if (!s) {
@@ -2530,6 +2586,8 @@ export async function mountPanorama({
     Object.assign(s, { language, catalog, readings, locale });
   }
   if (mode === "song" && returnSnapshot) applyPanoramaSnapshot(s, returnSnapshot);
+  s.initialPerson = mode === "song" && !returnSnapshot ? initialPerson : null;
+  s.initialTimeline = mode === "song" && !returnSnapshot ? initialTimeline : null;
   const epoch = ++s.epoch;
   if (mode === "song" && !root.hidden) mountQuickQuiz(root, language);
   if (mode === "essays") {
@@ -2551,10 +2609,14 @@ export async function mountPanorama({
     return;
   }
   workshopIntents.delete(root);
-  const pairs = await Promise.allSettled(
-    dataFiles.map(async (key) => [key, await getData(key)]),
-  );
+  const [pairs, index, byFigure] = await Promise.all([
+    Promise.allSettled(dataFiles.map(async (key) => [key, await getData(key)])),
+    getChronicleData("chronicles-index"),
+    getChronicleData("chronicles-by-figure"),
+  ]);
   if (s.epoch !== epoch || root.hidden) return;
+  s.chronicleIndex = index?.articles || [];
+  s.chroniclesByFigure = byFigure || {};
   s.data = Object.fromEntries(
     pairs.filter((x) => x.status === "fulfilled").map((x) => x.value),
   );

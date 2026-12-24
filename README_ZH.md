@@ -4,17 +4,17 @@
 
 # 梦溪万象 · DreamPool OS
 
-**一部奇书，万象大宋。读得进，也玩得起来。**
+**一部奇书，万象大宋。读古书，观风物，亲手格物，再听一段宋人的往事。**
 
-[**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [English](README.md)
+[**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [梦溪别录](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [English](README.md)
 
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![正式发行](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![MIT 许可](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：首页宋韵长卷、十二时辰圆盘、原典阅读与原位返回、格物工坊、宋瓷鉴赏台与群星力导向人物关系图" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：四主馆、十二时辰圆盘、原典阅读与原位返回、格物工坊、宋瓷鉴赏、群星人物图谱及梦溪别录长文、活态边注与专题筛选" width="100%"></a>
 
-**619 则笔谈 · 28 座格物工坊 · 133 位宋代人物**
+**619 则笔谈 · 28 座格物工坊 · 133 位宋代人物 · 原创人物长文持续刊载**
 
 </div>
 
@@ -44,19 +44,21 @@ mengxi lab printing --params '{"setup":40,"copies":100,"print":0.5}'
 
 运行 `mengxi-mcp` 便可启动 stdio MCP 服务。也可以把一抹宋韵放进你的 [GitHub 个人主页](#把一抹宋韵带进-github)。
 
-## 三扇门，走进一座大宋
+## 四座主馆，走进一座大宋
 
-从沈括的《梦溪笔谈》出发，读一部奇书，认识一个时代。全本 **619 条**皆有白话讲述与英文译述，文言原典与今人旁注单独收纳，想看的时候再展开。在学习之旅中循序读书，也可以随时切换到两册独立展卷，自由探索。
+从沈括的《梦溪笔谈》出发，读一部奇书，认识一个时代。全本 **619 条**皆有白话讲述与英文译述，文言原典与今人旁注单独收纳，想看的时候再展开。「梦溪别录」收录现代原创人物散文，与沈括原典分属两册，可沿人物和史料线索往来阅读。
 
-| 学习之旅 | 大宋风华 | 梦溪笔谈 |
-|---|---|---|
-| 八卷 66 节，1,937 次检索挑战 | 27 件馆藏真迹、宋瓷、十二时辰与风雅生活 | 八个阅读展厅、24 个专题漫游 |
-| 阅读、回忆、交错复习与跨卷会试 | 48 处水墨山河地名；133 位人物、109 条史料关系 | 619 条原典与双语讲述，可检索开读 |
-| 知识印章与本机学习进度 | 宋与世界左右对照编年、八部宋代典籍、科举与官制 | 28 项自由互动工坊 |
+| 学习 | 大宋风华 | 梦溪笔谈 | 梦溪别录 |
+|---|---|---|---|
+| 动手格物 | 观物知世 | 精读原典 | 细品人心 |
+| 八卷 66 节，1,937 次回忆挑战，28 座互动工坊 | 27 件馆藏真迹、宋瓷、十二时辰与风雅生活 | 619 则双语笔谈、八个阅读展厅、24 个专题漫游 | 沈括、王安石、章惇、米芾、李清照等原创人物长文 |
+| 学习、回忆、交错复习，收集知识印章 | 水墨山河、133 位人物与 109 条史料关系、宋与世界对照编年 | 检索原文、白话讲述与英文译述 | 人物对照连读、关联原典、人物及年代边注与 RSS 订阅 |
 
-瓷白、徽墨、朱砂与石青铺开整座展厅。沿侧边目录去细看宋瓷釉色，在点茶、焚香与宋宴中体味风雅，再读一读大宋科举和官职。点亮群星图谱中的姓名，悬停或轻触高亮连线便能查看人物关系。山河舆图各处地名皆可独立选择，时代坐标让宋与世界的历史并列展开。沿展品、时辰、人物等线索阅读笔谈后，可返回原来的展览位置，继续刚才的漫游。从纸人应弦到阳燧成像，从毕昇活字到十二气历，工坊让古人的发现变成可以亲手体验的小实验。
+瓷白、徽墨、朱砂与石青铺开整座展厅。去细看宋瓷釉色，在点茶、焚香与宋宴中体味风雅，也可沿群星图谱追寻人物之间的往事。顺着展品、时辰或人物打开笔谈，读完再原位返回。别录中提到的人物、笔谈和年代，也能沿线索进入展馆；图谱中的人物则可以反向打开相关长文。
 
-[**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/)
+学习进度只在「学习」主馆中记录；其余三馆可随心漫游，不会改变学习存档。
+
+[**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/) · [阅读梦溪别录 →](https://gitxuexue.github.io/mengxi-os/#/chronicles)
 
 ## 本地运行网页版
 
@@ -100,8 +102,16 @@ Python SDK、命令行与 MCP 服务统一提供原典、双语讲述、格物�
 [![每日宋韵](https://gitxuexue.github.io/mengxi-os/badges/daily-song.svg)](https://gitxuexue.github.io/mengxi-os/)
 ```
 
+## 梦溪别录 · 发稿与订阅
+
+把中文原稿与英文译稿放入 [data/chronicles/](data/chronicles/) 目录，填写标题、刊载日期、人物及史料关联等 Markdown 元数据，使用现有配图时，只提交这两份 Markdown 的合并请求即可。构建程序自动生成文章目录、阅读数据、人物反向索引和 RSS。它与 619 条原典的编辑源互相独立，日常续刊无需改动前端代码。
+
+[详细发稿指南](CONTRIBUTING.md#梦溪别录发稿指南) · [RSS 订阅](https://gitxuexue.github.io/mengxi-os/rss.xml)
+
 ## 开发与验证
+
+只增改别录 Markdown（及可选别录生成镜像）时走快速刊载流程：编译、专项校验目录/文章/反向索引/RSS，直接部署验收产物，不重构 JavaScript、不跑全站浏览器矩阵、不另发软件版本。有代码、样式、资源或其他变化才自动走全量 CI。
 
 619 篇 [独立双语 Markdown 知识卡片](data/readings/) 是唯一正文编辑源，按 MX 编号精准修改，再运行 `python scripts/build_readings.py` 生成网页与 SDK 数据。详见 [卡片维护指南](data/READING_CARDS.md) 和 [构建与测试](README.md#develop-and-test)。
 
-[参与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)
+[参与贡献](CONTRIBUTING.md) · [代码 MIT 许可](LICENSE) · [梦溪别录文字权利说明](data/chronicles/RIGHTS.md)

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mengxi-os"
-version = "5.1.0"
+version = "5.2.0"
 description = "DreamPool OS: bilingual Dream Pool Essays, Song civilization panorama, guided learning and interactive science"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,7 +14,7 @@ dependencies = []
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Education"]
 [project.optional-dependencies]
 mcp = ["mcp>=1.15,<2"]
-test = ["pytest>=8", "playwright>=1.50", "build>=1.2"]
+test = ["pytest>=8", "playwright>=1.50", "build>=1.2", "Pillow>=10,<13"]
 [project.scripts]
 mengxi = "mengxi.cli:main"
 mengxi-mcp = "mengxi.mcp_server:main"

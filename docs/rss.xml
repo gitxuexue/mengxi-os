@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>梦溪别录 · DreamPool Chronicles</title>
+    <link>https://gitxuexue.github.io/mengxi-os/#/chronicles</link>
+    <description>大宋人物与文明长文 / Essays on the people and civilization of Song China</description>
+    <language>zh-CN</language>
+    <atom:link href="https://gitxuexue.github.io/mengxi-os/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>赌书、骂阵与坐牢：请把李清照从“愁闺”里请出来</title>
+      <link>https://gitxuexue.github.io/mengxi-os/#/chronicles/li-qingzhao-courtyard</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/#/chronicles/li-qingzhao-courtyard</guid>
+      <description>倘若在街头随便拉住十个人，问他们想起李清照时脑海里是什么画面，大约有九个人会脱口而出：一个瘦弱纤细的女子，斜倚在江南细雨蒙蒙的雕花窗边，手里绞着一方素帕，低声吟着“寻寻觅觅，冷冷清清，凄凄惨惨戚戚”，眉宇间锁着化不开的愁怨。</description>
+      <category>大宋异数</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>以狂自保：米芾的洁癖、骗画与一场清醒的“装疯”</title>
+      <link>https://gitxuexue.github.io/mengxi-os/#/chronicles/mi-fu-madness</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/#/chronicles/mi-fu-madness</guid>
+      <description>在北宋那群正襟危坐的士大夫中间，米芾绝对是最让礼仪官头疼的一个。</description>
+      <category>文坛巨匠</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>绝壁题字人：章惇如何从少年侠客，走进了《奸臣传》</title>
+      <link>https://gitxuexue.github.io/mengxi-os/#/chronicles/zhang-dun-cliff</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/#/chronicles/zhang-dun-cliff</guid>
+      <description>翻开《宋史》的末尾，卷四百七十一是赫赫有名的《奸臣传》。排在最前列的几个名字里，有一个叫章惇。</description>
+      <category>朝堂奇人</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>骑驴过钟山：王安石的洁癖、孤勇与一场迟来的和解</title>
+      <link>https://gitxuexue.github.io/mengxi-os/#/chronicles/wang-anshi-zhongshan</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/#/chronicles/wang-anshi-zhongshan</guid>
+      <description>秋日去南京，我总喜欢绕到钟山脚下的半山园旧址走一走。如今那里高楼环伺，车马喧阗，早没了当年“一水护田将绿绕，两山排闼送青来”的野趣。可只要一阵穿林而过的松风吹过来，我眼前便会浮现出一个瘦削老人的背影：穿着洗得发白的旧布衫，骑着一头矮小的毛驴，不带随从，也不避雨，慢悠悠地晃过溪桥。</description>
+      <category>朝堂奇人</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>万物为邻：在失序的年代，如何修出一座自己的梦溪园</title>
+      <link>https://gitxuexue.github.io/mengxi-os/#/chronicles/shen-kuo-1096</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/#/chronicles/shen-kuo-1096</guid>
+      <description>夜深了，书房里只留一盏台灯。我摩挲着案头那方缺了一角的旧澄泥砚，砚堂里积着洗不净的陈年墨垢，指腹划过，却温润得像一块被流水冲刷过百年的河卵石。</description>
+      <category>隐秘造物者</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -5,6 +5,7 @@ import { renderViz } from "../labs/lab-engine.js";
 import { renderExperience, unmountExperience } from "../panorama/experience.js";
 import { enhanceLab } from "../labs/labs-v4.js";
 import { exportSongCard } from "../share/share-card.mjs";
+import { renderChronicles, renderChroniclesLatest, unmountChronicles } from "../chronicles/chronicles.js";
 
 const $ = (s) => document.querySelector(s),
   key = J.STORAGE_KEY,
@@ -47,17 +48,37 @@ const t = (zh, en) => (language === "en" ? en : zh),
 const pair = (x) => t(x[0], x[1]),
   fmt = (n) =>
     Number(n || 0).toLocaleString(language === "en" ? "en-US" : "zh-CN");
+const CHRONICLE_HASH = /^#\/chronicles(?:\/([a-z0-9-]+))?\/?$/;
 const route = () => {
-  const url = new URL(location.href),
-    v = url.searchParams.get("view");
-  return /^#(?:entry\/|explore)/.test(url.hash)
-    ? "essays"
-    : ["learn", "experience", "essays"].includes(v)
-      ? v
-      : "home";
+  const url = new URL(location.href), v = url.searchParams.get("view");
+  return /^#\/chronicles(?:\/|$)/.test(url.hash)
+    ? "chronicles"
+    : /^#(?:entry\/|explore)/.test(url.hash)
+      ? "essays"
+      : ["learn", "experience", "essays", "chronicles"].includes(v)
+        ? v : "home";
 };
+function chronicleRoute() {
+  const url = new URL(location.href);
+  const match = url.hash.match(CHRONICLE_HASH);
+  if (match) return match[1] || null;
+  const slug = url.searchParams.get("chronicle");
+  return slug && /^[a-z0-9-]+$/.test(slug) ? slug : null;
+}
+function galleryTarget() {
+  const url = new URL(location.href);
+  return {
+    person: url.searchParams.get("person") || null,
+    timeline: url.searchParams.get("timeline") || null,
+  };
+}
 let view = route(),
-  legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null;
+  legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null,
+  chronicleSlug = chronicleRoute(),
+  pendingGalleryTarget = view === "experience" ? galleryTarget() : {},
+  restoredChronicle = null,
+  latestObserver = null,
+  renderGeneration = 0;
 let catalog,
   course,
   state,
@@ -77,43 +98,79 @@ let catalog,
 let pendingSongSnapshot = view === "experience" ? history.state?.songSnapshot : null,
   returningToSong = false;
 history.scrollRestoration = "manual";
-function go(next, entry = null, songSource = null) {
-  if (!["home", "learn", "experience", "essays"].includes(next)) return;
+function captureChroniclePosition() {
+  const mast = $("#masthead")?.getBoundingClientRect().bottom || 0;
+  const line = Math.min(window.innerHeight * 0.55, mast + 36);
+  const blocks = Array.from(document.querySelectorAll("#chronicles [data-chr-block]"));
+  const block = blocks.find(n=>n.getBoundingClientRect().top >= mast + 8 && n.getBoundingClientRect().top < Math.min(window.innerHeight, line+180))
+    || blocks.find(n=>n.getBoundingClientRect().bottom > line && n.getBoundingClientRect().top < window.innerHeight);
+  return {slug:chronicleSlug,scrollY:window.scrollY,
+    block: block?.dataset.chrBlock ?? null,
+    offset:block ? block.getBoundingClientRect().top : 0};
+}
+function restoreChroniclePosition(snapshot) {
+  if (!snapshot || snapshot.slug !== chronicleSlug) return;
+  requestAnimationFrame(() => {
+    const block = snapshot.block !== null && /^\d+$/.test(String(snapshot.block))
+      ? $("#chronicles [data-chr-block='"+snapshot.block+"']") : null;
+    window.scrollTo({top:block ? window.scrollY + block.getBoundingClientRect().top - snapshot.offset : snapshot.scrollY || 0,behavior:"instant"});
+  });
+}
+function go(next, entry = null, songSource = null, options = {}) {
+  if (!["home", "learn", "experience", "essays", "chronicles"].includes(next)) return;
   if (next === "essays" && view === "essays" && !entry)
     unmountExperience($("#experience"), { reset: true });
-  const contextual = view === "experience" && next === "essays" && entry && songSource;
+  const contextual = view === "experience" && ["essays","chronicles"].includes(next) && entry && songSource;
+  const fromChronicles = view === "chronicles" && ["essays","experience"].includes(next);
   if (contextual)
     history.replaceState({ ...history.state, songSnapshot: songSource }, "");
+  if (view === "chronicles" && (next !== "chronicles" || entry !== chronicleSlug))
+    history.replaceState({ ...history.state, chronicleSnapshot: captureChroniclePosition() }, "");
   const url = new URL(location.href);
-  if (next === "home") url.searchParams.delete("view");
-  else url.searchParams.set("view", next);
-  url.hash = entry ? "entry/" + entry : "";
+  for (const p of ["view","person","timeline","chronicle"]) url.searchParams.delete(p);
+  if (next !== "home" && next !== "chronicles") url.searchParams.set("view", next);
+  if (next === "experience") {
+    if (options.person) url.searchParams.set("person", options.person);
+    if (options.timeline) url.searchParams.set("timeline", options.timeline);
+  }
+  url.hash = next === "chronicles"
+    ? "/chronicles" + (entry ? "/" + entry : "")
+    : next === "essays" && entry ? "entry/" + entry : "";
   const nextState = contextual
     ? { songReturn: { entry, section: songSource.section } }
-    : {};
+    : fromChronicles ? { chronicleReturn: { slug: chronicleSlug } } : {};
   if (url.href !== location.href) history.pushState(nextState, "", url);
   else history.replaceState(nextState, "", url);
   pendingSongSnapshot = null;
+  restoredChronicle = null;
+  pendingGalleryTarget = next === "experience" ? galleryTarget() : {};
   view = next;
-  legacyEntry = entry;
+  legacyEntry = next === "essays" ? entry : null;
+  chronicleSlug = next === "chronicles" ? entry : null;
   window.scrollTo({ top: 0, behavior: "instant" });
   openRoute();
 }
 function returnToSong() {
-  if (view !== "essays" || !history.state?.songReturn || returningToSong) return;
+  if (!["essays","chronicles"].includes(view) || !history.state?.songReturn || returningToSong) return;
   returningToSong = true;
-  // The source is immediately behind the article; browser Back and the visible
-  // return control use the same history transition and the same restoration.
+  history.back();
+}
+function returnToChronicle() {
+  if (!["essays","experience"].includes(view) || !history.state?.chronicleReturn || returningToSong) return;
+  returningToSong = true;
   history.back();
 }
 window.addEventListener("popstate", () => {
   returningToSong = false;
   view = route();
   legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null;
+  chronicleSlug = view === "chronicles" ? chronicleRoute() : null;
   pendingSongSnapshot = view === "experience" ? history.state?.songSnapshot : null;
-  if (pendingSongSnapshot || history.state?.songReturn) {
+  pendingGalleryTarget = view === "experience" && !pendingSongSnapshot ? galleryTarget() : {};
+  restoredChronicle = view === "chronicles" ? history.state?.chronicleSnapshot : null;
+  if (pendingSongSnapshot || restoredChronicle || history.state?.songReturn || history.state?.chronicleReturn) {
     const url = new URL(location.href);
-    if (url.searchParams.has("lang") && url.searchParams.get("lang") !== language) {
+    if (url.searchParams.get("lang") !== language) {
       url.searchParams.set("lang", language);
       history.replaceState(history.state, "", url);
     }
@@ -216,6 +273,7 @@ function notice(msg) {
   timer = setTimeout(() => ($("#notice").textContent = ""), 4000);
 }
 function setLang(l) {
+  if (view === "chronicles") restoredChronicle = captureChroniclePosition();
   language = l;
   write(langKey, l);
   const url = new URL(location.href);
@@ -254,6 +312,7 @@ function header() {
         ((role === "start" && view === "learn") ||
         (role === "experience" && view === "experience") ||
         (role === "essays" && view === "essays") ||
+        (role === "chronicles" && view === "chronicles") ||
         (role === "home" && view === "home")
           ? " active"
           : ""),
@@ -261,6 +320,7 @@ function header() {
         ((role === "start" && view === "learn") ||
         (role === "experience" && view === "experience") ||
         (role === "essays" && view === "essays") ||
+        (role === "chronicles" && view === "chronicles") ||
         (role === "home" && view === "home")
           ? "page"
           : "false") +
@@ -282,6 +342,7 @@ function header() {
     nav("start", t("学习", "Learn")) +
     nav("experience", t("大宋风华", "Song China")) +
     nav("essays", t("梦溪笔谈", "Essays")) +
+    nav("chronicles", t("梦溪别录", "Chronicles")) +
     "</nav>" +
     b(
       "language",
@@ -300,7 +361,10 @@ function header() {
 }
 function hero() {
   $("#hero").hidden = view !== "home";
-  if (view !== "home") return;
+  const galleries = $("#home-galleries"), latest = $("#home-latest");
+  galleries.hidden = latest.hidden = view !== "home";
+  latestObserver?.disconnect(); latestObserver = null;
+  if (view !== "home") { unmountChronicles(latest); return; }
   let priorRead = 0;
   if (course && state) priorRead = progress().read;
   else {
@@ -336,23 +400,11 @@ function hero() {
     t("一部奇书，万象大宋。", "One extraordinary book. A whole world.") +
     '</h2><p class="lead">' +
     t(
-      "从汴京市井到星辰山河，走进沈括生活的大宋。欣赏一代风华，随兴趣读遍《梦溪笔谈》619则故事，或踏上八卷求知之旅。",
-      "Step into Shen Kuo’s world, from the streets of Bianjing to rivers and stars. Discover the culture of Song China, browse all 619 Dream Pool Essays at your own pace, or embark on an eight-chapter learning journey.",
+      "从汴京市井到星辰山河，走进沈括生活的大宋。读原典、观风华、动手求知，也在那些真性情的人生里，读懂一个时代。",
+      "Enter Shen Kuo’s world: the streets of Bianjing, rivers and stars. Read the classics, explore a living civilisation, learn by doing, and discover the lives behind the age.",
     ) +
     '</p><div class="hero-actions">' +
     b("start", progressLabel + " →", "primary", 'id="home-learn"') +
-    b(
-      "experience",
-      t("大宋风华 →", "Explore Song China →"),
-      "secondary",
-      'id="home-explore"',
-    ) +
-    b(
-      "essays",
-      t("梦溪笔谈 →", "Read Dream Pool Essays →"),
-      "secondary",
-      'id="home-essays"',
-    ) +
     b(
       "reset-learning",
       t("重置学习进度", "Start over"),
@@ -368,6 +420,27 @@ function hero() {
     img("workshop") +
     t("28 个工坊", "28 workshops") +
     "</span></div></div>";
+  const cards = [
+    ["start","home-learn-gallery","workshop",t("学习","Learning"),t("学方法","Learn by doing"),t("八卷求知 · 66课 · 28工坊","8 chapters · 66 lessons · 28 workshops")],
+    ["experience","home-explore","map",t("大宋风华","Song China"),t("观器物","Explore the world"),t("器物、山河、群星与编年","Treasures, maps, people and timelines")],
+    ["essays","home-essays","book",t("梦溪笔谈","Essays"),t("查原典","Read the source"),t("619则 · 双语精读","619 entries · bilingual readings")],
+    ["chronicles","home-chronicles","scholar",t("梦溪别录","Chronicles"),t("读人心","Discover the lives"),t("原创长文 · 人物与文明","Original longform · lives and culture")],
+  ];
+  galleries.innerHTML = '<div class="home-gallery-heading"><p class="eyebrow">'+t("四主馆 · 自由选择","FOUR GALLERIES")+'</p><h2>'+t("从你感兴趣的一馆开始","Choose a gallery")+'</h2></div><div class="home-gallery-grid">'+cards.map(([action,id,art,title,verb,desc])=>
+    '<button class="home-gallery-card" id="'+id+'" data-action="'+action+'">'+img(art,"home-gallery-art")+'<span><small>'+esc(verb)+'</small><strong>'+esc(title)+'</strong><span class="home-gallery-desc">'+esc(desc)+'</span></span><span class="home-gallery-arrow" aria-hidden="true">→</span></button>'
+  ).join("")+'</div>';
+  unmountChronicles(latest);
+  galleries.setAttribute("aria-label",t("四主馆","Four galleries"));
+  latest.setAttribute("aria-label",t("梦溪别录最新刊载","Latest chronicles"));
+  latest.innerHTML = '<div class="home-latest-placeholder"><span>'+t("梦溪别录 · 最新刊载","CHRONICLES · LATEST")+'</span> '+b("chronicles",t("浏览全部 →","Browse all →"),"secondary")+'</div>';
+  const showLatest = () => {
+    latestObserver?.disconnect(); latestObserver = null;
+    if (view === "home") renderChroniclesLatest({root:latest,language,onNavigate:(slug)=>go("chronicles",slug)});
+  };
+  if ("IntersectionObserver" in window) {
+    latestObserver = new IntersectionObserver(entries => { if(entries.some(e=>e.isIntersecting)) showLatest(); });
+    latestObserver.observe(latest);
+  } else showLatest();
 }
 function getCh(s) {
   return (
@@ -1041,12 +1114,15 @@ function questionGate(s) {
   );
 }
 function render() {
+  const generation = ++renderGeneration;
   stopLab();
   header();
   hero();
   delete document.documentElement.dataset.routeBoot;
   const root = $("#journey"),
-    experience = $("#experience");
+    experience = $("#experience"),
+    chronicles = $("#chronicles"),
+    contextReturn = $("#context-return");
   root.hidden = view !== "learn";
   experience.hidden = !["experience", "essays"].includes(view);
   experience.setAttribute(
@@ -1056,7 +1132,33 @@ function render() {
       : t("大宋风华", "Song China"),
   );
   if (experience.hidden) unmountExperience(experience);
+  chronicles.hidden = view !== "chronicles";
+  chronicles.setAttribute("aria-label",t("梦溪别录","Chronicles"));
+  if (chronicles.hidden) unmountChronicles(chronicles);
+  const returnToArticle = ["experience","essays"].includes(view) && history.state?.chronicleReturn;
+  contextReturn.hidden = !returnToArticle;
+  contextReturn.innerHTML = returnToArticle ? b("chronicle-return",t("← 返回梦溪别录原文","← Return to the chronicle"),"secondary") : "";
   if (view === "home") return;
+  if (view === "chronicles") {
+    const snapshot = restoredChronicle;
+    restoredChronicle = null;
+    Promise.resolve(renderChronicles({
+      root:chronicles,language,slug:chronicleSlug,
+      onNavigate:(slug)=>go("chronicles",slug),
+      onEntry:(target)=>go("essays",target),
+      onPerson:(target)=>go("experience",null,null,{person:target}),
+      onTimeline:(target)=>go("experience",null,null,{timeline:typeof target==="object"?(target.eventId||target.id||target.year):target}),
+      onHome:()=>go("home"),
+      onReturn:history.state?.songReturn ? returnToSong : null,
+      returnLabel:t("← 返回大宋风华原处","← Return to Song China")
+    })).then(()=>{
+      if (generation !== renderGeneration || view !== "chronicles") return;
+      const articleTitle = chronicles.querySelector(".chr-reader-head h1")?.textContent;
+      document.title = articleTitle ? articleTitle + " · " + t("梦溪别录","Chronicles") : t("梦溪别录 · 梦溪万象","Chronicles · DreamPool OS");
+      restoreChroniclePosition(snapshot);
+    });
+    return;
+  }
   if (!course) {
     const target = view === "learn" ? root : experience;
     target.innerHTML =
@@ -1073,6 +1175,9 @@ function render() {
       songReturn: view === "essays" ? history.state?.songReturn : null,
       returnSnapshot: view === "experience" ? pendingSongSnapshot : null,
       onReturnSong: returnToSong,
+      onChronicle: (slug,snapshot)=>go("chronicles",slug,snapshot),
+      initialPerson: view === "experience" ? pendingGalleryTarget.person : null,
+      initialTimeline: view === "experience" ? pendingGalleryTarget.timeline : null,
       root: experience,
       language,
       catalog,
@@ -1082,6 +1187,7 @@ function render() {
       initialEntry: legacyEntry,
     });
     pendingSongSnapshot = null;
+    pendingGalleryTarget = {};
     legacyEntry = null;
     return;
   }
@@ -1244,7 +1350,8 @@ document.addEventListener("click", (e) => {
   if (a === "language") return setLang(language === "zh" ? "en" : "zh");
   if (a === "home") return go("home");
   if (a === "start") return go("learn");
-  if (a === "experience" || a === "essays") return go(a);
+  if (a === "experience" || a === "essays" || a === "chronicles") return go(a);
+  if (a === "chronicle-return") return returnToChronicle();
   if (a === "reset-learning") return requestLearningReset(el);
   if (!course || !started || view !== "learn") return;
   const s = step();
@@ -1367,6 +1474,7 @@ async function loadCourse() {
   }
 }
 async function openRoute() {
+  if (view === "home" || view === "chronicles") { render(); return; }
   if (course) {
     if (view === "learn" && !started) {
       started = true;
@@ -1379,12 +1487,14 @@ async function openRoute() {
   if (view === "home") return;
   try {
     await loadCourse();
+    if (view === "home" || view === "chronicles") return;
     if (view === "learn" && !started) {
       started = true;
       persist();
     }
     render();
   } catch (error) {
+    if (view === "home" || view === "chronicles") return;
     console.error(error);
     const target = view === "learn" ? $("#journey") : $("#experience");
     target.innerHTML =
@@ -1395,5 +1505,6 @@ async function openRoute() {
       "</button></div>";
   }
 }
+$("#skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); $("#main").scrollIntoView({block:"start"}); });
 write(langKey, language);
 openRoute();
