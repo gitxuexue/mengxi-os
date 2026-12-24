@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>DreamPool Chronicles · 梦溪别录</title>
+    <link>https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en</link>
+    <description>Original essays on the people and civilization of Song China</description>
+    <language>en</language>
+    <copyright>Original essays and English translations are published by authorization; the code license does not automatically grant redistribution or relicensing rights.</copyright>
+    <atom:link href="https://gitxuexue.github.io/mengxi-os/rss-en.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Wagering over Books, Taking on the Masters and Going to Prison: Let Li Qingzhao Out of the Melancholy Courtyard</title>
+      <link>https://gitxuexue.github.io/mengxi-os/chronicles/li-qingzhao-courtyard/?lang=en</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/chronicles/li-qingzhao-courtyard/?lang=en</guid>
+      <description>Grace need not be frailty; genuine gentleness can have a backbone. Stop ten people at random in the street and ask what comes into their minds when they think of Li Qingzhao.</description>
+      <category>Singular lives</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <enclosure url="https://gitxuexue.github.io/mengxi-os/assets/chronicles-og/met-song-40133.jpg" length="30801" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Taking Refuge in Madness: Mi Fu's Obsession with Cleanliness, His Artful Swindles and the Lucid Art of Playing the Lunatic</title>
+      <link>https://gitxuexue.github.io/mengxi-os/chronicles/mi-fu-madness/?lang=en</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/chronicles/mi-fu-madness/?lang=en</guid>
+      <description>Sheltering clarity and conviction in eccentricity, devoting a life to the work one loves.</description>
+      <category>Literary masters</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <enclosure url="https://gitxuexue.github.io/mengxi-os/assets/chronicles-og/met-song-39919.jpg" length="92238" type="image/jpeg" />
+    </item>
+    <item>
+      <title>The Man Who Wrote on a Cliff Face: How Zhang Dun Went from Young Daredevil to the Biographies of Treacherous Ministers</title>
+      <link>https://gitxuexue.github.io/mengxi-os/chronicles/zhang-dun-cliff/?lang=en</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/chronicles/zhang-dun-cliff/?lang=en</guid>
+      <description>From youthful excursions to the exercise of uncompromising power at court. Turn to the end of the History of Song and you will find, in volume 471, the notorious Biographies of Treacherous Ministers.</description>
+      <category>Court &amp; character</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <enclosure url="https://gitxuexue.github.io/mengxi-os/assets/chronicles-og/met-song-40086.jpg" length="38433" type="image/jpeg" />
+    </item>
+    <item>
+      <title>A Donkey Ride through Zhongshan: Wang Anshi's Obsession with Purity, His Lonely Courage and a Long-Awaited Reconciliation</title>
+      <link>https://gitxuexue.github.io/mengxi-os/chronicles/wang-anshi-zhongshan/?lang=en</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/chronicles/wang-anshi-zhongshan/?lang=en</guid>
+      <description>From the fire of reform to the autumn waters of Zhongshan: a life learning how to reconcile with the world.</description>
+      <category>Court &amp; character</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <enclosure url="https://gitxuexue.github.io/mengxi-os/assets/chronicles-og/met-song-36005.jpg" length="42704" type="image/jpeg" />
+    </item>
+    <item>
+      <title>In the Company of All Things: How to Build a Dream Brook Garden of Your Own in Troubled Times</title>
+      <link>https://gitxuexue.github.io/mengxi-os/chronicles/shen-kuo-1096/?lang=en</link>
+      <guid isPermaLink="true">https://gitxuexue.github.io/mengxi-os/chronicles/shen-kuo-1096/?lang=en</guid>
+      <description>When human affairs become turbulent, the world of things offers room to cultivate a garden of one’s own. It is late at night, and a single desk lamp is still burning in my study.</description>
+      <category>Hidden makers</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <enclosure url="https://gitxuexue.github.io/mengxi-os/assets/chronicles-og/met-song-39668.jpg" length="55736" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

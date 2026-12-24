@@ -40,8 +40,7 @@ jobs:
           npm test
       - name: Verify reproducible static output
         run: |
-          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
-          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
+          python scripts/check_reproducible.py
       - run: node tests/campaign_rules.mjs
       - run: node tests/journey_rules.mjs
       - run: python -m playwright install --with-deps chromium
@@ -57,7 +56,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8765/ >/dev/null
           python tests/journey_browser.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: deep-browser-evidence

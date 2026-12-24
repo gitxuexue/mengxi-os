@@ -1828,7 +1828,7 @@
           "zh": "米芾",
           "en": "Mi Fu"
         },
-        "born": null,
+        "born": 1051,
         "died": 1107,
         "group": "literature",
         "role": {
@@ -1839,10 +1839,10 @@
           "zh": "米芾既是书画家，也是懂得鉴赏书画的行家。",
           "en": "Mi Fu was accomplished in calligraphy, painting and the appreciation of both arts."
         },
-        "source": "songshi",
+        "source": "metmifu",
         "locator": {
-          "zh": "宋史卷444及米友仁馆藏说明，生年有异说",
-          "en": "History of Song vol. 444 and Met Mi Youren record; sources disagree on birth year"
+          "zh": "大都会艺术博物馆《吴江舟中诗卷》现行馆藏说明采用1051—1107（旧展览资料另载1052）；宋史卷444。",
+          "en": "The Met’s current collection record for Poem Written in a Boat on the Wu River uses 1051–1107 (an older exhibition gives 1052); History of Song vol. 444."
         },
         "entries": []
       },
@@ -4476,6 +4476,14 @@
           "en": "Comprehensive Mirror for Aid in Government"
         },
         "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91"
+      },
+      {
+        "id": "metmifu",
+        "title": {
+          "zh": "大都会艺术博物馆：米芾《吴江舟中诗卷》",
+          "en": "The Met: Mi Fu, Poem Written in a Boat on the Wu River"
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/39919"
       }
     ]
   },

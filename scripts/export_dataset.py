@@ -31,7 +31,7 @@ with sqlite3.connect(db) as con:
     con.execute("CREATE TABLE accessible_accounts(entry_id TEXT NOT NULL,language TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,modern_note TEXT,PRIMARY KEY(entry_id,language),FOREIGN KEY(entry_id) REFERENCES entries(id))")
     con.executemany("INSERT INTO accessible_accounts VALUES (?,?,?,?,?)",[(eid,lang,a["title"],a["text"],a.get("modernNote")) for lang,rd in readings.items() for eid,a in rd.items()])
 
-questions = Path(__file__).resolve().parents[1] / "docs/data/journey-questions.json"
+questions = Path(__file__).resolve().parents[1] / "data/generated/journey-questions.json"
 question_bank = json.loads(questions.read_text(encoding="utf8"))
 if set(question_bank) != set(c.entries):
     raise ValueError("Question bank coverage must match the frozen catalog")

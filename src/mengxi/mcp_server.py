@@ -1,13 +1,16 @@
-"""Native read-only MCP server with 19 bounded tools; install the optional mcp extra."""
+"""Native read-only MCP server with 21 bounded tools; install the optional mcp extra."""
 from .catalog import Catalog, bound
 from .labs import compute_lab
 from .song import SongPanorama
+from .chronicles import ChronicleCatalog
 
 def make_server():
     from mcp.server.fastmcp import FastMCP
+    from mcp.types import ToolAnnotations
     mcp=FastMCP("DreamPool OS / 梦溪万象")
     c=Catalog()
     song=SongPanorama()
+    chronicles=ChronicleCatalog()
     @mcp.tool()
     def search_entries(query: str, section: str="", category: str="", limit: int=12, language: str="") -> list[dict]:
         """Search original entries; optional zh/en searches accessible accounts (without section/category filters)."""
@@ -90,6 +93,18 @@ def make_server():
     def get_song_governance(query:str|None=None,section:str|None=None,language:str="zh",limit:int=30)->dict:
         """Read up to 30 source-linked historical records on examinations, central offices and Shen Kuo's career. Bilingual search; section accepts ID/title."""
         return song.governance(query,section,language,limit)
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+    def list_chronicles(series: str = "", figure_id: str = "", language: str = "zh") -> list[dict]:
+        """List original Chronicles editorial metadata and official reading URLs; no quotations or article body."""
+        return chronicles.list_chronicles(series, figure_id, language)
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+    def get_chronicle_context(slug: str, language: str = "zh") -> dict:
+        """Refer to one original essay, selected highlights (up to four), source IDs, and the official reading URL. No full text or redistribution license."""
+        return chronicles.get_chronicle_context(slug, language)
+    @mcp.resource("mengxi://chronicles/index")
+    def chronicle_index()->dict:
+        """Bilingual read-only directory of original Chronicles; excludes all quotes and manuscript text."""
+        return chronicles.directory()
     @mcp.resource("mengxi://song/canon/{book_id}")
     def song_canon(book_id:str)->dict:
         """Read Song canon book by ID, with bilingual presentation."""

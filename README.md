@@ -6,13 +6,13 @@
 
 **Explore Song China through an extraordinary book, hands-on science and the lives of its people.**
 
-[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [简体中文](README_ZH.md)
+[**Enter Song China →**](https://gitxuexue.github.io/mengxi-os/) · [Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en) · [简体中文](README_ZH.md)
 
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![Release](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo.gif" alt="A real browser journey through four galleries, the twelve-hour dial, original essays with contextual return, science workshops, Song ceramics, the continuous people graph and Chronicles with uninterrupted reading, optional end notes and series filters" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src=".github/assets/song-v4-demo.gif" alt="A real browser journey through four galleries, the twelve-hour dial, original essays with contextual return, science workshops, Song ceramics, the continuous people graph and Chronicles with uninterrupted reading, optional end notes and series filters" width="100%"></a>
 
 **619 original entries · 28 interactive science workshops · 133 historical figures · original historical longform**
 
@@ -56,9 +56,9 @@ Shen Kuo’s *Dream Pool Essays* opens a window onto the world in which he lived
 
 White porcelain, ink, cinnabar and lapis frame the illustrated galleries. Explore kiln traditions, tea and dining culture, Song official life, and a continuous network of people and relationships. Follow an exhibit’s source entry, then return to the same selection and reading position. Chronicles begins with its permanent opening portrait of Shen Kuo, *In the Company of All Things*, while the three newest articles appear separately. Essays use a locally hosted Noto Serif SC variable reading face, restrained emphasis, and an unobtrusive chapter directory with session-only viewed markers. The continuous prose contains no inline annotations or links. A handful of authentic excerpts close the essay in a warm orange typographic treatment. Open the related sources, people and dates at the end if you wish to explore further; the figure graph also offers a route back to each portrait.
 
-Only the Learning gallery tracks formal learning progress. Explore the other three galleries at your own pace.
+Use the search icon or press **Ctrl / Cmd + K** to find an essay, historical figure, workshop or Chronicles portrait across the galleries. Only the Learning gallery tracks formal learning progress; explore the other galleries at your own pace.
 
-**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)** · [Read Chronicles →](https://gitxuexue.github.io/mengxi-os/#/chronicles)
+**[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)** · [Read Chronicles →](https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en)
 
 ## Run the web experience locally
 
@@ -81,11 +81,13 @@ mengxi song-atlas qiantang --language en
 mengxi song-ceramics --language en
 mengxi song-lifestyle --language en
 mengxi song-governance --language en
+mengxi list-chronicles --language en
+mengxi get-chronicle-context shen-kuo-1096 --language en
 mengxi build-index dreampool.sqlite
 mengxi-mcp
 ```
 
-The Python SDK, command-line interface and MCP server expose the original essays, bilingual readings, educational models and structured Song civilization datasets. The stdio MCP service provides 19 tools, including the ceramics, lifestyle and government galleries. [Release packages](https://github.com/gitxuexue/mengxi-os/releases) include a wheel, dataset archive and checksums. [Data sources](docs/data/README.md) · [Scientific models](docs/models.md).
+The Python SDK, command-line interface and MCP server expose the original essays, bilingual readings, educational models and structured Song civilization datasets. The stdio MCP service provides 21 tools, including the ceramics, lifestyle and government galleries and Chronicles referrals. Chronicles discovery returns titles, concise introductions, source links and selected authentic excerpts, not a bulk copy of the modern prose; see the [prose rights notice](data/chronicles/RIGHTS.md). [Release packages](https://github.com/gitxuexue/mengxi-os/releases) include a wheel, dataset archive and checksums. [Data sources](docs/data/README.md) · [Scientific models](docs/models.md).
 
 ## A little Song China for your GitHub profile
 
@@ -104,9 +106,9 @@ Add either line to a profile or project README. A scheduled workflow generates t
 
 ## Publish a Chronicles essay
 
-Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the index, per-article data, figure backlinks and RSS feed. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions. New articles appear in the latest issues without replacing the fixed opening portrait.
+Chronicles is a file-based collection: add a pair of Chinese and English Markdown files to [data/chronicles/](data/chronicles/), specify the article title, publication date, figure and source links, and open a pull request. A Markdown-only contribution is sufficient when using existing artwork. The publication build creates the compact index, per-article data, figure backlinks, searchable public landing pages and bilingual RSS feeds. Share the clean [opening portrait link](https://gitxuexue.github.io/mengxi-os/chronicles/shen-kuo-1096/?lang=en) for its article-specific preview; the original hash routes remain valid. The original 619 reading cards remain a separate collection. No front-end changes are needed for ordinary additions. New articles appear in the latest issues without replacing the fixed opening portrait.
 
-[Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [RSS feed](https://gitxuexue.github.io/mengxi-os/rss.xml)
+[Chronicles contributor guide](CONTRIBUTING.md#publish-to-chronicles) · [English RSS](https://gitxuexue.github.io/mengxi-os/rss-en.xml) · [中文 RSS](https://gitxuexue.github.io/mengxi-os/rss.xml)
 
 Content-only Markdown changes, with optional generated Chronicles mirrors, take a fast publishing gate: compile and validate Chronicles and deploy the verified static output without rebuilding the JS application, running the full browser matrix or creating a software release. Code, theme, assets or other changes automatically use the core engineering gate. Expanded browser matrices and repeated stress scenarios run in the separate deep regression workflow.
 

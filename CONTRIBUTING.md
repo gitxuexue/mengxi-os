@@ -17,7 +17,7 @@ Adding an ordinary article requires a pair of Markdown files, not a new componen
 
 1. Choose a permanent, unique slug. Pick a series and publication date, and use the exact historical figure ID from [the Song people dataset](docs/data/song-people.json). Do not make up an ID from the person’s name.
 2. Write the original article and its complete English translation as paired files: `NN-<slug>.md` contains the metadata and Chinese text; `NN-<slug>.en.md` contains the English H1 and translated body, with the same paragraph and heading structure. Keep the related source-entry IDs and reading recommendations consistent with both languages. Put these links and notes in the structured metadata rather than adding markers or links in the prose. Leave `featured` absent or false for ordinary new articles; the permanent opening portrait, *In the Company of All Things* (Shen Kuo), is the sole `featured: true` article.
-3. Place both files in `data/chronicles/`. The article is served at `/#/chronicles/<slug>` after publication.
+3. Place both files in `data/chronicles/`. The public URL after publication is `/chronicles/<slug>/` (add `?lang=en` to open the English version). Legacy `/#/chronicles/<slug>` links still work.
 4. Run the Chronicles build and checks from the repository root:
 
    ```sh
@@ -25,7 +25,7 @@ Adding an ordinary article requires a pair of Markdown files, not a new componen
    python scripts/build_chronicles.py --check
    ```
 
-5. Open a focused pull request. Preview the article in both languages, test its links and confirm that its historical figure backlink works. The publishing pipeline validates the metadata and generates the article index, individual reading data and RSS feed. A Markdown-only contribution is sufficient if you reuse existing artwork: CI uses the fast editorial gate: compile and test the Chronicles data and deploy the verified Pages artifact after merge, with no frontend rebuild or software release. Any code, asset or other non-editorial change automatically takes the core engineering verification path; the extended regression suite runs separately. If you build locally, you may also commit the regenerated artifacts; never edit them manually.
+5. Open a focused pull request. Preview the article in both languages, test its links and confirm that its historical figure backlink works. The publishing pipeline validates the metadata and generates the article index, individual reading data, public landing page with sharing metadata, figure backlinks and bilingual RSS feeds. A Markdown-only contribution is sufficient if you reuse existing artwork: CI uses the fast editorial gate: compile and test the Chronicles data and deploy the verified Pages artifact after merge, with no frontend rebuild or software release. Any code, asset or other non-editorial change automatically takes the core engineering verification path; the extended regression suite runs separately. If you build locally, you may also commit the regenerated artifacts; never edit them manually.
 
 ### Article metadata
 
@@ -48,9 +48,9 @@ For each annotation, choose `entry` (MX identifier), `person` (figure ID), `time
 
 Use real second-level Markdown headings (`##`) for the article’s sections; the reader builds a chapter directory from them and marks sections viewed only after their text has been brought into view. Keep emphasis sparing: authors may use paired `**bold**` in the Markdown, or add optional exact source phrases as described below; markup must never alter the wording.
 
-The compiler derives names, lifespans, excerpts and reading times. It produces `docs/data/chronicles-index.json`, `docs/data/chronicles-by-figure.json`, `docs/data/chronicles/<slug>.json` and `docs/rss.xml`. Do not edit the generated files directly.
+The compiler derives names, lifespans, excerpts and reading times. It generates the compact `docs/data/chronicles-index.json` (and continuation pages as needed), `docs/data/chronicles-by-figure.json`, individual `docs/data/chronicles/<slug>.json`, `docs/chronicles/<slug>/index.html`, `docs/rss.xml`, `docs/rss-en.xml`, site discovery files and the rights-aware `src/mengxi/chronicles-referrals.json` metadata used by the Python SDK and MCP. Do not edit generated files directly.
 
-Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/mengxi-os/rss.xml). The public article list is at [Chronicles](https://gitxuexue.github.io/mengxi-os/#/chronicles).
+Subscribe in your preferred RSS reader: [English](https://gitxuexue.github.io/mengxi-os/rss-en.xml) or [中文](https://gitxuexue.github.io/mengxi-os/rss.xml). The public article list is at [Chronicles](https://gitxuexue.github.io/mengxi-os/chronicles/?lang=en).
 
 ## 梦溪别录发稿指南
 
@@ -65,7 +65,7 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 
 1. 确定唯一且稳定的短链接标识（slug）、刊载日期、所属专题和人物。人物 ID 从[宋人数据集](docs/data/song-people.json)中查找，而不是按名字猜测。
 2. 成对准备两份文件：`NN-<slug>.md` 存放元数据及完整中文原稿；`NN-<slug>.en.md` 存放英文一级标题及全文译述，中英文标题和段落结构一一对照。史料有异文、争议或年代疑点时，单列文末参考注解，不径自改写作者正文。原典关联、人物与对照连读应与正文准确对应，并统一放入结构化元数据，不插入正文标记或跳转。日常新刊不填写 `featured` 或设为 false；只有固定卷首《万物为邻》的 `featured` 为 true。
-3. 将两份新稿放进 `data/chronicles/`。发布后，文章链接为 `/#/chronicles/<slug>`。
+3. 将两份新稿放进 `data/chronicles/`。发布后，独立文章链接为 `/chronicles/<slug>/`（英文附 `?lang=en`），原有 `/#/chronicles/<slug>` 链接保持有效。
 4. 如需本地预览，在项目根目录执行：
 
    ```sh
@@ -76,7 +76,7 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 
    浏览 [http://localhost:8765/#/chronicles](http://localhost:8765/#/chronicles)，分别查看中英文纯净正文、文末默认收起的关联线索、对照连读和图谱反向入口。
 
-5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走工程核心门禁，扩展深度回归独立运行。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
+5. 提交合并请求。发布流程将自动校验元数据、编译文章、更新目录与人物反向索引，并更新独立着陆页及双语 RSS。如果沿用现有配图，只提交两份 Markdown 源稿即可；合并后，CI 进入快速刊载：只编译并运行别录数据专项检查，再部署验收的静态产物；无需重构前端、遍历全站浏览器或发新版软件。涉及代码、样式、素材或其他变更时自动走工程核心门禁，扩展深度回归独立运行。如果在本地构建，可选择一并提交生成文件；生成产物不用手工修改。
 
 ### 发稿元数据
 
@@ -99,9 +99,9 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 
 真实二级 Markdown 标题（`##`）自动成为章节目录，阅读过的小章逐一标记。不要为目录生造章节；正文的强调只是排版，不改变原句，文末线索仍默认收起。
 
-人物名称、生卒年份、摘要与阅读时间由程序生成。输出文件为 `docs/data/chronicles-index.json`、`docs/data/chronicles-by-figure.json`、`docs/data/chronicles/<slug>.json` 及 `docs/rss.xml`，不要直接编辑这些文件。
+人物名称、生卒年份、摘要与阅读时间由程序生成。精简目录 `docs/data/chronicles-index.json`（需要时含续页）、人物反向表 `docs/data/chronicles-by-figure.json`、单篇数据 `docs/data/chronicles/<slug>.json`、独立着陆页 `docs/chronicles/<slug>/index.html`、双语 RSS `docs/rss.xml` 与 `docs/rss-en.xml`、站点发现文件，以及遵守文字权利边界的 SDK/MCP 引荐元数据 `src/mengxi/chronicles-referrals.json` 都是编译产物，不要直接编辑。
 
-[梦溪别录](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [RSS 订阅](https://gitxuexue.github.io/mengxi-os/rss.xml)
+[梦溪别录](https://gitxuexue.github.io/mengxi-os/chronicles/) · [中文 RSS](https://gitxuexue.github.io/mengxi-os/rss.xml) · [English RSS](https://gitxuexue.github.io/mengxi-os/rss-en.xml)
 
 ## Verify a change
 
@@ -109,7 +109,7 @@ Run the [documented build and test commands](README.md#develop-and-test) before 
 
 ### Verification profiles / 测试分层
 
-* **Editorial / 快速刊载**: manuscript-only Chronicles changes use the trusted-base classifier and full editorial source/schema, malformed-content, source-anchor and output checks. The exact comparison base must have passed the main deployment workflow; absent/failed/unverifiable bases, mixed code/asset changes and tags take engineering verification. The deployed artifact is produced by that verified workflow, never blindly from the current branch.
+* **Editorial / 快速刊载**: manuscript-only Chronicles changes use the trusted-base classifier and full editorial source/schema, malformed-content, source-anchor, static landing page, RSS, output and size-budget checks. The exact comparison base must have passed the main deployment workflow; absent/failed/unverifiable bases, mixed code/asset changes and tags take engineering verification. The deployed artifact is produced by that verified workflow, never blindly from the current branch.
 * **Engineering / 日常工程**: `pytest --core -q tests tests/panorama_browser.py` runs every data/build/security contract, all 28 labs' default/min/max and invalid-input parity (batched into one Node process), representative seeded physics cases, real MCP stdio discovery and calls, and independent browser features in both languages on mobile and desktop. Repeated size/font matrices are reduced, not disabled; new unclassified tests run in core automatically. All Vitest, rule checks and reproducible static-build checks still run. The guided-learning script uses `MENGXI_TEST_PROFILE=core python tests/journey_browser.py` against a local static HTTP server; it preserves the full journey and uses fewer repeated viewport combinations.
 * **Release / 正式版本**: a version tag always performs engineering verification, builds and installs its wheel in an isolated environment with no dependencies, verifies version and 619 entries, then publishes release artifacts and the official Registry metadata. A failed gate cannot deploy or release.
 * **Deep / 完整深检**: run `pytest -q --durations=20 tests tests/panorama_browser.py` (default, no flag) and `python tests/journey_browser.py` against the local static server to retain every viewport, font, full seeded Python/JS parity, invalid-input stress case and exhaustive MCP surface test. GitHub Actions → **Deep regression (no deployment)** → **Run workflow** starts it manually; weekly Monday 02:30 Beijing runs it automatically. It has read-only repository permissions and never deploys or publishes.

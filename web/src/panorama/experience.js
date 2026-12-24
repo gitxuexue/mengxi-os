@@ -12,6 +12,7 @@ import {
 } from "./panorama.js";
 
 import { readingNote } from "../journey/reading-note.js";
+import { originalMarkup, bindOriginals, loadAllOriginals, peekOriginal } from "../journey/corpus.mjs";
 
 const sessions = new WeakMap();
 const PAGE_SIZE = 18;
@@ -847,6 +848,45 @@ function paintArt(s, index, trigger) {
     dialog.showModal();
   }
 }
+function searchIndex(catalog, readings, locale) {
+  const entities = new Map((catalog.entities || []).map((e) => [e.id, e]));
+  return new Map(catalog.entries.map((e) => [
+    e.id,
+    normalize([
+      e.id, e.title, e.title_en, e.category, e.section, e.engine,
+      e.text || peekOriginal(e.id),
+      e.entities?.flatMap((x) => x.terms || []).join(" "),
+      readings.zh?.[e.id]?.title, readings.zh?.[e.id]?.text,
+      readings.en?.[e.id]?.title, readings.en?.[e.id]?.text,
+      locale.categories?.[e.category], locale.sections?.[e.section], locale.engines?.[e.engine]?.name,
+      ...(e.entity_ids || e.entities?.map((x) => x.id) || []).flatMap((id) => [
+        // A canonical person/place name is useful across historical aliases;
+        // do not add every generic concept synonym unless it is actually in the text.
+        ["person","place"].includes(entities.get(id)?.type) ? entities.get(id)?.name : null,
+        locale.entities?.[id],
+      ]),
+    ].filter(Boolean).join(" ")),
+  ]));
+}
+function searchClassicalTexts(s) {
+  // The initial view and direct MX lookup need no original-text download.
+  const query = s.query.trim();
+  clearTimeout(s.searchTimer);
+  if (!query || /^mx\d{3}$/i.test(query) || s.originalSearchReady) return;
+  s.searchTimer = setTimeout(() => {
+    loadAllOriginals().then(() => {
+      if (sessions.get(s.root) !== s || s.root.hidden) return;
+      s.originalSearchReady = true;
+      s.search = searchIndex(s.catalog, s.readings, s.locale);
+      // Render the current query, never a stale query captured before fetching.
+      if (s.query.trim() && !/^mx\d{3}$/i.test(s.query.trim()) &&
+          s.root.querySelector("#ex-results")) renderResults(s);
+    }).catch(() => {
+      // Metadata and the selected-language narrative remain searchable.
+      // The next search may retry failed volumes.
+    });
+  }, 180);
+}
 function list(s) {
   const tr = s.trailMap.get(s.topic),
     terms = normalize(s.query.trim()).split(/\s+/u).filter(Boolean),
@@ -921,9 +961,9 @@ function renderResults(s) {
             esc(e.id) +
             '</p><details class="ex-original"><summary>' +
             t("古文原典", "Original Chinese") +
-            "</summary><p>" +
-            esc(e.text) +
-            '</p><a href="' +
+            "</summary>" +
+            originalMarkup(e, s.language) +
+            '<a href="' +
             esc(e.source_url) +
             '" target="_blank" rel="noopener noreferrer">' +
             t("原典出处", "Source edition") +
@@ -943,6 +983,7 @@ function renderResults(s) {
         "No exhibits match. Try another keyword or clear the filters.",
       ) +
       "</p>";
+  bindOriginals(s.root, s.language);
   s.root.querySelector("#ex-pagination").innerHTML =
     '<button class="button secondary" data-ex-action="prev" ' +
     (s.page <= 1 ? "disabled" : "") +
@@ -984,6 +1025,7 @@ function jump(s, id) {
   });
 }
 function clearFilter(s) {
+  clearTimeout(s.searchTimer);
   s.query = s.region = s.topic = "";
   s.page = 1;
   s.open.clear();
@@ -1072,6 +1114,7 @@ function events(s) {
       s.page = 1;
       s.open.clear();
       renderResults(s);
+      searchClassicalTexts(s);
     } else if (e.target.id === "ex-region") {
       s.region = e.target.value;
       s.page = 1;
@@ -1109,6 +1152,7 @@ function events(s) {
   s.root.addEventListener("toggle", toggled, true);
   s.root.addEventListener("keydown", key);
   s.remove = () => {
+    clearTimeout(s.searchTimer);
     s.root.removeEventListener("click", click);
     s.root.removeEventListener("input", input);
     s.root.removeEventListener("toggle", toggled, true);
@@ -1197,6 +1241,8 @@ export function renderExperience({
   onChronicle,
   initialPerson,
   initialTimeline,
+  initialLab,
+  initialArtifact,
 }) {
   if (typeof root === "string") root = document.querySelector(root);
   if (!root) throw Error("Missing exhibition container");
@@ -1215,34 +1261,7 @@ export function renderExperience({
   );
   if (!s || s.catalog !== catalog) {
     s?.remove();
-    const search = new Map(
-      catalog.entries.map((e) => [
-        e.id,
-        normalize(
-          [
-            e.id,
-            e.text,
-            e.title,
-            e.category,
-            e.section,
-            e.engine,
-            readings.zh[e.id]?.title,
-            readings.zh[e.id]?.text,
-            readings.en[e.id]?.title,
-            readings.en[e.id]?.text,
-            locale.categories?.[e.category],
-            locale.sections?.[e.section],
-            locale.engines?.[e.engine]?.name,
-            ...(e.entities || []).flatMap((x) => [
-              ...(x.terms || []),
-              locale.entities?.[x.id],
-            ]),
-          ]
-            .filter(Boolean)
-            .join(" "),
-        ),
-      ]),
-    );
+    const search = searchIndex(catalog, readings, locale);
     s = {
       root,
       catalog,
@@ -1270,6 +1289,7 @@ export function renderExperience({
     events(s);
   } else {
     Object.assign(s, { language, readings, locale, onHome, onEntry, onMode, songReturn, onReturnSong, onChronicle });
+    s.search = searchIndex(catalog, readings, locale);
   }
   if (mode === "essays" && initialEntry && s.search.has(initialEntry)) {
     clearFilter(s);
@@ -1320,16 +1340,20 @@ export function renderExperience({
     returnSnapshot: returnSnapshot?.panorama,
     initialPerson,
     initialTimeline,
+    initialLab: mode === "essays" ? initialLab : null,
+    initialArtifact: mode === "song" ? initialArtifact : null,
   }).catch(console.error);
   ready.then(() => {
     if (cancelled || root.hidden) return;
     if (mode === "song") {
       if (returnSnapshot) restoreSongSource(root, returnSnapshot);
-      else if (initialTimeline || initialPerson)
-        finishPanoramaTarget(root, initialPerson, initialTimeline);
+      else if (initialTimeline || initialPerson || initialArtifact)
+        finishPanoramaTarget(root, initialPerson, initialTimeline, initialArtifact);
       return;
     }
     if (!archive?.isConnected) return;
+    if (initialLab) return; // mountPanorama handles the workshop target.
+    searchClassicalTexts(s);
     if ((initialEntry && s.query === initialEntry) || restoreArchive) {
       const context = root.querySelector(".ex-context-return");
       if (context && initialEntry) {

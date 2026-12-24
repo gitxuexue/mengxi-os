@@ -25,7 +25,16 @@ export const layout = Object.freeze({
   "chronicles-graph.css": "styles/chronicles-graph.css",
   "tokens.css": "styles/tokens.css",
   "base.css": "styles/base.css",
-  "components.css": "styles/components.css",
+  "shell-home.css": "styles/shell-home.css",
+  "journey.css": "styles/journey.css",
+  "panorama.css": "styles/panorama.css",
+  "style-loader.mjs": "styles/style-loader.mjs",
+  "style-assets.mjs": "styles/style-assets.mjs",
+  "learning.js": "journey/learning.js",
+  "corpus.mjs": "journey/corpus.mjs",
+  "command-palette.js": "search/command-palette.js",
+  "command-palette.css": "styles/command-palette.css",
+  "chronicles-data.mjs": "chronicles/chronicles-data.mjs",
 });
 const reverse = Object.fromEntries(
   Object.entries(layout).map(([file, source]) => [source, file]),

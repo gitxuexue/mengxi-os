@@ -10,7 +10,7 @@ import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-OUT = ROOT / "docs" / "data"
+OUT = DATA / "generated"
 ENGINE_NAMES = {
     "scilab": ("格物实验室", "从日月运行到百工巧技，沿着沈括的观察逐一动手探究。"),
     "court": ("辨证书院", "翻看古书、寻找证据，重走沈括辨名考据之路。"),

@@ -49,7 +49,7 @@ def test_song_album_design():
                     page.on("pageerror", lambda e: errors.append(str(e)))
                     page.goto(base + "?lang=" + lang)
                     expect(page.locator("#home-learn")).to_be_visible()
-                    assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href && new URL(s.href).pathname.endsWith('/components.css'))")
+                    assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href && new URL(s.href).pathname.endsWith('/shell-home.css'))")
                     assert page.locator(".hero").evaluate("n=>getComputedStyle(n).borderTopWidth") == ("5px" if width > 760 else "4px")
                     assert_viewport(page, (case, "home"))
                     for btn in ("#home-learn", "#home-explore", "#home-essays"):

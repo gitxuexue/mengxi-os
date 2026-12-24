@@ -16,7 +16,12 @@ def test_chronicle_graph_links_and_context_back(base, lang, width):
     with sync_playwright() as pw:
         browser = launch(pw)
         page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        # This cold route must execute a single ESM shell, including after
+        # dynamically loading the graph, reader and original-entry gallery.
+        requests=[]
+        page.on("request",lambda req:requests.append(req.url))
         page.goto(base + f"?view=experience&lang={lang}")
+        page.evaluate("window.__historyPops=0;window.addEventListener('popstate',()=>window.__historyPops++)")
         graph = page.locator("#pa-people-graph")
         graph.locator(".pa-force-node").first.wait_for()
         expect(graph.locator(".pa-force-node")).to_have_count(133)
@@ -36,8 +41,37 @@ def test_chronicle_graph_links_and_context_back(base, lang, width):
         link.scroll_into_view_if_needed()
         link.click()
         page.wait_for_url(f"**/*{slug}*")
-        page.go_back()
+        expect(page.locator(".chr-reader-head h1")).to_be_visible()
+        # Nested real controls (not page.go_back): graph → article → original
+        # → article → exact graph. The earlier query-versioned app entry was
+        # executed twice by its unversioned dynamic import, skipping the
+        # article after one click because two global handlers called back().
+        page.locator(".chr-all-notes summary").click()
+        annotation=page.locator('.chr-all-notes [data-chr-destination="entry"]').first
+        annotation.evaluate('el=>el.scrollIntoView({block:"center",behavior:"instant"})')
+        original_y=annotation.bounding_box()["y"]
+        target=annotation.get_attribute("data-chr-target")
+        annotation.click()
+        expect(page.locator(f'.ex-object[data-entry="{target}"][open]')).to_be_visible(timeout=15000)
+        page.locator('#context-return [data-action="chronicle-return"]').click()
+        expect(page.locator(".chr-reader-head h1")).to_be_visible(timeout=15000)
+        expect(page.locator(".chr-all-notes")).to_have_attribute("open","")
+        expect(annotation).to_be_focused()
+        assert abs(annotation.bounding_box()["y"]-original_y)<=12
+        assert page.evaluate("window.__historyPops")==1
+        # A language toggle reuses the shell. Switching twice keeps the
+        # current article route and must not add another history transition.
+        for next_lang in ("en" if lang=="zh" else "zh",lang):
+            page.locator('[data-action="language"]').click()
+            expect(page.locator(".chr-prose")).to_have_attribute("lang","en" if next_lang=="en" else "zh-CN")
+            assert page.evaluate("location.hash")==f"#/chronicles/{slug}"
+        assert page.evaluate("window.__historyPops")==1
+        page.locator('.chr-reader-nav [data-chr-action="return"]').click()
         expect(link).to_be_focused(timeout=15000)
+        assert page.evaluate("window.__historyPops")==2
+        shell_urls={u for u in requests if "/assets/v4/app-shell-" in u or "/assets/v4/app.js" in u}
+        assert len(shell_urls)==1,shell_urls
+        assert "?" not in next(iter(shell_urls)),shell_urls
         expect(graph.locator(".pa-person-node.selected")).to_have_attribute("data-id", person)
         expect(graph.locator("#pa-graph-content")).to_have_attribute("transform", original)
 

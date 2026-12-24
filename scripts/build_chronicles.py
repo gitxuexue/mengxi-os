@@ -1,4 +1,4 @@
-"""Compile original Chronicles Markdown into deterministic static article shards and RSS.
+"""Compile original Chronicles Markdown into deterministic article shards, SEO pages and feeds.
 
 Frontmatter deliberately supports a small JSON-compatible YAML subset. It uses
 only the Python standard library and never executes Markdown or HTML.
@@ -9,6 +9,7 @@ import argparse
 from datetime import date, datetime, time, timedelta, timezone
 from email.utils import format_datetime
 import hashlib
+from html import escape
 import json
 import math
 from pathlib import Path
@@ -25,6 +26,15 @@ SERIES = {
     "大宋异数": "Singular lives",
 }
 BASE_URL = "https://gitxuexue.github.io/mengxi-os/"
+INDEX_BUDGET = 20_000
+RIGHTS_NOTICE = {
+    "zh": "本站原创散文及其英文译文按授权发布，不因代码许可而自动获准转载或再许可。",
+    "en": "Original essays and English translations are published by authorization; the code license does not automatically grant redistribution or relicensing rights.",
+}
+FEEDS = {
+    "zh": ("rss.xml", "梦溪别录 · DreamPool Chronicles", "大宋人物与文明长文", "zh-CN"),
+    "en": ("rss-en.xml", "DreamPool Chronicles · 梦溪别录", "Original essays on the people and civilization of Song China", "en"),
+}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 KEY = re.compile(r"([a-z][a-z0-9_]*):\s*(.*)\Z")
 REQUIRED = {
@@ -316,6 +326,8 @@ def compile_article(path, root, people, timeline, entries):
     require(path.stem == f"{order:02}-{slug}", "filename must match order and slug")
     for key in ("title_zh", "subtitle_zh", "subtitle_en", "published_at"):
         text(meta[key], key)
+    require(len(meta["subtitle_zh"]) <= 120 and len(meta["subtitle_en"]) <= 240,
+            "subtitle must be brief (120 Chinese / 240 English characters)")
     require(meta["title_zh"] == title, "frontmatter title_zh differs from source H1")
     require(re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta["published_at"]), "published_at must be ISO date")
     date.fromisoformat(meta["published_at"])
@@ -381,44 +393,294 @@ def compile_article(path, root, people, timeline, entries):
     persons = list(dict.fromkeys(a["target"] for a in annotations if a["kind"] == "person" and a["target"] != fid))
     lifespan = f'{f["born"] if f["born"] is not None else "?"}—{f["died"] if f["died"] is not None else "?"}'
     minutes = max(1, math.ceil(sum(len(re.findall(r"[\u3400-\u9fff]", b["text"])) for b in blocks) / 300))
-    index = {k:meta[k] for k in ("slug","order","published_at","series","figure_id","year_anchor","title_zh",
-             "subtitle_zh","subtitle_en","contrast_slugs","related_entries","cover")}
-    index.update(featured=featured, series_en=SERIES[meta["series"]], figure_name_zh=f["name"]["zh"], figure_name_en=f["name"]["en"],
-                 figure_lifespan=lifespan, figure_birth_year=f["born"], title_en=title_en,
-                 reading_minutes=minutes, highlight_quotes=quote_rows,
-                 excerpt_zh=blocks[0]["text"], excerpt_en=blocks_en[0]["text"],
-                 translation_status="complete" if translated else "unavailable",
-                 timeline_event_ids=event_ids, related_people=persons)
-    article = {**index, "blocks_zh": blocks, "blocks_en": blocks_en, "annotations": annotations,
-               "source_sha256": hashlib.sha256(body).hexdigest()}
+    article = {k:meta[k] for k in ("slug","order","published_at","series","figure_id","year_anchor","title_zh",
+               "subtitle_zh","subtitle_en","contrast_slugs","related_entries","cover")}
+    article.update(featured=featured, series_en=SERIES[meta["series"]], figure_name_zh=f["name"]["zh"],
+                   figure_name_en=f["name"]["en"], figure_lifespan=lifespan, figure_birth_year=f["born"],
+                   title_en=title_en, reading_minutes=minutes, highlight_quotes=quote_rows,
+                   excerpt_zh=blocks[0]["text"], excerpt_en=blocks_en[0]["text"],
+                   translation_status="complete" if translated else "unavailable",
+                   timeline_event_ids=event_ids, related_people=persons,
+                   blocks_zh=blocks, blocks_en=blocks_en, annotations=annotations,
+                   source_sha256=hashlib.sha256(body).hexdigest())
+    index = {k: v for k,v in article.items() if k not in {
+        "highlight_quotes","excerpt_zh","excerpt_en","contrast_slugs","blocks_zh","blocks_en","annotations","source_sha256"
+    }}
+    index["cover"] = {k:v for k,v in cover.items() if k != "source_url"}
     return index, article
 
 
-def article_link(slug):
-    return BASE_URL + "#/chronicles/" + slug
+def article_link(slug=None, language=None):
+    """Stable public URL. Locale is a query parameter, not part of the fragment."""
+    return BASE_URL + "chronicles/" + (slug+"/" if slug else "") + ("?lang=en" if language == "en" else "")
 
 
-def rss_bytes(articles):
+def jpeg_dimensions(raw):
+    """Read dimensions from JPEG SOF without adding Pillow to quick builds."""
+    require(raw[:2] == b"\xff\xd8","invalid JPEG cover derivative")
+    i=2
+    while i < len(raw):
+        if raw[i] != 0xff:
+            break
+        while i < len(raw) and raw[i] == 0xff:
+            i += 1
+        if i == len(raw):
+            break
+        marker=raw[i]
+        i+=1
+        if marker in {0xd8,0xd9,0xda}:
+            break
+        if marker==0x01 or 0xd0<=marker<=0xd7:
+            continue
+        length=int.from_bytes(raw[i:i+2],"big")
+        if length<2 or i+length>len(raw):
+            break
+        if marker in {0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf} and length>=7:
+            return (int.from_bytes(raw[i+5:i+7],"big"),int.from_bytes(raw[i+3:i+5],"big"))
+        i+=length
+    raise ValueError("JPEG cover derivative lacks dimensions")
+
+
+def share_image(article, root):
+    """Prefer a supplied standard JPEG derivative; no image dependency on quick publication."""
+    cover = article["cover"]["src"]
+    derivative = str(Path("assets/chronicles-og") / Path(cover).relative_to("assets").with_suffix(".jpg")).replace("\\","/")
+    path = root/"docs"/derivative
+    if path.is_file():
+        # Use only a genuine JPEG. Cover derivatives are ordinary, pre-reviewed
+        # artwork assets; a new source image can safely use its original format.
+        raw = path.read_bytes()
+        dims = jpeg_dimensions(raw)
+        require(dims==(1200,630),"JPEG cover derivative must be 1200×630")
+        return derivative, len(raw), "image/jpeg", dims
+    path = root/"docs"/cover
+    mime = {".webp":"image/webp",".jpg":"image/jpeg",".jpeg":"image/jpeg",".png":"image/png"}[path.suffix.lower()]
+    return cover, path.stat().st_size, mime, None
+
+
+def summary(article, language, limit=120):
+    """A bounded editorial subtitle plus the first available complete sentence."""
+    lang = "en" if language == "en" and article["translation_status"] == "complete" else "zh"
+    subtitle = article["subtitle_"+lang].strip()
+    excerpt = " ".join(article["excerpt_"+lang].split())
+    if lang == "zh":
+        first = re.split(r"(?<=[。！？])",excerpt,maxsplit=1)[0]
+    else:
+        first = re.split(r"(?<=[.!?])\s+",excerpt,maxsplit=1)[0]
+    # Preserve entire subtitle when it fits. Add a complete sentence only
+    # if it fits, avoiding a stitched/truncated excerpt.
+    combined = subtitle + " " + first
+    result = combined if len(combined)<=limit else subtitle
+    if len(result)>limit:
+        return result[:limit-1].rstrip()+"…"
+    return result
+
+
+def rss_bytes(articles, root, language="zh"):
+    name,title,description,locale = FEEDS[language]
     feed = ET.Element("rss", {"version":"2.0"})
     channel = ET.SubElement(feed,"channel")
-    ET.SubElement(channel,"title").text = "梦溪别录 · DreamPool Chronicles"
-    ET.SubElement(channel,"link").text = BASE_URL + "#/chronicles"
-    ET.SubElement(channel,"description").text = "大宋人物与文明长文 / Essays on the people and civilization of Song China"
-    ET.SubElement(channel,"language").text = "zh-CN"
-    ET.SubElement(channel,"{http://www.w3.org/2005/Atom}link", {"href":BASE_URL+"rss.xml","rel":"self","type":"application/rss+xml"})
+    ET.SubElement(channel,"title").text = title
+    ET.SubElement(channel,"link").text = article_link(language=language)
+    ET.SubElement(channel,"description").text = description
+    ET.SubElement(channel,"language").text = locale
+    ET.SubElement(channel,"copyright").text = RIGHTS_NOTICE[language]
+    ET.SubElement(channel,"{http://www.w3.org/2005/Atom}link", {"href":BASE_URL+name,"rel":"self","type":"application/rss+xml"})
     for row in sorted(articles,key=lambda x:(x["published_at"],x["order"]),reverse=True):
         item = ET.SubElement(channel,"item")
-        link = article_link(row["slug"])
-        ET.SubElement(item,"title").text = row["title_zh"]
+        link = article_link(row["slug"],language)
+        ET.SubElement(item,"title").text = row["title_"+language]
         ET.SubElement(item,"link").text = link
         ET.SubElement(item,"guid", {"isPermaLink":"true"}).text = link
-        ET.SubElement(item,"description").text = row["excerpt_zh"]
-        ET.SubElement(item,"category").text = row["series"]
+        ET.SubElement(item,"description").text = summary(row,language,120 if language=="zh" else 200)
+        ET.SubElement(item,"category").text = row["series_en" if language=="en" else "series"]
         dt = datetime.combine(date.fromisoformat(row["published_at"]),time.min,tzinfo=timezone(timedelta(hours=8)))
         ET.SubElement(item,"pubDate").text = format_datetime(dt)
+        cover,length,mime,_ = share_image(row,root)
+        ET.SubElement(item,"enclosure", {"url":BASE_URL+cover,"length":str(length),"type":mime})
     ET.register_namespace("atom","http://www.w3.org/2005/Atom")
     ET.indent(feed,space="  ")
     return ET.tostring(feed,encoding="utf-8",xml_declaration=True)+b"\n"
+
+
+def safe_script_json(value):
+    # In addition to validated fields, neutralize HTML/script delimiters.
+    return json.dumps(value,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+
+
+LANDING_STYLE = """body{margin:0;padding:4rem 1.5rem;background:#f7f5f0;color:#232529;font:17px/1.8 system-ui,sans-serif}main{max-width:48rem;margin:auto}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(1.65rem,5vw,2.6rem)}a{color:#184e77;text-underline-offset:.2em}a+a{margin-inline-start:1.2rem}small{color:#555}"""
+
+
+def landing_document(title, description, canonical, article_body, target_hash, relative_root, image,
+                     image_type, dimensions, structured, article=False, language_alt=False, image_alt="梦溪万象"):
+    esc = escape
+    html = [
+        '<!doctype html>', '<html lang="zh-Hans">', '<head>',
+        '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<title>'+esc(title)+'</title>',
+        '<meta name="description" content="'+esc(description)+'">',
+        '<link rel="canonical" href="'+esc(canonical)+'">',
+        '<meta property="og:type" content="'+('article' if article else 'website')+'">',
+        '<meta property="og:url" content="'+esc(canonical)+'">',
+        '<meta property="og:title" content="'+esc(structured.get("headline") or title)+'">',
+        '<meta property="og:description" content="'+esc(description)+'">',
+        '<meta property="og:image" content="'+esc(image)+'">',
+        '<meta property="og:image:type" content="'+esc(image_type)+'">',
+        '<meta property="og:image:alt" content="'+esc(image_alt)+'">',
+        '<meta property="og:locale" content="zh_CN">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="'+esc(structured.get("headline") or title)+'">',
+        '<meta name="twitter:description" content="'+esc(description)+'">',
+        '<meta name="twitter:image" content="'+esc(image)+'">',
+        '<meta name="twitter:image:alt" content="'+esc(image_alt)+'">',
+        '<link rel="alternate" type="application/rss+xml" hreflang="zh" title="梦溪别录" href="'+BASE_URL+'rss.xml">',
+        '<link rel="alternate" type="application/rss+xml" hreflang="en" title="DreamPool Chronicles" href="'+BASE_URL+'rss-en.xml">',
+    ]
+    if dimensions:
+        html += [f'<meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">']
+    if language_alt:
+        html += ['<meta property="og:locale:alternate" content="en_US">']
+    if article:
+        html += ['<meta property="article:published_time" content="'+esc(structured["datePublished"])+'">']
+    html += [
+        '<script type="application/ld+json">'+safe_script_json(structured)+'</script>',
+        # Only the already validated static slug is embedded. Transfer the
+        # full query BEFORE the SPA hash, keeping localization and old URLs.
+        '<script>(()=>{const u=new URL('+safe_script_json(relative_root)+',location.href);u.search=location.search;u.hash='+safe_script_json(target_hash)+';location.replace(u.href)})()</script>',
+        '<style>'+LANDING_STYLE+'</style>', '</head>',
+        '<body><main>'+article_body+'</main></body>','</html>',''
+    ]
+    return "\n".join(html).encode("utf-8")
+
+
+def article_page(row, root):
+    title = row["title_zh"]
+    canonical = article_link(row["slug"])
+    description = summary(row,"zh")
+    cover,_,image_type,dimensions = share_image(row,root)
+    image = BASE_URL + cover
+    translated = row["translation_status"] == "complete"
+    structured = {
+        "@context":"https://schema.org","@type":"Article","headline":title,
+        "description":description,"datePublished":row["published_at"],
+        "inLanguage":["zh-CN","en"] if translated else "zh-CN",
+        "author":{"@type":"Person","name":"站主原创"},"image":image,
+        "url":canonical,"mainEntityOfPage":{"@type":"WebPage","@id":canonical},
+        "copyrightNotice":RIGHTS_NOTICE["zh"],"isAccessibleForFree":True,
+    }
+    # No full manuscript is duplicated into another public asset. Crawlers
+    # and no-JS visitors see a real bilingual summary and useful link.
+    h = [f'<h1>{escape(title)}</h1>',f'<p>{escape(description)}</p>']
+    if translated:
+        h += [f'<h2 lang="en">{escape(row["title_en"])}</h2><p lang="en">{escape(summary(row,"en",200))}</p>']
+    zh = "../../?lang=zh#/chronicles/"+row["slug"]
+    en = "../../?lang=en#/chronicles/"+row["slug"]
+    h += [f'<p><a href="{escape(zh)}">阅读中文原文</a> <a href="{escape(en)}" lang="en">{"Read in English" if translated else "Read the Chinese original"}</a> <a href="../">别录目录</a></p>',
+          '<p><small>'+escape(RIGHTS_NOTICE["zh"])+'</small></p>']
+    return landing_document(title+" · 梦溪别录",description,canonical,"".join(h),
+                            "/chronicles/"+row["slug"], "../../", image,image_type,dimensions,
+                            structured,article=True,language_alt=translated,image_alt=row["cover"]["alt_zh"])
+
+
+def directory_page(articles):
+    canonical = article_link()
+    title = "梦溪别录 · DreamPool Chronicles"
+    description = "朝堂奇人、文坛巨匠、隐秘造物者、大宋异数：览大宋人物与文明长文。"
+    body = ['<h1>梦溪别录</h1>',
+            '<p>'+description+'</p>',
+            '<p lang="en">Court &amp; character, literary masters, hidden makers and singular lives.</p>',
+            '<p><a href="../?lang=zh#/chronicles">进入中文别录</a><a href="../?lang=en#/chronicles">Browse in English</a></p>',
+            '<ul>']
+    for row in sorted(articles,key=lambda x:(not x["featured"],-int(x["published_at"].replace("-","")),-x["order"])):
+        body.append('<li><a href="'+escape(row["slug"]+"/")+'">'+escape(row["title_zh"])+'</a><br><span lang="en">'+escape(row["title_en"])+'</span></li>')
+    body += ['</ul><p><a href="../">返回梦溪万象</a></p>']
+    structured = {"@context":"https://schema.org","@type":"CollectionPage","headline":title,
+                  "description":description,"url":canonical,"inLanguage":["zh-CN","en"]}
+    return landing_document(title,description,canonical,"".join(body),"/chronicles","../",
+                            BASE_URL+"assets/song-v4-social.jpg","image/jpeg",None,structured,language_alt=True)
+
+
+def sitemap_bytes(articles):
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    urlset = ET.Element("urlset",{"xmlns":ns})
+    # Sitemap protocol excludes fragments; query-based routes are existing app
+    # destinations, and all Chronicles have crawler-readable static pages.
+    paths = [(BASE_URL,None), *((BASE_URL+"?view="+name,None) for name in ("learn","experience","essays")), (article_link(),None)]
+    paths += [(article_link(row["slug"]),row["published_at"]) for row in articles]
+    for path,lastmod in paths:
+        url = ET.SubElement(urlset,"url")
+        ET.SubElement(url,"loc").text = path
+        if lastmod:
+            ET.SubElement(url,"lastmod").text = lastmod
+    ET.indent(urlset,space="  ")
+    return ET.tostring(urlset,encoding="utf-8",xml_declaration=True)+b"\n"
+
+
+def not_found_bytes():
+    # Keep the HTTP 404 rather than redirecting unknown paths to a soft 404.
+    return ('<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex"><title>页面未找到 · 梦溪万象</title><style>'+LANDING_STYLE+'</style></head>'
+            '<body><main><h1>这页书不在此处</h1><p lang="en">This page could not be found.</p><p><a href="'+BASE_URL+'">回到梦溪万象 / Home</a>'
+            '<a href="'+article_link()+'">梦溪别录 / Chronicles</a></p></main></body></html>\n').encode("utf-8")
+
+
+def referral_bytes(articles):
+    keys = ("slug","title_zh","title_en","subtitle_zh","subtitle_en","series","series_en","figure_id",
+            "figure_name_zh","figure_name_en","figure_lifespan","figure_birth_year","published_at","year_anchor",
+            "translation_status","related_entries","related_people","highlight_quotes")
+    return json_bytes({"schema_version":1,"rights":RIGHTS_NOTICE,
+                       "articles":[{k:a[k] for k in keys} for a in articles]})
+
+
+def index_assets(docs, articles, people_count):
+    """Bound the initial archive request; older catalog pages load on demand.
+
+    The primary index includes pinned story and the three newest articles.
+    All pages carry the same compact row shape and every slug appears once.
+    Small catalogs keep the familiar publication-order array.
+    """
+    def primary(rows, pages=()):
+        return json_bytes({"schema_version":2,"people_count":people_count,
+                           "article_count":len(articles),"more_pages":list(pages),
+                           "articles":rows})
+    first = docs/"data/chronicles-index.json"
+    if len(primary(articles)) < INDEX_BUDGET:
+        return {first:primary(articles)}
+
+    latest = sorted(articles,key=lambda x:(x["published_at"],x["order"]),reverse=True)
+    ordered = sorted(latest,key=lambda x:not x["featured"])
+    # Reserve enough room for the primary continuation list. With many
+    # thousands of articles the final size assertion still remains the
+    # authority; ordinary serial publication can run for years.
+    pages = []
+    rows = []
+    def page_bytes(values):
+        return json_bytes({"schema_version":2,"articles":values})
+    for row in ordered:
+        candidate = rows+[row]
+        size = len(primary(candidate)) if not pages else len(page_bytes(candidate))
+        limit = INDEX_BUDGET-1024 if not pages else INDEX_BUDGET
+        if size >= limit and rows:
+            pages.append(rows)
+            rows = [row]
+        else:
+            rows = candidate
+        require(len(page_bytes(rows)) < INDEX_BUDGET,"one Chronicles index record exceeds byte budget")
+    if rows:
+        pages.append(rows)
+    # The editorial bounds should allow all four homepage pointers in the
+    # first page. Fail early rather than silently losing the permanent lead.
+    home = {x["slug"] for x in latest[:3]} | {x["slug"] for x in articles if x["featured"]}
+    require(home <= {x["slug"] for x in pages[0]}, "Chronicles homepage records exceed index byte budget")
+    names = [f"chronicles-index-v2-p{i}.json" for i in range(2,len(pages)+1)]
+    raw = primary(pages[0],names)
+    require(len(raw)<INDEX_BUDGET,"Chronicles primary index exceeds byte budget")
+    result = {first:raw}
+    for name,values in zip(names,pages[1:]):
+        raw = page_bytes(values)
+        require(len(raw)<INDEX_BUDGET,"Chronicles continuation index exceeds byte budget")
+        result[docs/"data"/name] = raw
+    return result
 
 
 def compiled_assets(root=ROOT):
@@ -443,24 +705,37 @@ def compiled_assets(root=ROOT):
     require(len({x["order"] for x in articles}) == len(articles), "duplicate order")
     require(sum(row["featured"] for row in articles) == 1, "exactly one Chronicles article must be featured")
     for row in articles:
-        require(all(slug in shards for slug in row["contrast_slugs"]),f'{row["slug"]}: unknown contrast slug')
+        require(all(slug in shards for slug in shards[row["slug"]]["contrast_slugs"]),f'{row["slug"]}: unknown contrast slug')
     articles.sort(key=lambda x:x["order"])
     latest = sorted(articles,key=lambda x:(x["published_at"],x["order"]),reverse=True)
     by_figure = {}
     for row in latest:
         by_figure.setdefault(row["figure_id"],[]).append(row["slug"])
     docs = root / "docs"
-    result = {docs/"data/chronicles-index.json":json_bytes({"schema_version":1,"articles":articles}),
-              docs/"data/chronicles-by-figure.json":json_bytes(by_figure),docs/"rss.xml":rss_bytes(articles)}
+    detail = [shards[r["slug"]] for r in articles]
+    result = index_assets(docs,articles,len(people))
+    result.update({docs/"data/chronicles-by-figure.json":json_bytes(by_figure),
+                   docs/"rss.xml":rss_bytes(detail,root,"zh"),
+                   docs/"rss-en.xml":rss_bytes(detail,root,"en"),
+                   docs/"chronicles/index.html":directory_page(articles),
+                   docs/"sitemap.xml":sitemap_bytes(articles),
+                   docs/"robots.txt":("User-agent: *\nAllow: /\nSitemap: "+BASE_URL+"sitemap.xml\n").encode(),
+                   docs/"404.html":not_found_bytes(),
+                   root/"src/mengxi/chronicles-referrals.json":referral_bytes(detail)})
     for slug,article in shards.items():
         result[docs/"data/chronicles"/(slug+".json")] = json_bytes(article)
+        result[docs/"chronicles"/slug/"index.html"] = article_page(article,root)
     return result
 
 
 def build(root=ROOT,check=False):
     assets=compiled_assets(root)
     generated=root/"docs/data/chronicles"
-    stale=set(generated.glob("*.json"))-set(assets)
+    stale = (set(generated.glob("*.json"))
+             | {p for p in (root/"docs/data").glob("chronicles-index-v2-p*.json")
+                if re.fullmatch(r"chronicles-index-v2-p(?:[2-9]|[1-9]\d+)\.json",p.name)}
+             | {p for p in (root/"docs/chronicles").glob("*/index.html")
+                if SLUG.fullmatch(p.parent.name)}) - set(assets)
     mismatches=[str(p.relative_to(root)) for p,raw in assets.items() if not p.exists() or p.read_bytes()!=raw]
     if check:
         require(not mismatches and not stale,"outdated Chronicles assets: "+", ".join(mismatches+[str(p.relative_to(root)) for p in sorted(stale)]))
@@ -474,6 +749,8 @@ def build(root=ROOT,check=False):
         tmp.replace(p)
     for p in stale:
         p.unlink()
+        if p.name == "index.html" and not any(p.parent.iterdir()):
+            p.parent.rmdir()
 
 
 def main():

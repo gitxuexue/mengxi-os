@@ -1,7 +1,7 @@
 """Real Chromium acceptance of the single guided journey and responsive layout."""
 from ci_profiles import widths
 import json, os, pathlib
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 SAVE_KEY = "mengxi-journey-" + json.loads((pathlib.Path(__file__).resolve().parents[1]/"web/package.json").read_text())["version"]
 BASE = os.getenv("BASE_URL", "http://127.0.0.1:8765/")
@@ -40,6 +40,7 @@ with sync_playwright() as p:
             # One language toggle leaves the same entry active and preserves save.
             old = page.locator(".original summary").inner_text().split("·")[-1].strip()
             page.locator('[data-action=language]').click()
+            expect(page.locator(".original summary")).to_have_text(("Original Chinese" if lang=="zh" else "古文原典")+" · "+old)
             assert page.locator(".original summary").inner_text().split("·")[-1].strip() == old
             assert page.locator("html").get_attribute("lang") == ("en" if lang == "zh" else "zh-Hans")
             page.reload()
@@ -49,7 +50,10 @@ with sync_playwright() as p:
             page.locator('.global-nav [data-action=home]').click()
             page.locator('#home-essays').click()
             assert page.locator('#experience').is_visible() and not page.locator('#journey').is_visible()
-            assert page.locator('.ex-theme').count()==8 and page.locator('.ex-topic-card').count()==24
+            # A cold gallery is now a deferred route chunk. Require the entire
+            # original feature set once the gallery has actually hydrated.
+            expect(page.locator('.ex-theme')).to_have_count(8)
+            expect(page.locator('.ex-topic-card')).to_have_count(24)
             assert page.locator('#ex-count').inner_text().count('619')>=1
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             page.locator('#ex-highlights').scroll_into_view_if_needed()
@@ -78,7 +82,9 @@ with sync_playwright() as p:
             page.locator('.ex-object > summary').click()
             assert page.locator('.ex-object[open] .ex-story').is_visible()
             assert page.locator('.ex-original').get_attribute('open') is None
+            old_story=page.locator('.ex-object[open] .ex-story').inner_text()
             page.locator('[data-action=language]').click()
+            expect(page.locator('.ex-object[open] .ex-story')).not_to_have_text(old_story)
             assert page.locator('#ex-search').input_value()=='MX309'
             assert page.locator('.ex-object[open]').count()==1
             assert page.evaluate("(key)=>localStorage.getItem(key)",SAVE_KEY)==state
@@ -121,7 +127,9 @@ with sync_playwright() as p:
     d.evaluate("""async () => {
       window.TestJ = await import('./journey-core.mjs');
       window.TestLab = await import('./campaign-labs.mjs');
-      const data=await Promise.all(['catalog','vernacular','english','journey-questions'].map(x=>fetch('./data/'+x+'.json').then(r=>r.json())));
+      const loader=await import('./corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
+      const data=await Promise.all([loader.loadCatalog(),read('vernacular'),read('english'),
+        Promise.all(Array.from({length:8},(_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))]);
       window.TestCourse=TestJ.buildJourney(...data);
     }""")
     q = """() => {const s=JSON.parse(localStorage.getItem(TestJ.STORAGE_KEY)).state;
@@ -139,7 +147,7 @@ with sync_playwright() as p:
     d.locator('#ex-search').fill('MX309')
     assert d.locator('.ex-object').count()==1
     d.locator('.global-nav [data-action=start]').click()
-    assert d.locator('.feedback.incorrect').count()==1
+    expect(d.locator('.feedback.incorrect')).to_have_count(1)
     assert d.evaluate("(key)=>localStorage.getItem(key)",SAVE_KEY)==correction_state
     d.locator('[data-action=read]').click()
     # Traverse first actual lesson with an injected mistake and retry.
@@ -197,7 +205,9 @@ with sync_playwright() as p:
     # Reconstruct a genuine near-complete save via the production state machine
     # and exercise the final assessment and conclusion in the actual UI.
     d.evaluate("""async () => {const J=await import('./journey-core.mjs'),L=await import('./campaign-labs.mjs');
-      const data=await Promise.all(['catalog','vernacular','english','journey-questions'].map(x=>fetch('./data/'+x+'.json').then(r=>r.json())));
+      const loader=await import('./corpus.mjs'), read=n=>fetch('./data/'+n+'.json').then(r=>r.json());
+      const data=await Promise.all([loader.loadCatalog(),read('vernacular'),read('english'),
+        Promise.all(Array.from({length:8},(_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))]);
       const C=J.buildJourney(...data);let s=J.createJourney(),n;
       while((n=J.nextStep(s,C)).kind!=='complete'){
         if(n.kind==='chapter'&&n.boundary==='final')break;

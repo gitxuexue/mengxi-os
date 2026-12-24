@@ -38,7 +38,7 @@ def test_semantic_pigments_and_interaction_contrast():
     assert contrast(palette["--border-control"], palette["--bg-canvas"]) >= 3
     # The UI palette is centralised: raw literal values are confined to the
     # shared token sheet (transparency is a rendering property, not a pigment).
-    for path in (src / "base.css", src / "components.css", src / "chronicles.css", src / "chronicles-graph.css"):
+    for path in (p for p in src.glob("*.css") if p.name!="tokens.css"):
         assert not re.search(r"#[\da-fA-F]{6}(?:[\da-fA-F]{2})?\b", path.read_text()), path.name
 
 
@@ -62,7 +62,7 @@ def test_primary_reading_and_navigation_contrast():
     ]:
         assert contrast(palette[fg], palette[bg]) >= 4.5, (fg, bg, contrast(palette[fg], palette[bg]))
     styles = list((ROOT / "web/src/styles").glob("*.css"))
-    assert {path.name for path in styles} == {"tokens.css", "base.css", "components.css", "chronicles.css", "chronicles-graph.css"}
+    assert {path.name for path in styles} == {"tokens.css", "base.css", "shell-home.css", "journey.css", "panorama.css", "chronicles.css", "chronicles-graph.css", "command-palette.css"}
     assert all("!important" not in path.read_text() and "feTurbulence" not in path.read_text() for path in styles)
 
 

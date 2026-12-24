@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "docs" / "data"
+DATA = Path(__file__).resolve().parents[1] / "data" / "generated"
 LANGUAGES = ("zh", "en")
 VARIANTS = ("recall", "review", "exam", "final")
 QUESTION_TYPES = {

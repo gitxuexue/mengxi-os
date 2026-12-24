@@ -5,6 +5,7 @@ import json
 from .catalog import Catalog
 from .labs import compute_lab
 from .song import ASSETS, SongPanorama
+from .chronicles import ChronicleCatalog
 def main():
     parser=argparse.ArgumentParser(prog="mengxi",description="DreamPool OS / 梦溪万象")
     sub=parser.add_subparsers(dest="command",required=True)
@@ -30,7 +31,21 @@ def main():
         s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("twelve-qi");s.add_argument("iso_date");s.add_argument("--language",choices=["zh","en"],default="zh")
     s=sub.add_parser("song-today");s.add_argument("--language",choices=["zh","en"],default="zh")
-    args=parser.parse_args();c=Catalog();song=SongPanorama()
+    s=sub.add_parser("list-chronicles",help="List Chronicle metadata and official reading URLs");s.add_argument("--series",default="");s.add_argument("--figure-id",default="")
+    s.add_argument("--language",choices=["zh","en"],default="zh")
+    s=sub.add_parser("get-chronicle-context",help="Read one essay referral with editorial highlights");s.add_argument("slug")
+    s.add_argument("--language",choices=["zh","en"],default="zh")
+    args=parser.parse_args()
+    # Chronicle referrals need only their own small, generated file.
+    if args.command in ("list-chronicles","get-chronicle-context"):
+        chronicles=ChronicleCatalog()
+        try:
+            if args.command=="list-chronicles":output=chronicles.list_chronicles(args.series,args.figure_id,args.language)
+            else:output=chronicles.get_chronicle_context(args.slug,args.language)
+        except ValueError as e:parser.error(str(e))
+        print(json.dumps(output,ensure_ascii=False,indent=2))
+        return
+    c=Catalog();song=SongPanorama()
     try:
         if args.command=="stats":output=c.data["stats"]
         elif args.command=="search":output=c.search(args.query,limit=args.limit)

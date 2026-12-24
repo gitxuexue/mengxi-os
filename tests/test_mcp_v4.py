@@ -20,7 +20,7 @@ def payload(res):
         return json.loads(parts[0])
     return [json.loads(x) for x in parts]
 
-def test_all_19_mcp_tools_and_six_resource_definitions():
+def test_all_21_mcp_tools_and_seven_resource_definitions():
     c=Catalog()
     lab_id=next(iter(c.labs))
     trail_id=next(iter(c.trails))
@@ -34,7 +34,7 @@ def test_all_19_mcp_tools_and_six_resource_definitions():
                     "related_entries","list_trails","get_trail","list_entities","get_entity","list_labs",
                     "run_experiment","corpus_stats","get_song_museum_treasures","get_song_daily_hour",
                     "get_song_atlas_and_timeline","convert_twelve_qi_calendar",
-                    "get_song_ceramics","get_song_lifestyle","get_song_governance"}
+                    "get_song_ceramics","get_song_lifestyle","get_song_governance","list_chronicles","get_chronicle_context"}
                 cases={
                     "search_entries":{"query":"毕昇"},
                     "get_entry":{"entry_id":"MX309","language":"en"},
@@ -55,6 +55,8 @@ def test_all_19_mcp_tools_and_six_resource_definitions():
                     "get_song_ceramics":{"language":"en","limit":2},
                     "get_song_lifestyle":{"language":"zh","limit":3},
                     "get_song_governance":{"language":"en","limit":4},
+                    "list_chronicles":{"language":"en"},
+                    "get_chronicle_context":{"slug":"shen-kuo-1096","language":"zh"},
                 }
                 answers={n: payload(await session.call_tool(n,args)) for n,args in cases.items()}
                 assert "MX309" in json.dumps(answers["search_entries"],ensure_ascii=False)
@@ -68,6 +70,8 @@ def test_all_19_mcp_tools_and_six_resource_definitions():
                 assert answers["get_song_daily_hour"]["id"]=="you"
                 assert answers["get_song_atlas_and_timeline"]["year"]==1088
                 assert answers["convert_twelve_qi_calendar"]["calendarKind"]=="mean-solar-teaching-model"
+                assert any(a["slug"]=="shen-kuo-1096" for a in answers["list_chronicles"])
+                assert len(answers["get_chronicle_context"]["highlight_quotes"])==4
                 for name, limit in (("ceramics",2),("lifestyle",3),("governance",4)):
                     answer = answers[f"get_song_{name}"]
                     assert answer["total"] >= limit
@@ -92,7 +96,7 @@ def test_all_19_mcp_tools_and_six_resource_definitions():
                 assert bad.isError
                 resources={str(r.uri) for r in (await session.list_resources()).resources}
                 templates={r.uriTemplate for r in (await session.list_resource_templates()).resourceTemplates}
-                assert resources=={"mengxi://corpus/metadata","mengxi://corpus/provenance","mengxi://galleries/index","mengxi://labs/index","mengxi://calendar/today"}
+                assert resources=={"mengxi://corpus/metadata","mengxi://corpus/provenance","mengxi://galleries/index","mengxi://labs/index","mengxi://calendar/today","mengxi://chronicles/index"}
                 assert templates=={"mengxi://song/canon/{book_id}"}
                 assert len((await session.list_prompts()).prompts)==4
                 concrete=resources|{"mengxi://song/canon/building"}
@@ -103,6 +107,10 @@ def test_all_19_mcp_tools_and_six_resource_definitions():
                         contents=json.loads(resource.contents[0].text)
                         assert contents["zh"]["id"]=="building"
                         assert "Building Standards" in contents["en"]["title"]
+                    if uri=="mengxi://chronicles/index":
+                        contents=json.loads(resource.contents[0].text)
+                        assert set(contents)=={"zh","en"} and len(contents["zh"])==len(contents["en"])
+                        assert all("highlight_quotes" not in item for language in contents.values() for item in language)
                     if uri.endswith("/today"):
                         contents=json.loads(resource.contents[0].text)
                         assert contents["zh"]["timezone"]=="UTC+08:00"

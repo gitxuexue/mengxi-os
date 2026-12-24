@@ -6,18 +6,20 @@ import {
 } from "./song-quick-quiz.mjs";
 import { computeLab, renderViz } from "./lab-engine.js";
 import { defaults } from "./campaign-labs.mjs";
-import { exportSongCard } from "./share-card.mjs";
-import { enhanceLab } from "./labs-v4.js";
-import {
-  GROUP_COLORS,
-  relationshipDepths,
-  createForceNetwork,
-  labelWidth,
-  camera,
-  zoomAt,
-  focusCamera,
-  wireNetwork,
-} from "./knowledge-graph.mjs";
+import {loadChroniclesIndex} from "./chronicles-data.mjs";
+
+// The force engine is needed only in Song China, not the essays archive.
+let GROUP_COLORS, relationshipDepths, createForceNetwork, labelWidth,
+  camera, zoomAt, focusCamera, wireNetwork, graphModule;
+async function ensureGraph() {
+  if(!graphModule) {
+    graphModule=import("./knowledge-graph.mjs").then(module=>{
+      ({GROUP_COLORS,relationshipDepths,createForceNetwork,labelWidth,camera,zoomAt,focusCamera,wireNetwork}=module);
+      return true;
+    }).catch(error=>{graphModule=null;throw error});
+  }
+  return graphModule;
+}
 
 const mounts = new WeakMap();
 // Cross-route workshop intent survives the deliberate panorama reset and is
@@ -2141,6 +2143,18 @@ function labs(s) {
   );
   $(s, "#pa-lab-select").value = s.labId;
   paintLab(s);
+  // A cold archive builds the lightweight controls but defers Canvas/audio
+  // enhancement until the workshop is actually approached or operated.
+  if (!s.labActive && "IntersectionObserver" in window) {
+    s.labObserver?.disconnect();
+    const epoch=s.epoch;
+    s.labObserver=new IntersectionObserver(entries=>{
+      if(s.epoch!==epoch||s.root.hidden||!entries.some(entry=>entry.isIntersecting))return;
+      s.labObserver?.disconnect();s.labObserver=null;s.labActive=true;
+      refreshLab(s);
+    });
+    s.labObserver.observe($(s,"#ex-labs"));
+  }
 }
 function paintLab(s) {
   s.labCleanup?.();
@@ -2226,8 +2240,10 @@ function refreshLab(s) {
       )
       .join("");
     enhance.replaceChildren();
-    if (version === s.labVersion && enhance.isConnected && !s.root.hidden)
-      s.labCleanup = enhanceLab(viz, l, p, output, s.language);
+    if(s.labActive || !("IntersectionObserver" in window)) import("./labs-v4.js").then(({enhanceLab})=>{
+      if (version===s.labVersion && enhance.isConnected && !s.root.hidden)
+        s.labCleanup=enhanceLab(viz,l,p,output,s.language);
+    }).catch(()=>{});
   } catch {
     metrics.textContent = txt(
       s,
@@ -2238,7 +2254,7 @@ function refreshLab(s) {
   }
 }
 function share(s, title, subtitle, quote, kind) {
-  exportSongCard({
+  import("./share-card.mjs").then(({exportSongCard})=>exportSongCard({
     language: s.language,
     title,
     subtitle,
@@ -2247,7 +2263,7 @@ function share(s, title, subtitle, quote, kind) {
     stats: [
       { label: txt(s, "观赏", "Panorama"), value: "梦溪万象 / DreamPool OS" },
     ],
-  }).catch(() => {});
+  })).catch(() => {});
 }
 function events(s) {
   const onClick = (ev) => {
@@ -2386,6 +2402,7 @@ function events(s) {
       return;
     }
     if (a === "lab-reset") {
+      s.labActive=true;
       s.labParams[s.labId] = defaults(
         s.catalog.labs.find((x) => x.id === s.labId),
       );
@@ -2422,9 +2439,12 @@ function events(s) {
         );
       paintTimeline(s, x.id, v);
     } else if (el.id === "pa-lab-select") {
+      s.labObserver?.disconnect();s.labObserver=null;
+      s.labActive=true;
       s.labId = val;
       paintLab(s);
     } else if (el.dataset.paLabParam) {
+      s.labActive=true;
       const k = el.dataset.paLabParam;
       s.labParams[s.labId][k] = val === "" ? NaN : Number(val);
       s.root
@@ -2529,7 +2549,7 @@ function applyPanoramaSnapshot(s, snapshot) {
 }
 // Locate the actual workspace instead of leaving the selected star/event
 // beneath the fold of the exhibition heading and multiple control rows.
-export function finishPanoramaTarget(root, person, timelineIntent) {
+export function finishPanoramaTarget(root, person, timelineIntent, artifact) {
   const s = mounts.get(root);
   if (!s) return;
   if (timelineIntent) {
@@ -2540,6 +2560,10 @@ export function finishPanoramaTarget(root, person, timelineIntent) {
   } else if (person) {
     $(s, ".pa-force-layout")?.scrollIntoView({block:"start",behavior:"instant"});
     $(s, ".pa-force-node.selected")?.focus({preventScroll:true});
+  } else if(artifact && s.data?.museum?.treasures.some(item=>item.id===artifact)) {
+    const trigger=[...root.querySelectorAll('[data-pa-action="museum-open"]')].find(b=>b.dataset.id===artifact);
+    $(s,"#ex-museum")?.scrollIntoView({block:"start",behavior:"instant"});
+    openMuseum(s,artifact,trigger);
   }
 }
 export function finishPanoramaReturn(root, snapshot) {
@@ -2575,6 +2599,8 @@ export async function mountPanorama({
   returnSnapshot,
   initialPerson,
   initialTimeline,
+  initialLab,
+  initialArtifact,
 }) {
   let s = mounts.get(root);
   if (!s) {
@@ -2592,9 +2618,9 @@ export async function mountPanorama({
   if (mode === "song" && !root.hidden) mountQuickQuiz(root, language);
   if (mode === "essays") {
     if (s.epoch === epoch && !root.hidden) {
-      const pending = workshopIntents.get(root);
+      const pending = catalog.labs.some(lab=>lab.id===initialLab)?initialLab:workshopIntents.get(root);
       workshopIntents.delete(root);
-      if (pending) s.labId = pending;
+      if (pending) {s.labId=pending;s.labActive=true;}
       labs(s);
       if (pending)
         requestAnimationFrame(() => {
@@ -2609,10 +2635,11 @@ export async function mountPanorama({
     return;
   }
   workshopIntents.delete(root);
-  const [pairs, index, byFigure] = await Promise.all([
+  const [pairs, index, byFigure, graphReady] = await Promise.all([
     Promise.allSettled(dataFiles.map(async (key) => [key, await getData(key)])),
-    getChronicleData("chronicles-index"),
+    loadChroniclesIndex().catch(()=>null),
     getChronicleData("chronicles-by-figure"),
+    ensureGraph().catch(()=>false),
   ]);
   if (s.epoch !== epoch || root.hidden) return;
   s.chronicleIndex = index?.articles || [];
@@ -2630,7 +2657,7 @@ export async function mountPanorama({
     ["lifestyle", lifestyle, "ex-lifestyle"],
     ["governance", governance, "ex-governance"],
   ]) {
-    if (s.data[key] && (key !== "people" || s.data.timeline)) fn(s);
+    if (s.data[key] && (key !== "people" || (s.data.timeline&&graphReady))) fn(s);
     else
       panel(
         s,
@@ -2647,6 +2674,8 @@ export function unmountPanorama(root, { reset = false } = {}) {
   if (!s) return;
   s.epoch++;
   s.labVersion++;
+  s.labObserver?.disconnect(); s.labObserver=null;
+  s.labActive=false;
   s.labCleanup?.();
   s.labCleanup = null;
   s.graphCleanup?.();

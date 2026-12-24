@@ -158,13 +158,16 @@ function chapterLessonTitle(number, ids, entries) {
 export function buildJourneyStructure(catalog, zh, en) {
   const entries = Object.fromEntries(catalog.entries.map((e) => [e.id, e])),
     readings = { zh, en };
+  const validReading = (rows) =>
+    rows && Object.keys(rows).length === 619 &&
+    Object.keys(entries).every((id) => rows[id]?.title && rows[id]?.text);
+  // Browser callers load one language at a time. Empty counterpart maps can
+  // be hydrated in place later; offline callers still validate both languages.
+  const loaded = [zh, en].filter((rows) => rows && Object.keys(rows).length);
   if (
     Object.keys(entries).length !== 619 ||
     catalog.entries.length !== 619 ||
-    Object.keys(entries).some(
-      (id) =>
-        !zh[id]?.title || !zh[id]?.text || !en[id]?.title || !en[id]?.text,
-    )
+    !loaded.length || !loaded.every(validReading)
   )
     throw Error("Incomplete journey corpus");
   const chapters = CHAPTERS.map(([id, z, e, dz, de], index) => ({
@@ -273,6 +276,7 @@ export function buildJourneyStructure(catalog, zh, en) {
 export function buildJourney(catalog, zh, en, questionBank = {}) {
   const course = buildJourneyStructure(catalog, zh, en);
   if (
+    Object.keys(zh || {}).length !== 619 || Object.keys(en || {}).length !== 619 ||
     Object.keys(questionBank).length !== 619 ||
     Object.keys(course.entries).some((id) => !validRecord(questionBank[id], id))
   )
@@ -438,8 +442,9 @@ export function getQuestion(step, course, lang = "zh") {
   if (step.kind !== "quiz" && step.kind !== "correction")
     throw Error("No knowledge question");
   const { entryId, mode } = step,
-    entry = course.readings[lang][entryId],
+    entry = course.readings[lang]?.[entryId],
     retry = step.attempt ?? (step.retry ? 1 : 0);
+  if (!entry) throw Error("Reading language not loaded");
   const record = course.questionBank[entryId];
   if (!record) throw Error("Question volume not loaded");
   const variant = record.variants[mode],
@@ -460,7 +465,7 @@ export function getQuestion(step, course, lang = "zh") {
 export function answerStep(s, course, choiceId) {
   const step = nextStep(s, course);
   if (step.kind !== "quiz") throw Error("No knowledge question");
-  const q = getQuestion(step, course, "zh");
+  const q = getQuestion(step, course, Object.hasOwn(course.readings.zh ?? {}, step.entryId) ? "zh" : "en");
   if (!q.options.some((o) => o.id === choiceId)) throw Error("Invalid choice");
   const n = copy(s),
     key = stepKey(step),

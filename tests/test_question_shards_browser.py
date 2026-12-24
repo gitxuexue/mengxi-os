@@ -136,7 +136,7 @@ def final_prefix():
       import {readFileSync} from 'node:fs';
       import * as J from './web/src/journey/journey-core.mjs';
       import {GOALS} from './web/src/journey/campaign-labs.mjs';
-      const read=n=>JSON.parse(readFileSync('docs/data/'+n+'.json','utf8'));
+      const read=n=>JSON.parse(readFileSync((['catalog','journey-questions'].includes(n)?'data/generated/':'docs/data/')+n+'.json','utf8'));
       const course=J.buildJourney(...['catalog','vernacular','english','journey-questions'].map(read));
       let state=J.createJourney();
       for(let i=0;i<3000;i++){

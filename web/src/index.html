@@ -23,7 +23,9 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>梦溪万象 · DreamPool OS</title>
-    <link rel="alternate" type="application/rss+xml" title="梦溪别录 · Chronicles" href="./rss.xml" />
+    <link rel="canonical" href="https://gitxuexue.github.io/mengxi-os/" />
+    <link rel="alternate" type="application/rss+xml" title="梦溪别录 · 汉语" hreflang="zh" href="./rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="DreamPool Chronicles · English" hreflang="en" href="./rss-en.xml" />
     <script>
       // Reserve the intended route before the asynchronous application mounts.
       (() => {
@@ -43,12 +45,16 @@
           if (as === "image") link.fetchPriority = "high";
           document.head.append(link);
         };
-        if (view === "home") preload("./assets/song-world-hero.webp", "image");
+        if (view === "home") preload(matchMedia("(max-width:760px)").matches?"./assets/song-world-hero-mobile.webp":"./assets/song-world-hero.webp","image");
         else if (view !== "learn" && view !== "chronicles") preload("./assets/song-world.webp", "image");
         if (view !== "home") {
           document.documentElement.dataset.routeBoot = "content";
-          if (view !== "chronicles") for (const name of ["catalog", "vernacular", "english", "locale-en"])
-            preload("./data/" + name + ".json", "fetch");
+          if (view !== "chronicles") {
+            preload("./data/catalog-meta.json","fetch");
+            const english=document.documentElement.lang==="en";
+            preload("./data/"+(english?"english":"vernacular")+".json","fetch");
+            if(english)preload("./data/locale-en.json","fetch");
+          }
         }
       })();
     </script>

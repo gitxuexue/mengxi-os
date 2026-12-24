@@ -24,8 +24,8 @@ def test_quick_quiz_snapshot_is_small_and_deterministic():
 
 
 def test_reused_quiz_records_match_original_bank_and_immutable_source():
-    bank = json.loads((ROOT/"docs/data/journey-questions.json").read_text())
-    catalog = {e["id"]: e for e in json.loads((ROOT/"docs/data/catalog.json").read_text())["entries"]}
+    bank = json.loads((ROOT/"data/generated/journey-questions.json").read_text())
+    catalog = {e["id"]: e for e in json.loads((ROOT/"data/generated/catalog.json").read_text())["entries"]}
     for q in compiler.compose()["questions"]:
         if "entryId" not in q:
             continue

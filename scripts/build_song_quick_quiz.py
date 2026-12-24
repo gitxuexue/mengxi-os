@@ -42,7 +42,7 @@ def record(id, group, prompt, correct, distractors, source, source_title,
 
 
 def compose():
-    bank = load("docs/data/journey-questions.json")
+    bank = load("data/generated/journey-questions.json")
     source_song = load("data/song/figures_and_timeline.json")["figure_data"]
     people = {p["id"]: p for p in source_song["people"]}
     people_sources = {s["id"]: s for s in source_song["sources"]}

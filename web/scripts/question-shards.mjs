@@ -11,7 +11,10 @@ import {
 
 export async function buildQuestionShards(dataDir) {
   const read = async (name) =>
-    JSON.parse(await readFile(join(dataDir, name + ".json"), "utf8"));
+    JSON.parse(await readFile(join(
+      ["catalog", "journey-questions"].includes(name) ? join(dataDir, "../../data/generated") : dataDir,
+      name + ".json",
+    ), "utf8"));
   const [catalog, zh, en, bank] = await Promise.all(
     ["catalog", "vernacular", "english", "journey-questions"].map(read),
   );

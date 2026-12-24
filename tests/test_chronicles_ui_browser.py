@@ -43,10 +43,12 @@ def test_chronicles_publication_reader_and_quotes(base, lang,width,height):
         page.locator("[data-chr-sort]").select_option("lifespan")
         expect(page.locator("[data-chr-sort]")).to_have_value("lifespan")
         page.locator("[data-chr-action='rss']").click()
-        assert page.evaluate("navigator.clipboard.readText()").endswith("/rss.xml")
+        assert page.evaluate("navigator.clipboard.readText()").endswith("/rss-en.xml" if lang=="en" else "/rss.xml")
         assert not any("/data/chronicles/" in u for u in requests)
         assert_width(page)
-        page.locator("#chronicles .chr-card [data-chr-nav='shen-kuo-1096']").click()
+        canonical=page.locator("#chronicles .chr-card [data-chr-nav='shen-kuo-1096']")
+        assert canonical.get_attribute("href")=="./chronicles/shen-kuo-1096/"+("?lang=en" if lang=="en" else "")
+        canonical.click()
         page.locator(".chr-reader-head").wait_for()
         expect(page.locator(".chr-prose p").first).to_be_visible()
         assert page.locator(".chr-prose p").count()>10
@@ -99,7 +101,11 @@ def test_chronicle_chapter_navigation_and_real_viewing(base,lang,width,height):
     with sync_playwright() as pw:
         browser=launch(pw)
         page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
-        page.goto(base+f"?lang={lang}#/chronicles/shen-kuo-1096")
+        page.goto(base+f"chronicles/shen-kuo-1096/?lang={lang}")
+        expect(page.locator(".chr-reader-head h1")).to_be_visible()
+        assert page.evaluate("location.pathname") == "/"
+        assert page.evaluate("location.search") == f"?lang={lang}"
+        assert page.evaluate("location.hash") == "#/chronicles/shen-kuo-1096"
         page.locator(".chr-prose").wait_for()
         assert page.locator(".chr-prose [data-chr-block]").count()==len(blocks)
         # Inline emphasis is purely typographic; every paragraph/heading's
@@ -154,4 +160,18 @@ def test_chronicle_chapter_navigation_and_real_viewing(base,lang,width,height):
         page.reload()
         page.locator(".chr-chapters").wait_for()
         assert page.locator(".chr-chapters button.is-complete").count()==0
+        # Reader-only character shortcuts are focus-scoped and have no
+        # visible UI clutter. Toggle the existing directory, then traverse
+        # neighbouring real issues without modifying learning storage.
+        nav=page.locator(".chr-reader-nav .chr-link")
+        nav.focus()
+        was_open=page.locator(".chr-chapters").get_attribute("open") is not None
+        page.keyboard.press("t")
+        assert (page.locator(".chr-chapters").get_attribute("open") is not None) != was_open
+        index=json.loads((ROOT/"docs/data/chronicles-index.json").read_text())["articles"]
+        order=sorted(index,key=lambda a:(a["published_at"],a["order"]),reverse=True)
+        pos=next(i for i,a in enumerate(order) if a["slug"]=="shen-kuo-1096")
+        if pos:
+            page.keyboard.press("[")
+            expect(page.locator(".chr-reader-head h1")).to_have_text(order[pos-1]["title_"+lang])
         browser.close()

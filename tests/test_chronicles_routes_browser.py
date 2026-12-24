@@ -8,7 +8,7 @@ from test_graph_timeline_browser import base, launch, assert_width
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES = json.loads((ROOT/"docs/data/chronicles-index.json").read_text())["articles"]
-CORE = {"catalog.json","vernacular.json","english.json","locale-en.json"}
+CORE = {"catalog.json","catalog-meta.json","vernacular.json","english.json","locale-en.json"}
 @pytest.mark.parametrize("lang,width,height",[("zh",1366,768),("en",390,844)])
 def test_all_five_standalone_reader_routes_exact_content(base,lang,width,height):
     with sync_playwright() as pw:
@@ -37,7 +37,7 @@ def test_all_five_standalone_reader_routes_exact_content(base,lang,width,height)
             assert "Chronicles" in page.title() if lang=="en" else "梦溪别录" in page.title()
             assert_width(page)
             assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('mengxi-journey-'))")
-        assert not any(x.split("/")[-1] in CORE or "journey-questions" in x for x in requests)
+        assert not any(x.split("/")[-1] in CORE or "journey-questions" in x or "original-v" in x for x in requests)
         assert not errors, errors
         browser.close()
 

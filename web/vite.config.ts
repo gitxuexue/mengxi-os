@@ -14,8 +14,19 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        entryFileNames: "assets/v4/app.js",
-        chunkFileNames: "assets/v4/[name]-[hash].js",
+        // All dynamic chunks reference this exact hashed ESM URL. Do not
+        // append a query to the HTML entry: a distinct URL would cause a second
+        // shell execution if a lazy chunk imported the unhashed URL.
+        entryFileNames: "assets/v4/app-shell-[hash].js",
+        chunkFileNames: (chunk) => {
+          const names: Record<string,string> = {
+            learning: "chunk-journey",
+            experience: "chunk-panorama",
+            chronicles: "chunk-chronicles",
+            "labs-v4": "chunk-labs",
+          };
+          return "assets/v4/" + (names[chunk.name] || "[name]") + "-[hash].js";
+        },
         assetFileNames: "assets/v4/[name]-[hash][extname]",
       },
       onwarn(warning, warn) {
@@ -51,7 +62,7 @@ export default defineConfig({
               attrs: { rel: "stylesheet", href: "./base.css" },
               injectTo: "head",
             },
-            ...["components.css", "chronicles.css", "chronicles-graph.css"].map(href => ({
+            ...["shell-home.css"].map(href => ({
               tag: "link",
               attrs: { rel: "stylesheet", href: "./" + href },
               injectTo: "head",

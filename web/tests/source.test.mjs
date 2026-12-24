@@ -17,7 +17,7 @@ import { computeLab, exactWeiQi } from "../src/labs/lab-engine.js";
 const read = (file) =>
   JSON.parse(
     readFileSync(
-      new URL("../../docs/data/" + file + ".json", import.meta.url),
+      new URL((["catalog", "journey-questions"].includes(file) ? "../../data/generated/" : "../../docs/data/") + file + ".json", import.meta.url),
       "utf8",
     ),
   );

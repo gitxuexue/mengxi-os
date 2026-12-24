@@ -1,3 +1,5 @@
+import { loadChroniclesIndex } from "./chronicles-data.mjs";
+
 const mounts = new WeakMap();
 // Reading marks live only in this tab's JS memory. They are deliberately
 // unrelated to the Learning館's persisted progress and do not survive reload.
@@ -18,7 +20,10 @@ const esc = (s = "") =>
   );
 const validSlug = (s) =>
   typeof s === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
-const href = (slug) => "#/chronicles" + (validSlug(slug) ? "/" + slug : "");
+const href = (slug, lang) =>
+  "./chronicles/" +
+  (validSlug(slug) ? slug + "/" : "") +
+  (lang === "en" ? "?lang=en" : "");
 const label = (lang, zh, en) => (lang === "en" ? en : zh);
 const local = (article, field, lang) =>
   article?.[field + "_" + lang] ||
@@ -44,12 +49,36 @@ const coverSource = (cover) => {
 
 export function curateArticles(
   articles,
-  { series = "all", sort = "latest" } = {},
+  { series = "all", sort = "latest", query = "" } = {},
 ) {
+  const words = String(query)
+    .normalize("NFKC")
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
   return (Array.isArray(articles) ? articles : [])
-    .filter(
-      (a) => validSlug(a?.slug) && (series === "all" || a.series === series),
-    )
+    .filter((a) => {
+      if (!validSlug(a?.slug) || (series !== "all" && a.series !== series))
+        return false;
+      if (!words.length) return true;
+      const haystack = [
+        a.title_zh,
+        a.title_en,
+        a.subtitle_zh,
+        a.subtitle_en,
+        a.figure_name_zh,
+        a.figure_name_en,
+        a.series,
+        a.series_en,
+        a.slug,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .normalize("NFKC")
+        .toLowerCase();
+      return words.every((word) => haystack.includes(word));
+    })
     .sort((a, b) =>
       sort === "lifespan"
         ? allYear(a) - allYear(b) ||
@@ -68,22 +97,6 @@ const fetchJson = async (path) => {
   if (!response.ok) throw new Error("Chronicles content unavailable");
   return response.json();
 };
-let indexPromise;
-const index = () => {
-  if (!indexPromise) {
-    indexPromise = fetchJson("./data/chronicles-index.json")
-      .then((data) => {
-        if (!Array.isArray(data.articles))
-          throw new Error("Invalid Chronicles index");
-        return data.articles;
-      })
-      .catch((error) => {
-        indexPromise = undefined;
-        throw error;
-      });
-  }
-  return indexPromise;
-};
 const article = (slug) => fetchJson("./data/chronicles/" + slug + ".json");
 
 function begin(root, options) {
@@ -94,6 +107,7 @@ function begin(root, options) {
     options,
     series: "all",
     sort: "latest",
+    query: "",
     valid: true,
   };
   mounts.set(root, state);
@@ -108,6 +122,8 @@ export function unmountChronicles(root) {
   state.valid = false;
   if (state.listener) root.removeEventListener("click", state.listener);
   if (state.change) root.removeEventListener("change", state.change);
+  if (state.input) root.removeEventListener("input", state.input);
+  if (state.keydown) root.removeEventListener("keydown", state.keydown);
   state.readCleanup?.();
   mounts.delete(root);
 }
@@ -133,7 +149,7 @@ const readTime = (a, lang) => {
 };
 const figure = (a, lang) => local(a, "figure_name", lang);
 const card = (a, lang, css = "") =>
-  `<article class="chr-card ${css}"><a href="${href(a.slug)}" data-chr-nav="${esc(a.slug)}">${art(a, lang)}<div class="chr-card-copy"><div class="chr-meta">${css === "chr-latest-card" ? `<span class="chr-issue">${label(lang, "新刊", "NEW")}</span>` : ""}${meta(a, lang)}</div><h3>${title(a, lang)}</h3><p>${subtitle(a, lang)}</p><footer><span>${esc(figure(a, lang))}${readTime(a, lang) ? " · " + readTime(a, lang) : ""}${a.related_entries?.length ? " · " + esc(a.related_entries.length) + label(lang, " 条原典线索", " source links") : ""}${a.related_people?.length ? " · " + esc(a.related_people.length) + label(lang, " 位关联人物", " related people") : ""}</span><span aria-hidden="true">→</span></footer></div></a></article>`;
+  `<article class="chr-card ${css}"><a href="${href(a.slug, lang)}" data-chr-nav="${esc(a.slug)}">${art(a, lang)}<div class="chr-card-copy"><div class="chr-meta">${css === "chr-latest-card" ? `<span class="chr-issue">${label(lang, "新刊", "NEW")}</span>` : ""}${meta(a, lang)}</div><h3>${title(a, lang)}</h3><p>${subtitle(a, lang)}</p><footer><span>${esc(figure(a, lang))}${readTime(a, lang) ? " · " + readTime(a, lang) : ""}${a.related_entries?.length ? " · " + esc(a.related_entries.length) + label(lang, " 条原典线索", " source links") : ""}${a.related_people?.length ? " · " + esc(a.related_people.length) + label(lang, " 位关联人物", " related people") : ""}</span><span aria-hidden="true">→</span></footer></div></a></article>`;
 function loading(state) {
   setHTML(
     state,
@@ -142,9 +158,10 @@ function loading(state) {
 }
 function failed(state, slug) {
   if (!current(state)) return;
+  const lang = state.language;
   setHTML(
     state,
-    `<section class="chr-error"><h2>${label(state.language, "这卷书暂时无法打开", "Unable to open this volume")}</h2><p>${label(state.language, "请稍后重试，或返回别录目录。", "Please try again or return to the Chronicles index.")}</p><button class="chr-button" data-chr-action="retry">${label(state.language, "重试", "Try again")}</button> <a class="chr-link" data-chr-nav="" href="${href()}">${label(state.language, "返回目录", "Chronicles index")}</a></section>`,
+    `<section class="chr-error"><h2>${label(state.language, "这卷书暂时无法打开", "Unable to open this volume")}</h2><p>${label(state.language, "请稍后重试，或返回别录目录。", "Please try again or return to the Chronicles index.")}</p><button class="chr-button" data-chr-action="retry">${label(state.language, "重试", "Try again")}</button> <a class="chr-link" data-chr-nav="" href="${href(null, lang)}">${label(state.language, "返回目录", "Chronicles index")}</a></section>`,
   );
   bind(state, () => renderChronicles({ ...state.options, slug }));
 }
@@ -212,9 +229,54 @@ function bind(state, retry) {
     }
   };
   root.addEventListener("change", state.change);
+  state.input = (ev) => {
+    if (!current(state) || !ev.target?.matches?.("[data-chr-query]")) return;
+    state.query = ev.target.value;
+    // Preserve the input node (including IME composition/caret) during search.
+    renderSelection(state);
+  };
+  root.addEventListener("input", state.input);
+  if (state.article) {
+    // Single-character shortcuts act only with focus inside this reader. They
+    // do not intercept typing, browser chords or another modal's controls.
+    state.keydown = (ev) => {
+      if (
+        !current(state) ||
+        ev.defaultPrevented ||
+        ev.repeat ||
+        ev.isComposing ||
+        ev.metaKey ||
+        ev.ctrlKey ||
+        ev.altKey ||
+        ev.shiftKey ||
+        ev.target?.closest?.(
+          "input, textarea, select, [contenteditable], dialog",
+        )
+      )
+        return;
+      const key = ev.key;
+      if (key === "t") {
+        const toc = root.querySelector(".chr-chapters");
+        if (!toc) return;
+        ev.preventDefault();
+        toc.open = !toc.open;
+        toc.querySelector("summary")?.focus({ preventScroll: true });
+      } else if (key === "[" || key === "]") {
+        const chronological = curateArticles(state.articles);
+        const i = chronological.findIndex((a) => a.slug === state.article.slug);
+        const next = chronological[i + (key === "[" ? -1 : 1)];
+        if (!next) return;
+        ev.preventDefault();
+        if (options.onNavigate) options.onNavigate(next.slug);
+        else if (typeof location !== "undefined")
+          location.assign(href(next.slug, lang));
+      }
+    };
+    root.addEventListener("keydown", state.keydown);
+  }
 }
-function overviewIntro(lang) {
-  return `<header class="chr-intro"><div class="chr-overline">${label(lang, "梦溪万象 · 连载文集", "DREAMPOOL OS · A CONTINUING SERIES")}</div><h1>${label(lang, "梦溪别录", "Chronicles")}</h1><p>${label(lang, "千载之后，仍有故人在纸上相逢。沿着北宋人的人生、心事与选择，重读一个时代。", "A thousand years on, their lives still meet ours on the page. Read the Song through the hopes, choices and dilemmas of its extraordinary people.")}</p></header>`;
+function overviewIntro(lang, articles, peopleCount) {
+  return `<header class="chr-intro"><div class="chr-overline">${label(lang, "梦溪万象 · 连载文集", "DREAMPOOL OS · A CONTINUING SERIES")}</div><h1>${label(lang, "梦溪别录", "Chronicles")}</h1><p>${label(lang, "千载之后，仍有故人在纸上相逢。沿着北宋人的人生、心事与选择，重读一个时代。", "A thousand years on, their lives still meet ours on the page. Read the Song through the hopes, choices and dilemmas of its extraordinary people.")}</p><p class="chr-collection-meta">${esc(label(lang, "已刊 " + articles.length + " 篇", articles.length + " published"))}${Number.isInteger(peopleCount) && peopleCount > 0 ? " · " + esc(label(lang, "点亮大宋星图 " + new Set(articles.map((a) => a.figure_id).filter(Boolean)).size + " / " + peopleCount + " 位人物", new Set(articles.map((a) => a.figure_id).filter(Boolean)).size + " / " + peopleCount + " people in the Song constellation")) : ""}</p></header>`;
 }
 function renderOverview(state) {
   if (!current(state)) return;
@@ -224,6 +286,7 @@ function renderOverview(state) {
   const selection = curateArticles(state.articles, {
     series: state.series,
     sort: state.sort,
+    query: state.query,
   });
   const series = [
     ["all", label(lang, "全部", "All")],
@@ -236,20 +299,52 @@ function renderOverview(state) {
   ];
   setHTML(
     state,
-    `<section class="chr-shell chr-overview">${overviewIntro(lang)}
-    ${lead ? `<article class="chr-cover"><a href="${href(lead.slug)}" data-chr-nav="${esc(lead.slug)}"><div class="chr-cover-copy"><div class="chr-overline chr-new">${lead.featured === true ? label(lang, "卷首头条 · 置顶", "COVER STORY · PINNED") : label(lang, "封面头条 · 最新刊载", "COVER STORY · NEW ISSUE")}</div><div class="chr-meta">${meta(lead, lang)}</div><h2>${title(lead, lang)}</h2><p class="chr-cover-subtitle">${subtitle(lead, lang)}</p><p class="chr-excerpt">${esc(local(lead, "excerpt", lang))}</p><span class="chr-cover-cta">${label(lang, "展开这一卷", "Open this story")} <span aria-hidden="true">→</span></span></div>${art(lead, lang, "chr-cover-art")}</a></article>` : ""}
+    `<section class="chr-shell chr-overview">${overviewIntro(lang, articles, state.peopleCount)}
+    ${lead ? `<article class="chr-cover"><a href="${href(lead.slug, lang)}" data-chr-nav="${esc(lead.slug)}"><div class="chr-cover-copy"><div class="chr-overline chr-new">${lead.featured === true ? label(lang, "卷首头条 · 置顶", "COVER STORY · PINNED") : label(lang, "封面头条 · 最新刊载", "COVER STORY · NEW ISSUE")}</div><div class="chr-meta">${meta(lead, lang)}</div><h2>${title(lead, lang)}</h2><p class="chr-cover-subtitle">${subtitle(lead, lang)}</p><span class="chr-cover-cta">${label(lang, "展开这一卷", "Open this story")} <span aria-hidden="true">→</span></span></div>${art(lead, lang, "chr-cover-art")}</a></article>` : ""}
     <div class="chr-catalog-heading"><div><div class="chr-overline">${label(lang, "共读大宋", "THE COLLECTION")}</div><h2>${label(lang, "人物与时代", "Lives and times")}</h2></div><label class="chr-sort">${label(lang, "排序", "Sort by")} <select data-chr-sort><option value="latest" ${state.sort === "latest" ? "selected" : ""}>${label(lang, "最新刊载", "Latest published")}</option><option value="lifespan" ${state.sort === "lifespan" ? "selected" : ""}>${label(lang, "按生卒年代", "Birth year")}</option></select></label></div>
-    <div class="chr-filter" role="group" aria-label="${label(lang, "专题筛选", "Filter by series")}">${series.map(([v, l]) => `<button type="button" data-chr-action="series" data-series="${esc(v)}" aria-pressed="${state.series === v}">${esc(l)}</button>`).join("")}</div>
+    <div class="chr-filter-row"><div class="chr-filter" role="group" aria-label="${label(lang, "专题筛选", "Filter by series")}">${series.map(([v, l]) => `<button type="button" data-chr-action="series" data-series="${esc(v)}" aria-pressed="${state.series === v}">${esc(l)}</button>`).join("")}</div>${articles.length >= 6 ? `<label class="chr-keywords"><span class="chr-visually-hidden">${label(lang, "检索别录", "Search chronicles")}</span><input type="search" data-chr-query value="${esc(state.query)}" placeholder="${label(lang, "检索篇名、人物", "Find an essay or person")}"></label>` : ""}</div>
     <div class="chr-count" aria-live="polite">${selection.length} ${label(lang, "篇刊载", "stories")}</div>
-    <div class="chr-grid">${selection.map((a) => card(a, lang)).join("")}</div>${selection.length ? "" : `<p class="chr-status">${label(lang, "这一专题尚未刊载新篇。", "No essays have been published in this series yet.")}</p>`}
-    <footer class="chr-rss"><div><h2>RSS · ${label(lang, "订阅梦溪别录", "Follow Chronicles")}</h2><p>${label(lang, "将订阅地址加入阅读器，后续新篇便会送到你手中。", "Add this feed to your reader to receive new stories as they are published.")}</p></div><div><button type="button" class="chr-button" data-chr-action="rss">${label(lang, "复制 RSS 地址", "Copy RSS address")}</button><a class="chr-link" href="./rss.xml">RSS XML ↗</a><output class="chr-copy-status" aria-live="polite"></output></div></footer></section>`,
+    <div class="chr-grid">${selection.map((a) => card(a, lang)).join("")}</div><p class="chr-status chr-empty" ${selection.length ? "hidden" : ""}>${emptyMessage(state)}</p>
+    <footer class="chr-rss"><div><h2>RSS · ${label(lang, "订阅梦溪别录", "Follow Chronicles")}</h2><p>${label(lang, "将订阅地址加入阅读器，后续新篇便会送到你手中。", "Add this feed to your reader to receive new stories as they are published.")}</p></div><div><button type="button" class="chr-button" data-chr-action="rss">${label(lang, "复制 RSS 地址", "Copy RSS address")}</button><a class="chr-link" href="${rssPath(lang)}">RSS XML ↗</a><output class="chr-copy-status" aria-live="polite"></output></div></footer></section>`,
   );
 }
-function rssURL() {
-  return new URL("./rss.xml", document.baseURI).href;
+function emptyMessage(state) {
+  return state.query.trim()
+    ? label(
+        state.language,
+        "没有找到相符的篇目。试试其他关键词。",
+        "No matching stories. Try another keyword.",
+      )
+    : label(
+        state.language,
+        "这一专题尚未刊载新篇。",
+        "No essays have been published in this series yet.",
+      );
+}
+function renderSelection(state) {
+  const grid = state.root.querySelector(".chr-grid");
+  const count = state.root.querySelector(".chr-count");
+  const empty = state.root.querySelector(".chr-empty");
+  if (!grid || !count || !empty) return;
+  const selection = curateArticles(state.articles, {
+    series: state.series,
+    sort: state.sort,
+    query: state.query,
+  });
+  grid.innerHTML = selection.map((a) => card(a, state.language)).join("");
+  count.textContent =
+    selection.length + " " + label(state.language, "篇刊载", "stories");
+  empty.hidden = selection.length > 0;
+  empty.textContent = emptyMessage(state);
+}
+function rssPath(lang) {
+  return lang === "en" ? "./rss-en.xml" : "./rss.xml";
+}
+function rssURL(lang) {
+  return new URL(rssPath(lang), document.baseURI).href;
 }
 async function copyRSS(state, node) {
-  const url = rssURL(),
+  const url = rssURL(state.language),
     status = state.root.querySelector(".chr-copy-status");
   try {
     await navigator.clipboard.writeText(url);
@@ -669,16 +764,16 @@ function renderReader(state) {
     .slice(0, 4);
   setHTML(
     state,
-    `<section class="chr-shell chr-reader"><nav class="chr-reader-nav" aria-label="${label(lang, "返回与导航", "Return and navigation")}">
+    `<section class="chr-shell chr-reader" aria-keyshortcuts="[ ] t"><nav class="chr-reader-nav" aria-label="${label(lang, "返回与导航", "Return and navigation")}">
   ${options.onReturn ? `<button class="chr-button chr-return" data-chr-action="return">${esc(options.returnLabel || label(lang, "← 返回来源", "← Return to previous view"))}</button>` : ""}
-  <a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "梦溪别录", "Chronicles index")}</a></nav>
+  <a class="chr-link" href="${href(null, lang)}" data-chr-nav="">← ${label(lang, "梦溪别录", "Chronicles index")}</a></nav>
   <header class="chr-reader-head"><h1>${title(a, lang)}</h1><div class="chr-byline"><span>${label(lang, "站主原创散文", "Original site essay")}</span><span>${label(lang, "人物：", "Portrait: ")}${esc(figure(a, lang))}</span><span>${esc(a.published_at || "")}</span><span>${readTime(a, lang)}</span>${translated ? "<span>English translation</span>" : ""}</div></header>
   ${art(a, lang, "chr-reader-art")}
   <div class="chr-reader-layout${sections.length ? " has-chapters" : ""}">${chapterDirectory(sections, lang)}<div class="chr-reader-column">${lang === "en" && !translated ? '<p class="chr-language-note" lang="en">This essay has not yet been translated. The complete original Chinese text follows.</p>' : ""}
   <article class="chr-prose" lang="${bodyLang}">${blocks.map(blockMarkup).join("")}</article></div></div>
   ${quotes.length ? `<section class="chr-quote-panel" aria-label="${label(lang, "金句", "Selected passages")}"><ol class="chr-excerpt-list">${quotes.map((quote) => `<li class="chr-quote-item"><blockquote lang="${bodyLang}">${esc(quote)}</blockquote></li>`).join("")}</ol></section>` : ""}
-  ${notes.length || contrasts.length ? `<section class="chr-reader-references" aria-label="${label(lang, "延伸阅读与史料线索", "Further reading and sources")}"><details class="chr-all-notes"><summary><span>${label(lang, "延伸阅读与史料线索", "Further reading and sources")}</span></summary>${contrasts.length ? `<div class="chr-pair"><h2>${label(lang, "人物对照连读", "Read in counterpoint")}</h2><ul>${contrasts.map((x) => `<li><a href="${href(x.slug)}" data-chr-nav="${esc(x.slug)}">${title(x, lang)}</a></li>`).join("")}</ul></div>` : ""}${notes.length ? `<ol>${notes.map((n, i) => annotation(n, lang, i)).join("")}</ol>` : ""}</details></section>` : ""}
-  <footer class="chr-reader-footer"><a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "返回梦溪别录目录", "Back to Chronicles index")}</a></footer></section>`,
+  ${notes.length || contrasts.length ? `<section class="chr-reader-references" aria-label="${label(lang, "延伸阅读与史料线索", "Further reading and sources")}"><details class="chr-all-notes"><summary><span>${label(lang, "延伸阅读与史料线索", "Further reading and sources")}</span></summary>${contrasts.length ? `<div class="chr-pair"><h2>${label(lang, "人物对照连读", "Read in counterpoint")}</h2><ul>${contrasts.map((x) => `<li><a href="${href(x.slug, lang)}" data-chr-nav="${esc(x.slug)}">${title(x, lang)}</a></li>`).join("")}</ul></div>` : ""}${notes.length ? `<ol>${notes.map((n, i) => annotation(n, lang, i)).join("")}</ol>` : ""}</details></section>` : ""}
+  <footer class="chr-reader-footer"><a class="chr-link" href="${href(null, lang)}" data-chr-nav="">← ${label(lang, "返回梦溪别录目录", "Back to Chronicles index")}</a></footer></section>`,
   );
   setupChapterReading(state, sections, blocks, bodyLang);
 }
@@ -688,7 +783,9 @@ export async function renderChronicles(options) {
   const state = begin(root, options);
   loading(state);
   try {
-    state.articles = await index();
+    const index = await loadChroniclesIndex();
+    state.articles = index.articles;
+    state.peopleCount = index.people_count;
     if (!current(state)) return;
     if (slug) {
       if (!validSlug(slug) || !state.articles.some((a) => a.slug === slug))
@@ -708,14 +805,16 @@ export async function renderChroniclesLatest(options) {
   if (!root) return;
   const state = begin(root, options);
   try {
-    const all = curateArticles(await index());
+    const all = curateArticles(
+      (await loadChroniclesIndex({ latestOnly: true })).articles,
+    );
     const pinned = all.find((a) => a.featured === true);
     const articles = all.slice(0, 3);
     if (!current(state) || !articles.length) return;
     const lang = state.language;
     setHTML(
       state,
-      `<section class="chr-latest"><header><div><div class="chr-overline">${label(lang, "梦溪别录 · 连载", "CHRONICLES · SERIAL")}</div><h2>${label(lang, "最新刊载", "Latest stories")}</h2></div><a href="${href()}" class="chr-link" data-chr-nav="">${label(lang, "浏览全部", "View all")} →</a></header>${pinned ? `<a class="chr-pinned-home" href="${href(pinned.slug)}" data-chr-nav="${esc(pinned.slug)}"><span class="chr-pinned-label">${label(lang, "卷首头条 · 置顶", "PINNED COVER STORY")}</span><strong>${title(pinned, lang)}</strong><span class="chr-pinned-arrow" aria-hidden="true">→</span></a>` : ""}<div class="chr-latest-grid">${articles.map((a) => card(a, lang, "chr-latest-card")).join("")}</div></section>`,
+      `<section class="chr-latest"><header><div><div class="chr-overline">${label(lang, "梦溪别录 · 连载", "CHRONICLES · SERIAL")}</div><h2>${label(lang, "最新刊载", "Latest stories")}</h2></div><a href="${href(null, lang)}" class="chr-link" data-chr-nav="">${label(lang, "浏览全部", "View all")} →</a></header>${pinned ? `<a class="chr-pinned-home" href="${href(pinned.slug, lang)}" data-chr-nav="${esc(pinned.slug)}"><span class="chr-pinned-label">${label(lang, "卷首头条 · 置顶", "PINNED COVER STORY")}</span><strong>${title(pinned, lang)}</strong><span class="chr-pinned-arrow" aria-hidden="true">→</span></a>` : ""}<div class="chr-latest-grid">${articles.map((a) => card(a, lang, "chr-latest-card")).join("")}</div></section>`,
     );
     bind(state);
   } catch {

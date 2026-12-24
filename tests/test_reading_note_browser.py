@@ -48,9 +48,12 @@ def test_optional_notes_do_not_change_learning():
                 eid = page.evaluate("""async () => {
                   const J = await import('./journey-core.mjs');
                   const {GOALS} = await import('./campaign-labs.mjs');
-                  const [catalog, zh, en, bank] = await Promise.all(
-                    ['catalog','vernacular','english','journey-questions'].map(
-                      name=>fetch('./data/'+name+'.json').then(r=>r.json())));
+                  const loader = await import('./corpus.mjs');
+                  const read = name=>fetch('./data/'+name+'.json').then(r=>r.json());
+                  const [catalog, zh, en, bank] = await Promise.all([
+                    loader.loadCatalog(), read('vernacular'), read('english'),
+                    Promise.all(Array.from({length:8}, (_,i)=>read('journey-questions-v'+(i+1)))).then(parts=>Object.assign({},...parts))
+                  ]);
                   const course=J.buildJourney(catalog,zh,en,bank);
                   let s=J.createJourney();
                   for(let i=0;i<3000;i++){

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gitxuexue.github.io/mengxi-os/sitemap.xml

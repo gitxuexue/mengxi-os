@@ -21,6 +21,14 @@ spec.loader.exec_module(cms)
 def get(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def load_index(root):
+    data=get(root/"docs/data/chronicles-index.json")
+    rows=list(data["articles"])
+    for page in data.get("more_pages",[]):
+        rows.extend(get(root/"docs/data"/page)["articles"])
+    return sorted(rows,key=lambda x:x["order"])
+
+
 def write_source(path,meta,body):
     front="---\n"+"\n".join(k+": "+json.dumps(v,ensure_ascii=False,separators=(",",":")) for k,v in meta.items())+"\n---\n"
     path.write_bytes(front.encode()+body)
@@ -44,7 +52,8 @@ def test_each_author_source_and_translation_match_published_shard():
         else:
             assert idx["title_en"]!=idx["title_zh"]
         assert all(isinstance(a["anchor"], int) and 0<=a["anchor"]<len(article["blocks_zh"]) for a in article["annotations"])
-        for quote in idx["highlight_quotes"]:
+        assert "highlight_quotes" not in idx and "excerpt_zh" not in idx and "excerpt_en" not in idx
+        for quote in article["highlight_quotes"]:
             matches=[i for i,(z,e) in enumerate(zip(article["blocks_zh"],article["blocks_en"]))
                      if z["type"]=="paragraph" and quote["zh"] in z["text"] and quote["en"] in e["text"]]
             assert len(matches)==1
@@ -52,13 +61,17 @@ def test_each_author_source_and_translation_match_published_shard():
 def test_mirrors_reverse_map_actual_ids_and_context_notes():
     cms.build(check=True)
     data=get(ROOT/"docs/data/chronicles-index.json")
-    assert data["schema_version"]==1
-    assert len(data["articles"])>=5
-    assert [r["slug"] for r in data["articles"] if r["featured"]] == ["shen-kuo-1096"]
+    assert data["schema_version"]==2
+    assert data["people_count"]==len(cms.registry(ROOT)[0])
+    full=load_index(ROOT)
+    assert len(full)==data["article_count"]
+    assert len(full)>=5
+    assert [r["slug"] for r in full if r["featured"]] == ["shen-kuo-1096"]
     # Budget the first publication without preventing 20+ future articles.
     initial = {"shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff","mi-fu-madness","li-qingzhao-courtyard"}
-    assert len(cms.json_bytes({"schema_version":1,"articles":[r for r in data["articles"] if r["slug"] in initial]})) < 18_000
-    assert all("blocks_zh" not in r and "blocks_en" not in r for r in data["articles"])
+    assert len(cms.json_bytes({"schema_version":2,"articles":[r for r in full if r["slug"] in initial]})) < 6_000
+    assert (ROOT/"docs/data/chronicles-index.json").stat().st_size < 20_000
+    assert all("blocks_zh" not in r and "blocks_en" not in r for r in full)
     by=get(ROOT/"docs/data/chronicles-by-figure.json")
     assert "shen-kuo-1096" in by["shen"]
     assert "wang-anshi-zhongshan" in by["wang"]
@@ -66,7 +79,7 @@ def test_mirrors_reverse_map_actual_ids_and_context_notes():
     assert "mi-fu-madness" in by["mi_fu"]
     assert "li-qingzhao-courtyard" in by["li_qz"]
     people,timeline,entries=cms.registry(ROOT)
-    for row in data["articles"]:
+    for row in full:
         assert row["figure_id"] in people
         assert row["slug"] in by[row["figure_id"]]
         assert all(eid in entries for eid in row["related_entries"])
@@ -77,13 +90,13 @@ def test_rss_rfc822_canonical_links_order_and_freshness():
     root=ET.parse(ROOT/"docs/rss.xml").getroot()
     assert root.tag=="rss" and root.get("version")=="2.0"
     items=root.findall("./channel/item")
-    index=get(ROOT/"docs/data/chronicles-index.json")["articles"]
+    index=load_index(ROOT)
     expected=sorted(index,key=lambda a:(a["published_at"],a["order"]),reverse=True)
     assert len(items)==len(expected)
     for item,row in zip(items,expected):
         assert item.findtext("title")==row["title_zh"]
         assert item.findtext("link")==cms.article_link(row["slug"])==item.findtext("guid")
-        assert item.findtext("description")==row["excerpt_zh"]
+        assert item.findtext("description")==cms.summary(get(ROOT/"docs/data/chronicles"/f"{row['slug']}.json"),"zh")
         assert parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()==row["published_at"]
 
 
@@ -97,6 +110,9 @@ def sandbox(tmp_path):
         meta,_=cms.split_frontmatter(p.read_bytes())
         path=Path("docs")/meta["cover"]["src"]
         dst=tmp_path/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,dst)
+        derivative=Path("docs/assets/chronicles-og") / Path(meta["cover"]["src"]).relative_to("assets").with_suffix(".jpg")
+        if (ROOT/derivative).is_file():
+            dst=tmp_path/derivative;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/derivative,dst)
     return tmp_path
 
 @pytest.mark.parametrize("explicit_false",[True,False])
@@ -123,7 +139,7 @@ def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_fa
     assert row["blocks_zh"]==row["blocks_en"] and row["title_zh"]==row["title_en"]
     assert row["featured"] is False
     assert all("emphasis" not in b for b in row["blocks_zh"])
-    index=get(sandbox/"docs/data/chronicles-index.json")["articles"]
+    index=load_index(sandbox)
     assert [x["slug"] for x in index if x["featured"]] == ["shen-kuo-1096"]
     assert index[-1]["slug"]=="new-article"
     assert get(sandbox/"docs/data/chronicles/shen-kuo-1096.json")["featured"] is True
@@ -143,6 +159,7 @@ def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_fa
         cms.build(sandbox,check=True)
     cms.build(sandbox)
     assert not (sandbox/"docs/data/chronicles/new-article.json").exists()
+    assert not (sandbox/"docs/chronicles/new-article/index.html").exists()
     cms.build(sandbox,check=True)
 
 

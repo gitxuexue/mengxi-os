@@ -12,7 +12,7 @@ def load_catalog() -> dict[str, Any]:
     if bundled.is_file():
         data = json.loads(bundled.read_text(encoding="utf-8"))
     else:
-        data = json.loads((Path(__file__).resolve().parents[2] / "docs/data/catalog.json").read_text(encoding="utf-8"))
+        data = json.loads((Path(__file__).resolve().parents[2] / "data/generated/catalog.json").read_text(encoding="utf-8"))
     if len(data["entries"]) != 619:
         raise ValueError("corpus integrity: expected 619 records")
     return data

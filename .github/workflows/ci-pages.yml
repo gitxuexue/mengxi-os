@@ -52,7 +52,8 @@ jobs:
           # push followed by a manuscript must not publish unverified code.
           if [[ "$mode" == "chronicles" ]]; then
             if ! git merge-base --is-ancestor "$BASE" "$HEAD" 2>/dev/null ||
-               ! python scripts/check_verified_main.py "$GITHUB_REPOSITORY" "$BASE"; then
+               ! git show "$BASE:scripts/check_verified_main.py" > "$RUNNER_TEMP/check_verified_main.py" ||
+               ! python "$RUNNER_TEMP/check_verified_main.py" "$GITHUB_REPOSITORY" "$BASE"; then
               mode=full
             fi
           fi
@@ -74,12 +75,11 @@ jobs:
         run: |
           python scripts/build_chronicles.py
           python scripts/build_chronicles.py --check
-          pytest -q tests/test_chronicles_build.py tests/test_chronicles_fast_build.py
-          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
-          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
+          pytest -q tests/test_chronicles_build.py tests/test_chronicles_seo.py tests/test_chronicles_fast_build.py tests/test_bundle_budgets.py
+          python scripts/check_reproducible.py
       - name: Upload verified fast-published Pages output
         if: github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
   verify:
@@ -101,7 +101,7 @@ jobs:
           python scripts/build_catalog.py
           python scripts/build_song_panorama.py --check
           python scripts/build_song_quick_quiz.py --check
-          git diff --exit-code -- docs/data/catalog.json
+          git diff --exit-code -- data/generated/catalog.json
           python scripts/build_sqlite_index.py "$RUNNER_TEMP/dreampool.sqlite"
       - name: Rebuild static frontend from canonical source
         working-directory: web
@@ -115,8 +115,7 @@ jobs:
           # Chronicles is a drop-in Markdown CMS. Its verified generated mirrors
           # may differ after an author-only commit; all other static outputs must
           # still match the checked-in publication exactly.
-          git diff --exit-code -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml'
-          test -z "$(git status --porcelain --untracked-files=all -- docs ':(exclude)docs/data/chronicles-index.json' ':(exclude)docs/data/chronicles-by-figure.json' ':(exclude)docs/data/chronicles/**' ':(exclude)docs/rss.xml')"
+          python scripts/check_reproducible.py
       - run: node tests/campaign_rules.mjs
       - run: node tests/journey_rules.mjs
       - run: python -m playwright install --with-deps chromium
@@ -142,7 +141,7 @@ jobs:
           "$RUNNER_TEMP/release-check/bin/pip" install --no-deps dist/*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/release-check/bin/mengxi" stats
-          "$RUNNER_TEMP/release-check/bin/python" -c 'import mengxi, os; assert len(mengxi.Catalog().entries) == 619; assert os.environ["GITHUB_REF_NAME"] == "v" + mengxi.__version__'
+          "$RUNNER_TEMP/release-check/bin/python" -c 'import mengxi, os; assert len(mengxi.Catalog().entries) == 619; assert os.environ["GITHUB_REF_NAME"] == "v" + mengxi.__version__; assert mengxi.ChronicleCatalog().get_chronicle_context("shen-kuo-1096")["highlight_quotes"]'
       - name: Assemble the exact verified tag artifacts
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
@@ -151,19 +150,19 @@ jobs:
           (cd dist && sha256sum *.whl *.tar.gz *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
       - name: Upload verified release files
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: verified-release-files
           path: dist/
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-evidence
           path: /tmp/dreampool-smoke
       - name: Upload verified Pages output
         if: github.ref == 'refs/heads/main' && github.repository == 'gitxuexue/mengxi-os'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
   pages:
@@ -182,10 +181,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6.0.0
       - name: Deploy verified four-gallery website
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
   release:
     if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'gitxuexue/mengxi-os'
     needs: verify
@@ -193,7 +192,7 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: verified-release-files
           path: dist

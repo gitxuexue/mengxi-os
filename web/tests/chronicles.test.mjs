@@ -98,7 +98,11 @@ describe("Chronicles view contract", () => {
   beforeEach(async () => {
     vi.resetModules();
     fetchMock = vi.fn(async (path) =>
-      response(path.includes("/chronicles/") ? content : { articles }),
+      response(
+        path.includes("/chronicles/")
+          ? content
+          : { articles, people_count: 133 },
+      ),
     );
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("localStorage", {
@@ -115,10 +119,12 @@ describe("Chronicles view contract", () => {
     await api.renderChronicles({ root, language: "zh" });
     expect(root.innerHTML).toContain("卷首头条 · 置顶");
     expect(root.innerHTML).toMatch(
-      /class="chr-cover"><a href="#\/chronicles\/one"/,
+      /class="chr-cover"><a href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
     );
-    expect(root.innerHTML).toContain("#/chronicles/two");
+    expect(root.innerHTML).toContain("./chronicles/two/");
     expect(root.innerHTML).toContain("复制 RSS 地址");
+    expect(root.innerHTML).toContain("已刊 3 篇");
+    expect(root.innerHTML).not.toContain("data-chr-query");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const click = root.addEventListener.mock.calls.find(
       ([x]) => x === "click",
@@ -136,10 +142,10 @@ describe("Chronicles view contract", () => {
     await api.renderChroniclesLatest({ root: home, language: "en" });
     expect(home.innerHTML).toContain("Latest stories");
     expect(home.innerHTML).toMatch(
-      /class="chr-pinned-home" href="#\/chronicles\/one"/,
+      /class="chr-pinned-home" href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
     );
     expect(home.innerHTML).toMatch(
-      /class="chr-card chr-latest-card"><a href="#\/chronicles\/two"/,
+      /class="chr-card chr-latest-card"><a href="\.\/chronicles\/two\/(?:\?lang=en)?"/,
     );
     expect(
       home.innerHTML.match(/class="chr-card chr-latest-card"/g),
@@ -165,16 +171,43 @@ describe("Chronicles view contract", () => {
         home = makeRoot();
       await api.renderChronicles({ root: overview, language });
       expect(overview.innerHTML).toMatch(
-        /class="chr-cover"><a href="#\/chronicles\/one"/,
+        /class="chr-cover"><a href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
       );
       await api.renderChroniclesLatest({ root: home, language });
       expect(home.innerHTML).toMatch(
-        /class="chr-pinned-home" href="#\/chronicles\/one"/,
+        /class="chr-pinned-home" href="\.\/chronicles\/one\/(?:\?lang=en)?"/,
       );
       expect(home.innerHTML).toMatch(
-        /class="chr-card chr-latest-card"><a href="#\/chronicles\/next"/,
+        /class="chr-card chr-latest-card"><a href="\.\/chronicles\/next\/(?:\?lang=en)?"/,
       );
     }
+  });
+  it("uses a language-specific RSS address and exposes quiet keyword filtering at six articles", async () => {
+    const future = Array.from({ length: 3 }, (_, i) => ({
+      ...articles[1],
+      slug: "new-" + i,
+      order: 3 + i,
+      title_en: "New essay " + i,
+      figure_id: "new" + i,
+      figure_name_en: "Scholar " + i,
+    }));
+    fetchMock.mockImplementation(async () =>
+      response({
+        articles: [...articles, ...future],
+        people_count: 133,
+      }),
+    );
+    const root = makeRoot();
+    await api.renderChronicles({ root, language: "en" });
+    expect(root.innerHTML).toContain('href="./rss-en.xml"');
+    expect(root.innerHTML).toContain("6 published");
+    expect(root.innerHTML).toContain("3 / 133 people");
+    expect(root.innerHTML).toContain("data-chr-query");
+    expect(
+      curateArticles([...articles, ...future], { query: "scholar 1" }).map(
+        (a) => a.slug,
+      ),
+    ).toEqual(["new-1"]);
   });
   it("loads only the chosen full article, escapes text, honestly handles missing English and provides destination callbacks", async () => {
     const root = makeRoot(),
@@ -218,7 +251,9 @@ describe("Chronicles view contract", () => {
     expect(
       root.innerHTML.match(/<li class="chr-quote-item"><blockquote lang=/g),
     ).toHaveLength(3);
-    expect(root.innerHTML).not.toMatch(/data-chr-quote-index|chr-export-status|chr-quote-actions|chr-quote-heading/);
+    expect(root.innerHTML).not.toMatch(
+      /data-chr-quote-index|chr-export-status|chr-quote-actions|chr-quote-heading/,
+    );
     expect(root.innerHTML).toContain("第二则 &lt;语句&gt;");
     expect(root.innerHTML).not.toContain("data-chr-quote-next");
     const click = root.addEventListener.mock.calls.find(
@@ -237,6 +272,32 @@ describe("Chronicles view contract", () => {
     expect(onEntry).toHaveBeenCalledWith("MX001");
     expect(preventDefault).toHaveBeenCalled();
     expect(localStorage.setItem).not.toHaveBeenCalled();
+  });
+  it("loads continuation pages only when a full directory is requested", async () => {
+    const page = { schema_version: 2, articles: [articles[2]] };
+    fetchMock.mockImplementation(async (url) =>
+      response(
+        url.endsWith("chronicles-index-v2-p2.json")
+          ? page
+          : {
+              schema_version: 2,
+              people_count: 133,
+              articles: articles.slice(0, 2),
+              more_pages: ["chronicles-index-v2-p2.json"],
+            },
+      ),
+    );
+    const data = await import("../src/chronicles/chronicles-data.mjs");
+    expect(
+      (await data.loadChroniclesIndex({ latestOnly: true })).articles,
+    ).toHaveLength(2);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      (await data.loadChroniclesIndex()).articles.map((a) => a.slug),
+    ).toEqual(["one", "two", "three"]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect((await data.loadChroniclesIndex()).articles).toHaveLength(3);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
   it("does not overwrite a new view after late request resolution", async () => {
     const root = makeRoot();

@@ -34,7 +34,7 @@ def core_case(filename: str, function: str, params: dict) -> bool:
         "test_invalid_params_both_runtimes",
     }:
         return params.get("lab", {}).get("id") in _LAB_SENTINELS
-    if filename == "test_mcp_v4.py" and function == "test_all_19_mcp_tools_and_six_resource_definitions":
+    if filename == "test_mcp_v4.py" and function == "test_all_21_mcp_tools_and_seven_resource_definitions":
         # Keep real stdio discovery and representative calls in test_catalog.
         return False
     return True

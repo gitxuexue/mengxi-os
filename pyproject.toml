@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mengxi-os"
-version = "5.4.1"
+version = "6.0.0"
 description = "DreamPool OS: bilingual Dream Pool Essays, Song civilization panorama, guided learning and interactive science"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,7 +22,7 @@ mengxi-mcp = "mengxi.mcp_server:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/mengxi"]
 [tool.hatch.build.targets.wheel.force-include]
-"docs/data/catalog.json" = "mengxi/catalog.json"
+"data/generated/catalog.json" = "mengxi/catalog.json"
 "docs/data/english.json" = "mengxi/english.json"
 "docs/data/vernacular.json" = "mengxi/vernacular.json"
 "docs/data/song-museum.json" = "mengxi/song-museum.json"

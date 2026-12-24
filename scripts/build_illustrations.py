@@ -83,6 +83,11 @@ def refresh_legacy_aliases(out: Path, assets: Path) -> None:
             encoding="utf-8",
         )
     with Image.open(assets/"song-world-hero.webp") as panorama:
+        # Serve the identical artwork at 900px on mobile so viewport-sized
+        # readers don't download the desktop-only 1440px cover.
+        mobile = panorama.convert("RGB")
+        mobile.thumbnail((900,506),Image.Resampling.LANCZOS)
+        mobile.save(assets/"song-world-hero-mobile.webp","WEBP",quality=82,method=6,exact=True)
         data = BytesIO()
         ImageOps.fit(panorama.convert("RGB"), (1280,650), centering=(.66,.5)).save(data, "JPEG", quality=84, optimize=True)
     uri = base64.b64encode(data.getvalue()).decode("ascii")

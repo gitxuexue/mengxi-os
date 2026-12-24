@@ -366,4 +366,4 @@ if __name__ == '__main__':
     parser.add_argument('--docs', type=Path, default=ROOT / 'docs')
     args = parser.parse_args()
     default_name = 'song-v4-demo-zh.gif' if args.language == 'zh' else 'song-v4-demo.gif'
-    record(args.output or ROOT / 'docs/assets' / default_name, args.language, args.docs)
+    record(args.output or ROOT / '.github/assets' / default_name, args.language, args.docs)

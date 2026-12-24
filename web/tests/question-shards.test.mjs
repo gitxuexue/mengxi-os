@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import * as J from "../src/journey/journey-core.mjs";
 
 const bytes = (name) =>
-  readFileSync(new URL("../../docs/data/" + name + ".json", import.meta.url));
+  readFileSync(new URL((["catalog", "journey-questions"].includes(name) ? "../../data/generated/" : "../../docs/data/") + name + ".json", import.meta.url));
 const read = (name) => JSON.parse(bytes(name));
 const catalog = read("catalog"),
   zh = read("vernacular"),

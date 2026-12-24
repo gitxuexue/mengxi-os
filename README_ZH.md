@@ -6,13 +6,13 @@
 
 **一部奇书，万象大宋。读古书，观风物，亲手格物，再听一段宋人的往事。**
 
-[**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [梦溪别录](https://gitxuexue.github.io/mengxi-os/#/chronicles) · [English](README.md)
+[**展开长卷，进入大宋 →**](https://gitxuexue.github.io/mengxi-os/) · [梦溪别录](https://gitxuexue.github.io/mengxi-os/chronicles/) · [English](README.md)
 
 [![CI](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/gitxuexue/mengxi-os/actions/workflows/ci-pages.yml)
 [![正式发行](https://img.shields.io/github/v/release/gitxuexue/mengxi-os)](https://github.com/gitxuexue/mengxi-os/releases)
 [![MIT 许可](https://img.shields.io/badge/License-MIT-184E77.svg)](LICENSE)
 
-<a href="https://gitxuexue.github.io/mengxi-os/"><img src="docs/assets/song-v4-demo-zh.gif" alt="实机展示：四主馆、十二时辰圆盘、原典阅读与原位返回、格物工坊、宋瓷鉴赏、群星人物图谱及梦溪别录纯净长文、文末可展开线索与专题筛选" width="100%"></a>
+<a href="https://gitxuexue.github.io/mengxi-os/"><img src=".github/assets/song-v4-demo-zh.gif" alt="实机展示：四主馆、十二时辰圆盘、原典阅读与原位返回、格物工坊、宋瓷鉴赏、群星人物图谱及梦溪别录纯净长文、文末可展开线索与专题筛选" width="100%"></a>
 
 **619 则笔谈 · 28 座格物工坊 · 133 位宋代人物 · 原创人物长文持续刊载**
 
@@ -58,7 +58,9 @@ mengxi lab printing --params '{"setup":40,"copies":100,"print":0.5}'
 
 学习进度只在「学习」主馆中记录；其余三馆可随心漫游，不会改变学习存档。
 
-[**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/) · [阅读梦溪别录 →](https://gitxuexue.github.io/mengxi-os/#/chronicles)
+点击检索图标，或使用 **Ctrl / Cmd + K** 跨馆查找笔谈、宋代人物、工坊与别录长文。
+
+[**展开大宋长卷 →**](https://gitxuexue.github.io/mengxi-os/) · [阅读梦溪别录 →](https://gitxuexue.github.io/mengxi-os/chronicles/)
 
 ## 本地运行网页版
 
@@ -81,11 +83,13 @@ mengxi song-atlas qiantang --language zh
 mengxi song-ceramics --language zh
 mengxi song-lifestyle --language zh
 mengxi song-governance --language zh
+mengxi list-chronicles --language zh
+mengxi get-chronicle-context shen-kuo-1096 --language zh
 mengxi build-index dreampool.sqlite
 mengxi-mcp
 ```
 
-Python SDK、命令行与 MCP 服务统一提供原典、双语讲述、格物模型和结构化宋代文明数据。stdio MCP 服务提供 19 个工具，包括宋瓷、风雅生活及科举官制的新展厅数据。[正式发行制品](https://github.com/gitxuexue/mengxi-os/releases) 提供安装包、数据集及校验文件。[数据来源](docs/data/README.md) · [科学模型](docs/models.md)。
+Python SDK、命令行与 MCP 服务统一提供原典、双语讲述、格物模型和结构化宋代文明数据。stdio MCP 服务提供 21 个工具，包括宋瓷、风雅生活、科举官制及别录引荐。别录接口提供篇名、导语、史料线索与所选真实原句，不提供批量原创散文全文；见[文字权利说明](data/chronicles/RIGHTS.md)。[正式发行制品](https://github.com/gitxuexue/mengxi-os/releases) 提供安装包、数据集及校验文件。[数据来源](docs/data/README.md) · [科学模型](docs/models.md)。
 
 ## 把一抹宋韵带进 GitHub
 
@@ -104,13 +108,13 @@ Python SDK、命令行与 MCP 服务统一提供原典、双语讲述、格物�
 
 ## 梦溪别录 · 发稿与订阅
 
-把中文原稿与英文译稿放入 [data/chronicles/](data/chronicles/) 目录，填写标题、刊载日期、人物及史料关联等 Markdown 元数据，使用现有配图时，只提交这两份 Markdown 的合并请求即可。构建程序自动生成文章目录、阅读数据、人物反向索引和 RSS。它与 619 条原典的编辑源互相独立，日常续刊无需改动前端代码；新稿进入最新刊载，不会替换固定卷首。
+把中文原稿与英文译稿放入 [data/chronicles/](data/chronicles/) 目录，填写标题、刊载日期、人物及史料关联等 Markdown 元数据，使用现有配图时，只提交这两份 Markdown 的合并请求即可。构建程序自动生成精简目录、阅读数据、人物反向索引、独立文章着陆页与双语 RSS。分享[卷首直达链接](https://gitxuexue.github.io/mengxi-os/chronicles/shen-kuo-1096/)即可获得单篇专属标题与配图，旧的 Hash 深链仍然有效。它与 619 条原典的编辑源互相独立，日常续刊无需改动前端代码；新稿进入最新刊载，不会替换固定卷首。
 
-[详细发稿指南](CONTRIBUTING.md#梦溪别录发稿指南) · [RSS 订阅](https://gitxuexue.github.io/mengxi-os/rss.xml)
+[详细发稿指南](CONTRIBUTING.md#梦溪别录发稿指南) · [中文 RSS](https://gitxuexue.github.io/mengxi-os/rss.xml) · [English RSS](https://gitxuexue.github.io/mengxi-os/rss-en.xml)
 
 ## 开发与验证
 
-只增改别录 Markdown（及可选别录生成镜像）时走快速刊载流程：编译、专项校验目录/文章/反向索引/RSS，直接部署验收产物，不重构 JavaScript、不跑全站浏览器矩阵、不另发软件版本。有代码、样式、资源或其他变化才自动走核心工程门禁；重复压力与更多设备组合的深度回归独立运行。
+只增改别录 Markdown（及可选别录生成镜像）时走快速刊载流程：编译、专项校验目录、文章、反向索引、着陆页与双语 RSS，直接部署验收产物，不重构 JavaScript、不跑全站浏览器矩阵、不另发软件版本。有代码、样式、资源或其他变化才自动走核心工程门禁；重复压力与更多设备组合的深度回归独立运行。
 
 619 篇 [独立双语 Markdown 知识卡片](data/readings/) 是唯一正文编辑源，按 MX 编号精准修改，再运行 `python scripts/build_readings.py` 生成网页与 SDK 数据。详见 [卡片维护指南](data/READING_CARDS.md) 和 [构建与测试](README.md#develop-and-test)。
 

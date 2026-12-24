@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildJourney,createJourney,nextStep,markRead,answerStep,advanceChapter,getQuestion,getProgress,getRequiredLab,completeLab,restoreJourney,JOURNEY_RELEASE,QUESTION_TYPES} from '../docs/journey-core.mjs';
 import {GOALS,labGoal} from '../docs/campaign-labs.mjs';
-const load=n=>JSON.parse(readFileSync(new URL('../docs/data/'+n+'.json',import.meta.url),'utf8'));
+const load=n=>JSON.parse(readFileSync(new URL((['catalog','journey-questions'].includes(n)?'../data/generated/':'../docs/data/')+n+'.json',import.meta.url),'utf8'));
 const catalog=load('catalog'),zh=load('vernacular'),en=load('english'),bank=load('journey-questions');
 const course=buildJourney(catalog,zh,en,bank);
 assert.equal(Object.keys(bank).length,619);

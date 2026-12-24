@@ -72,8 +72,8 @@ def test_mcp_actual_stdio():
         async with stdio_client(StdioServerParameters(command=sys.executable,args=["-m","mengxi.mcp_server"],env=dict(os.environ))) as (reader,writer):
             async with ClientSession(reader,writer) as sess:
                 await sess.initialize()
-                assert len((await sess.list_tools()).tools)==19
-                assert len((await sess.list_resources()).resources)==5
+                assert len((await sess.list_tools()).tools)==21
+                assert len((await sess.list_resources()).resources)==6
                 assert len((await sess.list_resource_templates()).resourceTemplates)==1
                 assert len((await sess.list_prompts()).prompts)==4
                 res=await sess.call_tool("search_entries",{"query":"毕昇"})

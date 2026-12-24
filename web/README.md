@@ -16,8 +16,9 @@ npm test
 npm run build
 ```
 
-The build writes the bundled entry point to `../docs/assets/v4/app.js`,
-the static HTML entry to `../docs/index.html`, and the unbundled
+The build writes a content-hashed application shell and on-demand route
+modules to `../docs/assets/v4/`, the static HTML entry to
+`../docs/index.html`, and the unbundled
 compatibility modules and styles to their historical flat URLs in
 `../docs/`. Edit modules in `src/`, not these generated files.
 The separately versioned datasets and visual assets in `../docs/data`
