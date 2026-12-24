@@ -2,6 +2,9 @@ import { wrapText } from "../share/share-card.mjs";
 import { VISUAL_PALETTE as P } from "../share/visual-palette.mjs";
 
 const mounts = new WeakMap();
+// Reading marks live only in this tab's JS memory. They are deliberately
+// unrelated to the Learning館's persisted progress and do not survive reload.
+const readingSessions = new Map();
 const seriesNames = [
   ["朝堂奇人", "Court & character"],
   ["文坛巨匠", "Literary masters"],
@@ -108,6 +111,7 @@ export function unmountChronicles(root) {
   state.valid = false;
   if (state.listener) root.removeEventListener("click", state.listener);
   if (state.change) root.removeEventListener("change", state.change);
+  state.readCleanup?.();
   mounts.delete(root);
 }
 function setHTML(state, html) {
@@ -190,6 +194,9 @@ function bind(state, retry) {
       root
         .querySelector(`[data-chr-action="series"][aria-pressed="true"]`)
         ?.focus();
+    } else if (action === "section") {
+      ev.preventDefault();
+      state.jumpSection?.(Number(node.dataset.chrSection));
     } else if (action === "retry") retry?.();
     else if (action === "home" && options.onHome) {
       ev.preventDefault();
@@ -280,28 +287,371 @@ function annotation(a, lang, i) {
   const link = destination(a, lang);
   return `<li class="chr-note" data-chr-note="${i}"><div class="chr-note-kind">${esc({ entry: label(lang, "梦溪笔谈", "Source essay"), person: label(lang, "宋人星图", "Person"), timeline: label(lang, "时代坐标", "Chronology"), note: label(lang, "编者边注", "Editor's note") }[a.kind] || label(lang, "边注", "Note"))}</div><h3>${link ? `<a href="${esc(link)}" data-chr-destination="${esc(a.kind)}" data-chr-target="${esc(a.target)}">${esc(local(a, "label", lang) || a.target)} <span aria-hidden="true">↗</span></a>` : esc(local(a, "label", lang) || a.target)}</h3><p>${esc(local(a, "description", lang))}</p></li>`;
 }
+function exactRanges(text, emphasis) {
+  if (!Array.isArray(emphasis) || !emphasis.length) return [];
+  const ranges = [];
+  for (const item of emphasis) {
+    let start = item?.start,
+      end = item?.end;
+    if (typeof item === "string") {
+      start = text.indexOf(item);
+      end = start + item.length;
+      if (!item || start < 0 || text.indexOf(item, start + 1) !== -1) return [];
+    }
+    const splitPair = (i) =>
+      i > 0 &&
+      i < text.length &&
+      /[\uD800-\uDBFF]/.test(text[i - 1]) &&
+      /[\uDC00-\uDFFF]/.test(text[i]);
+    if (
+      !Number.isInteger(start) ||
+      !Number.isInteger(end) ||
+      start < 0 ||
+      end <= start ||
+      end > text.length ||
+      splitPair(start) ||
+      splitPair(end) ||
+      (item?.text != null && text.slice(start, end) !== item.text)
+    )
+      return [];
+    ranges.push({ start, end });
+  }
+  ranges.sort((a, b) => a.start - b.start);
+  return ranges.some((r, i) => i && r.start < ranges[i - 1].end) ? [] : ranges;
+}
+// Render only exact, validated source spans; never interpret manuscript HTML.
+export function emphasisMarkup(
+  text,
+  emphasis,
+  from = 0,
+  to = String(text ?? "").length,
+) {
+  const source = String(text ?? "");
+  const ranges = exactRanges(source, emphasis).filter(
+    (r) => r.start < to && r.end > from,
+  );
+  let cursor = from,
+    html = "";
+  for (const range of ranges) {
+    const start = Math.max(from, range.start),
+      end = Math.min(to, range.end);
+    html +=
+      esc(source.slice(cursor, start)) +
+      "<strong>" +
+      esc(source.slice(start, end)) +
+      "</strong>";
+    cursor = end;
+  }
+  return html + esc(source.slice(cursor, to));
+}
+const headingLevel = (block) =>
+  [2, 3, 4].includes(block.level) ? block.level : 2;
 function blockMarkup(block, i) {
   const id = "chr-block-" + i,
-    text = esc(block.text);
-  const attr = ` id="${id}" data-chr-block="${i}"`;
-  if (block.type === "heading") return `<h2${attr}>${text}</h2>`;
+    source = String(block.text ?? "");
+  const attr = ` id="${id}" data-chr-block="${i}" tabindex="-1"`;
+  if (block.type === "heading") {
+    const level = headingLevel(block);
+    return `<h${level}${attr}>${esc(source)}</h${level}>`;
+  }
   if (block.type === "blockquote")
-    return `<blockquote${attr}>${text}</blockquote>`;
+    return `<blockquote${attr}>${emphasisMarkup(source, block.emphasis)}</blockquote>`;
   if (block.type === "rule") return `<hr${attr}>`;
   if (block.type === "list") {
     const items = Array.isArray(block.items)
-      ? block.items
-      : String(block.text || "").split("\n");
-    return `<ul${attr}>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      ? block.items.map(String)
+      : source.split("\n");
+    const joined = items.join("\n");
+    let offset = 0;
+    return `<ul${attr}>${items
+      .map((item) => {
+        const result =
+          joined === source
+            ? emphasisMarkup(
+                source,
+                block.emphasis,
+                offset,
+                offset + item.length,
+              )
+            : esc(item);
+        offset += item.length + 1;
+        return `<li>${result}</li>`;
+      })
+      .join("\n")}</ul>`;
   }
-  return `<p${attr}>${text}</p>`;
+  return `<p${attr}>${emphasisMarkup(source, block.emphasis)}</p>`;
+}
+export function manuscriptSections(blocks, lang = "zh") {
+  const candidates = blocks
+    .map((b, i) => ({ b, i }))
+    .filter(({ b }) => b.type === "heading" && String(b.text || "").trim());
+  const minimum = Math.min(...candidates.map(({ b }) => headingLevel(b)));
+  const headings = candidates.filter(({ b }) => headingLevel(b) === minimum);
+  if (!headings.length)
+    return blocks.length
+      ? [
+          {
+            start: 0,
+            end: blocks.length,
+            title: label(lang, "全文", "Full essay"),
+            whole: true,
+          },
+        ]
+      : [];
+  const sections = headings.map(({ b, i }, index) => ({
+    start: i,
+    end: headings[index + 1]?.i ?? blocks.length,
+    title: String(b.text),
+  }));
+  if (sections[0].start > 0)
+    sections.unshift({
+      start: 0,
+      end: sections[0].start,
+      title: label(lang, "开篇", "Opening"),
+      intro: true,
+    });
+  return sections;
+}
+function chapterDirectory(sections, lang) {
+  if (!sections.length) return "";
+  const open =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(min-width:1160px)").matches
+      ? " open"
+      : "";
+  return `<aside class="chr-chapter-aside"><details class="chr-chapters"${open}>
+    <summary><span>${label(lang, "章节目录", "Contents")}</span><span class="chr-chapter-count" aria-live="polite">${label(lang, "已阅", "Viewed")} 0 / ${sections.length}</span></summary>
+    <nav aria-label="${label(lang, "本文目录", "Article contents")}"><ol>${sections.map((section, i) => `<li><button type="button" data-chr-action="section" data-chr-section="${i}"><span class="chr-chapter-label">${esc(section.title)}</span><span class="chr-chapter-check" aria-hidden="true"></span></button></li>`).join("")}</ol></nav>
+    </details></aside>`;
+}
+// Union of actually visible, settled slices of the text block. A jump to the
+// last paragraph cannot fill intervals of the paragraphs it skips.
+export function mergeVisibleRanges(previous, start, end) {
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start)
+    return previous;
+  const sorted = [...previous, [Math.max(0, start), Math.min(1, end)]].sort(
+    (a, b) => a[0] - b[0],
+  );
+  const merged = [];
+  for (const range of sorted) {
+    if (range[1] <= range[0]) continue;
+    const last = merged.at(-1);
+    if (last && range[0] <= last[1] + 0.01)
+      last[1] = Math.max(last[1], range[1]);
+    else merged.push([...range]);
+  }
+  return merged;
+}
+export function hasViewedBlock(ranges = []) {
+  return ranges.length === 1 && ranges[0][0] <= 0.025 && ranges[0][1] >= 0.975;
+}
+function setupChapterReading(state, sections, blocks, bodyLang) {
+  if (!current(state) || !sections.length || typeof window === "undefined")
+    return;
+  const root = state.root,
+    details = root.querySelector(".chr-chapters");
+  if (!details) return;
+  const nodes = Array.from(
+    root.querySelectorAll(".chr-prose [data-chr-block]"),
+  );
+  const buttons = Array.from(details.querySelectorAll("[data-chr-section]"));
+  const key = state.article.slug + ":" + bodyLang;
+  let session = readingSessions.get(key);
+  if (!session) {
+    session = { seen: new Map(), complete: new Set() };
+    if (readingSessions.size >= 32)
+      readingSessions.delete(readingSessions.keys().next().value);
+    readingSessions.set(key, session);
+  }
+  const lang = state.language,
+    count = details.querySelector(".chr-chapter-count");
+  const mq = window.matchMedia("(min-width:1160px)");
+  let timer = 0,
+    frame = 0,
+    active = -1;
+  const shell = root.querySelector(".chr-reader");
+  const aside = root.querySelector(".chr-chapter-aside");
+  const mastheadHeight = () =>
+    Math.max(
+      0,
+      document.querySelector(".masthead")?.getBoundingClientRect().height || 0,
+    );
+  function syncOffset() {
+    const mast = mastheadHeight();
+    shell?.style.setProperty("--chr-toc-top", Math.ceil(mast) + "px");
+    const toc = !mq.matches
+      ? (!details.open
+          ? aside?.getBoundingClientRect().height
+          : details.querySelector("summary")?.getBoundingClientRect().height) ||
+        42
+      : 0;
+    shell?.style.setProperty(
+      "--chr-prose-offset",
+      Math.ceil(mast + toc + 14) + "px",
+    );
+  }
+  const viewport = () => {
+    const mast = Math.max(
+      0,
+      document.querySelector(".masthead")?.getBoundingClientRect().bottom || 0,
+    );
+    const box = aside?.getBoundingClientRect();
+    const stuck =
+      !mq.matches && box && box.top <= mast + 3 && box.bottom > mast;
+    const top = Math.max(mast, stuck ? box.bottom : 0) + 8;
+    return [top, window.innerHeight - 12];
+  };
+  function updateMarks() {
+    const msg =
+      label(lang, "已阅", "Viewed") +
+      " " +
+      session.complete.size +
+      " / " +
+      sections.length;
+    if (count.textContent !== msg) count.textContent = msg;
+    buttons.forEach((button, i) => {
+      const complete = session.complete.has(i);
+      button.classList.toggle("is-complete", complete);
+      const check = button.querySelector(".chr-chapter-check");
+      if (check) check.textContent = complete ? "✓" : "";
+      button.setAttribute(
+        "aria-label",
+        sections[i].title +
+          (complete ? label(lang, "，已阅", " — viewed") : ""),
+      );
+    });
+  }
+  function visiblePosition() {
+    frame = 0;
+    if (!current(state) || root.hidden) return;
+    const [top, bottom] = viewport();
+    let next = 0;
+    for (let i = 0; i < sections.length; i++) {
+      const el = nodes[sections[i].start];
+      if (
+        el &&
+        el.getBoundingClientRect().top <=
+          top + Math.min(110, (bottom - top) * 0.22)
+      )
+        next = i;
+    }
+    if (next !== active) {
+      active = next;
+      buttons.forEach((button, i) => {
+        if (i === active) button.setAttribute("aria-current", "location");
+        else button.removeAttribute("aria-current");
+      });
+    }
+  }
+  function sampleSettled() {
+    timer = 0;
+    if (
+      !current(state) ||
+      root.hidden ||
+      document.visibilityState === "hidden" ||
+      (!mq.matches && details.open)
+    )
+      return;
+    const [top, bottom] = viewport();
+    if (bottom <= top) return;
+    nodes.forEach((node, i) => {
+      if (blocks[i].type === "rule") return;
+      const r = node.getBoundingClientRect();
+      if (r.height < 1 || r.bottom <= top || r.top >= bottom) return;
+      const prev = session.seen.get(i) || [];
+      const next = mergeVisibleRanges(
+        prev,
+        (Math.max(r.top, top) - r.top) / r.height,
+        (Math.min(r.bottom, bottom) - r.top) / r.height,
+      );
+      session.seen.set(i, next);
+    });
+    let changed = false;
+    sections.forEach((section, i) => {
+      if (session.complete.has(i)) return;
+      const all = blocks
+        .slice(section.start, section.end)
+        .every(
+          (block, j) =>
+            block.type === "rule" ||
+            hasViewedBlock(session.seen.get(section.start + j)),
+        );
+      if (all) {
+        session.complete.add(i);
+        changed = true;
+      }
+    });
+    if (changed) updateMarks();
+  }
+  function schedule() {
+    if (!current(state)) return;
+    if (!frame) frame = window.requestAnimationFrame(visiblePosition);
+    window.clearTimeout(timer);
+    // Deliberately sample after the page settles, not on every pixel of a
+    // fast scroll or instant chapter jump.
+    timer = window.setTimeout(sampleSettled, 240);
+  }
+  const responsive = () => {
+    if (current(state)) {
+      details.open = mq.matches;
+      syncOffset();
+      schedule();
+    }
+  };
+  mq.addEventListener?.("change", responsive);
+  window.addEventListener("scroll", schedule, { passive: true });
+  const onResize = () => {
+    syncOffset();
+    schedule();
+  };
+  window.addEventListener("resize", onResize, { passive: true });
+  details.addEventListener("toggle", schedule);
+  document.addEventListener("visibilitychange", schedule);
+  state.jumpSection = (i) => {
+    if (!current(state) || !Number.isInteger(i) || !sections[i]) return;
+    const target = nodes[sections[i].start];
+    if (!target) return;
+    if (!mq.matches) details.open = false;
+    syncOffset();
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+    target.focus({ preventScroll: true });
+    schedule();
+  };
+  const fontLink = document.getElementById("chr-local-serif");
+  fontLink?.addEventListener("load", onResize);
+  state.readCleanup = () => {
+    fontLink?.removeEventListener("load", onResize);
+    details.removeEventListener("toggle", schedule);
+    window.cancelAnimationFrame(frame);
+    window.clearTimeout(timer);
+    mq.removeEventListener?.("change", responsive);
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", onResize);
+    document.removeEventListener("visibilitychange", schedule);
+  };
+  updateMarks();
+  syncOffset();
+  schedule();
+  document.fonts?.ready.then(() => {
+    if (current(state)) onResize();
+  });
 }
 function quoteText(q, lang) {
   return typeof q === "object"
     ? q[lang] || q["text_" + lang] || q.zh || q.text_zh || q.text || ""
     : q;
 }
+function ensureReaderFont() {
+  if (typeof document === "undefined") return;
+  if (document.getElementById("chr-local-serif")) return;
+  const link = document.createElement("link");
+  link.id = "chr-local-serif";
+  link.rel = "stylesheet";
+  link.href = "./assets/fonts/noto-serif-sc-5.3.2/index.css";
+  document.head.append(link);
+}
 function renderReader(state) {
+  ensureReaderFont();
   const { language: lang, article: a, options } = state;
   const translated =
     lang === "en" &&
@@ -309,6 +659,8 @@ function renderReader(state) {
     Array.isArray(a.blocks_en) &&
     a.blocks_en.length > 0;
   const blocks = (translated ? a.blocks_en : a.blocks_zh) || [];
+  const bodyLang = translated ? "en" : "zh-CN";
+  const sections = manuscriptSections(blocks, lang);
   const contrasts = (a.contrast_slugs || [])
     .map((slug) => state.articles.find((x) => x.slug === slug))
     .filter(Boolean)
@@ -324,18 +676,22 @@ function renderReader(state) {
   <a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "梦溪别录", "Chronicles index")}</a></nav>
   <header class="chr-reader-head"><h1>${title(a, lang)}</h1><div class="chr-byline"><span>${label(lang, "站主原创散文", "Original site essay")}</span><span>${label(lang, "人物：", "Portrait: ")}${esc(figure(a, lang))}</span><span>${esc(a.published_at || "")}</span><span>${readTime(a, lang)}</span>${translated ? "<span>English translation</span>" : ""}</div></header>
   ${art(a, lang, "chr-reader-art")}
-  <div class="chr-reader-layout">${lang === "en" && !translated ? '<p class="chr-language-note" lang="en">This essay has not yet been translated. The complete original Chinese text follows.</p>' : ""}
-  <article class="chr-prose" lang="${translated ? "en" : "zh-CN"}">${blocks.map(blockMarkup).join("")}</article></div>
+  <div class="chr-reader-layout${sections.length ? " has-chapters" : ""}">${chapterDirectory(sections, lang)}<div class="chr-reader-column">${lang === "en" && !translated ? '<p class="chr-language-note" lang="en">This essay has not yet been translated. The complete original Chinese text follows.</p>' : ""}
+  <article class="chr-prose" lang="${bodyLang}">${blocks.map(blockMarkup).join("")}</article></div></div>
   ${quotes.length ? `<section class="chr-quote-panel" aria-label="${label(lang, "书摘", "Excerpt")}"><blockquote aria-live="polite">${esc(quotes[0])}</blockquote><div class="chr-quote-actions">${quotes.length > 1 ? `<button type="button" class="chr-quote-link" data-chr-quote-next>${label(lang, "换一句", "Another passage")}</button>` : ""}<button type="button" class="chr-quote-link" data-chr-action="quote">${label(lang, "保存书摘", "Save excerpt")}</button></div><output role="status" class="chr-export-status"></output></section>` : ""}
   ${notes.length || contrasts.length ? `<section class="chr-reader-references" aria-label="${label(lang, "延伸阅读与史料线索", "Further reading and sources")}"><details class="chr-all-notes"><summary><span>${label(lang, "延伸阅读与史料线索", "Further reading and sources")}</span></summary>${contrasts.length ? `<div class="chr-pair"><h2>${label(lang, "人物对照连读", "Read in counterpoint")}</h2><ul>${contrasts.map((x) => `<li><a href="${href(x.slug)}" data-chr-nav="${esc(x.slug)}">${title(x, lang)}</a></li>`).join("")}</ul></div>` : ""}${notes.length ? `<ol>${notes.map((n, i) => annotation(n, lang, i)).join("")}</ol>` : ""}</details></section>` : ""}
   <footer class="chr-reader-footer"><a class="chr-link" href="${href()}" data-chr-nav="">← ${label(lang, "返回梦溪别录目录", "Back to Chronicles index")}</a></footer></section>`,
   );
+  setupChapterReading(state, sections, blocks, bodyLang);
   state.quoteIndex = 0;
-  state.root.querySelector("[data-chr-quote-next]")?.addEventListener("click", () => {
-    if (!current(state)) return;
-    state.quoteIndex = (state.quoteIndex + 1) % quotes.length;
-    state.root.querySelector(".chr-quote-panel blockquote").textContent = quotes[state.quoteIndex];
-  });
+  state.root
+    .querySelector("[data-chr-quote-next]")
+    ?.addEventListener("click", () => {
+      if (!current(state)) return;
+      state.quoteIndex = (state.quoteIndex + 1) % quotes.length;
+      state.root.querySelector(".chr-quote-panel blockquote").textContent =
+        quotes[state.quoteIndex];
+    });
   state.quotes = quotes;
 }
 export async function renderChronicles(options) {
@@ -431,13 +787,25 @@ export async function createChroniclesCard({
   language: lang = "zh",
 }) {
   if (document.fonts?.ready) await document.fonts.ready;
+  if (lang === "zh" && document.fonts?.load) {
+    await document.fonts
+      .load(
+        '700 40px "Noto Serif SC Variable"',
+        String(quote) + local(a, "title", lang),
+      )
+      .catch(() => {});
+  }
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1440;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw Error("Canvas unavailable");
-  const SERIF = '"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif',
-    SANS = 'system-ui,"Microsoft YaHei","PingFang SC",sans-serif';
+  const SERIF =
+      lang === "zh"
+        ? '"Noto Serif SC Variable","Songti SC","Noto Serif CJK SC","STSong",Georgia,serif'
+        : 'Georgia,"Noto Serif SC Variable",serif',
+    SANS =
+      'system-ui,"Microsoft YaHei","PingFang SC","Noto Serif SC Variable",sans-serif';
   const rect = (x, y, w, h, c) => {
     ctx.fillStyle = c;
     ctx.fillRect(x, y, w, h);

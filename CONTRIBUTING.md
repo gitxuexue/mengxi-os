@@ -40,10 +40,13 @@ The Chinese source starts with a YAML frontmatter block between two `---` lines.
 | `title_zh`, `subtitle_zh`, `subtitle_en` | Chinese title matching the source H1 and bilingual subtitle; English title comes from the translated H1 |
 | `contrast_slugs`, `related_entries` | Up to two distinct existing Chronicles slugs (not the current article); the MX identifiers must match the entry annotations |
 | `highlight_quotes` | One to three exact, complete source paragraphs suitable for excerpt cards |
+| `emphasis` (optional) | Array of `{"zh":"exact source phrase","en":"exact translated phrase"}` values. Each must match uniquely in the identical bilingual text block, without overlapping another emphasized span; omit `en` only when there is no translation. Use a few short phrases, not whole pages. Ordinary `**bold**` markup is supported too. |
 | `cover` | Object with `src`, `alt_zh`, `alt_en`, `credit_zh`, `credit_en`, `source_url`; identify the source and usage rights |
 | `annotations` | Array of objects with `kind`, `target`, `anchor_text`, `label_zh`, `label_en`, `description_zh`, `description_en` |
 
 For each annotation, choose `entry` (MX identifier), `person` (figure ID), `timeline` (Song event ID from [the chronology](docs/data/song-timeline.json)), or `note` (a unique lowercase hyphenated label). The `anchor_text` must match exactly one Chinese body block; it validates the reference without adding a visible marker to the prose. For covers, use a valid image under `docs/assets/` and a public attribution URL.
+
+Use real second-level Markdown headings (`##`) for the article’s sections; the reader builds a chapter directory from them and marks sections viewed only after their text has been brought into view. Keep emphasis sparing: authors may use paired `**bold**` in the Markdown, or add optional exact source phrases as described below; markup must never alter the wording.
 
 The compiler derives names, lifespans, excerpts and reading times. It produces `docs/data/chronicles-index.json`, `docs/data/chronicles-by-figure.json`, `docs/data/chronicles/<slug>.json` and `docs/rss.xml`. Do not edit the generated files directly.
 
@@ -88,10 +91,13 @@ Subscribe in your preferred RSS reader at [rss.xml](https://gitxuexue.github.io/
 | `title_zh`、`subtitle_zh`、`subtitle_en` | 与原稿一级标题一致的中文标题及双语副题；英文标题取自译文的一级标题 |
 | `contrast_slugs`、`related_entries` | 最多两篇已刊文章的 slug（不含本篇）；MX 编号数组须与原典关联线索一致 |
 | `highlight_quotes` | 一至三段与原稿逐字一致的完整书摘段落 |
+| `emphasis`（可选） | `{"zh":"原文短语","en":"译文短语"}` 对象数组，两语须在相同文本块内各自唯一匹配，不能重叠；未有翻译的原稿可省略 `en`。少量精准强调即可；也可直接使用 Markdown 的成对 `**加粗**`。 |
 | `cover` | 包含 `src`、`alt_zh`、`alt_en`、`credit_zh`、`credit_en`、`source_url` 的封面对象，标明图像出处及使用权 |
 | `annotations` | 文末关联线索对象数组，字段为 `kind`、`target`、`anchor_text`、`label_zh`、`label_en`、`description_zh`、`description_en` |
 
 文末线索类型 `kind` 为 `entry`（MX 编号）、`person`（人物 ID）、`timeline`（[编年数据](docs/data/song-timeline.json)中的宋代事件 ID）、`note`（自定义小写连字符标识）四种。原文锚点 `anchor_text` 只能匹配中文正文的一个段落或结构块，仅供编译校验，不在正文中显示。封面使用 `docs/assets/` 下的有效图片，并提供公开来源链接。
+
+真实二级 Markdown 标题（`##`）自动成为章节目录，阅读过的小章逐一标记。不要为目录生造章节；正文的强调只是排版，不改变原句，文末线索仍默认收起。
 
 人物名称、生卒年份、摘要与阅读时间由程序生成。输出文件为 `docs/data/chronicles-index.json`、`docs/data/chronicles-by-figure.json`、`docs/data/chronicles/<slug>.json` 及 `docs/rss.xml`，不要直接编辑这些文件。
 

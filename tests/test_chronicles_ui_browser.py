@@ -56,7 +56,11 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         expect(page.locator(".chr-all-notes .chr-pair a")).to_have_count(2)
         expect(page.locator(".chr-all-notes .chr-pair a").first).not_to_be_visible()
         assert page.locator("#chronicles .chr-card").count()==0
-        assert page.locator(".chr-prose").evaluate("n=>getComputedStyle(n).fontFamily.includes('system') || getComputedStyle(n).fontFamily.includes('sans-serif')")
+        family = page.locator(".chr-prose").evaluate("n=>getComputedStyle(n).fontFamily")
+        assert ("Noto Serif SC Variable" in family if lang=="zh" else "Georgia" in family)
+        assert page.locator("#chr-local-serif").count()==1
+        if lang=="zh":
+            assert page.evaluate("""async()=>{const loaded=await document.fonts.load('450 18px "Noto Serif SC Variable"','沈括青瓷');return loaded.length>0 && loaded.every(f=>f.status==="loaded")}""")
         assert page.locator(".chr-quote-panel blockquote").count()==1
         quote=page.locator(".chr-quote-panel blockquote")
         initial_quote=quote.inner_text()
@@ -90,4 +94,68 @@ def test_chronicles_publication_reader_and_export(base, lang,width,height):
         assert page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([key])=>key.startsWith("mengxi-journey-")))""")==marker
         assert not errors,errors
         context.close()
+        browser.close()
+
+@pytest.mark.parametrize("lang,width,height", [("zh",1366,768),("en",390,844)])
+def test_chronicle_chapter_navigation_and_real_viewing(base,lang,width,height):
+    manuscript=json.loads((ROOT/"docs/data/chronicles/shen-kuo-1096.json").read_text())
+    blocks=manuscript["blocks_zh" if lang=="zh" else "blocks_en"]
+    with sync_playwright() as pw:
+        browser=launch(pw)
+        page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
+        page.goto(base+f"?lang={lang}#/chronicles/shen-kuo-1096")
+        page.locator(".chr-prose").wait_for()
+        assert page.locator(".chr-prose [data-chr-block]").count()==len(blocks)
+        # Inline emphasis is purely typographic; every paragraph/heading's
+        # rendered text remains identical to its manuscript block.
+        for i, block in enumerate(blocks):
+            if block["type"]!="rule":
+                assert page.locator(f".chr-prose [data-chr-block='{i}']").text_content()==block["text"]
+            for span in block.get("emphasis",[]):
+                raw=block["text"].encode("utf-16-le")
+                target=raw[2*span["start"]:2*span["end"]].decode("utf-16-le")
+                assert target in page.locator(f".chr-prose [data-chr-block='{i}'] strong").all_text_contents()
+        toc=page.locator(".chr-chapters")
+        assert toc.count()==1
+        chapters=toc.locator("[data-chr-section]")
+        headings=[i for i,b in enumerate(blocks) if b["type"]=="heading"]
+        starts=([0] if headings[0]>0 else [])+headings
+        expect(chapters).to_have_count(len(starts))
+        assert (toc.get_attribute("open") is not None)==(width>=1160)
+        if width<1160: toc.locator("summary").click()
+        # Jump past most of the article; skipped sections must not be marked.
+        chapters.last.click()
+        expect(page.locator(f"#chr-block-{starts[-1]}")).to_be_focused()
+        page.wait_for_timeout(350)
+        assert page.locator(".chr-chapters button.is-complete").count()==0
+        expect(chapters.last).to_have_attribute("aria-current","location")
+        if width<1160:
+            assert page.locator(f"#chr-block-{starts[-1]}").evaluate("n=>n.getBoundingClientRect().top>=document.querySelector('.chr-chapter-aside').getBoundingClientRect().bottom")
+        # Return to opening and simulate steady ordinary reading across each
+        # visible part rather than jumping to the end.
+        if width<1160:
+            assert page.evaluate("scrollY>1000")
+            expect(toc.locator("summary")).to_be_in_viewport()
+            toc.locator("summary").click()
+            expect(chapters.first).to_be_visible()
+        else:
+            toc.scroll_into_view_if_needed()
+        chapters.first.focus()
+        chapters.first.press("Enter")
+        expect(page.locator("#chr-block-0")).to_be_focused()
+        page.evaluate("document.fonts.ready")
+        for index in range(starts[1]):
+            block=page.locator(f"#chr-block-{index}")
+            info=block.evaluate("""node=>{const r=node.getBoundingClientRect();return {y:r.top+scrollY,h:r.height}}""")
+            for delta in range(0,max(1,int(info["h"])),max(90,height//3)):
+                page.evaluate("y=>window.scrollTo({top:y,behavior:'instant'})",max(0,info["y"]+delta-190))
+                page.wait_for_timeout(300)
+        expect(chapters.first).to_have_class("is-complete",timeout=3000)
+        assert chapters.nth(1).evaluate("n=>!n.classList.contains('is-complete')")
+        assert_width(page)
+        # Read marks are only tab memory; learning state is never modified.
+        assert page.evaluate("Object.keys(localStorage).every(k=>!k.includes('chronicle-reading'))")
+        page.reload()
+        page.locator(".chr-chapters").wait_for()
+        assert page.locator(".chr-chapters button.is-complete").count()==0
         browser.close()

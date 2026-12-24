@@ -32,7 +32,7 @@ REQUIRED = {
     "title_zh", "subtitle_zh", "subtitle_en", "contrast_slugs", "related_entries",
     "highlight_quotes", "cover", "annotations",
 }
-OPTIONAL = {"featured"}
+OPTIONAL = {"featured", "emphasis"}
 UNSAFE = re.compile(r"<\s*/?\s*[a-zA-Z!]|(?:javascript|vbscript|data):", re.IGNORECASE)
 
 
@@ -93,6 +93,102 @@ def split_frontmatter(raw):
     return meta, body
 
 
+def utf16_length(value):
+    """JavaScript String.slice uses UTF-16 offsets, not Python code points."""
+    return len(value.encode("utf-16-le")) // 2
+
+
+def inline_emphasis(value):
+    """Parse a small safe Markdown strong subset without HTML or a parser dependency.
+
+    Each paired **...** emits a range into the visible text. Other inline text
+    remains literal. Ambiguous runs/unpaired markers fail visibly at build time.
+    """
+    if "**" not in value:
+        return value, []
+    require("***" not in value and "\\**" not in value,
+            "unsupported or ambiguous strong marker; use paired **text**")
+    parts = value.split("**")
+    require(len(parts) % 2 == 1, "unpaired Markdown strong marker")
+    offset = 0
+    ranges = []
+    for i, part in enumerate(parts):
+        end = offset + utf16_length(part)
+        if i % 2:
+            require(part.strip() and part == part.strip(), "empty or whitespace-padded Markdown strong span")
+            ranges.append({"start": offset, "end": end})
+        offset = end
+    visible = "".join(parts)
+    text(visible, "Markdown visible text")
+    return visible, ranges
+
+
+def text_block(kind, value, **attrs):
+    visible, ranges = inline_emphasis(value)
+    block = {"type": kind, "text": visible, **attrs}
+    if ranges:
+        block["emphasis"] = ranges
+    return block
+
+
+def list_block(items, ordered):
+    visible_items = []
+    ranges = []
+    offset = 0
+    for item in items:
+        visible, spans = inline_emphasis(item)
+        visible_items.append(visible)
+        ranges.extend({"start": s["start"]+offset, "end": s["end"]+offset} for s in spans)
+        offset += utf16_length(visible) + 1
+    block = {"type":"list", "text":"\n".join(visible_items), "items":visible_items, "ordered":ordered}
+    if ranges:
+        block["emphasis"] = ranges
+    return block
+
+
+def find_emphasis(blocks, phrase, language):
+    text(phrase, f"{language} emphasis")
+    require(phrase == phrase.strip() and "\n" not in phrase,
+            f"{language} emphasis must be a nonempty, single-line exact phrase")
+    matches = []
+    for index, block in enumerate(blocks):
+        if block["type"] not in {"paragraph","blockquote","list"}:
+            continue
+        value = block["text"]
+        # Capture every occurrence (including overlapping repetitions) to reject
+        # ambiguous editorial phrases, rather than selecting one arbitrarily.
+        start = value.find(phrase)
+        while start != -1:
+            matches.append((index, start, start+len(phrase)))
+            start = value.find(phrase, start+1)
+    require(len(matches) == 1, f"{language} emphasis phrase must match exactly one body passage: {phrase[:60]}")
+    index, start, end = matches[0]
+    value = blocks[index]["text"]
+    return index, {"start":utf16_length(value[:start]),"end":utf16_length(value[:end])}
+
+
+def add_emphasis(block, span):
+    ranges = [*block.get("emphasis", []), span]
+    ranges.sort(key=lambda x: x["start"])
+    require(all(a["end"] <= b["start"] for a,b in zip(ranges,ranges[1:])),
+            "overlapping emphasis spans")
+    block["emphasis"] = ranges
+
+
+def editorial_emphasis(markers, blocks, blocks_en, translated):
+    require(isinstance(markers,list), "emphasis must be a list")
+    for mark in markers:
+        expected = {"zh","en"} if translated else {"zh"}
+        require(isinstance(mark,dict) and set(mark) == expected,
+                "emphasis needs zh and en exact phrases when a translation exists; otherwise only zh")
+        i,z = find_emphasis(blocks,mark["zh"],"Chinese")
+        if translated:
+            j,e = find_emphasis(blocks_en,mark["en"],"English")
+            require(i==j, "emphasis phrases must correspond to the same bilingual block")
+            add_emphasis(blocks_en[j],e)
+        add_emphasis(blocks[i],z)
+
+
 def parse_markdown(raw):
     """Plain text block AST; title is an exact separate H1. No HTML interpretation."""
     markdown = raw.decode("utf-8")
@@ -100,6 +196,7 @@ def parse_markdown(raw):
     first, sep, body = markdown.partition("\n")
     require(sep and re.fullmatch(r"# \S.*", first), "one H1 title required at start")
     title = text(first[2:], "title")
+    require("**" not in title, "H1 title is already emphasized; omit inline strong markers")
     require(body.startswith("\n"), "blank line required after title")
     blocks = []
     for part in re.split(r"\n[ \t]*\n+", body[1:]):
@@ -109,21 +206,21 @@ def parse_markdown(raw):
         text(part, "Markdown block")
         if re.fullmatch(r"#{2,4} [^\n]+", part):
             marks, heading = part.split(" ", 1)
-            blocks.append({"type": "heading", "text": heading, "level": len(marks)})
+            blocks.append(text_block("heading", heading, level=len(marks)))
         elif part == "---":
             blocks.append({"type": "rule", "text": "---"})
         elif all(line.startswith("> ") for line in part.splitlines()):
-            blocks.append({"type": "blockquote", "text": "\n".join(line[2:] for line in part.splitlines())})
+            blocks.append(text_block("blockquote", "\n".join(line[2:] for line in part.splitlines())))
         elif all(re.match(r"^(?:[-*] |\d+\. )", line) for line in part.splitlines()):
             lines = part.splitlines()
             ordered = bool(re.match(r"^\d+\. ", lines[0]))
             require(all(bool(re.match(r"^\d+\. ", line)) == ordered for line in lines), "mixed list style")
             items = [re.sub(r"^(?:[-*] |\d+\. )", "", line) for line in lines]
-            blocks.append({"type": "list", "text": "\n".join(items), "items": items, "ordered": ordered})
+            blocks.append(list_block(items, ordered))
         else:
             require(not any(re.match(r"^(?:#|>|[-*] |\d+\. )", line) for line in part.splitlines()),
                     "unsupported or mixed Markdown block")
-            blocks.append({"type": "paragraph", "text": part})
+            blocks.append(text_block("paragraph", part))
     require(blocks and blocks[0]["type"] == "paragraph", "article requires opening paragraph")
     require(any(b["type"] == "heading" for b in blocks), "article requires sections")
     return title, blocks
@@ -204,6 +301,9 @@ def compile_article(path, root, people, timeline, entries):
                     for a, b in zip(blocks, blocks_en)), "translation block structure differs from Chinese source")
     else:
         title_en, blocks_en = title, blocks
+    # An absent English translation aliases the Chinese AST intentionally; do
+    # not add editorial ranges twice. Source Markdown bytes remain authoritative.
+    editorial_emphasis(meta.get("emphasis", []), blocks, blocks_en, translated)
     quotes = unique_strings(meta["highlight_quotes"], "highlight_quotes")
     require(0 < len(quotes) <= 3, "one to three exact source quotes required")
     quote_rows = []

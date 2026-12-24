@@ -1,5 +1,11 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
-import { curateArticles } from "../src/chronicles/chronicles.js";
+import {
+  curateArticles,
+  emphasisMarkup,
+  manuscriptSections,
+  mergeVisibleRanges,
+  hasViewedBlock,
+} from "../src/chronicles/chronicles.js";
 
 const articles = [
   {
@@ -143,15 +149,31 @@ describe("Chronicles view contract", () => {
     expect(localStorage.setItem).not.toHaveBeenCalled();
   });
   it("keeps a permanent cover in both languages when a future issue leads the latest shelf", async () => {
-    const next = { ...articles[1], slug: "next", order: 4, published_at: "2026-12-25", title_zh: "新稿", title_en: "New issue" };
-    fetchMock.mockImplementation(async () => response({ articles: [...articles, next] }));
+    const next = {
+      ...articles[1],
+      slug: "next",
+      order: 4,
+      published_at: "2026-12-25",
+      title_zh: "新稿",
+      title_en: "New issue",
+    };
+    fetchMock.mockImplementation(async () =>
+      response({ articles: [...articles, next] }),
+    );
     for (const language of ["zh", "en"]) {
-      const overview = makeRoot(), home = makeRoot();
+      const overview = makeRoot(),
+        home = makeRoot();
       await api.renderChronicles({ root: overview, language });
-      expect(overview.innerHTML).toMatch(/class="chr-cover"><a href="#\/chronicles\/one"/);
+      expect(overview.innerHTML).toMatch(
+        /class="chr-cover"><a href="#\/chronicles\/one"/,
+      );
       await api.renderChroniclesLatest({ root: home, language });
-      expect(home.innerHTML).toMatch(/class="chr-pinned-home" href="#\/chronicles\/one"/);
-      expect(home.innerHTML).toMatch(/class="chr-card chr-latest-card"><a href="#\/chronicles\/next"/);
+      expect(home.innerHTML).toMatch(
+        /class="chr-pinned-home" href="#\/chronicles\/one"/,
+      );
+      expect(home.innerHTML).toMatch(
+        /class="chr-card chr-latest-card"><a href="#\/chronicles\/next"/,
+      );
     }
   });
   it("loads only the chosen full article, escapes text, honestly handles missing English and provides destination callbacks", async () => {
@@ -181,7 +203,7 @@ describe("Chronicles view contract", () => {
       /<a\b|<details|data-chr-destination|chr-inline-notes|chr-note/,
     );
     expect(root.innerHTML).toMatch(
-      /<\/article><\/div>\s*<section class="chr-quote-panel"/,
+      /<\/article><\/div><\/div>\s*<section class="chr-quote-panel"/,
     );
     expect(root.innerHTML).toContain('<details class="chr-all-notes">');
     expect(root.innerHTML).toContain("Return to previous view");
@@ -231,5 +253,61 @@ describe("Chronicles view contract", () => {
     await api.renderChronicles({ root, language: "zh", slug: "../data" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(root.innerHTML).toContain("重试");
+  });
+});
+
+describe("Exact text and conservatively viewed chapters", () => {
+  it("emphasizes only exact escaped UTF-16 ranges and fails closed on overlap or surrogate cuts", () => {
+    const source = "甲😀乙 <script> & 乙";
+    expect(
+      emphasisMarkup(source, [
+        { start: 1, end: 3 },
+        { start: 4, end: 13 },
+      ]),
+    ).toBe("甲<strong>😀</strong>乙<strong> &lt;script&gt;</strong> &amp; 乙");
+    expect(emphasisMarkup(source, [{ start: 2, end: 3 }])).not.toContain(
+      "<strong>",
+    );
+    expect(
+      emphasisMarkup("甲乙丙", [
+        { start: 0, end: 2 },
+        { start: 1, end: 3 },
+      ]),
+    ).toBe("甲乙丙");
+    expect(emphasisMarkup("abc\ndef", [{ start: 2, end: 6 }], 4, 7)).toBe(
+      "<strong>de</strong>f",
+    );
+  });
+  it("uses only original H2 headings (and existing opening), never inventing chapters", () => {
+    const p = { type: "paragraph", text: "开篇正文" },
+      h = { type: "heading", text: "一、旧事" };
+    expect(manuscriptSections([p, p])).toEqual([
+      { start: 0, end: 2, title: "全文", whole: true },
+    ]);
+    expect(manuscriptSections([p], "en")).toEqual([
+      { start: 0, end: 1, title: "Full essay", whole: true },
+    ]);
+    expect(manuscriptSections([])).toEqual([]);
+    const h3 = { type: "heading", level: 3, text: "小节" };
+    expect(manuscriptSections([h, h3, p])).toEqual([
+      { start: 0, end: 3, title: "一、旧事" },
+    ]);
+    expect(manuscriptSections([h3, p])).toEqual([
+      { start: 0, end: 2, title: "小节" },
+    ]);
+    expect(manuscriptSections([p, h, p])).toEqual([
+      { start: 0, end: 1, title: "开篇", intro: true },
+      { start: 1, end: 3, title: "一、旧事" },
+    ]);
+    expect(manuscriptSections([h, p])).toEqual([
+      { start: 0, end: 2, title: "一、旧事" },
+    ]);
+  });
+  it("does not treat jumps over unseen parts as reading completion", () => {
+    let seen = mergeVisibleRanges([], 0, 0.35);
+    seen = mergeVisibleRanges(seen, 0.8, 1);
+    expect(hasViewedBlock(seen)).toBe(false);
+    seen = mergeVisibleRanges(seen, 0.3, 0.85);
+    expect(hasViewedBlock(seen)).toBe(true);
   });
 });

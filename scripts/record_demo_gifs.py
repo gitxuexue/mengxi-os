@@ -261,7 +261,15 @@ def record(out: Path, language: str, docs: Path = ROOT / 'docs') -> None:
             assert references.evaluate(
                 'el=>!!(document.querySelector(".chr-prose").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)'
             )
-            scroll('.chr-reader-layout', 110)
+            # Demonstrate a real chapter click with the locally loaded body face.
+            page.evaluate("async()=>{await document.fonts.ready}")
+            chapters = page.locator('.chr-chapters [data-chr-section]')
+            assert chapters.count() >= 2
+            if page.locator('.chr-chapters').get_attribute('open') is None:
+                page.locator('.chr-chapters summary').click()
+            chapters.nth(1).click()
+            assert page.locator('.chr-prose strong').count() > 0
+            assert page.evaluate('location.hash==="#/chronicles/shen-kuo-1096"')
             page.mouse.move(45, 95)
             hold(8)
             scroll('.chr-all-notes', 115)

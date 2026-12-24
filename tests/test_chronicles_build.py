@@ -110,6 +110,7 @@ def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_fa
     newest=(max(date.fromisoformat(m["published_at"]) for m in existing)+timedelta(days=1)).isoformat()
     meta={**original_meta,"slug":"new-article","order":order,"published_at":newest,
           "contrast_slugs":["shen-kuo-1096"]}
+    meta.pop("emphasis",None) # a new plain Markdown article needs no emphasis metadata
     if explicit_false: meta["featured"]=False
     else: meta.pop("featured")
     new=p.with_name(f"{order:02}-new-article.md")
@@ -120,6 +121,7 @@ def test_drop_in_new_article_and_absent_translation_fallback(sandbox,explicit_fa
     assert row["translation_status"]=="unavailable"
     assert row["blocks_zh"]==row["blocks_en"] and row["title_zh"]==row["title_en"]
     assert row["featured"] is False
+    assert all("emphasis" not in b for b in row["blocks_zh"])
     index=get(sandbox/"docs/data/chronicles-index.json")["articles"]
     assert [x["slug"] for x in index if x["featured"]] == ["shen-kuo-1096"]
     assert index[-1]["slug"]=="new-article"
@@ -188,3 +190,107 @@ def test_build_rejects_invalid_source_before_publishing(sandbox,defect):
         p.write_bytes(p.read_bytes().replace(b"---\n",b"---\nslug: \"duplicated\"\n",1))
     with pytest.raises(ValueError):cms.build(sandbox)
     assert (sandbox/"docs/data/chronicles-index.json").read_bytes()==previous
+
+
+def utf16_slice(value, span):
+    """Exact JavaScript slice semantics, independently verified in Python."""
+    start,end=span["start"],span["end"]
+    raw=value.encode("utf-16-le")
+    assert type(start) is int and type(end) is int and 0<=start<end<=len(raw)//2
+    return raw[start*2:end*2].decode("utf-16-le")
+
+
+def test_curated_bilingual_emphasis_preserves_every_source_block_and_pairs():
+    people,timeline,entries=cms.registry(ROOT)
+    slugs={"shen-kuo-1096","wang-anshi-zhongshan","zhang-dun-cliff","mi-fu-madness","li-qingzhao-courtyard"}
+    for p in (ROOT/"data/chronicles").glob("[0-9]*.md"):
+        if p.name.endswith(".en.md"):continue
+        meta,body=cms.split_frontmatter(p.read_bytes())
+        if meta["slug"] not in slugs:continue
+        original_sha=hashlib.sha256(body).hexdigest()
+        en=p.with_name(p.stem+".en.md").read_bytes()
+        _,article=cms.compile_article(p,ROOT,people,timeline,entries)
+        assert article["source_sha256"]==original_sha
+        for lang,raw in (("zh",body),("en",en)):
+            _,original=cms.parse_markdown(raw)
+            generated=article["blocks_"+lang]
+            assert [{k:v for k,v in b.items() if k!="emphasis"} for b in generated]==[{k:v for k,v in b.items() if k!="emphasis"} for b in original]
+            assert all("**" not in b["text"] for b in generated)
+            count=0
+            for b in generated:
+                if b["type"]=="heading":
+                    assert count<=2
+                    count=0
+                spans=b.get("emphasis",[])
+                assert all(a["end"]<=b["start"] for a,b in zip(spans,spans[1:]))
+                count+=len(spans)
+            assert count<=2
+        observed=[]
+        for z,e in zip(article["blocks_zh"],article["blocks_en"]):
+            zz=z.get("emphasis",[])
+            ee=e.get("emphasis",[])
+            assert len(zz)==len(ee)
+            observed.extend((utf16_slice(z["text"],a),utf16_slice(e["text"],b)) for a,b in zip(zz,ee))
+        assert len(observed)>=3
+        assert set(observed)=={(x["zh"],x["en"]) for x in meta["emphasis"]}
+
+
+def test_native_markdown_strong_is_safe_positional_and_utf16_accurate():
+    raw="# 新篇\n\n😀 同样的 **字句**，字句，**字句**。\n\n## 小节\n\n> **引语**；其余\n\n- 😀 **第一**\n- 第二 **尾句**".encode()
+    title,blocks=cms.parse_markdown(raw)
+    assert title=="新篇"
+    assert blocks[0]["text"]=="😀 同样的 字句，字句，字句。"
+    assert [utf16_slice(blocks[0]["text"],a) for a in blocks[0]["emphasis"]]==["字句","字句"]
+    assert blocks[0]["emphasis"][0]["start"]==7
+    assert utf16_slice(blocks[2]["text"],blocks[2]["emphasis"][0])=="引语"
+    assert blocks[3]["items"]==["😀 第一","第二 尾句"]
+    assert [utf16_slice(blocks[3]["text"],a) for a in blocks[3]["emphasis"]]==["第一","尾句"]
+
+
+@pytest.mark.parametrize("defect",["not-list","malformed","unsafe-phrase","duplicate-text","missing-text",
+                                   "misaligned-language","overlap","missing-translation-selection",
+                                   "unpaired-markdown","raw-html"])
+def test_emphasis_rejects_ambiguous_invalid_or_unsafe_inputs_before_writing(sandbox,defect):
+    cms.build(sandbox)
+    previous=(sandbox/"docs/data/chronicles-index.json").read_bytes()
+    p=sandbox/"data/chronicles/01-shen-kuo-1096.md"
+    meta,body=cms.split_frontmatter(p.read_bytes())
+    if defect=="not-list":meta["emphasis"]="bad"
+    elif defect=="malformed":meta["emphasis"]=[{"zh":"因为万物从不撒谎。","en":"For things do not lie.","start":0}]
+    elif defect=="unsafe-phrase":meta["emphasis"][0]["zh"]="<script>"
+    elif defect=="duplicate-text":meta["emphasis"][0]["zh"]="沈括"
+    elif defect=="missing-text":meta["emphasis"][0]["zh"]="不存在的文字"
+    elif defect=="misaligned-language":meta["emphasis"][0]["en"]=meta["emphasis"][1]["en"]
+    elif defect=="overlap":meta["emphasis"].append(meta["emphasis"][0].copy())
+    elif defect=="missing-translation-selection":del meta["emphasis"][0]["en"]
+    elif defect=="unpaired-markdown":body+=b"\n\n**unpaired"
+    elif defect=="raw-html":body+=b"\n\n**<script>alert(1)</script>**"
+    write_source(p,meta,body)
+    with pytest.raises(ValueError):cms.build(sandbox)
+    assert (sandbox/"docs/data/chronicles-index.json").read_bytes()==previous
+
+
+@pytest.mark.parametrize("explicit",[False,True])
+def test_future_article_emphasis_publishes_without_english_file(sandbox,explicit):
+    p=sandbox/"data/chronicles/01-shen-kuo-1096.md"
+    meta,body=cms.split_frontmatter(p.read_bytes())
+    existing=[cms.split_frontmatter(q.read_bytes())[0] for q in p.parent.glob("[0-9]*.md")
+              if not q.name.endswith(".en.md")]
+    order=max(x["order"] for x in existing)+1
+    meta.update(slug="strong-only",order=order,featured=False)
+    mark="因为万物从不撒谎。"
+    if explicit:
+        meta["emphasis"]=[{"zh":mark}]
+    else:
+        del meta["emphasis"]
+        body=body.replace(mark.encode(),("**"+mark+"**").encode(),1)
+    new=p.with_name(f"{order:02}-strong-only.md")
+    write_source(new,meta,body)
+    cms.build(sandbox)
+    cms.build(sandbox,check=True)
+    row=get(sandbox/"docs/data/chronicles/strong-only.json")
+    assert row["translation_status"]=="unavailable"
+    assert row["source_sha256"]==hashlib.sha256(body).hexdigest()
+    assert row["blocks_zh"]==row["blocks_en"]
+    selected=[utf16_slice(b["text"],a) for b in row["blocks_zh"] for a in b.get("emphasis",[])]
+    assert selected==[mark]
