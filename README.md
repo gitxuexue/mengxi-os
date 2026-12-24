@@ -18,16 +18,15 @@
 
 ## Walk into Song China
 
-A guided learning adventure through Shen Kuo's *Dream Pool Essays* and a living museum of Song civilization. Read all **619 essays** as intimate, conversational accounts in modern Chinese or English. The classical source and optional present-day notes sit in separate, folded panels; pause whenever you wish to explore paintings, places, people, books and scientific models. Return to your exact lesson at any time.
+Begin with Shen Kuo’s *Dream Pool Essays*, then explore the world in which he lived. Read all **619 essays** in conversational modern Chinese or English, with the classical text and optional present-day notes tucked away in separate panels. Follow a guided learning journey, or browse two independent albums at your own pace.
 
-| Learn | Explore |
-|---|---|
-| Eight chapters, 66 lessons and 1,937 retrieval challenges | Seven realms of Song civilization |
-| Read, recall, revisit and pass the final examination | 27 museum objects with zoom and observation overlays |
-| 28 interactive workshop missions | Twelve hours of daily life; an ink-wash illustrated atlas with 48 named places; 133 historical figures |
-| Earn seals and track your own mastery | Eight related texts, compact dual-track chronology, 24 curated trails and 619 searchable essays |
+| Learning journey | Song China | Dream Pool Essays |
+|---|---|---|
+| Eight chapters, 66 lessons and 1,937 retrieval challenges | 27 museum objects; twelve hours of daily life | Eight reading galleries and 24 curated trails |
+| Read, recall, revisit and pass the final examination | Illustrated ink-wash atlas with 48 historical places | All 619 essays, searchable and ready to read |
+| Earn seals and track your own mastery | 133 people, 109 recorded relationships; parallel Song/world chronology; eight historical books | 28 interactive science workshops |
 
-Song-inspired painted illustrations accompany the reading rooms, maps, badges and workshops. Explore a single continuous force-directed network of 133 people and 109 recorded relationships. Select a name to highlight connections; hover or tap a line to read the recorded relationship. Drag, zoom, pan or reset the layout. The expressive ink-wash atlas gives each of its 48 named historical places an individual selectable label. Browse the full-width Song and world chronology or jump directly to any gallery from the contents ribbon. Workshops connect historical observation to modern computation: sympathetic strings and synthesized sound, pinhole and concave-mirror optics, printing, astronomy, water clocks, combinatorics and calendrical models.
+Bright paper, ink and cinnabar frame the painted illustrations. A side directory takes you directly to each gallery. Select a name in the continuous force-directed network to highlight connections; hover or tap a highlighted line to read the recorded relationship. The atlas has independently selectable place labels, and the parallel chronology pairs a tall time window with a separate event detail panel. In the workshops, historical observation meets interactive models of sympathetic strings, optics, printing, astronomy, water clocks and mathematics.
 
 **[Open the adventure →](https://gitxuexue.github.io/mengxi-os/)**
 

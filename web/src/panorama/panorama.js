@@ -66,33 +66,32 @@ function getData(key) {
     }));
 }
 
-const navSections = [
-  ["ex-highlights", "序章", "Prologue"],
-  ...names
-    .slice(0, 4)
-    .map(([id, zh], i) => [
-      id,
-      zh,
-      ["Treasures", "Hours", "Atlas", "People"][i],
-    ]),
+const songSections = [
+  ...names.slice(0, 4).map(([id, zh, en]) => [id, zh, en]),
   ["pa-timeline", "时代坐标", "Chronology"],
-  ...names
-    .slice(4, 6)
-    .map(([id, zh], i) => [id, zh, ["Great books", "Workshops"][i]]),
+  ["ex-books", "典籍馆", "Great works"],
+];
+const essaySections = [
+  ["ex-highlights", "序章", "Prologue"],
+  ["ex-labs", "格物工坊", "Workshops"],
   ["ex-themes", "八大展厅", "Galleries"],
   ["ex-topics", "专题漫游", "Themes"],
   ["ex-archive", "全本纵览", "All essays"],
 ];
-export function panoramaNavigation(language) {
+const navSections = mode => mode === "essays" ? essaySections : songSections;
+export function panoramaNavigation(language, mode) {
   const s = { language };
-  return `<nav class="pa-scroll-nav" aria-label="${txt(s, "长卷目录", "Panorama contents")}">
-    <div class="pa-scroll-inner"><label class="pa-scroll-select"><span>${txt(s, "长卷目录", "Contents")}</span>
-      <select id="pa-scroll-select" aria-label="${txt(s, "跳转展厅", "Jump to a gallery")}"><option value="ex-top">${txt(s, "卷首", "Opening")}</option>${navSections.map(([id, zh, en]) => `<option value="${id}">${txt(s, zh, en)}</option>`).join("")}</select></label>
-      <div class="pa-scroll-links">${navSections.map(([id, zh, en]) => `<button type="button" data-ex-action="scroll" data-id="${id}">${txt(s, zh, en)}</button>`).join("")}</div>
-      <button type="button" class="pa-scroll-top" data-ex-action="scroll" data-id="ex-top" aria-label="${txt(s, "回到长卷顶部", "Back to top")}">↑ <span>${txt(s, "回顶部", "Top")}</span></button>
+  const sections = navSections(mode);
+  return `<nav class="pa-scroll-nav" aria-label="${txt(s, "栏目目录", "Section contents")}">
+    <div class="pa-scroll-inner"><span class="pa-scroll-heading">${txt(s, "栏目目录", "Contents")}</span>
+      <label class="pa-scroll-select"><span class="pa-scroll-select-label">${txt(s, "目录", "Contents")}</span>
+        <select id="pa-scroll-select" aria-label="${txt(s, "跳转栏目", "Jump to section")}"><option value="ex-top">${txt(s, "卷首", "Opening")}</option>${sections.map(([id, zh, en]) => `<option value="${id}">${txt(s, zh, en)}</option>`).join("")}</select></label>
+      <div class="pa-scroll-links">${sections.map(([id, zh, en]) => `<button type="button" data-ex-action="scroll" data-id="${id}">${txt(s, zh, en)}</button>`).join("")}</div>
+      <button type="button" class="pa-scroll-top" data-ex-action="scroll" data-id="ex-top" aria-label="${txt(s, "回到顶部", "Back to top")}">↑ <span>${txt(s, "回顶部", "Top")}</span></button>
     </div></nav>`;
 }
-export function bindPanoramaNavigation(root, jump) {
+export function bindPanoramaNavigation(root, jump, mode) {
+  const sections = navSections(mode);
   const nav = root.querySelector(".pa-scroll-nav");
   const masthead = document.querySelector("#masthead");
   const select = nav.querySelector("#pa-scroll-select");
@@ -101,36 +100,27 @@ export function bindPanoramaNavigation(root, jump) {
   let disposed = false;
   const measure = () => {
     const headerHeight = masthead?.getBoundingClientRect().height || 0;
-    const navHeight = nav.getBoundingClientRect().height;
     root.style.setProperty("--ex-masthead", headerHeight + "px");
-    root.style.setProperty(
-      "--ex-scroll-offset",
-      headerHeight + navHeight + 12 + "px",
-    );
+    root.style.setProperty("--ex-scroll-offset", headerHeight + 12 + "px");
   };
   const update = () => {
     frame = 0;
     if (disposed || root.hidden) return;
-    const cutoff =
-      (masthead?.getBoundingClientRect().height || 0) +
-      nav.getBoundingClientRect().height +
-      34;
+    const cutoff = (masthead?.getBoundingClientRect().height || 0) + 34;
     let current = "ex-top";
-    for (const [id] of navSections) {
+    for (const [id] of sections) {
       const section = root.querySelector("#" + id);
       if (section?.getBoundingClientRect().top <= cutoff) current = id;
     }
-    if (
-      document.documentElement.scrollHeight - (window.scrollY + innerHeight) <
-      4
-    )
-      current = "ex-archive";
+    if (document.documentElement.scrollHeight - (window.scrollY + innerHeight) < 4)
+      current = sections.at(-1)[0];
     select.value = current;
     links.forEach((b) =>
       b.dataset.id === current
         ? b.setAttribute("aria-current", "location")
         : b.removeAttribute("aria-current"),
     );
+    nav.classList.toggle("is-scrolled", window.scrollY > 100);
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(update);
@@ -140,7 +130,7 @@ export function bindPanoramaNavigation(root, jump) {
     schedule();
   });
   if (masthead) resize.observe(masthead);
-  resize.observe(nav);
+  resize.observe(root);
   select.addEventListener("change", () => jump(select.value));
   window.addEventListener("scroll", schedule, { passive: true });
   measure();
@@ -152,14 +142,10 @@ export function bindPanoramaNavigation(root, jump) {
     cancelAnimationFrame(frame);
   };
 }
-function heading(s, index, subZh, subEn) {
+function heading(s, index, subZh, subEn, mode) {
   return (
     '<div class="ex-section-heading"><span class="ex-overline">' +
-    txt(
-      s,
-      "第" + ["一", "二", "三", "四", "五", "六"][index - 1] + "重境",
-      "REALM " + String(index).padStart(2, "0"),
-    ) +
+    (mode === "essays" ? txt(s, "亲手格物", "HANDS-ON EXPLORATION") : txt(s, "第" + ["一", "二", "三", "四", "五"][index - 1] + "重境", "REALM " + String(index).padStart(2, "0"))) +
     "</span><h2>" +
     txt(s, names[index - 1][1], names[index - 1][2]) +
     "</h2><p>" +
@@ -167,7 +153,7 @@ function heading(s, index, subZh, subEn) {
     "</p></div>"
   );
 }
-export function panoramaShell(language) {
+export function panoramaShell(language, mode) {
   const s = { language };
   const desc = [
     [
@@ -202,17 +188,18 @@ export function panoramaShell(language) {
         '<section class="ex-section pa-realm" id="' +
         id +
         '">' +
-        heading(s, i + 1, ...desc[i]) +
+        heading(s, i + 1, ...desc[i], mode) +
         '<div class="pa-content" data-pa-realm="' +
         id +
         '"><p role="status">' +
         txt(s, "正在展卷…", "Unrolling…") +
         "</p></div></section>",
     )
+    .filter((_, i) => mode === "essays" ? i === 5 : i < 5)
     .join("");
 }
 
-function entryLinks(s, ids) {
+function entryLinks(s, ids, { showAll = false } = {}) {
   const safe = (ids || []).filter((id) => s.readings[s.language]?.[id]);
   if (!safe.length) return "";
   const links = (ids) =>
@@ -234,8 +221,8 @@ function entryLinks(s, ids) {
     " · " +
     safe.length +
     "</span>" +
-    links(safe.slice(0, 6)) +
-    (safe.length > 6
+    links(showAll || safe.length <= 7 ? safe : safe.slice(0, 6)) +
+    (!showAll && safe.length > 7
       ? '<details class="pa-more-links"><summary>' +
         txt(
           s,
@@ -990,7 +977,7 @@ function people(s) {
           <p class="pa-force-mobile-tip">${txt(s, "全图预览 · 点击「定位选中人物」近看姓名，双指缩放或搜索任意人物。", "Full graph preview · Locate the selected person to read names, pinch to zoom or search any person.")}</p>
           <div class="pa-graph-canvas"><svg tabindex="0" role="group" aria-label="${txt(s, "完整宋代人物关系力导向图；方向键平移，加减键缩放，Home恢复布局", "Complete force-directed Song people network; arrow keys pan, plus or minus zoom, Home restores layout")}" id="pa-people-graph"></svg><div id="pa-edge-tooltip" class="pa-edge-tooltip" role="tooltip" hidden></div></div>
           <div class="pa-graph-summary" id="pa-graph-summary" role="status"></div>
-          <p class="pa-caption">${txt(s, "点击圆点或姓名查看人物；悬停连线（触屏点按）查看关系，离开连线或点按空白处关闭。Tab进入连线，方向键切换，Esc关闭。层级按钮仅改变高亮，所有人物始终保留。拖动节点体验弹性关系，拖动空白处平移；滚轮或双指缩放。搜索可直接定位，复位还原初始布局。", "Select a dot or name to inspect a person. Hover over a connection (tap on touchscreens) to read its relationship; move away or tap the background to close it. Tab to connections, use arrows to switch, and Esc to close. Level buttons only change highlighting. Drag nodes for spring motion, drag the background to pan, scroll or pinch to zoom. Search locates a person; reset restores the initial layout.")}</p>
+          <p class="pa-caption">${txt(s, "点选人物，再悬停高亮连线查看关系（触屏点按）。可拖动人物和图谱，用上方按钮定位、缩放或复位。", "Select a person, then hover over a highlighted connection (tap on touchscreens) to read its relationship. Drag people or the graph, and use the controls above to locate, zoom or reset.")}</p>
         </div><aside class="pa-detail pa-force-detail" id="pa-person-detail"></aside></div><div class="pa-timeline" id="pa-timeline"></div>`,
   );
   renderForceGraph(s);
@@ -1098,10 +1085,10 @@ function renderForceGraph(s) {
       const from = peopleById.get(r.from),
         to = peopleById.get(r.to),
         source = d.sources?.find((item) => item.id === r.source);
-      return `<g class="pa-edge"><line aria-hidden="true" class="muted" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><path class="pa-edge-hit" data-edge="${i}" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" role="button" tabindex="${i === 0 ? 0 : -1}" aria-label="${e(s, from.name)} · ${e(s, to.name)} · ${e(s, r.kind)} · ${e(s, source?.title)}" aria-expanded="false"/></g>`;
+      return `<g class="pa-edge"><line aria-hidden="true" class="muted" data-from="${esc(r.from)}" data-to="${esc(r.to)}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><path class="pa-edge-hit" data-edge="${i}" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" role="button" tabindex="-1" aria-hidden="true" aria-label="${e(s, from.name)} · ${e(s, to.name)} · ${e(s, r.kind)} · ${e(s, source?.title)}" aria-expanded="false"/></g>`;
     })
     .join("");
-  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#e2e5d8" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#eef1e6"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
+  svg.innerHTML = `<defs><pattern id="pa-graph-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#e9e2d6" stroke-width=".7"/></pattern><radialGradient id="pa-graph-paper"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f4efe5"/></radialGradient></defs><rect width="${width}" height="${height}" fill="url(#pa-graph-paper)"/><rect width="${width}" height="${height}" fill="url(#pa-graph-grid)"/><g id="pa-graph-content" class="pa-graph-content"><g class="pa-graph-edges">${lines}</g><g class="pa-force-nodes">${d.people
     .map((x) => {
       const [a, b] = coords.get(x.id),
         metric = model.metrics.get(x.id),
@@ -1143,7 +1130,9 @@ function wireGraphEdges(s) {
     canvas = tip.parentElement,
     d = s.data.people,
     people = new Map(d.people.map((person) => [person.id, person])),
-    targets = [...svg.querySelectorAll(".pa-edge-hit")];
+    targets = () => [
+      ...svg.querySelectorAll(".pa-edge.is-interactive .pa-edge-hit"),
+    ];
   let active = null,
     mode = "",
     pointerType = "mouse";
@@ -1158,7 +1147,8 @@ function wireGraphEdges(s) {
   s.hideGraphEdge = hide;
   const show = (target, kind, x, y) => {
     const relation = d.relations[Number(target.dataset.edge)];
-    if (!relation) return;
+    if (!relation || !target.parentElement.classList.contains("is-interactive"))
+      return;
     const changed = active !== target || mode !== kind;
     if (active !== target) hide();
     active = target;
@@ -1210,7 +1200,8 @@ function wireGraphEdges(s) {
     tip.style.left = `${left}px`;
     tip.style.top = `${top}px`;
   };
-  const edge = (ev) => ev.target.closest(".pa-edge-hit");
+  const edge = (ev) =>
+    ev.target.closest(".pa-edge.is-interactive .pa-edge-hit");
   const hover = (ev) => {
     if (
       ev.pointerType === "touch" ||
@@ -1230,6 +1221,7 @@ function wireGraphEdges(s) {
     if (mode !== "tap" || !edge(ev)) hide();
   };
   const click = (ev) => {
+    if (ev.defaultPrevented) return hide();
     const target = edge(ev);
     if (target && (pointerType === "touch" || pointerType === "pen")) {
       if (active === target && mode === "tap") hide();
@@ -1240,7 +1232,7 @@ function wireGraphEdges(s) {
   const focus = (ev) => {
     const target = edge(ev);
     if (!target) return;
-    targets.forEach((item) =>
+    targets().forEach((item) =>
       item.setAttribute("tabindex", item === target ? "0" : "-1"),
     );
     if (target.matches(":focus-visible")) show(target, "keyboard");
@@ -1259,8 +1251,9 @@ function wireGraphEdges(s) {
       ev.preventDefault();
       ev.stopPropagation();
       const direction = ["ArrowLeft", "ArrowUp"].includes(ev.key) ? -1 : 1;
-      targets[
-        (targets.indexOf(target) + direction + targets.length) % targets.length
+      const eligible = targets();
+      eligible[
+        (eligible.indexOf(target) + direction + eligible.length) % eligible.length
       ]?.focus({ preventScroll: true });
     } else if (ev.key === "Enter" || ev.key === " ") {
       ev.preventDefault();
@@ -1372,6 +1365,9 @@ function paintPeople(s) {
     node.classList.toggle("dim", !lit(id));
     node.classList.toggle("matched", matched && !active);
   }
+  s.hideGraphEdge?.();
+  const interactiveEdges = [];
+  let tabTarget = null;
   for (const line of svg.querySelectorAll(".pa-graph-edges line")) {
     const from = line.dataset.from,
       to = line.dataset.to,
@@ -1380,13 +1376,32 @@ function paintPeople(s) {
     line.classList.toggle("selected", direct);
     line.classList.toggle("lit", on && !direct);
     line.classList.toggle("muted", !on);
+    const hit = line.nextElementSibling;
+    line.parentElement.classList.toggle("is-interactive", on);
+    if (on) {
+      interactiveEdges.push(hit);
+      if (hit.getAttribute("tabindex") === "0") tabTarget = hit;
+      hit.removeAttribute("aria-hidden");
+    } else {
+      hit.setAttribute("aria-hidden", "true");
+    }
+    hit.setAttribute("tabindex", "-1");
+  }
+  // Keyboard navigation follows exactly the same highlighted relationships
+  // as pointer hit-testing, and preserves the current roving tab stop if valid.
+  (tabTarget ?? interactiveEdges[0])?.setAttribute("tabindex", "0");
+  if (
+    svg.contains(document.activeElement) &&
+    document.activeElement?.matches('.pa-edge-hit[aria-hidden="true"]')
+  ) {
+    svg.focus({ preventScroll: true });
   }
   const direct = [...depths.values()].filter((x) => x === 1).length,
     count = [...depths.values()].filter((x) => x > 0 && x <= limit).length;
   $(s, "#pa-graph-summary").innerHTML =
     `<strong>${e(s, p.name)}</strong><span>${txt(s, `高亮 ${count} 位 · 直接关联 ${direct} 位 · 全图 ${items.length} 位`, `${count} highlighted · ${direct} direct · ${items.length} in graph`)}</span><span>${txt(s, `目录 ${matches.length}/${items.length}`, `${matches.length}/${items.length} directory matches`)}</span>`;
   $(s, "#pa-person-detail").innerHTML =
-    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p><p class="pa-main-text">${e(s, p.description)}</p><button type="button" class="pa-person-locate-button" data-pa-action="graph-focus">${txt(s, "在全图中定位", "Locate in graph")}</button>${entryLinks(s, p.entries)}${sourceLink(s, d, p.source)}`;
+    `<p class="ex-overline">${e(s, p.role)}</p><h3>${e(s, p.name)}</h3><p class="pa-coordinate">${[p.born, p.died].filter((x) => x != null).join(" – ")}</p><p class="pa-main-text">${e(s, p.description)}</p><button type="button" class="pa-person-locate-button" data-pa-action="graph-focus">${txt(s, "在全图中定位", "Locate in graph")}</button>${entryLinks(s, p.entries, { showAll: true })}${sourceLink(s, d, p.source)}`;
 }
 function timeline(s) {
   const d = s.data.timeline,
@@ -1423,7 +1438,7 @@ function timeline(s) {
     <div class="pa-timeline-meta"><p class="pa-timeline-count" id="pa-timeline-count" role="status"></p><span id="pa-timeline-match"></span></div>
     <div class="pa-timeline-workspace"><div class="pa-timeline-sheet">
       <div class="pa-timeline-head"><span class="pa-timeline-head-year">${txt(s, "年份", "Year")}</span><span class="pa-track-song">${e(s, tracks[0].name)}</span><span class="pa-track-world">${e(s, tracks[1].name)}</span></div>
-      <div id="pa-timeline-rows" tabindex="0" role="region" aria-label="${txt(s, "历史事件目录", "Historical event list")}">${years.map(row).join("")}</div>
+      <div id="pa-timeline-rows" tabindex="0" role="region" aria-label="${txt(s, "历史事件目录，可上下滚动", "Historical event list, scroll vertically")}">${years.map(row).join("")}</div>
     </div><article class="pa-detail pa-timeline-detail" id="pa-timeline-detail" aria-labelledby="pa-timeline-detail-title"></article></div>`;
   $(s, "#pa-timeline-period").value = s.timelinePeriod;
   applyTimelinePeriod(s, s.timelinePeriod, false);
@@ -1456,11 +1471,37 @@ function applyTimelinePeriod(s, period, updateSelection = true) {
     );
   }
 }
-function focusTimelineRow(s) {
+function focusTimelineRow(s, center = false) {
   const list = $(s, "#pa-timeline-rows");
-  const row = $(s, ".pa-timeline-row.selected");
-  if (!list || !row || row.hidden) return;
-  row.scrollIntoView({ block: "start", behavior: "instant" });
+  const event = $(s, '.pa-timeline-event[aria-pressed="true"]');
+  if (
+    !list ||
+    !event ||
+    event.closest(".pa-timeline-row").hidden ||
+    !list.clientHeight
+  )
+    return;
+  const frame = list.getBoundingClientRect();
+  const box = event.getBoundingClientRect();
+  // Scroll only the chronology, never the entire page or the right-hand article.
+  if (center)
+    list.scrollTop += (box.top + box.bottom - frame.top - frame.bottom) / 2;
+  else if (box.top < frame.top) list.scrollTop += box.top - frame.top - 4;
+  else if (box.bottom > frame.bottom)
+    list.scrollTop += box.bottom - frame.bottom + 4;
+}
+function revealTimelineDetail(s) {
+  const sheet = $(s, ".pa-timeline-sheet"),
+    detail = $(s, "#pa-timeline-detail");
+  if (!sheet || !detail) return;
+  // When the actual content area is too narrow for two panes, follow the
+  // reader to the article. Wide layouts leave the page and selection steady.
+  if (
+    detail.getBoundingClientRect().top > sheet.getBoundingClientRect().top + 10
+  ) {
+    detail.scrollIntoView({ block: "start", behavior: "instant" });
+    $(s, "#pa-timeline-detail-title")?.focus({ preventScroll: true });
+  }
 }
 function paintTimeline(s, id, locateYear = null) {
   const d = s.data.timeline,
@@ -1508,8 +1549,8 @@ function paintTimeline(s, id, locateYear = null) {
       : "";
   const navigation =
     step(nearby[index - 1], "prev") + step(nearby[index + 1], "next");
-  detail.innerHTML = `<p class="ex-overline"><span class="pa-timeline-detail-year">${x.year}</span> · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3 id="pa-timeline-detail-title" tabindex="-1">${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}${navigation ? `<div class="pa-timeline-neighbors" aria-label="${txt(s, "前后史事", "Adjacent events")}">${navigation}</div>` : ""}`;
-  row.after(detail);
+  detail.innerHTML = `<button type="button" class="pa-timeline-return" data-pa-action="timeline-return">${txt(s, "↑ 返回时间轴", "↑ Back to chronology")}</button><p class="ex-overline"><span class="pa-timeline-detail-year">${x.year}</span> · ${e(s, d.tracks.find((t) => t.id === x.track)?.name)}</p><h3 id="pa-timeline-detail-title" tabindex="-1">${e(s, x.title)}</h3><p class="pa-main-text">${e(s, x.description)}</p>${entryLinks(s, x.entries)}${sourceLink(s, d, x.source)}${navigation ? `<div class="pa-timeline-neighbors" aria-label="${txt(s, "前后史事", "Adjacent events")}">${navigation}</div>` : ""}`;
+  focusTimelineRow(s, locateYear !== null);
 }
 function books(s) {
   const d = s.data.books;
@@ -1770,11 +1811,11 @@ function events(s) {
     if (a === "graph-focus") return graphFocus(s);
     if (a === "graph-fit") return fitGraph(s);
     if (a === "graph-reset") return resetGraph(s);
-    if (a === "timeline-jump") {
+    if (a === "timeline-jump" || a === "timeline-return") {
       focusTimelineRow(s);
-      $(s, '.pa-timeline-event[aria-pressed="true"]')?.focus({
-        preventScroll: true,
-      });
+      const selected = $(s, '.pa-timeline-event[aria-pressed="true"]');
+      selected?.scrollIntoView({ block: "center", behavior: "instant" });
+      selected?.focus({ preventScroll: true });
       return;
     }
     if (a === "person-group") {
@@ -1793,11 +1834,8 @@ function events(s) {
       return;
     }
     if (a === "timeline-select") {
-      const top = b.getBoundingClientRect().top;
       paintTimeline(s, id);
-      const delta = b.getBoundingClientRect().top - top;
-      if (Math.abs(delta) > 1)
-        window.scrollBy({ top: delta, behavior: "instant" });
+      revealTimelineDetail(s);
       return;
     }
     if (a === "lab-reset") {
@@ -1901,6 +1939,7 @@ export async function mountPanorama({
   catalog,
   readings,
   locale,
+  mode = "song",
 }) {
   let s = mounts.get(root);
   if (!s) {
@@ -1912,6 +1951,10 @@ export async function mountPanorama({
     Object.assign(s, { language, catalog, readings, locale });
   }
   const epoch = ++s.epoch;
+  if (mode === "essays") {
+    if (s.epoch === epoch && !root.hidden) labs(s);
+    return;
+  }
   const pairs = await Promise.allSettled(
     dataFiles.map(async (key) => [key, await getData(key)]),
   );
@@ -1936,7 +1979,6 @@ export async function mountPanorama({
           "</p>",
       );
   }
-  labs(s);
 }
 export function unmountPanorama(root, { reset = false } = {}) {
   const s = mounts.get(root);

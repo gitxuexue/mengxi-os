@@ -71,6 +71,8 @@ def record(out: Path, language: str) -> None:
 
             # II. Sound and optics: pluck, detune, then move the object
             # through the concave mirror's focus. Both are real canvases.
+            page.locator('.global-nav [data-action=essays]').click()
+            page.locator('#pa-lab-select').wait_for()
             page.locator('#pa-lab-select').select_option('string')
             page.locator('.labx[data-workshop-id="string"]').wait_for()
             scroll('#pa-lab-body', 90)
@@ -95,6 +97,8 @@ def record(out: Path, language: str) -> None:
 
             # III. Museum: open original art; switch observation points,
             # zoom and turn to the next genuine collection object.
+            page.locator('.global-nav [data-action=experience]').click()
+            page.locator('.pa-museum-card').first.wait_for()
             page.locator('.pa-museum-card .ex-art-button').first.click()
             page.locator('#pa-museum-modal[open]').wait_for()
             page.locator('#pa-museum-modal img').evaluate('img=>img.decode()')

@@ -1,11 +1,11 @@
 /* Song civilization design tokens. A composed, legible light-only handscroll. */
 :root {
   color-scheme: light;
-  --ink: #203c35;
+  --ink: #352c27;
   --ink-dark: #1f2328;
   --paper: #faf8f5;
   --paper-light: #fffdf9;
-  --muted: #5f675e;
+  --muted: #69635c;
   --gold: #9f6e28;
   --line: #d9d0bf;
   --red: #b83b2a;
@@ -41,7 +41,7 @@ body {
   );
 }
 .hero h1 {
-  color: #203c35;
+  color: #352c27;
 }
 .hero .lead {
   max-width: 65ch;
@@ -142,10 +142,10 @@ details.reading-note {
   background: #f7f5ee;
   padding: 10px 14px;
   max-width: 68ch;
-  color: #4e5e54;
+  color: #5c5750;
 }
 details.reading-note summary {
-  color: #5c6d5f;
+  color: #6c655d;
   cursor: pointer;
   min-height: 24px;
 }

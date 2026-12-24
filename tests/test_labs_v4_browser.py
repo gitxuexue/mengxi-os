@@ -30,7 +30,7 @@ def test_28_live_canvases_and_audio(base,tmp_path):
         page=browser.new_page(viewport={"width":1460,"height":940},reduced_motion="reduce")
         page.add_init_script("""(()=>{window.__audioVerification={buffers:0,oscillators:0,nonzero:false};const A=window.AudioContext||window.webkitAudioContext;if(A){const buffer=A.prototype.createBuffer,osc=A.prototype.createOscillator;A.prototype.createBuffer=function(...x){window.__audioVerification.buffers++;const b=buffer.apply(this,x);window.__audioBuffer=b;return b};A.prototype.createOscillator=function(...x){window.__audioVerification.oscillators++;return osc.apply(this,x)}}})()""")
         page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(base+"?view=experience",wait_until="networkidle")
+        page.goto(base+"?view=essays",wait_until="networkidle")
         select=page.locator("#pa-lab-select");select.wait_for(timeout=20000)
         assert select.locator("option").count()==28
         # Each actual panorama selector loads a DPI-backed canvas in both languages.

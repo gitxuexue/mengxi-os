@@ -45,7 +45,7 @@ with sync_playwright() as p:
             assert page.locator(".original summary").inner_text().endswith(old)
             state = page.evaluate("(key)=>localStorage.getItem(key)",SAVE_KEY)
             page.locator('.global-nav [data-action=home]').click()
-            page.locator('#home-explore').click()
+            page.locator('#home-essays').click()
             assert page.locator('#experience').is_visible() and not page.locator('#journey').is_visible()
             assert page.locator('.ex-theme').count()==8 and page.locator('.ex-topic-card').count()==24
             assert page.locator('#ex-count').inner_text().count('619')>=1
@@ -61,6 +61,8 @@ with sync_playwright() as p:
             assert page.locator('#ex-art-image').get_attribute('src')!=first
             page.keyboard.press('Escape')
             assert page.locator('#ex-art-dialog').get_attribute('open') is None
+            page.locator(".global-nav [data-action=experience]").click()
+            page.locator(".ex-museum-card").first.wait_for()
             assert page.locator('.ex-museum-card').count()>=24
             page.locator('#ex-museum').scroll_into_view_if_needed()
             page.locator('.ex-museum-card img').evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
@@ -68,6 +70,7 @@ with sync_playwright() as p:
             page.locator('#pa-museum-modal[open]').wait_for()
             assert page.locator('#pa-museum-modal img').first.evaluate('(img)=>img.naturalWidth>0')
             page.keyboard.press('Escape')
+            page.locator('.global-nav [data-action=essays]').click()
             page.locator('#ex-search').fill('MX309')
             assert page.locator('.ex-object').count()==1
             page.locator('.ex-object > summary').click()
@@ -86,7 +89,7 @@ with sync_playwright() as p:
 
     gallery=browser.new_page(viewport={"width":1460,"height":900})
     gallery.on("pageerror",lambda e:errors.append(str(e)))
-    gallery.goto(BASE+"?view=experience&lang=en")
+    gallery.goto(BASE+"?view=essays&lang=en")
     gallery.locator('.ex-object').first.wait_for()
     observed=[]
     for n in range(1,36):
@@ -130,7 +133,7 @@ with sync_playwright() as p:
     assert d.locator('.feedback.incorrect').count()==1
     d.screenshot(path=str(OUT/"correction.png"),full_page=True)
     correction_state=d.evaluate("(key)=>localStorage.getItem(key)",SAVE_KEY)
-    d.locator('.global-nav [data-action=experience]').click()
+    d.locator('.global-nav [data-action=essays]').click()
     d.locator('#ex-search').fill('MX309')
     assert d.locator('.ex-object').count()==1
     d.locator('.global-nav [data-action=start]').click()
@@ -213,4 +216,4 @@ with sync_playwright() as p:
     d.screenshot(path=str(OUT/"complete.png"),full_page=True)
     assert not errors, errors
     browser.close()
-print("12 bilingual responsive layouts across two independent modes; browsing, return, exact learning resume, correction, save, workshop and completion passed")
+print("12 bilingual responsive layouts across independent learning, Song China and essay modes; browsing, return, exact learning resume, correction, save, workshop and completion passed")

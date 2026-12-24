@@ -76,12 +76,16 @@ def test_song_illustrations(tmp_path):
                     page.locator('.global-nav [data-action="home"]').click()
                     page.locator("#home-explore").click()
                     page.locator(".pa-book-front").first.wait_for()
+                    assert page.locator(".pa-scroll-links button").count() == 6
+                    assert page.locator("#pa-scroll-select option").count() == 7
+                    assert page.locator(".pa-book-front img").count() == 8
+                    verify_images()
+                    page.locator(".global-nav [data-action=essays]").click()
                     page.locator("#pa-lab-select").wait_for()
-                    assert page.locator(".pa-scroll-links button").count() == 11
-                    assert page.locator("#pa-scroll-select option").count() == 12
+                    assert page.locator(".pa-scroll-links button").count() == 5
+                    assert page.locator("#pa-scroll-select option").count() == 6
                     assert page.locator(".ex-theme img").count() == 8
                     assert page.locator(".ex-topic-card img").count() == 24
-                    assert page.locator(".pa-book-front img").count() == 8
                     verify_images()
                     if width in (390,1460):
                         page.locator(".pa-scroll-nav").screenshot(path=str(photos/f"painted-realms-{width}-{language}.png"))

@@ -1,7 +1,7 @@
 /* DreamPool Odyssey — a single handscroll of knowledge. */
 :root {
-  --ink: #203c35;
-  --ink-dark: #173029;
+  --ink: #352c27;
+  --ink-dark: #29221e;
   --muted: #68664f;
   --paper: #f8f3e7;
   --paper-light: #fcfaf2;
@@ -9,8 +9,8 @@
   --line: #cfc5ab;
   --red: #963d30;
   --red-dark: #772c23;
-  --jade: #365748;
-  --shadow: 0 12px 48px #3443370e;
+  --jade: #51433c;
+  --shadow: 0 12px 48px #403c370e;
   --serif:
     "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun",
     Georgia, serif;
@@ -419,7 +419,7 @@ html[lang^="en"] .hero .eyebrow {
 .chapter-item.active,
 .chapter-strip .active,
 .chapter-strip [aria-current="step"] {
-  background: #e7eadb;
+  background: #e6e3df;
   border-color: var(--jade);
   border-inline-start: 4px solid var(--jade);
   color: var(--ink);
@@ -427,7 +427,7 @@ html[lang^="en"] .hero .eyebrow {
 .chapter-item.completed,
 .chapter-strip .completed {
   border-color: #b5b79c;
-  color: #496551;
+  color: #5e5850;
 }
 .chapter-item.locked,
 .chapter-strip .locked {
@@ -473,7 +473,7 @@ progress {
 .progress-bar .fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #648367, #2d5b48);
+  background: linear-gradient(90deg, #7c746b, #4e413a);
   border-radius: 10px;
   transition: width 0.25s ease;
 }
@@ -481,10 +481,10 @@ progress::-webkit-progress-bar {
   background: #e2ddc9;
 }
 progress::-webkit-progress-value {
-  background: #385d4b;
+  background: #56473f;
 }
 progress::-moz-progress-bar {
-  background: #385d4b;
+  background: #56473f;
 }
 .journey-content {
   position: relative;
@@ -577,7 +577,7 @@ details + details {
 summary {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #536454;
+  color: #625c55;
 }
 summary::marker {
   color: var(--red);
@@ -634,7 +634,7 @@ details .original-text {
 .options button:hover:not(:disabled),
 .option:hover:not(:disabled) {
   background: #edead9;
-  border-color: #839077;
+  border-color: #8c847b;
 }
 .options .selected,
 .options [aria-pressed="true"] {
@@ -643,9 +643,9 @@ details .original-text {
 }
 .options .correct,
 .correct {
-  background: #e3ecdf;
-  border-color: #6a8f68;
-  color: #234e31;
+  background: #e9e6e2;
+  border-color: #857c72;
+  color: #42352f;
 }
 .options .incorrect,
 .incorrect {
@@ -671,9 +671,9 @@ details .original-text {
 }
 .feedback.correct,
 .feedback.success {
-  border-color: #789472;
-  border-inline-start-color: #507a4c;
-  background: #e2ebd9;
+  border-color: #8c847a;
+  border-inline-start-color: #725e54;
+  background: #e6e2de;
 }
 .feedback.incorrect,
 .feedback.error {
@@ -756,7 +756,7 @@ input[type="number"] {
 .toast,
 [role="status"].notice {
   padding: 13px 18px;
-  background: #28483e;
+  background: #403530;
   color: #f9f2df;
   border-radius: 3px;
   max-width: calc(100vw - 35px);
@@ -989,7 +989,7 @@ pre {
   height: 46px;
 }
 .header-progress {
-  color: #5f6c50;
+  color: #655f57;
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -1028,7 +1028,7 @@ pre {
   display: block;
 }
 .chapter-list .chapter-item > span:last-child {
-  color: #7b8568;
+  color: #7f776e;
 }
 .chapter-list .active > span:last-child {
   color: var(--red);
@@ -1108,7 +1108,7 @@ pre {
 .progress-track[role="progressbar"] > span {
   height: 100%;
   display: block;
-  background: linear-gradient(90deg, #809a71, #39624f);
+  background: linear-gradient(90deg, #8f867c, #594a42);
   transition: width 0.25s ease;
 }
 .original blockquote {
@@ -1211,8 +1211,8 @@ pre {
 }
 #workshop-viz {
   display: block;
-  background: #edf0e1;
-  border: 1px solid #b8c1a1;
+  background: #ece9e5;
+  border: 1px solid #b9b2a9;
   padding: 10px;
   border-radius: 3px;
   min-width: 0;
@@ -1435,7 +1435,7 @@ pre {
 .hero-actions .secondary {
   color: var(--ink);
   background: #f8f2e3d9;
-  border-color: #7c8a70;
+  border-color: #867e74;
 }
 .hero-actions .secondary:hover {
   background: #eee7d5;
@@ -1505,7 +1505,7 @@ pre {
   --challenge-tone: #8a601c;
 }
 .challenge[data-challenge="literati_wit"] {
-  --challenge-tone: #526d5e;
+  --challenge-tone: #666059;
 }
 .challenge-heading {
   display: flex;

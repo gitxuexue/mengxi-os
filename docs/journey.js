@@ -50,11 +50,9 @@ const pair = (x) => t(x[0], x[1]),
 const route = () => {
   const url = new URL(location.href),
     v = url.searchParams.get("view");
-  return v === "learn" || v === "experience"
-    ? v
-    : /^#(?:entry\/|explore)/.test(url.hash)
-      ? "experience"
-      : "home";
+  return /^#(?:entry\/|explore)/.test(url.hash)
+    ? "essays"
+    : ["learn", "experience", "essays"].includes(v) ? v : "home";
 };
 let view = route(),
   legacyEntry = location.hash.match(/^#entry\/(MX\d{3})$/)?.[1] || null;
@@ -71,15 +69,16 @@ let catalog,
   labCleanup = null,
   achievementOpen = false,
   courseLoading = null;
-function go(next) {
-  if (!["home", "learn", "experience"].includes(next)) return;
+function go(next, entry = null) {
+  if (!["home", "learn", "experience", "essays"].includes(next)) return;
+  if (next === "essays" && view === "essays" && !entry) unmountExperience($("#experience"), { reset: true });
   const url = new URL(location.href);
   if (next === "home") url.searchParams.delete("view");
   else url.searchParams.set("view", next);
-  url.hash = "";
+  url.hash = entry ? "entry/" + entry : "";
   if (url.href !== location.href) history.pushState({}, "", url);
   view = next;
-  legacyEntry = null;
+  legacyEntry = entry;
   openRoute();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -221,12 +220,14 @@ function header() {
       "nav-tool" +
         ((role === "start" && view === "learn") ||
         (role === "experience" && view === "experience") ||
+        (role === "essays" && view === "essays") ||
         (role === "home" && view === "home")
           ? " active"
           : ""),
       'aria-current="' +
         ((role === "start" && view === "learn") ||
         (role === "experience" && view === "experience") ||
+        (role === "essays" && view === "essays") ||
         (role === "home" && view === "home")
           ? "page"
           : "false") +
@@ -246,7 +247,8 @@ function header() {
     '">' +
     nav("home", t("主页", "Home")) +
     nav("start", t("学习", "Learn")) +
-    nav("experience", t("观赏", "Explore")) +
+    nav("experience", t("大宋风华", "Song China")) +
+    nav("essays", t("梦溪笔谈", "Essays")) +
     "</nav>" +
     b(
       "language",
@@ -301,17 +303,18 @@ function hero() {
     t("一部奇书，万象大宋。", "One extraordinary book. A whole world.") +
     '</h2><p class="lead">' +
     t(
-      "走进沈括的时代，从汴京市井到星辰山河。循着《梦溪笔谈》全书开启求知之旅，或从一卷宋韵山水开始，自由漫游七重万象：国宝、市井、山河、群星、典籍、工坊与全本长卷。",
-      "Step into Shen Kuo’s world, from the streets of Bianjing to rivers and stars. Follow the learning journey through all 619 essays, or wander through seven realms: treasures, daily life, maps, stars, books, experiments and the complete scroll.",
+      "从汴京市井到星辰山河，走进沈括生活的大宋。欣赏一代风华，随兴趣读遍《梦溪笔谈》619则故事，或踏上八卷求知之旅。",
+      "Step into Shen Kuo’s world, from the streets of Bianjing to rivers and stars. Discover the culture of Song China, browse all 619 Dream Pool Essays at your own pace, or embark on an eight-chapter learning journey.",
     ) +
     '</p><div class="hero-actions">' +
     b("start", progressLabel + " →", "primary", 'id="home-learn"') +
     b(
       "experience",
-      t("观赏 · 漫游大宋 →", "Explore · Tour Song China →"),
+      t("大宋风华 →", "Explore Song China →"),
       "secondary",
       'id="home-explore"',
     ) +
+    b("essays", t("梦溪笔谈 →", "Read Dream Pool Essays →"), "secondary", 'id="home-essays"') +
     b(
       "reset-learning",
       t("重置学习进度", "Start over"),
@@ -961,12 +964,9 @@ function render() {
   const root = $("#journey"),
     experience = $("#experience");
   root.hidden = view !== "learn";
-  experience.hidden = view !== "experience";
-  experience.setAttribute(
-    "aria-label",
-    t("大宋风貌观赏", "Explore Song China"),
-  );
-  if (view !== "experience") unmountExperience(experience);
+  experience.hidden = !["experience", "essays"].includes(view);
+  experience.setAttribute("aria-label", view === "essays" ? t("梦溪笔谈", "Dream Pool Essays") : t("大宋风华", "Song China"));
+  if (experience.hidden) unmountExperience(experience);
   if (view === "home") return;
   if (!course) {
     const target = view === "learn" ? root : experience;
@@ -976,8 +976,11 @@ function render() {
       "</p></div>";
     return;
   }
-  if (view === "experience") {
+  if (view === "experience" || view === "essays") {
     renderExperience({
+      mode: view === "essays" ? "essays" : "song",
+      onEntry: (id) => go("essays", id),
+      onMode: (next) => go(next),
       root: experience,
       language,
       catalog,
@@ -1146,7 +1149,7 @@ document.addEventListener("click", (e) => {
   if (a === "language") return setLang(language === "zh" ? "en" : "zh");
   if (a === "home") return go("home");
   if (a === "start") return go("learn");
-  if (a === "experience") return go("experience");
+  if (a === "experience" || a === "essays") return go(a);
   if (a === "reset-learning") return requestLearningReset(el);
   if (!course || !started || view !== "learn") return;
   const s = step();

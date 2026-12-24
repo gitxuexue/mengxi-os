@@ -1,4 +1,4 @@
-"""Verify the full-width chronology has no inner scroll and the selected record stays beside its year."""
+"""Verify the tall dual-track timeline and permanent adjacent reading pane."""
 from playwright.sync_api import sync_playwright
 import pytest
 
@@ -6,8 +6,8 @@ from test_graph_timeline_browser import TIMELINE, base, launch, assert_width
 
 
 @pytest.mark.parametrize("lang", ["zh", "en"])
-@pytest.mark.parametrize("width", [320, 390, 768, 1280])
-def test_spacious_timeline(base, lang, width, tmp_path):
+@pytest.mark.parametrize("width", [320, 390, 768, 1280, 1920])
+def test_dual_track_timeline(base, lang, width, tmp_path):
     with sync_playwright() as p:
         browser = launch(p)
         page = browser.new_page(
@@ -26,17 +26,31 @@ def test_spacious_timeline(base, lang, width, tmp_path):
         rows.wait_for()
         timeline.scroll_into_view_if_needed()
         assert_width(page)
-        assert rows.evaluate("(el) => el.clientHeight") > 650
+        sheet = timeline.locator(".pa-timeline-sheet")
+        wide = detail.bounding_box()["x"] > sheet.bounding_box()["x"] + sheet.bounding_box()["width"] - 1
+        if width >= 1280:
+            assert wide
+        if width <= 390:
+            assert not wide
+        assert rows.evaluate("el => el.clientHeight") >= (630 if wide else 520)
         assert timeline.locator(".pa-timeline-event").count() == 33
-        assert rows.evaluate("(el) => el.scrollHeight <= el.clientHeight + 1 && getComputedStyle(el).overflowY==='visible'")
-        assert detail.evaluate("(el) => el.previousElementSibling.classList.contains('selected') && el.parentElement.id==='pa-timeline-rows'")
-        assert detail.evaluate("(el) => getComputedStyle(el).overflowY==='visible' && el.scrollHeight<=el.clientHeight+1")
+        assert rows.evaluate("el => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY==='auto'")
+        assert detail.evaluate("el => el.previousElementSibling.classList.contains('pa-timeline-sheet') && el.parentElement.classList.contains('pa-timeline-workspace')")
+        assert detail.evaluate("el => getComputedStyle(el).overflowY==='visible' && el.scrollHeight<=el.clientHeight+1")
+        if wide:
+            assert abs(sheet.bounding_box()["y"] - detail.bounding_box()["y"]) <= 1
+        else:
+            assert detail.bounding_box()["y"] >= sheet.bounding_box()["y"] + sheet.bounding_box()["height"]
         assert len(timeline.locator(".pa-timeline-event:visible").all()) == 33
         matches = page.locator("#pa-timeline-match")
         range_control = page.locator("#pa-timeline-year")
         period = page.locator("#pa-timeline-period")
         # Shared-year records remain separate, accessible buttons.
         range_control.fill("1088")
+        selected = timeline.locator('.pa-timeline-event[aria-pressed="true"]')
+        # Slider location keeps the selected event near the middle of the
+        # tall left pane, not hidden at its bottom beyond the page fold.
+        assert selected.evaluate("el=>{const b=el.getBoundingClientRect(), r=el.closest('#pa-timeline-rows').getBoundingClientRect(); return Math.abs((b.top+b.bottom-r.top-r.bottom)/2)<=2}")
         same_year = page.locator('.pa-timeline-event[data-year="1088"]')
         assert same_year.count() == 2
         for button in same_year.all():
@@ -45,8 +59,16 @@ def test_spacious_timeline(base, lang, width, tmp_path):
             button.scroll_into_view_if_needed()
             before=button.bounding_box()
             button.click()
-            assert detail.evaluate("(el)=>el.previousElementSibling.classList.contains('selected')")
-            assert abs(button.bounding_box()["y"]-before["y"])<=2
+            assert detail.evaluate("el=>el.previousElementSibling.classList.contains('pa-timeline-sheet')")
+            if wide:
+                assert abs(button.bounding_box()["y"]-before["y"])<=2
+            else:
+                # A narrow-screen event opens the article in view, with a
+                # direct route back to the selected row.
+                assert detail.locator("h3").evaluate("el=>document.activeElement===el")
+                assert detail.locator("h3").evaluate("el=>{const b=el.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight}")
+                detail.locator(".pa-timeline-return").click()
+                assert button.evaluate("el=>document.activeElement===el")
             assert detail.get_attribute("data-id") == event_id
             assert detail.locator("h3").inner_text() == event["title"][lang]
             assert detail.locator(".pa-main-text").inner_text() == event["description"][lang]
@@ -72,7 +94,8 @@ def test_spacious_timeline(base, lang, width, tmp_path):
         page.locator('[data-pa-action="timeline-jump"]').click()
         assert selected.evaluate("(el) => document.activeElement === el")
         assert selected.evaluate("el=>{const b=el.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight}")
-        assert detail.evaluate("(el)=>el.previousElementSibling.dataset.year==='1279'")
+        assert detail.get_attribute("data-id") == selected.get_attribute("data-id")
+        assert detail.locator(".pa-timeline-detail-year").inner_text() == "1279"
         prev = detail.locator('.pa-timeline-neighbor[data-direction="prev"]')
         previous_id = prev.get_attribute("data-id")
         prev.click()
@@ -81,15 +104,20 @@ def test_spacious_timeline(base, lang, width, tmp_path):
         assert timeline.locator(".pa-timeline-event[aria-pressed=true]").get_attribute("data-id") == previous_id
         detail.locator(".pa-timeline-neighbor[data-direction=next]").click()
         assert detail.get_attribute("data-id") == TIMELINE["events"][-1]["id"]
-        # Moving the open record between different years must not make
-        # the card the reader just clicked jump upward into the sticky header.
+        # Moving between different years does not move the right-hand article.
+        # Wide screens keep the clicked card stationary; narrow screens
+        # deliberately bring the selected article into view.
         range_control.fill("960")
         later=timeline.locator('.pa-timeline-event[data-year="1088"]').first
         later.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
         y=later.bounding_box()["y"]
         later.click()
-        assert abs(later.bounding_box()["y"]-y)<=2
-        assert detail.evaluate("(el)=>el.previousElementSibling.dataset.year==='1088'")
+        if wide:
+            assert abs(later.bounding_box()["y"]-y)<=2
+        else:
+            assert detail.locator("h3").evaluate("el=>document.activeElement===el")
+        assert detail.locator(".pa-timeline-detail-year").inner_text() == "1088"
+        assert detail.evaluate("el=>el.previousElementSibling.classList.contains('pa-timeline-sheet')")
         assert_width(page)
         assert not errors
         if width in (390, 1280):

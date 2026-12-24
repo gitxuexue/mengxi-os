@@ -139,7 +139,7 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             assert_width(page)
             page.locator(".global-nav [data-action=experience]").click()
             page.locator("#pa-people-graph").wait_for()
-            page.locator("#pa-lab-select").wait_for()
+            page.locator("#pa-timeline").wait_for()
             page.locator(".pa-timeline-event").first.wait_for()
             svg=page.locator("#pa-people-graph")
             assert svg.get_attribute("data-mode")=="force"
@@ -188,7 +188,7 @@ def test_responsive_knowledge_graph_and_timeline(base,lang,tmp_path):
             assert page.locator(".pa-timeline-event:visible").count()==expected
             page.locator(".pa-timeline-event:visible").last.click()
             assert page.locator(".pa-timeline-event[aria-pressed=true]").count()==1
-            assert page.locator("#pa-timeline-rows > #pa-timeline-detail").is_visible()
+            assert page.locator(".pa-timeline-workspace > #pa-timeline-detail").is_visible()
             assert_width(page)
             page.locator("#pa-timeline-year").fill("1279")
             assert page.locator("#pa-timeline-period").input_value()=="all"
@@ -309,16 +309,38 @@ def test_graph_labels_fixed_across_wide_font_fallbacks(base,lang,family,spacing)
         assert_width(page)
         browser.close()
 
-def edge_point(page, edge):
-    """Find a point on the actual painted and hit-tested edge, avoiding nodes/crossings."""
-    return edge.evaluate("""hit=>{
+def edge_point(page, edge, interactive=True):
+    """Find a real screen point on an edge away from nodes and other hit strokes."""
+    return edge.evaluate("""(hit, interactive)=>{
       const len=hit.getTotalLength(),matrix=hit.getScreenCTM();
-      for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88]){
-        const p=hit.getPointAtLength(len*t).matrixTransform(matrix);
-        if(document.elementFromPoint(p.x,p.y)===hit)return [p.x,p.y];
+      for(const t of [.5,.4,.6,.3,.7,.2,.8,.12,.88,.16,.84,.25,.75,.45,.55]){
+        const p=hit.getPointAtLength(len*t).matrixTransform(matrix),el=document.elementFromPoint(p.x,p.y);
+        if(interactive ? el===hit : el&&hit.ownerSVGElement.contains(el)&&!el.closest('.pa-person-node,.pa-edge-hit'))return [p.x,p.y];
       }
       return null;
-    }""")
+    }""",interactive)
+
+
+def assert_interactive_edges(page, person, depth):
+    depths=graph_depths(person)
+    limit=float("inf") if depth=="all" else int(depth)
+    expected=[
+        i for i,relation in enumerate(PEOPLE["relations"])
+        if depths.get(relation["from"],float("inf"))<=limit and depths.get(relation["to"],float("inf"))<=limit
+        and relation["from"] in depths and relation["to"] in depths
+    ]
+    actual=page.locator(".pa-edge-hit").evaluate_all("""hits=>hits.map(hit=>({
+        index:Number(hit.dataset.edge),active:hit.parentElement.classList.contains('is-interactive'),
+        paint:!hit.previousElementSibling.classList.contains('muted'),pointer:getComputedStyle(hit).pointerEvents,
+        hidden:hit.getAttribute('aria-hidden'),tab:hit.getAttribute('tabindex')
+    }))""")
+    assert [x["index"] for x in actual if x["active"]]==expected
+    assert [x["index"] for x in actual if x["paint"]]==expected
+    assert [x["index"] for x in actual if x["pointer"]!="none"]==expected
+    assert [x["index"] for x in actual if x["hidden"]!="true"]==expected
+    assert sum(x["tab"]=="0" for x in actual)==bool(expected)
+    assert all(x["tab"]=="-1" for x in actual if not x["active"])
+    return expected
 
 
 def assert_edge_tooltip(page, index, lang):
@@ -353,14 +375,24 @@ def test_edge_relationship_tooltip(base,lang,touch):
         svg.wait_for()
         hits=page.locator(".pa-edge-hit")
         assert hits.count()==len(PEOPLE["relations"])==109
-        assert page.locator(".pa-edge-hit[tabindex='0']").count()==1
         baseline=graph_signature(page)
+        # Reproduce the user's Wang Anshi example, with the lecture's unrelated
+        # father-son relationship still painted but no longer an interaction target.
+        click_graph_name(page,"wang",touch)
+        assert graph_signature(page)==baseline
+        eligible=assert_interactive_edges(page,"wang","1")
+        father_son=next(i for i,r in enumerate(PEOPLE["relations"]) if {r["from"],r["to"]}=={"shenzong","zhezong"})
+        assert father_son not in eligible
+        assert not page.locator("#pa-person-detail .pa-more-links").count()
+        assert page.locator('#pa-person-detail .pa-links [data-ex-action="show-entry"]').count()==len(next(x for x in PEOPLE["people"] if x["id"]=="wang")["entries"])==7
+        caption=page.locator(".pa-force-frame .pa-caption").inner_text()
+        assert not any(word in caption for word in ("Tab","Esc","Home"))
         sidebar=page.locator("#pa-person-detail").inner_text()
         tip=page.locator("#pa-edge-tooltip")
         svg.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
         # A real pointer/touch hit anywhere on a visible connection.
         hit=None
-        for index in range(hits.count()):
+        for index in eligible:
             point=edge_point(page,hits.nth(index))
             if point:
                 hit=index
@@ -373,13 +405,53 @@ def test_edge_relationship_tooltip(base,lang,touch):
         assert_edge_tooltip(page,hit,lang)
         assert graph_signature(page)==baseline
         assert page.locator("#pa-person-detail").inner_text()==sidebar
+        # The dim edge never intercepts pointer/touch, including the relation
+        # featured in the user's screenshot. If a mobile point overlaps another
+        # active edge, choose another faded line whose paint has a free point.
+        muted_point=edge_point(page,hits.nth(father_son),False)
+        if not muted_point and touch:
+            muted_point=next((p for i in range(hits.count()) if i not in eligible and (p:=edge_point(page,hits.nth(i),False))),None)
+        assert muted_point
+        if touch:
+            page.touchscreen.tap(*muted_point)
+        else:
+            page.mouse.move(*muted_point)
+        assert not tip.is_visible()
+        assert not page.locator(".pa-edge-active").count()
+        assert graph_signature(page)==baseline
+        # Raise the same edge into the selected two-level neighborhood. Its
+        # relationship must now become accessible and reversible with the layer.
+        page.locator('[data-pa-action="graph-depth"][data-id="2"]').click()
+        eligible=assert_interactive_edges(page,"wang","2")
+        assert father_son in eligible
+        svg.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        if not touch:
+            point=edge_point(page,hits.nth(father_son))
+            assert point
+            page.mouse.move(*point)
+            assert_edge_tooltip(page,father_son,lang)
+            # Restore one level and verify stale tooltip is closed immediately.
+            page.locator('[data-pa-action="graph-depth"][data-id="1"]').click()
+            assert not tip.is_visible()
+            eligible=assert_interactive_edges(page,"wang","1")
+        svg.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
         blank=svg.evaluate("""svg=>{
           const b=svg.getBoundingClientRect();
-          for(const x of [5,b.width-5,b.width/2])for(const y of [5,b.height-5,b.height/2]){
-            const p=[b.left+x,b.top+y],e=document.elementFromPoint(...p);
-            if(e&&svg.contains(e)&&!e.closest('.pa-edge-hit,.pa-person-node'))return p;
+          const free=(x,y)=>{
+            const el=document.elementFromPoint(x,y);
+            return el&&svg.contains(el)&&!el.closest('.pa-edge-hit,.pa-person-node');
+          };
+          // Find the freest patch rather than an edge/corner near a label:
+          // mobile Chromium can adjust a touch towards nearby click targets.
+          const rects=[...svg.querySelectorAll('.pa-label-hit,.pa-node-core')].map(n=>n.getBoundingClientRect());
+          let best=null,distance=-1;
+          for(let x=5;x<b.width-5;x+=4)for(let y=5;y<b.height-5;y+=4){
+            const p=[b.left+x,b.top+y];
+            if(!free(...p))continue;
+            const d=Math.min(...rects.map(r=>Math.hypot(Math.max(r.left-p[0],0,p[0]-r.right),Math.max(r.top-p[1],0,p[1]-r.bottom))));
+            if(d>distance){best=p;distance=d;}
           }
-          return null;
+          return best;
         }""")
         assert blank
         if touch:
@@ -389,14 +461,17 @@ def test_edge_relationship_tooltip(base,lang,touch):
         assert not tip.is_visible()
         assert not page.locator(".pa-edge-active").count()
         assert graph_signature(page)==baseline
+        assert page.locator(".pa-person-node.selected").get_attribute("data-id")=="wang"
         if not touch:
-            # The actual keyboard traversal exposes every real edge, not a side-list.
+            # Accessibility traversal remains available, but visits only visible
+            # highlighted relations from the currently selected level.
             svg.focus()
             svg.press("Tab")
             assert page.locator(".pa-edge-hit:focus").count()==1
             start=int(page.locator(".pa-edge-hit:focus").get_attribute("data-edge"))
-            for offset in range(109):
-                index=(start+offset)%109
+            assert start in eligible
+            for offset in range(len(eligible)):
+                index=eligible[(eligible.index(start)+offset)%len(eligible)]
                 assert_edge_tooltip(page,index,lang)
                 page.keyboard.press("ArrowRight")
             page.keyboard.press("Escape")
@@ -406,5 +481,21 @@ def test_edge_relationship_tooltip(base,lang,touch):
             page.keyboard.press("Tab")
             assert not tip.is_visible()
             assert graph_signature(page)==baseline
+        # Maximal highlight retains disconnected components visually, but never
+        # introduces their unrelated edges into the inspection or tab order.
+        for level in ("3","all"):
+            page.locator(f'[data-pa-action="graph-depth"][data-id="{level}"]').click()
+            assert_interactive_edges(page,"wang",level)
+            assert graph_signature(page)==baseline
+        page.locator("#pa-person-select").select_option("taizong")
+        assert_interactive_edges(page,"taizong","all")
+        assert not page.locator("#pa-person-detail .pa-more-links").count()
+        assert page.locator('#pa-person-detail .pa-links [data-ex-action="show-entry"]').count()==len(next(x for x in PEOPLE["people"] if x["id"]=="taizong")["entries"])==9
+        assert not tip.is_visible()
+        page.locator("#pa-person-select").select_option("chen_yang")
+        assert not assert_interactive_edges(page,"chen_yang","all")
+        assert not tip.is_visible()
+        assert page.locator(".pa-edge-hit").count()==109
+        assert page.locator(".pa-person-node").count()==133
         assert_width(page)
         browser.close()

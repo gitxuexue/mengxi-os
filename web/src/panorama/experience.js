@@ -601,6 +601,28 @@ function excerpt(text, max = 130) {
 
 function mountLayout(s) {
   const t = (a, b) => text(s, a, b);
+  s.root.classList.add("experience");
+  s.root.dataset.mode = s.mode;
+  const openLayout = '<div class="ex-scroll-layout">' + panoramaNavigation(s.language, s.mode) + '<div class="ex-scroll-content">';
+  if (s.mode === "song") {
+    s.root.innerHTML = openLayout +
+      '<section class="ex-hero" id="ex-top"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
+      t("返回梦溪万象", "Return to DreamPool") +
+      '</button><p class="ex-overline">' +
+      t("大宋 · 960—1279", "SONG DYNASTY · 960–1279") +
+      '</p><h1>' +
+      t("大宋风华", "The Splendour of Song China") +
+      '</h1><p class="ex-lead">' +
+      t("从宋瓷宋画到市井晨昏，循沈括的足迹走过山河州郡，认识彼此交织的人物，再把目光投向同时代的世界与传世典籍。", "From Song ceramics and paintings to the rhythms of daily life, follow Shen Kuo through cities and landscapes, meet the people of his age, and explore its great books and wider world.") +
+      '</p><div class="ex-hero-actions"><button class="button primary" data-ex-action="scroll" data-id="ex-museum">' +
+      t("徐徐展卷 ↓", "Unroll the scroll ↓") +
+      '</button><button class="button secondary" data-ex-action="mode" data-id="essays">' +
+      t("读《梦溪笔谈》 →", "Read Dream Pool Essays →") +
+      '</button></div></div><span class="ex-hero-caption">' +
+      t("宋韵插画", "Song-inspired illustration") +
+      '</span></section>' + panoramaShell(s.language, s.mode) + '</div></div>';
+    return;
+  }
   const exhibitHighlights = highlights
     .map(([no, id, icon, image, zh, en]) => {
       const copy = s.language === "en" ? en : zh;
@@ -684,23 +706,22 @@ function mountLayout(s) {
           '<option value="' + esc(v.id) + '">' + esc(label(v)) + "</option>",
       )
       .join("");
-  s.root.classList.add("experience");
-  s.root.innerHTML =
+  s.root.innerHTML = openLayout +
     '<section class="ex-hero" id="ex-top"><div class="ex-hero-content"><button class="ex-home" data-ex-action="home">← ' +
     t("返回梦溪万象", "Return to DreamPool") +
     '</button><p class="ex-overline">' +
-    t("展卷 · 北宋 · 1088", "THE SONG SCROLL · 1088") +
+    t("沈括 · 北宋 · 1088", "SHEN KUO · NORTHERN SONG · 1088") +
     "</p><h1>" +
-    t("大宋万象长卷", "A Panorama of Song China") +
+    t("梦溪笔谈", "Dream Pool Essays") +
     '</h1><p class="ex-lead">' +
     t(
-      "一千年前，沈括把庙堂礼仪、百工造物、星辰山河与人间百态写进《梦溪笔谈》。今日舒卷，漫游七重万象，赏国宝、转时辰、游山河、读典籍，自在看遍全书619则故事。",
-      "A thousand years ago, Shen Kuo recorded court rituals, ingenious crafts, the skies and landscapes, and the many faces of human life. Unroll the seven realms: encounter treasures, turn the time dial, map the landscape, read great works, and explore all 619 essays.",
+      "沈括把身边的人情世故、百工造物、星辰山河一一写入这部奇书。全书619则故事，按主题翻阅，循兴趣探寻，或亲手试试笔谈里的格物实验。",
+      "Shen Kuo set down everyday encounters, ingenious inventions, the skies and landscapes in this remarkable book. Browse all 619 essays by subject, follow your curiosity, or try the experiments inspired by his observations.",
     ) +
     '</p><div class="ex-hero-actions"><button class="button primary" data-ex-action="scroll" data-id="ex-highlights">' +
     t("徐徐展卷 ↓", "Unroll the scroll ↓") +
     '</button><button class="button secondary" data-ex-action="scroll" data-id="ex-archive">' +
-    t("浏览全部展品", "Browse all exhibits") +
+    t("浏览全书619则", "Browse all 619 essays") +
     '</button></div><p class="ex-hero-count"><b>619</b> ' +
     t("则笔谈", "essays") +
     " · <b>8</b> " +
@@ -710,7 +731,6 @@ function mountLayout(s) {
     '</p></div><span class="ex-hero-caption">' +
     t("宋韵插画", "Song-inspired illustration") +
     "</span></section>" +
-    panoramaNavigation(s.language) +
     '<section class="ex-section ex-intro" id="ex-highlights"><div class="ex-section-heading"><span class="ex-overline">' +
     t("序章 · 吉光片羽", "PROLOGUE · GLIMPSES") +
     "</span><h2>" +
@@ -718,7 +738,7 @@ function mountLayout(s) {
     '</h2></div><div class="ex-highlights">' +
     exhibitHighlights +
     "</div></section>" +
-    panoramaShell(s.language) +
+    panoramaShell(s.language, s.mode) +
     '<section class="ex-section" id="ex-themes"><div class="ex-section-heading"><span class="ex-overline">' +
     t("八大展厅", "EIGHT GALLERIES") +
     "</span><h2>" +
@@ -769,7 +789,7 @@ function mountLayout(s) {
     "</select></label></div>" +
     '<div class="ex-result-row"><p id="ex-count" role="status" aria-live="polite"></p><button class="ex-text-link" data-ex-action="clear">' +
     t("重置筛选与展开", "Reset filters and open essays") +
-    '</button></div><aside id="ex-theme-guide" class="ex-theme-guide" hidden></aside><div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
+    '</button></div><aside id="ex-theme-guide" class="ex-theme-guide" hidden></aside><div class="ex-collection" id="ex-results"></div><div class="ex-pagination" id="ex-pagination"></div></section></div></div><dialog class="ex-lightbox" id="ex-art-dialog" aria-labelledby="ex-art-title"><div class="ex-lightbox-heading"><div><span class="ex-overline" id="ex-art-kind"></span><h2 id="ex-art-title"></h2></div><button type="button" data-ex-action="art-close" class="ex-lightbox-close" autofocus aria-label="' +
     t("关闭赏画", "Close illustration") +
     '">×</button></div><img id="ex-art-image" alt=""><div class="ex-lightbox-controls"><button class="button secondary" data-ex-action="art-prev">' +
     t("← 上一幅", "← Previous") +
@@ -970,6 +990,7 @@ function events(s) {
     const action = b.dataset.exAction,
       id = b.dataset.id;
     if (action === "home") return s.onHome?.();
+    if (action === "mode") return s.onMode?.(id);
     if (action === "scroll") {
       if (id === "ex-archive") {
         clearFilter(s);
@@ -1001,7 +1022,7 @@ function events(s) {
     if (action === "show-entry") {
       const modal = s.root.querySelector("#pa-museum-modal");
       if (modal?.open) modal.close();
-      return showEntry(s, id);
+      return s.mode === "song" ? s.onEntry?.(id) : showEntry(s, id);
     }
     if (action === "clear") {
       clearFilter(s);
@@ -1079,12 +1100,19 @@ export function renderExperience({
   readings,
   locale,
   onHome,
+  mode = "song",
+  onEntry,
+  onMode,
   initialEntry,
 }) {
   if (typeof root === "string") root = document.querySelector(root);
   if (!root) throw Error("Missing exhibition container");
   language = language === "en" ? "en" : "zh";
   let s = sessions.get(root);
+  if (s && s.mode !== mode) {
+    unmountExperience(root, { reset: true });
+    s = null;
+  }
   // Switching language is not leaving the archive. Keep the current reading
   // anchored while the asynchronous panorama panels regain their height.
   const restoreArchive = Boolean(
@@ -1129,6 +1157,9 @@ export function renderExperience({
       locale,
       language,
       onHome,
+      onEntry,
+      onMode,
+      mode,
       search,
       trailMap: new Map(
         exhibitionThemes.map((tr) => [tr.id, new Set(tr.entries)]),
@@ -1142,9 +1173,9 @@ export function renderExperience({
     sessions.set(root, s);
     events(s);
   } else {
-    Object.assign(s, { language, readings, locale, onHome });
+    Object.assign(s, { language, readings, locale, onHome, onEntry, onMode });
   }
-  if (initialEntry && s.search.has(initialEntry)) {
+  if (mode === "essays" && initialEntry && s.search.has(initialEntry)) {
     clearFilter(s);
     s.query = initialEntry;
     s.open.add(initialEntry);
@@ -1158,13 +1189,13 @@ export function renderExperience({
       syncFilters(s);
     }
     jump(s, id);
-  });
+  }, mode);
   // Reset on leaving the archive upward, including ordinary scrolling.
   // Explicit theme/person jumps always establish a fresh intent themselves.
   const archive = root.querySelector("#ex-archive");
   let wasVisible = false;
   const checkArchive = () => {
-    if (root.hidden) return;
+    if (root.hidden || !archive) return;
     const bounds = archive.getBoundingClientRect();
     const visible = bounds.top < window.innerHeight && bounds.bottom > 0;
     if (wasVisible && bounds.top >= window.innerHeight) {
@@ -1185,9 +1216,10 @@ export function renderExperience({
     catalog,
     readings,
     locale,
+    mode,
   }).catch(console.error);
   ready.then(() => {
-    if (cancelled || root.hidden || !archive.isConnected) return;
+    if (cancelled || root.hidden || !archive?.isConnected) return;
     if ((initialEntry && s.query === initialEntry) || restoreArchive) {
       const reading = [...root.querySelectorAll(".ex-object[open]")][0];
       (reading || archive).scrollIntoView({

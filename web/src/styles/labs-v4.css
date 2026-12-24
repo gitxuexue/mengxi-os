@@ -2,7 +2,7 @@
 .labx {
   --lx-paper: #faf8f5;
   --lx-ink: #1f2328;
-  --lx-jade: #2d7a5e;
+  --lx-jade: #9a4939;
   --lx-blue: #3b6e7c;
   --lx-line: #d8d7cc;
   display: block;
@@ -33,12 +33,12 @@
 }
 .labx-diagram {
   background: var(--lx-paper);
-  border: 1px solid #ccd4c5;
+  border: 1px solid #d0cdc9;
   border-radius: 0.65rem;
   overflow: hidden;
   width: 100%;
   min-width: 0;
-  box-shadow: 0 8px 24px #45513c0d;
+  box-shadow: 0 8px 24px #4c47410d;
 }
 .labx-diagram canvas {
   max-width: 100%;
@@ -56,8 +56,8 @@
   font-size: 0.83rem;
   font-weight: 600;
   color: var(--lx-blue);
-  background: #f4f6ee;
-  border: 1px solid #b9cabb;
+  background: #f4f2f0;
+  border: 1px solid #c6c2bd;
   border-radius: 0.35rem;
   padding: 0.48rem 0.72rem;
   min-height: 38px;
@@ -67,9 +67,9 @@
 }
 .labx-button:hover,
 .labx-button[aria-pressed="true"] {
-  background: #dcebbf;
-  color: #1d543d;
-  border-color: #88ae90;
+  background: #e0d6ca;
+  color: #42352f;
+  border-color: #a49c92;
 }
 .labx-button:focus-visible,
 .labx-select:focus-visible {
@@ -77,8 +77,8 @@
   outline-offset: 2px;
 }
 .labx-audio {
-  background: #ebf2e6;
-  color: #345c46;
+  background: #efece9;
+  color: #53443d;
   font-size: 0.81rem;
   border-left: 3px solid var(--lx-jade);
   padding: 0.5rem 0.7rem;
@@ -106,13 +106,13 @@
 }
 .labx-metric > span {
   display: block;
-  color: #526b64;
+  color: #655f58;
   font-size: 0.76rem;
 }
 .labx-metric > strong {
   display: block;
   font-size: 1.06rem;
-  color: #275e4b;
+  color: #4d3f38;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
   margin: 0.24rem 0;
@@ -120,7 +120,7 @@
 .labx-metric > small {
   display: block;
   font-size: 0.73rem;
-  color: #676c61;
+  color: #6e675f;
   line-height: 1.45;
 }
 .labx-source {
@@ -140,7 +140,7 @@
 .labx-extra p {
   font-size: 0.8rem;
   margin: 0.25rem 0;
-  color: #596a62;
+  color: #68625b;
   overflow-wrap: anywhere;
   line-height: 1.6;
 }

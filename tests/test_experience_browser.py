@@ -31,8 +31,8 @@ def test_experience_theme_reader():
                     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
-                    page.goto(base + "?view=experience&lang=" + language)
-                    page.locator(".pa-museum-card").first.wait_for()
+                    page.goto(base + "?view=essays&lang=" + language)
+                    page.locator("#pa-lab-select").wait_for()
                     cards = page.locator(".ex-topic-card")
                     expect(cards).to_have_count(24)
                     archive = page.locator("#ex-archive")
@@ -100,10 +100,14 @@ def test_experience_theme_reader():
                     highlight.click()
                     expect(query).to_have_value("MX309")
                     expect(page.locator(".ex-object[open]")).to_have_attribute("data-entry", "MX309")
+                    # Selecting the essay tab again resets a previously opened card.
+                    page.locator('#masthead [data-action="essays"]').click()
+                    expect(query).to_have_value("")
+                    expect(page.locator(".ex-object[open]")).to_have_count(0)
                     # Public route re-entry after leaving panorama is also a clean slate.
                     page.locator('[data-ex-action="home"]').click()
                     expect(page.locator("#experience")).to_be_hidden()
-                    page.locator('#masthead [data-action="experience"]').click()
+                    page.locator('#masthead [data-action="essays"]').click()
                     expect(page.locator("#experience")).to_be_visible()
                     expect(query).to_have_value("")
                     expect(theme).to_have_value("")

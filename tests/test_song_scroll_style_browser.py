@@ -51,7 +51,7 @@ def test_song_album_design():
                     assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/song-scroll.css'))")
                     assert page.locator(".hero").evaluate("n=>getComputedStyle(n).borderTopWidth") == ("5px" if width > 760 else "4px")
                     assert_viewport(page, (case, "home"))
-                    for btn in ("#home-learn", "#home-explore"):
+                    for btn in ("#home-learn", "#home-explore", "#home-essays"):
                         assert page.locator(btn).bounding_box()["height"] >= 44
                     screenshot(page, case + "-home")
                     reset = page.locator("#hero [data-action='reset-learning']")
@@ -73,10 +73,13 @@ def test_song_album_design():
                     screenshot(page, case + "-learn")
                     page.goto(base + "?lang=" + lang + "&view=experience")
                     page.locator(".pa-museum-card").first.wait_for(timeout=20000)
-                    expect(page.locator(".ex-topic-card")).to_have_count(24)
+                    expect(page.locator(".ex-topic-card")).to_have_count(0)
                     assert_viewport(page, (case, "panorama"))
                     screenshot(page, case + "-explore")
                     for section in ("ex-map", "ex-constellation", "ex-topics", "ex-archive"):
+                        if section == "ex-topics":
+                            page.locator(".global-nav [data-action=essays]").click()
+                            expect(page.locator(".ex-topic-card")).to_have_count(24)
                         target = page.locator("#" + section)
                         expect(target).to_be_visible()
                         target.evaluate("node=>node.scrollIntoView({block:'start',behavior:'instant'})")

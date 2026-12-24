@@ -35,8 +35,7 @@ def test_panorama_browser():
                     page.on('pageerror',lambda err:errors.append(str(err)))
                     page.goto(base+'?view=experience&lang='+language,wait_until='domcontentloaded')
                     page.locator('.pa-museum-card').first.wait_for(timeout=20000)
-                    page.locator('#pa-lab-select').wait_for()
-                    counts=[('.pa-museum-card',27),('.pa-hour-buttons button',12),('.pa-map-node',48),('.pa-timeline-event',33),('.pa-book',8),('#pa-lab-select option',28),('.ex-theme',8),('.ex-topic-card',24),('.ex-object',18)]
+                    counts=[('.pa-museum-card',27),('.pa-hour-buttons button',12),('.pa-map-node',48),('.pa-timeline-event',33),('.pa-book',8)]
                     for selector,count in counts:
                         assert page.locator(selector).count()==count,(language,width,selector,page.locator(selector).count())
                     graph=page.locator('#pa-people-graph')
@@ -45,7 +44,6 @@ def test_panorama_browser():
                     assert page.locator('.pa-node-name').count()==133
                     assert page.locator('.pa-graph-edges line').count()==109
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(language,width,'overflow')
-                    assert '619' in page.locator('#ex-count').inner_text()
                     if width in (320,1460):
                         # Museum source bytes load in browser, then inspect an actual image and its hotspots.
                         page.locator('.pa-museum-card img').evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
@@ -69,13 +67,19 @@ def test_panorama_browser():
                         page.locator('#pa-map-place').select_option('qiantang')
                         assert page.locator('.pa-map-node.selected').get_attribute('data-id')=='qiantang'
                         page.locator('[data-pa-action="map-layer"][data-id="shen"]').click()
-                        assert page.locator('.pa-map-route').count()==0
+                        assert page.locator('.pa-map-route:visible').count()==0
                         page.locator('[data-pa-action="map-layer"][data-id="shen"]').click()
-                        assert page.locator('.pa-map-route').count()>=1
+                        assert page.locator('.pa-map-route:visible').count()>=1
                         page.locator('#pa-person-select').select_option('shen')
                         assert page.locator('.pa-person-node.selected').get_attribute('data-id')=='shen'
                         page.locator('.pa-timeline-event').nth(3).click()
                         assert page.locator('.pa-timeline-event[aria-pressed="true"]').count()==1
+                    page.locator('.global-nav [data-action=essays]').click()
+                    page.locator('#pa-lab-select').wait_for()
+                    for selector,count in [('#pa-lab-select option',28),('.ex-theme',8),('.ex-topic-card',24),('.ex-object',18)]:
+                        assert page.locator(selector).count()==count,(language,width,selector)
+                    assert '619' in page.locator('#ex-count').inner_text()
+                    if width in (320,1460):
                         page.locator('#pa-lab-select').select_option('beats')
                         page.locator('#pa-lab-viz canvas').wait_for()
                         assert page.locator('#pa-lab-metrics b').count()>=1
@@ -89,9 +93,10 @@ def test_panorama_browser():
             # Existing hash route opens an exact essay after the larger realm layout is loaded.
             page=browser.new_page(viewport={'width':1280,'height':850},accept_downloads=True)
             page.goto(base+'?lang=en#entry/MX309')
-            page.locator('.pa-museum-card').first.wait_for()
             page.locator('.ex-object[open][data-entry="MX309"]').wait_for()
             assert page.locator('.ex-object').count()==1
+            page.locator('.global-nav [data-action=experience]').click()
+            page.locator('#pa-hour-dial').wait_for()
             with page.expect_download() as info:
                 page.locator('[data-pa-action="hour-share"]').click()
             with tempfile.TemporaryDirectory() as directory:
